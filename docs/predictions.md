@@ -278,3 +278,9 @@ version replaces the one they ran on; "bracken everywhere" and "none" stay usefu
 
 Fixed herd, hill: greens in November at 20 per km2 between the two ends, about 800 kg/ha at 30 years and 500 at 100. Heather in the winter diet at 10 per km2 at most 2% at 30 years and 4% at 100: deer find the stands without bracken.
 Living herds: deer numbers between the two ends, nearer "none" at 30 years.
+
+**What happened, 22.** Heather 1% of the hill's winter diet at 2.1 layers of leaf and 20% at 3.5 (expected 2 to 10, 12 to 18). Shade as measured does not bring half. Either the ground under real heather grows less grass than light alone
+allows (weald has no nitrogen yet), or the way deer choose is wrong after all. The conclusion under 21, that the choice can stay, is withdrawn: not settled.
+
+**What happened, 23, fixed herd.** Greens in November at 20 per km2 on the hill: 834 at 30 years, 375 at 100 (expected 800, 500); only the second is inside Rum's 250 to 600. Heather at 10 per km2: 0% and 5% (expected at most 2 and 4).
+Test 2 fails in every version. Deer-days on greens in winter: at best 39% on the square (no bracken) and 20% on the hill, against 50% or more on Rum, so test 3 fails too.

@@ -1,15 +1,16 @@
-"""What the draws on weald's ground say, with and without bracken, beside the same draws' spread on the stand-in."""
+"""What the draws on weald's ground say, on each state of the ground: jweald or jarrive."""
 import glob
+import sys
 
 import numpy as np
 
 np.seterr(all="ignore")
-z = [np.load(f, allow_pickle=True) for f in sorted(glob.glob("out/jweald?.npz"))]
+z = [np.load(f, allow_pickle=True) for f in sorted(glob.glob(f"out/{sys.argv[1]}?.npz"))]
 D, L = (np.concatenate([q[k] for q in z]) for k in ("draws", "long"))
 names = list(z[0]["names"])
 q = lambda x, p=(5, 25, 50, 75, 95): np.round(np.nanpercentile(x, p), 1)
 rank = lambda x: np.argsort(np.argsort(x)).astype(float)
-for b, name in enumerate(("with bracken", "without bracken")):
+for b, name in enumerate(dict(jweald=("bracken everywhere", "no bracken"), jarrive=("ground of 30 years", "ground of 100 years"))[sys.argv[1]]):
     late = L[:, b, 15:, 0]
     n, out = np.nanmean(late, 1) / 25, np.nanmin(L[:, b, :, 0], 1) == 0
     ok = ~out

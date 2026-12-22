@@ -1,0 +1,86 @@
+# wights: design
+
+Animals as individuals on a grid, living on food that somebody else grows. Red deer first. Nothing here knows about Britain, weald, wold or palimpsest.
+
+## State of one animal
+
+| | |
+|---|---|
+| Identity | id, mother, sex, day of birth |
+| Body | lean and fat, in whole joules. Largest lean so far, which it can regain faster than it can grow |
+| Breeding | day of conception, energy laid down in the womb, calf at foot |
+| Place | centre of its home range in metres, today's cell |
+
+Live weight = lean + fat (gut fill is inside lean). Food is counted in whole milligrams and energy in whole joules, so the books close exactly, not nearly.
+
+## A day
+
+1. Food grows and dies back.
+2. Each animal picks today's cell: the best of a few places drawn from its home range and the place it stands on, by expected food less cost of cold and walking. Calves go with their mothers.
+3. Everyone asks for food at the same moment. The best food is eaten first, as far as it can be found, until the gut is full. If a cell is asked for too much, everyone there gets the same share.
+4. Energy: keep, cold, walking, womb, milk. What is left becomes lean and fat. What is missing comes from fat, and from lean as fat runs out.
+5. Deaths: accident, newborn loss, and hunger, whose daily chance rises smoothly as fat falls.
+6. By date: rut and conception in October, births around 1 June, young stags leaving in their third summer.
+
+Every choice uses the state at the start of its step, and every draw is a hash of seed, animal and day. So the order animals are stored in cannot matter.
+
+## What each rule rests on
+
+| Rule | Value | Source |
+|---|---|---|
+| Upkeep | 0.57 MJ/kg^0.75 a day indoors; 0.75 all-in for free animals | Arman et al., in Mitchell et al. 1977; Capellini, in Codex's notes. Both secondhand |
+| Upkeep lower in winter | 0.85 of the mean, range 0.7 to 1 | assumed; direction from Arnold et al. (not read, see below) |
+| Gut limit | 38 to 46 g organic matter/kg^0.75 in midwinter on hill grass, 70 in April, 82 in July on pellets; heather about 0.75 of grass | Milne et al. 1978, tables 2 and 5 |
+| Digestible share | hill grass cut in August 0.41 to 0.46, heather 0.46 to 0.47, good dried grass 0.63 to 0.71 | same |
+| Energy in digested food | 15.7 MJ/kg | feeding standard, from memory |
+| Womb | 1.7 to 5.0 MJ a day over the last third, 233 days | Scott et al. 2011 |
+| Milk | peak 1.4 to 2.0 kg a day, 1.0 when short of food, for 190 to 280 days; 6.0 MJ/kg | Arman et al. 1974, abstract; energy secondhand |
+| Conception | rises with weight and fat, falls after a calf | direction Mitchell et al. 1977; slope assumed |
+| Weights and fat to check against | by class and season | Mitchell et al. 1977, tables 8 and 9 |
+| Old age | worn teeth cut intake from about 8 years, few pass 20 | Mitchell et al. 1977; slope assumed |
+| Rut | stags eat about half for a month and lose 11 to 15% | same |
+| Home range | hinds 400 ha, stags 800 ha on Rum | Lowe 1966, in Mitchell et al. 1977 |
+| Hunger and death | chance against fat | assumed shape, checked on the Rum building part |
+| Leaving | young stags move a few km | assumed, 1 to 10 km |
+
+**Movement is put in, not predicted.** A home range of the right size is an input. What the model predicts is which part of it is used, and when.
+Distances are in metres. The rule should hold where a cell is well under a hind's range (radius 1.1 km): 100 and 250 m, not 1 km.
+
+## What comes in
+
+**Kinds**, one row each: name, taxon or group, lowest and highest height in m, palatability. A sapling is a kind with a species and a height band, so grass and birch are handled alike.
+
+| Field | Unit | Shape |
+|---|---|---|
+| `stock` | kg dry matter per ha of cell, at the start only | cell, kind |
+| `growth` | kg dry matter per ha of cell in the month | month, cell, kind |
+| `loss` | share of the standing stock lost in the month | month, kind |
+| `into` | which kind the loss becomes, or none | kind |
+| `digest` | digestible share of organic matter | month, kind |
+| `cold` | degrees below comfort, wind and wet counted | month |
+| `shelter` | share of the cold kept off, 0 to 1 | cell |
+| `walkable` | yes or no | cell |
+
+Green grass dying back becomes dead grass, which is still food but poor. That split matters most: in winter it is the green share that deer compete for.
+
+## What goes out
+
+- `eaten`: kg dry matter by month, cell and kind. For browse the kind gives species and height band, so `eaten / offered` is the share weald's `Runner.clear(area, taxa, heights)`
+  or `est_scale` wants. Browsing does not kill a sapling by itself; that rule belongs to weald.
+- `presence`: animal-days by month and cell, for dung, trampling and wolves.
+- Animals: position, sex, age, weight, fat. Births and deaths with day, cell, age and cause, and the energy left in each body.
+
+## Room for later
+
+A species is a table of numbers, not code. Animals carry a group number, unused now, so a pack or a camp with a store can own things. A death is an event with
+a cell, whoever causes it. A step runs any number of days, so palimpsest can ask for a month.
+
+## Not done, on purpose
+
+Stags do not travel to the rut. Hinds never lack a stag while one of three years or more lives. No disease, no salt or protein, no learning of new ground beyond a slow drift of the
+home centre. Grazing does not change how grass grows next month; the supplier decides that from `eaten`.
+
+## Asked for and refused
+
+PMC4525327 and PMC3280896 (red deer in winter, Arnold and others): PMC asks for a human, the public API gave errors. Hall et al. 2023 at oro.open.ac.uk/93412, and wiley.com: refused.
+Clutton-Brock, Major & Guinness 1985 (doi 10.2307/4381) is not openly available and is the one most worth fetching. It covers 1971 to 1983 and so lies wholly in the building part.

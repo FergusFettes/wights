@@ -1,0 +1,15 @@
+[project]
+name = "wights"
+version = "0.1.0"
+description = "Animals as individuals, living on a landscape someone else grows"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = ["numba>=0.61", "numpy>=2"]
+
+[build-system]
+requires = ["uv_build>=0.9.28,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["matplotlib>=3.10", "pillow>=11", "pytest>=9"]

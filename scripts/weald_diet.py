@@ -1,4 +1,4 @@
-"""Diet tests on weald's ground layer. uv run --with <weald checkout> python scripts/weald_diet.py fixed|living"""
+"""Diet tests on weald's ground layer. uv run --with <weald checkout> python scripts/weald_diet.py fixed|living|leaf hill|square"""
 import sys
 import time
 
@@ -52,16 +52,19 @@ def living(cover, n=600, years=20, side=5000.0, seed=0, **kw):
 
 if __name__ == "__main__":
     np.set_printoptions(precision=2, suppress=True, linewidth=170)
+    grounds = [("all", {}), ("none", dict(bracken=False)), ("30 y", dict(age=30)), ("100 y", dict(age=100))]
+    place, t0 = sys.argv[2], time.time()
     if sys.argv[1] == "fixed":
-        print("place, deer/km2, bracken | grass kg/ha: greens Nov Feb Apr, heath Nov Apr; heather on heath Nov Apr; wet grass on wet Nov Feb | winter diet grass dead heather wet; summer heather | days on greens winter summer | MJ Jan")
-        for place in PLACES:
-            for br in (True, False):
-                for d in (5, 10, 20):
-                    s, a, y, e = fixed(PLACES[place], d, bracken=br)
-                    print(f"{place:6s} {d:2d} {'with' if br else 'none'} | {s[10,0,0]:5.0f}{s[1,0,0]:5.0f}{s[3,0,0]:5.0f} {s[10,1,0]:5.0f}{s[3,1,0]:5.0f} ;{s[10,1,2]:5.0f}{s[3,1,2]:5.0f} ;{s[10,2,3]:5.0f}{s[1,2,3]:5.0f} | {share(a,W)} {share(a,S)[2]:.2f} | {share(y,W)[0]:.2f} {share(y,S)[0]:.2f} | {e[0]:.2f}", flush=True)
+        print("place, bracken, deer/km2 | grass kg/ha: greens Nov Feb Apr, heath Nov Apr; heather on heath Nov Apr; wet grass on wet Nov Feb | winter diet grass dead heather wet; summer heather | days on greens winter summer | MJ Jan")
+        for name, kw in grounds:
+            for d in (10, 20):
+                s, a, y, e = fixed(PLACES[place], d, **kw)
+                print(f"{place:6s} {name:5s} {d:2d} | {s[10,0,0]:5.0f}{s[1,0,0]:5.0f}{s[3,0,0]:5.0f} {s[10,1,0]:5.0f}{s[3,1,0]:5.0f} ;{s[10,1,2]:5.0f}{s[3,1,2]:5.0f} ;{s[10,2,3]:5.0f}{s[1,2,3]:5.0f} | {share(a,W)} {share(a,S)[2]:.2f} | {share(y,W)[0]:.2f} {share(y,S)[0]:.2f} | {e[0]:.2f} | {time.time()-t0:.0f} s", flush=True)
+    elif sys.argv[1] == "leaf":  # heather's leaf area as measured, docs/predictions.md 22
+        for x in (1, 1.75, 2.9):
+            s, a, y, e = fixed(PLACES[place], 10, bracken=False, traits={"sla": lambda v, x=x: v * np.array([1, x, 1, 1])})
+            print(f"{place} heather leaf x{x}: layers in Nov {s[10,1,2]*6*x/1e4:.1f}, grass on heath Nov {s[10,1,0]:.0f} | winter diet grass dead heather wet {share(a, W)} | MJ Jan {e[0]:.2f}", flush=True)
     else:
-        t0 = time.time()
-        for place in PLACES:
-            for br in (True, False):
-                a, y, c = living(PLACES[place], bracken=br)
-                print(f"{place:6s} bracken {'with' if br else 'none'} winter diet {share(a,W)} summer heather {share(a,S)[2]:.2f} days on greens {share(y,W)[0]:.2f} {share(y,S)[0]:.2f} deer {c} {time.time()-t0:.0f} s", flush=True)
+        for name, kw in grounds:
+            a, y, c = living(PLACES[place], **kw)
+            print(f"{place:6s} bracken {name:5s} winter diet {share(a,W)} summer heather {share(a,S)[2]:.2f} days on greens {share(y,W)[0]:.2f} {share(y,S)[0]:.2f} deer {c} {time.time()-t0:.0f} s", flush=True)

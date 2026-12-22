@@ -270,3 +270,11 @@ weald's heather has 1.2 layers without bracken and 0.4 with it, on 2.0 and 0.7 t
 anything measured, so its 82% cannot be used.
 
 Next run, hill, 10 per km2, no bracken, leaf scaled to 2.1 and to 3.5 layers in November. I expect heather at 2 to 10% and at 12 to 18% of the winter diet: shade as measured does not reach half by itself.
+
+## 23. weald's version with arrival (947e36f)
+
+Heather and bracken now arrive stand by stand (10% and 2% a year). I give the ground 30 and 100 years, so bracken is on about 45% and 87% of stands. The draws of 20 stop at 30 of the planned 60, decided before any was read, because this
+version replaces the one they ran on; "bracken everywhere" and "none" stay useful as the two ends.
+
+Fixed herd, hill: greens in November at 20 per km2 between the two ends, about 800 kg/ha at 30 years and 500 at 100. Heather in the winter diet at 10 per km2 at most 2% at 30 years and 4% at 100: deer find the stands without bracken.
+Living herds: deer numbers between the two ends, nearer "none" at 30 years.

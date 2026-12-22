@@ -59,7 +59,7 @@ class Month:
     month: int
     eaten: np.ndarray
     presence: np.ndarray
-    deaths: np.ndarray  # rows of day, ident, cause, cell, age in days, sex, J left in the body
+    deaths: np.ndarray  # rows of day, ident, cause, cell, age in days, sex, J left in the body, dam
     births: int
 
 
@@ -140,7 +140,7 @@ class Herd:
             cols.append(c)
         ny, nx = self.land.shape
         eaten, presence = np.zeros((ny * nx, K), np.int64), np.zeros(ny * nx, np.int64)
-        log = np.zeros((room, 7), np.int64)
+        log = np.zeros((room, 8), np.int64)
         f = lambda v, t=float: np.ascontiguousarray(np.asarray(v, t))  # noqa: E731
         grow = np.round(f(food.growth).reshape(-1, K) * self.ha * MG).astype(np.int64)
         n, next_id, dead = engine.month(

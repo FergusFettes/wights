@@ -7,7 +7,7 @@ from wights.start import founders
 
 # month index at whose end the table's sample falls: early Jul, late Sep, Oct, Nov, Feb, Mar, Apr
 WHEN = (5, 8, 9, 10, 1, 2, 3)
-SEEN = {"stag": (77, 92, 82, 78, 68, 65, 66), "yeld": (52, 55, 61, 62, 56, 57, 56), "milk": (50, 51, 50, 49, 47, 46, 49), "calf": (16, 24, 26, 24, 25, 26, 28)}
+SEEN = {"stag": (77, 92, 82, 78, 68, 65, 66), "yeld": (52, 55, 61, 62, 56, 57, 56), "milk": (50, 51, 50, 49, 47, 46, 49), "calf": (16, 24, 26, 24, 25, 26, 28), "yrl": (0, 0, 37, 0, 0, 0, 0)}
 
 def run(s, n=150, years=9, seed=0, skip=3):
     sq = Square(seed=seed); h = Herd(sq.land, sq.standing(5), month=5, seed=seed, species=s); founders(h, n, seed)
@@ -19,7 +19,7 @@ def run(s, n=150, years=9, seed=0, skip=3):
         # keep it thin: drop animals at random above n, families whole
         if t < skip * 12: continue
         y, sex, calf = h.years, h.a["sex"], h.a["calf"]
-        cls = {"stag": (sex == 1) & (y >= 5) & (y < 11), "calf": y < 1}
+        cls = {"stag": (sex == 1) & (y >= 5) & (y < 11), "calf": y < 1, "yrl": (y >= 1) & (y < 2)}
         ad = (sex == 0) & (y >= 5) & (y < 11); cls["milk"] = ad & (calf >= 0); cls["yeld"] = ad & (calf < 0)
         for k, q in cls.items():
             out[k][m] += h.kg[q].sum(), h.fat_share[q].sum(); hits[k][m] += q.sum()

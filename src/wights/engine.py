@@ -48,7 +48,9 @@ def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book):
         if lean[i] < frame[i]:
             part, gain = 0.6, 0.01 * frame[i] / (s.lean_j * 1e6)
         else:
-            part = s.lean_first * min(1.0, max(0.0, (grown - years) / (grown - 2))) * (0.5 + 0.5 * sun)
+            swing = s.lean_swing * min(1.0, years)
+            part = s.lean_first * min(1.0, max(0.0, (grown - years) / (grown - 0.7))) ** s.lean_taper * (1 - swing + swing * sun)
+            part *= 1 - min(1.0, years) * (1 - min(1.0, fs / s.fat_first))
             gain = s.grow * max(0.0, top - kg) * (0.65 + 0.35 * sun)
         kept = np.int64(min(net * part * s.lean_eff, gain * s.lean_j * 1e6))
         rest = max(0, net - np.int64(kept / s.lean_eff))
@@ -146,7 +148,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if years >= s.rut_age and s.rut_from <= doy < s.rut_to:
                     g *= s.rut_eat
             G[i] = g
-            chill[i] = s.cold * w75 * cold * (s.cold_small if w < 40 else 1.0)
+            chill[i] = s.cold * w75 * cold * (74.0 / w) ** s.cold_small
         for i in range(n):
             if alive[i] and calf[i] >= 0:
                 j = calf[i]
@@ -247,7 +249,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             why = HUNGER if u < p else (ACCIDENT if u < p + a else NEWBORN)
             left_j = lean[i] + fat[i] + womb[i]
             book[DEAD] += left_j
-            for q, v in enumerate((day, ident[i], why, cell[i], age, sex[i], left_j)):
+            for q, v in enumerate((day, ident[i], why, cell[i], age, sex[i], left_j, dam[i])):
                 log[dead, q] = v
             dead += 1
             alive[i] = False

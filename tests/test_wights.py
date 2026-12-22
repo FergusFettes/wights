@@ -86,13 +86,16 @@ def test_plenty_grows_no_faster_than_biology():
     land, f, stock = flat(3, 1e6)
     h = Herd(land, stock, month=5)
     founders(h, 60)
-    for _ in range(8):
-        hinds = ((h.a["sex"] == 0) & (h.years > 0.5)).sum()
-        born = 0
-        for _ in range(12):
-            h.put_stock(stock)
-            born += h.step(f).births
-        assert born <= hinds
+    seen = {}
+    for _ in range(96):
+        h.put_stock(stock)
+        h.step(f)
+        seen.update({i: (d, b) for i, d, b in zip(h.a["ident"], h.a["dam"], h.a["born"]) if d >= 0})
+    by_dam = {}
+    for d, b in seen.values():
+        by_dam.setdefault(d, []).append(b)
+    assert min(np.diff(sorted(v)).min() for v in by_dam.values() if len(v) > 1) > 300  # one calf a year at most
+    assert min(min(v) - seen[d][1] for d, v in by_dam.items() if d in seen) > 430 + 230  # none before two
     assert 60 * 1.1**8 < h.n < 60 * 1.4**8
 
 

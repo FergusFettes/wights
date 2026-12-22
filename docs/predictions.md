@@ -21,3 +21,15 @@ The two worst misses, calves too safe and stags too small, have one likely cause
 
 Upkeep goes with weight^0.75 and gut size with weight, so small bodies manage worst on poor food. Set equal at 74 kg, the weight of Milne's deer. Predicted: calves' winter survival in a full herd
 falls below 0.85, prime stags rise above 0.85 and 95 kg, numbers fall by 10 to 30%. If calves still nearly all live, something else is missing, most likely cold and wet.
+
+**What happened.** Gut in full proportion to weight killed every yearling and the herd died out: small bodies also pass food faster, which cancels most of it. What fitted single animals was a power of 0.05.
+Calves went on living until cold was made to bite small bodies much harder than large ones. On the way these were set by eye, against weights by season (Mitchell et al. 1977) and survival by class
+in the Rum building part: upkeep and its swing, growth, fat before milk and before conception, tooth wear, cold. **So survival by class and births by age are fitted, not predicted.** Food was not touched.
+
+## 3. Frozen settings, 100 years, then the food range
+
+1. 2,000 to 3,000 deer after year 25, swinging by a fifth, with no trend.
+2. Across the food range numbers go from about 1,000 to 5,000. Grassland growth and the digestibility of green matter most, heather and dead grass least.
+3. 100 m and 250 m cells agree within 15%. Three landscapes agree within 20%.
+4. Bad winters: calves lose most and the old next; prime hinds never fall under 0.9.
+5. Browse and heather are hardly eaten, under 3% of the food, which is wrong for real hill deer.

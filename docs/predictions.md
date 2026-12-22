@@ -262,7 +262,7 @@ much grass grows under it, which nobody here has measured. The deer pay for it: 
 
 ## 22. Heather's leaf area as measured
 
-Found after 21: a thesis at Edinburgh (era.ed.ac.uk/handle/1842/6253, figs 5.3 and 5.4, tables 5.1 and 5.5) measured six fenced stands at Smeath Hill, April to July 2009. Layers of leaf, corrected for wood: 0.6 to 1.5 on wet peat and in
+Found after 21: Mac Arthur (2011), a thesis at Edinburgh (era.ed.ac.uk/handle/1842/6253, figs 5.3 and 5.4, tables 5.1 and 5.5) measured six fenced stands at Smeath Hill, April to July 2009. Layers of leaf, corrected for wood: 0.6 to 1.5 on wet peat and in
 degenerate heather, 1.6 to 2.6 in mature heather on dry peat, 2.7 to 4.4 in a pure stand on thin mineral soil, which had only bare peat beneath. Green shoots 4.3 to 9.4 t/ha. The author trusts only the last stand's leaf figures; gaps make the
 others read low. Values are read off the figures by eye.
 

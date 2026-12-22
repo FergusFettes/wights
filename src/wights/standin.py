@@ -17,6 +17,7 @@ LOSS = np.array([
     [0.08] * 12,
     [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.10, 0.30, 0.20, 0.05],
 ])  # fmt: skip
+MIRE = np.array([0, 0, 0, 0.05, 0.08, 0.10, 0.12, 0.15, 0.20, 0.30, 0.67, 0])  # same, green on wet ground
 DIGEST = np.array([
     [0.63, 0.64, 0.63, 0.63, 0.69, 0.69, 0.69, 0.63, 0.63, 0.63, 0.63, 0.63],
     [0.28, 0.27, 0.30, 0.30, 0.32, 0.32, 0.32, 0.30, 0.30, 0.28, 0.28, 0.25],
@@ -42,6 +43,8 @@ class Supply:
     fresh: float = 0.15  # digestibility lost over that life
     leaf: float = 0.033 * 0.68  # m2 of leaf in a g of green
     stubble: float = 0.2  # layers of leaf that always remain, assumed
+    mire: bool = True  # grass of wet ground dies back in November, as on Holland's rush mire (fig. 5.13)
+    patch: float = 0.0  # spread of growth between places about 1 km across
     chill: float = 1.0  # degrees taken off for height
     wind: float = 4.0  # and for wind at a deer's height
     vary_growth: float = 0.12  # spread between years, assumed
@@ -81,7 +84,17 @@ class Square:
         yearly[2, 0], yearly[2, 2] = supply.wet
         yearly[3, 0], yearly[3, 3] = supply.wood
         self.yearly = self.cover @ yearly
+        if supply.patch:
+            z = smooth(np.random.default_rng([seed, 4]), n, 500 / size)
+            self.yearly *= np.exp(supply.patch * z - supply.patch**2 / 2)[..., None]
+        self.wet = self.cover[..., 2] * yearly[2, 0] / np.maximum((self.cover @ yearly)[..., 0], 1e-9) * supply.mire
         self._ungrazed()
+
+    def _loss(self, m):
+        loss = np.empty(self.yearly.shape)
+        loss[:] = LOSS[:, m]
+        loss[..., 0] += self.wet * (MIRE[m] - LOSS[0, m])
+        return loss
 
     def _ungrazed(self):
         """Stock and grass age by month where nothing grazes, in the mean year."""
@@ -91,7 +104,7 @@ class Square:
             self.old[m], self.stood[m] = age, s.copy()
             g = self.yearly * GROW[m]
             age = self._older(age, s[..., 0] + g[..., 0], g[..., 0], m, AIR[m])
-            gone = (s + g) * LOSS[:, m]
+            gone = (s + g) * self._loss(m)
             s = s + g - gone
             s[..., 1] += gone[..., 0]
         self.age, self.last = None, None
@@ -136,12 +149,12 @@ class Square:
         grow = self._growth(m, stock, self.much(y))
         self.last = (grow[..., 0], m, air)
         stage = lambda a: np.clip(3 * a / self.p.life, 1, 3)
-        loss, digest = np.empty(stock.shape), np.empty(stock.shape)
-        loss[:], digest[:] = LOSS[:, m], DIGEST[:, m] + np.array([self.p.pick, self.p.dead, self.p.heather, 0])
+        loss, digest = self._loss(m), np.empty(stock.shape)
+        digest[:] = DIGEST[:, m] + np.array([self.p.pick, self.p.dead, self.p.heather, 0])
         loss[..., 0] *= stage(self.age) / stage(self.old[m])
         digest[..., 0] += self.p.fresh * (np.minimum(self.old[m], self.p.life) - np.minimum(self.age, self.p.life)) / self.p.life
         return Food(KINDS, grow, np.minimum(loss, 0.95), np.array([1, -1, -1, -1]), np.clip(digest, 0.15, 0.85),
-                    np.array([1.0, 1.0, 0.75, 0.9]), air - self.p.chill - self.p.wind)  # fmt: skip
+                    np.array([1.0, 1.0, 0.75, 0.9]), air - self.p.chill - self.p.wind, KINDS.index("heather"))  # fmt: skip
 
     def standing(self, month=0):
         """Food standing at the start of a month if nothing had grazed it."""

@@ -183,3 +183,15 @@ def test_wide_cells_are_refused():
 
 def test_eaten_index():
     assert EATEN == 0
+
+
+def test_heather_taken_early_follows_the_measured_share():
+    n = 5
+    for grass, seen in ((250, 0.60), (500, 0.30), (800, 0.10)):
+        stock = np.zeros((n, n, 2))
+        stock[:] = grass, 1300
+        h = Herd(Land(100.0, np.zeros((n, n)), np.ones((n, n), bool)), stock, 0, 8, RED_DEER._replace(early=1.0))
+        h.add([0] * 3, 6 * 365, 76, 0.1, 250.0, 250.0)
+        zero = Food(("grass", "heather"), np.zeros((n, n, 2)), np.zeros(2), np.array([-1, -1]), np.array([0.63, 0.465]), np.array([1.0, 0.75]), 12.0, 1)
+        eaten = h.step(zero).eaten.sum((0, 1))
+        assert eaten[1] / eaten.sum() == pytest.approx(seen, abs=0.06)

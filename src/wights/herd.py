@@ -48,6 +48,7 @@ class Food:
     digest: np.ndarray  # digestible share of organic matter, (kind,) or (ny, nx, kind)
     gut: np.ndarray  # how much of it fits, against grass
     air: float  # degrees C as a deer feels it in the open, wind counted
+    shrub: int = -1  # the kind taken early if Species.early; the first kind is then the grass
 
 
 @dataclass
@@ -150,7 +151,7 @@ class Herd:
         n, next_id, dead = engine.month(
             self.s, self.seed, day_of(self.month), int(FIRST_DAY[m]), MONTH_DAYS[m], tuple(cols), n0, self.next_id,
             (ny, nx, float(self.land.size), f(self.land.shelter).ravel(), f(self.land.walkable, bool).ravel()),
-            (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air)),
+            (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub),
             self.stock, eaten, presence, self.book, self.food_book, log,
         )  # fmt: skip
         if n < 0:

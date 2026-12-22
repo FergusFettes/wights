@@ -4,8 +4,8 @@ hash of seed, animal and day, so storage order cannot matter. Food is int64 mg, 
 import numpy as np
 from numba import njit
 
-ACCIDENT, NEWBORN, HUNGER = 0, 1, 2
-CAUSES = ("accident", "newborn", "hunger")
+ACCIDENT, NEWBORN, HUNGER, LEFT = 0, 1, 2, 3
+CAUSES = ("accident", "newborn", "hunger", "left")
 # energy book, J
 EATEN, KEEP, COLD, WALK, WOMB_HEAT, MILK_HEAT, LAID_HEAT, DEAD = range(8)
 BOOK = ("eaten", "keep", "cold", "walk", "womb_heat", "milk_heat", "laid_heat", "dead")
@@ -60,6 +60,27 @@ def _feed(a, b, K, order, share, worth, fill, able):
 
 
 @njit(cache=True)
+def _early(a, b, K, order, share, per_gut, fill, able, grass, h):
+    """Give kind h at least the share of the diet that sheep gave heather with this much grass standing (kg/ha)."""
+    x = max(share[a, h], share[b, h] if a != b else 0.0) * able
+    total = fill.sum()
+    if x <= 0 or total <= 0:
+        return
+    want = np.interp(grass, np.array([250.0, 500, 800, 1000]), np.array([0.60, 0.30, 0.10, 0.04]))
+    z = 0 if share[a, h] >= (share[b, h] if a != b else 0.0) else 1
+    best = a if z == 0 else b
+    part = want / per_gut[best, h]
+    part = min(x, total * part / (part + (1 - want) / per_gut[best, order[best, 0]]))
+    had = fill[0, h] + fill[1, h]
+    if part <= had:
+        return
+    for q in range(2):
+        for k in range(K):
+            fill[q, k] = 0.0 if k == h else fill[q, k] * (total - part) / (total - had)
+    fill[z, h] = part
+
+
+@njit(cache=True)
 def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book):
     """Put the day's energy into the body or take what is missing out of it."""
     if net >= 0:
@@ -97,7 +118,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     Returns (n, next_id, number of deaths written to log), or n = -1 if the room ran out."""
     ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive = A
     ny, nx, size, shelter, walkable = land
-    growth, loss, into, digest, gutf, air = food
+    growth, loss, into, digest, gutf, air, h = food
     C, K = stock.shape
     ha = size * size / 1e4
     J = 1e6
@@ -120,6 +141,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     W, FS, G, chill, milk, base = np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m, np.int64), np.zeros(m)
     due = np.empty(m, np.int64)
     dead = 0
+    away = np.zeros(m, np.bool_)
     for d in range(days):
         day = day0 + d
         doy = (doy0 + d) % 365
@@ -171,6 +193,9 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     g *= s.rut_eat
             G[i] = g
             base[i] = keep * (1 - s.thrift * (1 - min(1.0, fs / s.thrift_fat)))
+            if s.vary > 0:
+                a, b = _pair(draw(seed, ident[i], 0, 60), draw(seed, ident[i], 0, 61))
+                base[i] *= np.exp(s.vary * a)
             chill[i] = w75 * max(0.0, s.heat * (s.warm - air) * w**-0.25 - max(base[i], s.heat * (s.warm - air) * s.hardy**-0.25))
         for i in range(n):
             if alive[i] and calf[i] >= 0:
@@ -193,7 +218,10 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if q > 0:
                     a, b = _pair(draw(seed, ident[i], day, 3 * q), draw(seed, ident[i], day, 3 * q + 1))
                     jx, jy = int(np.floor((hx[i] + sd * a) / size)), int(np.floor((hy[i] + sd * b) / size))
-                    if jx < 0 or jy < 0 or jx >= nx or jy >= ny or not walkable[jy * nx + jx]:
+                    if jx < 0 or jy < 0 or jx >= nx or jy >= ny:
+                        away[i] |= s.open >= 2 and FS[i] < s.leave_fat and day - born[i] > s.follow_days
+                        continue
+                    if not walkable[jy * nx + jx]:
                         continue
                     c = jy * nx + jx
                     dist = np.hypot((jx + 0.5) * size - x0, (jy + 0.5) * size - y0)
@@ -231,7 +259,10 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             a, b = spots[i, 0], spots[i, 1]
             presence[a] += 1
             presence[b] += 1
-            _feed(a, b, K, order, share, worth, fill, W[i] ** 0.75 / max(G[i], 1e-9))
+            able = W[i] ** 0.75 / max(G[i], 1e-9)
+            _feed(a, b, K, order, share, worth, fill, able)
+            if s.early > 0 and h >= 0:
+                _early(a, b, K, order, share, per_gut, fill, able, max(stock[a, 0], stock[b, 0]) * 1e-6 / ha, h)
             for q in range(2):
                 for k in range(K):
                     c = spots[i, q]
@@ -289,9 +320,11 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             a = s.accident_m if sex[i] == 1 else s.accident_f
             b = s.newborn if age < 30 else (s.frail if age < 365 and (doy >= 334 or doy < 120) else 0.0)
             u = draw(seed, ident[i], day, 40)
-            if u >= p + a + b:
+            if mother[i] >= 0:
+                away[i] = away[mother[i]]
+            if u >= p + a + b and not away[i]:
                 continue
-            why = HUNGER if u < p else (ACCIDENT if u < p + a else NEWBORN)
+            why = LEFT if u >= p + a + b else (HUNGER if u < p else (ACCIDENT if u < p + a else NEWBORN))
             left_j = lean[i] + fat[i] + womb[i]
             book[DEAD] += left_j
             for q, v in enumerate((day, ident[i], why, cell[i], age, sex[i], left_j, dam[i])):
@@ -333,6 +366,10 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     turn = 2 * np.pi * draw(seed, ident[i], day, 48 + 2 * q)
                     x, y = hx[i] + far * np.cos(turn), hy[i] + far * np.sin(turn)
                     jx, jy = int(np.floor(x / size)), int(np.floor(y / size))
+                    if s.open >= 1 and not (0 <= jx < nx and 0 <= jy < ny):
+                        away[i] = True  # goes tomorrow
+                        best = -1.0
+                        break
                     if 0 <= jx < nx and 0 <= jy < ny and walkable[jy * nx + jx]:
                         good = _feed(jy * nx + jx, jy * nx + jx, K, order, share, worth, fill, 1 / gut)
                         if good > best:

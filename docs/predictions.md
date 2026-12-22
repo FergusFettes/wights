@@ -160,3 +160,27 @@ born or die. 5, 10 and 20 per km2, three years, the last one read. So nothing he
   and hill deer that ate alike shares of grass and heather, with no great shift as grass ran down (Hester et al. 1999, abstract). It is not a digestive gain: mixing gave none in sheep (Milne & Bagley 1976, abstract).
   Using it spends diet test 1, which can no longer count as a test. I expect 30 to 45% on the hill.
 - **Both:** 40 to 60%, so the hill test may still fail.
+
+**What happened, 14.** As I expected on grassland, more or less right on the mire.
+
+- Wet ground, December to April, stock 10 per km2: 555 falling to 283, against 200 to 300 measured. Twice too much in December, right by April.
+- Greens in November at 20 per km2: 1,058 on the hill, 1,483 on the square, against 250 to 600 on Rum's. Ungrazed 1,700 against 650 to 1,250 in cages. So growth or die-back on the greens is wrong as well as the grazing.
+- Heather in the hill's winter diet at 5, 10, 20 deer per km2: 3%, 7%, 18%.
+
+**What happened, 15.** Heather in the hill's winter diet at 5, 10, 20 per km2: A 5, 10, 21%; B 26, 30, 38%; both 25, 31, 40%. **The hill test still fails**, and those were the two rule changes allowed, so no rule is changed further
+for the diet. A is kept: it is measured, and brings wet ground to 208 to 317 in winter. B stays a switch, off: it was read off the only diet test that passed at three points of four, it lowers what deer eat by 6 to 20% in January, and does not cure the hill.
+
+## 16. What would cure the hill, as a question and not a rule
+
+Three runs with A, B off, at 10 per km2: grassland growing 1.9 t (low end of its range); heath grass halved (0.7 t is an assumption, no source); both. If heath grass is what matters, the missing measurement is grass under heather.
+I expect heath grass to matter most, since heath is 65% of the hill, and heather to reach 20 to 30%.
+
+## 17. Crashes: what makes deer die in the same weeks
+
+60 years on 5 km squares, four landscapes, mire die-back on. Read: highest over lowest year from year 15, the worst year for prime hinds, and how bunched deaths are. Each is a switch, one at a time; none is a fit.
+
+1. **Steady weather.** If swings stay, the herd overshoots by itself. I expect them to shrink by a third, no more.
+2. **Animals differ:** upkeep spread by 10% between animals for life. I expect little: 10% shifts a death by days, while the grass runs out for all.
+3. **Places differ:** growth spread by 40% between places about 1 km across. I expect a modest gain, since hinds keep to their ranges and poor places empty first.
+4. **Open edge, young stags leave:** those whose move in their third summer ends outside are gone, and others arrive from land like this one at this herd's mean density. I expect the hinds to swing as before.
+5. **Open edge, hungry deer leave too:** any deer under 4% fat whose search takes it over the edge goes. I expect the crash to look the same in the count, with leaving in place of dying.

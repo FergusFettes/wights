@@ -21,6 +21,10 @@ class Species(NamedTuple):
     heat: float = 0.0576  # MJ a day per degree per kg^0.5 through the coat
     warm: float = 33.3  # degrees at which that loss is nothing
     hardy: float = 74.0  # kg; upkeep at this weight has the cold of a hill winter in it
+    early: float = 0.0  # 1: takes heather before grass runs short, as sheep on a mosaic did (Milne & Grant 1987)
+    vary: float = 0.0  # spread of upkeep between animals, for life
+    open: float = 0.0  # 1: young stags may move off the land; 2: so may any hungry deer
+    leave_fat: float = 0.04  # hungry, for that
     walk: float = 5.4e-6  # MJ per kg per m of distance from last place, there and about
     # body
     lean_j: float = 5.0  # MJ per kg lean, water and gut fill included

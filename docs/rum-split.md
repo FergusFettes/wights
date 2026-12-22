@@ -1,0 +1,20 @@
+# Rum: what is for building and what is kept
+
+Written before any Rum value was looked up for this project. The general story is known beforehand: numbers of
+hinds rose after culling stopped in the North Block, then levelled off, with fewer births and more calf deaths.
+
+A deer year runs from 1 June to 31 May and is named by the year it starts in.
+
+1. **Building part:** deer years up to and including 1985. Counts, births, calf survival, adult deaths, weights and weather.
+2. **Kept part:** deer years from 1986 on, the same quantities. Used for one test, after the rules and numbers are frozen in a commit.
+3. **A result fitted over both spans** (a curve or mean from, say, 1971-2000) belongs to the kept part. If its value is seen
+   by accident, or in an abstract while looking for sources, it is listed below and cannot count as a passed test.
+4. **Physiology** (energy needs, milk, body composition, growth, gut fill) may be used from any year and place, since it is
+   not a population result. Rum body weights follow rules 1 and 2.
+5. **Files and figures that hold both spans** are cut by a script or cropped at 1985 before being looked at. If that is not possible, the source is not opened.
+6. The test: predictions are written and committed first, the kept part is opened once, and the result is reported whatever it is.
+   Weather for the kept years may be used as input. Counts for the kept years may not.
+
+## Seen by accident
+
+None yet.

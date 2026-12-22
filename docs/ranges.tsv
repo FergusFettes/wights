@@ -1,0 +1,67 @@
+run	deer	calves' winter	prime hinds	older hinds with calf
+cells250	2496	0.39	0.96	0.65
+century	2701	0.39	0.96	0.65
+cover_high	4307	0.39	0.96	0.66
+cover_low	972	0.39	0.96	0.65
+dead_high	3892	0.39	0.96	0.65
+dead_low	28	0.37	0.97	0.65
+grass_high	5982	0.41	0.96	0.67
+grass_low	died out after 11 years
+half_high	died out after 10 years
+half_low	11274	0.45	0.94	0.70
+heath_high	2683	0.39	0.97	0.65
+heath_low	2714	0.38	0.97	0.65
+pick_high	6394	0.47	0.93	0.70
+pick_low	died out after 3 years
+seed1	2611	0.38	0.97	0.64
+seed2	2467	0.39	0.96	0.65
+wet_high	8643	0.38	0.96	0.67
+wood_high	2745	0.39	0.96	0.65
+wood_low	2648	0.38	0.97	0.65
+run	deer	calves' winter	prime hinds	older hinds with calf
+a_base	2768	0.39	0.97	0.65
+a_base1	2643	0.41	0.96	0.66
+a_body_worth_hi	2506	0.39	0.97	0.67
+a_body_worth_lo	3159	0.39	0.97	0.65
+a_cold_hi	1706	0.32	0.97	0.71
+a_cold_lo	3449	0.46	0.96	0.61
+a_cold_small_hi	2026	0.30	0.97	0.70
+a_cold_small_lo	4044	0.67	0.94	0.54
+a_drift_hi	2814	0.40	0.97	0.66
+a_drift_lo	2833	0.38	0.96	0.67
+a_fat_eff_hi	3258	0.42	0.96	0.66
+a_fat_eff_lo	2294	0.37	0.97	0.66
+a_fickle_hi	2621	0.40	0.97	0.66
+a_fickle_lo	2995	0.39	0.97	0.66
+a_gut_size_hi	2124	0.40	0.97	0.67
+a_gut_size_lo	3462	0.38	0.96	0.66
+a_hunger_hi	2791	0.39	0.96	0.67
+a_hunger_lo	2842	0.39	0.97	0.65
+a_hunger_w_hi	2494	0.45	0.94	0.71
+a_hunger_w_lo	2849	0.39	0.97	0.65
+a_keep_hi	682	0.44	0.97	0.67
+a_keep_lo	4689	0.40	0.96	0.67
+a_keep_swing_hi	2727	0.40	0.97	0.60
+a_keep_swing_lo	2246	0.42	0.95	0.72
+a_lean_eff_hi	3630	0.48	0.93	0.68
+a_lean_eff_lo	died out after 29 years
+a_leave_m_hi	2857	0.39	0.97	0.66
+a_leave_m_lo	2741	0.40	0.97	0.66
+a_looks_hi	2737	0.40	0.97	0.67
+a_looks_lo	2935	0.39	0.97	0.66
+a_me_hi	3739	0.40	0.96	0.67
+a_me_lo	113	0.36	0.97	0.61
+a_milk_fat_hi	2789	0.38	0.97	0.67
+a_milk_fat_lo	2671	0.49	0.92	0.65
+a_milk_gut_hi	3200	0.42	0.96	0.66
+a_milk_gut_lo	died out after 34 years
+a_newborn_hi	2799	0.40	0.97	0.67
+a_newborn_lo	2837	0.40	0.97	0.66
+a_range_f_hi	2650	0.40	0.97	0.66
+a_range_f_lo	2979	0.39	0.97	0.66
+a_teeth_hi	2700	0.41	0.97	0.67
+a_teeth_lo	2908	0.36	0.97	0.64
+a_walk_hi	2752	0.40	0.97	0.66
+a_walk_lo	2998	0.39	0.97	0.66
+a_womb_end_hi	2517	0.40	0.96	0.67
+a_womb_end_lo	3027	0.37	0.97	0.66

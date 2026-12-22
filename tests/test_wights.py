@@ -1,4 +1,4 @@
-"""Things that must hold whatever the numbers are."""
+"""Things that must hold whatever the numbers are. Closed energy books, shared food and storage order follow the tests in Codex's sim (test_critter_guild, test_critter_vital)."""
 import numpy as np
 import pytest
 

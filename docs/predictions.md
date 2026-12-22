@@ -46,3 +46,9 @@ Same weather every year, 100 years, from 500, 1,500 and 5,000 deer. If crowding 
 
 40 years from 2,000 deer with ordinary weather, mean of the last 20. Predicted: upkeep and cold matter most, each more than doubling or halving the herd or ending it; energy in food (15 to 16) moves it by a third;
 movement numbers by under 15%.
+
+**What happened, 4.** Crowding does hold it, and faster than I thought. With steady weather the three starts average 2,458, 2,470 and 2,480 over years 50 to 99, each wandering by about 140. So the swings in the
+century come from weather. The weak link between size and growth seen there was weather hiding it.
+
+**What happened, 5.** All in [ranges.tsv](ranges.tsv), against 2,770 for the base. Upkeep 0.45 to 0.49 gives 4,690 to 680. Energy in food is worse than predicted: 15 MJ/kg leaves 113, 16 gives 3,740. Two assumed
+or fitted numbers end the herd at one end of their range: hinds' extra gut in milk at 0.4, and growth efficiency at 0.2. Cold for small bodies gives 4,040 to 2,030. Movement numbers all stay within 8%, as predicted.

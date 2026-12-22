@@ -284,3 +284,16 @@ allows (weald has no nitrogen yet), or the way deer choose is wrong after all. T
 
 **What happened, 23, fixed herd.** Greens in November at 20 per km2 on the hill: 834 at 30 years, 375 at 100 (expected 800, 500); only the second is inside Rum's 250 to 600. Heather at 10 per km2: 0% and 5% (expected at most 2 and 4).
 Test 2 fails in every version. Deer-days on greens in winter: at best 39% on the square (no bracken) and 20% on the hill, against 50% or more on Rum, so test 3 fails too.
+
+**What happened, 20 and 23, living herds.** The same 30 draws on four states of the ground. "Everywhere" and "none" ran on 8e3deaa, 30 and 100 years on 947e36f, where grass and wet grass also share light.
+
+| bracken | died out | deer per km2, living draws, 25 50 75% | swing, any 11 years |
+|---|---|---|---|
+| everywhere | 13 of 30 | 8 23 31 | 1.6 |
+| 100 years | 12 of 30 | 8 19 38 | 1.5 |
+| 30 years | 11 of 30 | 12 25 53 | 1.7 |
+| none | 10 of 30 | 13 40 60 | 2.0 |
+| stand-in, 200 draws | 49 of 200 | 13 24 36 | 2.5 |
+
+Deaths as predicted (35 to 60%). Living herds not: I expected 8 to 16. The swing fell, where I expected no less. The middle at 100 years is only known to 9 to 33 (resampling), so these rows cannot be ranked finely.
+What decides a draw is how much better than average deer pick their food: 10 of the 15 draws below the middle of that range die out at 100 years, 2 of the 15 above it.

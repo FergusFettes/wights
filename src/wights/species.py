@@ -22,18 +22,20 @@ class Species(NamedTuple):
     body_worth: float = 0.74  # MJ out of the body that spare a MJ of food
     adult_lean_f: float = 85.0  # kg, never short of food
     adult_lean_m: float = 135.0
-    grow: float = 0.0035  # share of what is missing, a day
+    grow: float = 0.0045  # share of what is missing, a day
+    lean_first: float = 0.95  # share of spare energy that goes to growth up to two years old, at midsummer; none at midwinter
     grown_f: float = 7.0  # years
     grown_m: float = 8.0
     fat_max: float = 0.22  # share of live weight at which appetite is gone
     teeth_age: float = 8.0
-    teeth: float = 0.04  # share of intake lost a year after that
+    teeth: float = 0.02  # share of intake lost a year after that
     # breeding
     rut_day: float = 285.0
     rut_sd: float = 9.0
-    conceive_kg: float = 63.0  # live weight at even odds with 5% fat
+    conceive_kg: float = 63.0  # live weight at even odds at the next line's fat
     conceive_kg_w: float = 4.0
-    conceive_fat_w: float = 0.03
+    conceive_fat: float = 0.07
+    conceive_fat_w: float = 0.02
     sire_age: float = 3.0
     gestation: int = 233
     womb_end: float = 3.4  # MJ a day at term, 5.0 in 117 kg hinds, by weight^0.75
@@ -42,6 +44,7 @@ class Species(NamedTuple):
     birth_kg: float = 6.5
     milk_peak: float = 1.7  # kg a day
     milk_j: float = 6.0  # MJ per kg
+    milk_fat: float = 0.09  # fat share below which a hind cuts her milk
     milk_eff: float = 0.62
     milk_days: int = 210
     milk_fall: float = 110.0  # days

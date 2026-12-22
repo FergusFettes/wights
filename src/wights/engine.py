@@ -48,7 +48,7 @@ def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book):
         if lean[i] < frame[i]:
             part, gain = 0.6, 0.01 * frame[i] / (s.lean_j * 1e6)
         else:
-            part = 0.75 * max(0.0, 1 - years / grown)
+            part = s.lean_first * min(1.0, max(0.0, (grown - years) / (grown - 2))) * (0.5 + 0.5 * sun)
             gain = s.grow * max(0.0, top - kg) * (0.65 + 0.35 * sun)
         kept = np.int64(min(net * part * s.lean_eff, gain * s.lean_j * 1e6))
         rest = max(0, net - np.int64(kept / s.lean_eff))
@@ -150,7 +150,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
         for i in range(n):
             if alive[i] and calf[i] >= 0:
                 j = calf[i]
-                can = s.milk_peak * s.milk_j * _milk(day - born[j], s) * (0.5 + 0.5 * min(1.0, FS[i] / 0.05)) * min(1.2, W[i] / 70)
+                can = s.milk_peak * s.milk_j * _milk(day - born[j], s) * max(0.1, min(1.0, FS[i] / s.milk_fat)) * min(1.2, W[i] / 70)
                 want = max(0.0, keep * W[j] ** 0.75 + 8.0)
                 milk[j] = np.int64(min(can, want) * J)
         # where to
@@ -272,7 +272,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if conceived[i] < 0 and age > 430 and sires > 0:
                     a, b = _pair(draw(seed, ident[i], year, 43), draw(seed, ident[i], year, 44))
                     if doy == int(np.floor(s.rut_day + s.rut_sd * a)):
-                        x = (W[i] - s.conceive_kg) / s.conceive_kg_w + (FS[i] - 0.05) / s.conceive_fat_w
+                        x = (W[i] - s.conceive_kg) / s.conceive_kg_w + (FS[i] - s.conceive_fat) / s.conceive_fat_w
                         if draw(seed, ident[i], day, 45) < 1 / (1 + np.exp(-x)):
                             conceived[i] = day
                 elif conceived[i] >= 0 and day - conceived[i] >= s.gestation:

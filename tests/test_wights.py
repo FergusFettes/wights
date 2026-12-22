@@ -1,0 +1,148 @@
+"""Things that must hold whatever the numbers are."""
+import numpy as np
+import pytest
+
+from wights import RED_DEER, Food, Herd, Land
+from wights.engine import EATEN
+from wights.standin import Square, Supply
+from wights.start import founders
+
+
+def herd(n=150, side=3000.0, seed=0, size=100.0, month=5, species=RED_DEER, supply=Supply()):
+    sq = Square(side, size, seed, supply)
+    h = Herd(sq.land, sq.standing(month), seed, month, species)
+    founders(h, n, seed)
+    return sq, h
+
+
+def live(sq, h, months):
+    return [h.step(sq.food(h.month)) for _ in range(months)]
+
+
+def flat(n=2, food=0.0, size=100.0, digest=0.7, cold=0.0):
+    """The same single food on every cell, put back each month."""
+    land = Land(size, np.zeros((n, n)), np.ones((n, n), bool))
+    f = Food(("x",), np.zeros((n, n, 1)), np.zeros(1), np.array([-1]), np.array([digest]), np.ones(1), np.full(1, 1.0), np.ones(1), cold)
+    return land, f, np.full((n, n, 1), food)
+
+
+def test_books_close_to_the_last_joule_and_milligram():
+    sq, h = herd()
+    body, food0 = h.body_joules(), h.stock.sum(0)
+    out = live(sq, h, 30)
+    book = h.books()
+    eaten = book.pop("eaten")
+    assert body + eaten == h.body_joules() + sum(book.values())
+    grown, died, taken = h.food_book
+    np.testing.assert_array_equal(food0 + grown - died - taken, h.stock.sum(0))
+    np.testing.assert_allclose(sum(o.eaten.sum((0, 1)) for o in out), taken / 1e6)
+    assert sum(o.births for o in out) > 0 and sum(len(o.deaths) for o in out) > 0
+
+
+def test_head_count():
+    sq, h = herd()
+    n = h.n
+    out = live(sq, h, 30)
+    assert h.n == n + sum(o.births for o in out) - sum(len(o.deaths) for o in out)
+    assert len(set(h.a["ident"])) == h.n
+
+
+def test_same_seed_same_herd_and_another_seed_another():
+    a, b, c = herd(), herd(), herd(seed=1)
+    for x in (a, b, c):
+        live(*x, 14)
+    assert a[1].digest() == b[1].digest() != c[1].digest()
+
+
+def test_storage_order_does_not_matter():
+    a, b = herd(), herd()
+    rng = np.random.default_rng(4)
+    for _ in range(26):
+        b[1].reorder(rng.permutation(b[1].n))
+        live(*a, 1), live(*b, 1)
+    assert a[1].digest() == b[1].digest()
+
+
+def test_save_and_carry_on():
+    sq, h = herd()
+    live(sq, h, 7)
+    saved = {k: np.array(v) for k, v in h.state().items()}
+    g = Herd(sq.land, sq.standing(5))
+    g.load(saved)
+    live(sq, h, 9), live(sq, g, 9)
+    assert h.digest() == g.digest()
+
+
+def test_no_food_empties_the_island():
+    land, f, stock = flat()
+    h = Herd(land, stock, month=5)
+    founders(h, 40)
+    for _ in range(12):
+        h.step(f)
+    assert h.n == 0 and h.books()["eaten"] == 0
+
+
+def test_plenty_grows_no_faster_than_biology():
+    land, f, stock = flat(3, 1e6)
+    h = Herd(land, stock, month=5)
+    founders(h, 60)
+    for _ in range(8):
+        hinds = ((h.a["sex"] == 0) & (h.years > 1.2)).sum()
+        born = 0
+        for _ in range(12):
+            h.put_stock(stock)
+            born += h.step(f).births
+        assert born <= hinds + 1
+    assert 60 * 1.1**8 < h.n < 60 * 1.4**8
+
+
+def test_nobody_breeds_alone():
+    land, f, stock = flat(3, 1e6)
+    h = Herd(land, stock, month=5)
+    h.add([0] * 20, 5 * 365, 80, 0.1, 150, 150)
+    assert sum(h.step(f).births for _ in range(24)) == 0
+
+
+def test_a_poor_cell_is_shared_alike():
+    land, f, stock = flat(1, 5.0)
+    h = Herd(land, stock, month=5)
+    h.add([1] * 6, 4 * 365, 90, 0.08, 50, 50)
+    h.step(f)
+    assert np.ptp(h.a["fat"]) <= 1 and h.stock.min() >= 0
+
+
+def test_births_come_in_early_summer():
+    sq, h = herd()
+    when = np.zeros(12)
+    for o in live(sq, h, 36):
+        when[o.month % 12] += o.births
+    assert when[4:7].sum() / when.sum() > 0.95 and when.argmax() in (4, 5)
+
+
+@pytest.mark.parametrize("size", [100.0, 250.0])
+def test_home_range_is_near_the_size_put_in(size):
+    """Area holding 95% of days on even ground, against 400 and 800 ha."""
+    n = int(8000 / size)
+    land, f, stock = flat(n, 1e5, size)
+    h = Herd(land, stock, month=5, species=RED_DEER._replace(drift=0.0))
+    h.add([0, 1], 4 * 365, 90, 0.08, 4000, 4000)
+    spots = [[], []]
+    for _ in range(12):
+        h.step(f)
+    x, s = h.a["cell"], RED_DEER
+    from wights import engine
+    for who, r in ((0, s.range_f), (1, s.range_m)):
+        for day in range(3000):
+            a, b = engine._pair(engine.draw(1, who, day, 3), engine.draw(1, who, day, 4))
+            spots[who].append(np.hypot(a, b) * r / 2.4477)
+        assert np.quantile(spots[who], 0.95) == pytest.approx(r, rel=0.05)
+    assert len(x) == 2
+
+
+def test_wide_cells_are_refused():
+    with pytest.raises(ValueError, match="too wide"):
+        Land(1000.0, np.zeros((2, 2)), np.ones((2, 2), bool))
+
+
+def test_eaten_index():
+    assert EATEN == 0

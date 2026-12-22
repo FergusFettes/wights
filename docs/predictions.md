@@ -102,3 +102,15 @@ Hinds in milk are held back first, so they go into winter thinner, fewer calve, 
 ## 12. Lean deer spend less. The last rule changed before the joint range
 
 Softer crashes, no dying out at base values, 15 to 50 deer per km2, still swinging more than Rum did. Whatever this gives is what gets reported.
+
+**What happened, 12.** As said: no landscape died out, 26 to 28 deer of a year or older per km2 on two landscapes, swinging threefold (142 to 1,156 on 25 km2). Heather test 1 still misses at 500. Test 2 misses: 11% heather
+in winter on a heather hill. Test 3 now misses in winter, 0.46 of deer-days on grassland against at least 0.50. No rule is changed for these.
+
+## 13. Joint range: 24 sourced numbers drawn together, 200 draws, 45 years on 5 km squares
+
+Mean of years 15 to 44, animals of a year or older per km2:
+
+1. 5% to 15% of draws die out. The middle half of the rest lies between 15 and 45, nine in ten between 5 and 80. Much narrower than none to 110 in v0, but still wide.
+2. Rum's 17 to 28 per km2 falls in the middle half.
+3. What matters most: upkeep in summer, digestibility of green, extra gut in milk, wet ground's growth.
+4. Rum's years with Tiree's weather, from Rum's 1974 density: Rum rose by 55% in 11 years. The model rises faster in most draws and swings more; Rum's 1985 count lies inside the middle 80%.

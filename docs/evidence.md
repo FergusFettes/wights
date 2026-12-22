@@ -13,6 +13,7 @@ was not consulted: the ranges are run whatever comes out.
 | Full intake reached at | 920 kg/ha, straight line from 20 | 600 to 1,500 | half at 300, no maximum | Elk: Wickstrom et al. 1984 and Hudson & Watkins 1986, in Coughenour's Yellowstone model. Secondhand. Farm deer are said to need 1,400 to 2,000 on improved grass (Mulley 2003) |
 | What the gut holds | 38 to 46 g/kg^0.75 in midwinter, 82 in July | x 0.9 to x 1.1 | same | **Measured**: Milne et al. 1978 |
 | Gut against size | as upkeep, power 0.75 | -0.1 to 0.15 more | 0.05 more, by eye | Calves ate 84 to 97 g dry matter/kg^0.75 (Webster et al. 2000, abstract), no less than adults |
+| Extra gut in the first year | 1.36 times an adult's, back to one at two years | 1.0 to 1.4 | none | **Added after the first thin herd lost every calf.** Calves in winter ate 83.5 g dry matter/kg^0.75 of pellets (Webster et al. 2000), about 78 organic, against 57.3 for adult deer in November (Milne 1978, table 2). The fade to two years is assumed |
 | Extra gut in milk | 0.8 at the peak | 0.4 to 1.0 | 0.9 | Hinds need 49 MJ in summer against 27 in autumn (Drew 1996, in Mulley 2003). No intake measured in red deer, says Mulley |
 | Growth | a kg gained costs 37 MJ, so lean is laid down at 0.20 | 0.12 to 0.30 | 0.30, by eye | 37 in stags (Fennessy 1981), 53 in calves (Webster et al. 2000) |
 | Digestible, green by month | 0.63, and 0.69 from May to July | less 0.08, plus 0.04 | 0.54 to 0.68 | Eadie & Black 1968, live part of hill Nardus grassland, in Holland's thesis, table 7.9 |

@@ -24,7 +24,7 @@ def run(s, n=150, years=9, seed=0, skip=3):
         for k, q in cls.items():
             out[k][m] += h.kg[q].sum(), h.fat_share[q].sum(); hits[k][m] += q.sum()
         d = r.deaths; rate += r.births, ((sex == 0) & (y >= 4)).sum() if m == 5 else 0, ((d[:, 4] > 365) & (d[:, 4] < 8 * 365)).sum(), ((y > 1) & (y < 8)).sum() / 12
-    print(f"keep {s.keep} swing {s.keep_swing}: {h.n} at the end, births per hind over 3 {rate[0] / max(rate[1], 1):.2f}, death a year at 1 to 8 {rate[2] / max(rate[3], 1):.3f}")
+    print(f"keep {s.keep_summer} {s.keep_winter}: {h.n} at the end, births per hind over 3 {rate[0] / max(rate[1], 1):.2f}, death a year at 1 to 8 {rate[2] / max(rate[3], 1):.3f}")
     for k in SEEN:
         v = out[k][list(WHEN)] / np.maximum(hits[k][list(WHEN)], 1)[:, None]
         print(f"  {k} model", " ".join(f"{a:4.0f}" for a in v[:, 0]), " fat", " ".join(f"{a:.2f}" for a in v[:, 1]), "\n       seen ", " ".join(f"{a / 0.7:4.0f}" for a in SEEN[k]))

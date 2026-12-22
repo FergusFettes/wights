@@ -155,6 +155,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             W[i], FS[i] = w, fs
             w75 = w**0.75
             g = gut * w75 * (w / 74.0) ** s.gut_size * max(0.0, 1 - (fs / s.fat_max) ** 4)
+            g *= 1 + (s.young_gut - 1) * max(0.0, min(1.0, 2 - years))
             if years > s.teeth_age:
                 g *= max(0.2, 1 - s.teeth * (years - s.teeth_age))
             if age < 150:

@@ -64,3 +64,13 @@ or fitted numbers end the herd at one end of their range: hinds' extra gut in mi
 ## 7. A thin herd on the sourced numbers
 
 It dies out or nearly. Winter intake of 40 g/kg^0.75 at 0.55 digestible gives 0.35 MJ against 0.45 for upkeep, and cold adds a sixth for a grown hind and two fifths for a calf. That gap over five months is 13 kg of fat.
+
+**What happened, 6.** Heather was 0.80, 0.30, 0.06 and 0.01: a miss at 250 kg/ha, right at the other three. My hand sum was wrong because deer visit places at random and often top up on grass. Test 2 missed, but
+its herd had fallen to 126 deer, with grass for all of them, so it tested nothing; it has to run with a herd at its own level. Test 3 passed, 0.89 and 0.90.
+
+**What happened, 7.** Half wrong. Prime deer lived well on measured upkeep, 3% dying a year, because green hill grass is better food than I had given them. My sum used the poor hay of the feeding trial. But nearly every
+calf died in its first winter, so the herd still shrank.
+
+## 8. The same with the measured appetite of calves
+
+Written after seeing 7. About half the calves live through winter, more in a thin herd than on Rum in 1974 (0.6 to 0.7) if the rest is right. The herd grows by 10 to 20% a year.

@@ -35,6 +35,15 @@ for y in range(a.years):
         gone.append(o.deaths); kinds = kinds + o.eaten.sum((0, 1)); use += o.presence
         if a.film and y >= a.years - 3 or a.film and y < 40 and m % 12 in (0, 6):
             film.append((o.month, h.a["hx"].copy(), h.a["hy"].copy(), h.a["cell"].copy(), h.a["sex"].copy(), h.years.copy(), h.fat_share.copy()))
+        if m in (4, 10):  # diet and weight of autumn and late winter
+            tag = "autumn" if m == 4 else "april"
+            s, yr, k = h.a["sex"], h.years, h.kg
+            for name, q in (("calf", yr < 1), ("yrl", (yr >= 1) & (yr < 2) & (s == 0)), ("hind", (yr > 4) & (s == 0)), ("stag", (yr > 5) & (s == 1))):
+                row[f"{name}_{tag}"] = k[q].mean() if q.any() else np.nan
+        if m in (7, 8, 9):
+            winter = o.eaten.sum((0, 1)) + (winter if m > 7 else 0)
+        if m in (0, 1, 2):
+            summer = o.eaten.sum((0, 1)) + (summer if m > 0 else 0)
         if m == 4:
             s, yr, k = h.a["sex"], h.years, h.kg
             row["hind_kg"] = k[(s == 0) & (yr > 4)].mean(); row["stag_kg"] = k[(s == 1) & (yr > 5)].mean()
@@ -61,6 +70,8 @@ for y in range(a.years):
     row["dams4"] = np.isin(who["ident"][(who["sex"] == 0) & (age > 3)], dams).mean()
     row["births"] = newborn.sum()
     row["per_hind"] = newborn.sum() / max(((who["sex"] == 0) & (age >= 3)).sum(), 1)
+    row["heather_winter"], row["heather_summer"] = winter[2] / winter.sum(), summer[2] / summer.sum()
+    row["dead_winter"] = winter[1] / winter.sum()
     row["eaten"] = kinds.sum()
     for i, k in enumerate(("green", "dead_grass", "heather", "browse")):
         row["ate_" + k] = kinds[i]
@@ -75,6 +86,6 @@ os.makedirs("out", exist_ok=True); np.savez_compressed(f"out/{a.name}.npz", **ou
 L = slice(-min(40, len(rows)), None); E = slice(3, 10)
 print(f"== {a.name}: {len(rows)} years in {sec:.0f} s, last {h.n}; mean of last 40 {out['n'][L].mean():.0f} (sd {out['n'][L].std():.0f}), f:m {out['f'][L].mean() / max(out['m'][L].mean(), 1):.2f}")
 print("n", out["n"][::5].astype(int).tolist())
-for k in ("dams4", "dams3", "summer_f", "summer_m", "winter_f", "winter_m", "yearling_f", "yearling_m", "prime_f", "prime_m", "old_f", "old_m", "hind_kg", "hind_fat", "stag_kg", "calf_kg"):
+for k in ("dams4", "dams3", "summer_f", "summer_m", "winter_f", "winter_m", "yearling_f", "yearling_m", "prime_f", "prime_m", "old_f", "old_m", "calf_autumn", "calf_april", "yrl_autumn", "yrl_april", "hind_autumn", "hind_april", "stag_autumn", "stag_april", "hind_fat", "heather_winter", "heather_summer", "dead_winter"):
     print(f"  {k:11s} years 4-10 {np.nanmean(out[k][E]):6.2f}   last 40 {np.nanmean(out[k][L]):6.2f}  worst {np.nanmin(out[k][L]):6.2f}")
 print("  food share green dead heather browse", np.round([out["ate_" + k][L].sum() / out["eaten"][L].sum() for k in ("green", "dead_grass", "heather", "browse")], 2))

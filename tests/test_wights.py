@@ -159,11 +159,11 @@ def test_grazed_grass_stays_young_and_dies_back_less():
     assert 0.5 * grown[0] < grown[1] < grown[0]
 
 
-def test_small_deer_feel_the_cold_first():
+def test_cold_follows_the_measured_loss():
     s = RED_DEER
-    heat = lambda w, t: max(0, s.heat * w**0.5 * (s.warm - t) - 0.505 * w**0.75) / (0.505 * w**0.75)
-    assert heat(60, 5) == pytest.approx(0.16, abs=0.02) and heat(60, 9) < 0.01  # Semiadi et al. 1996
-    assert heat(35, 5) > heat(74, 5) > heat(120, 5)
+    loss = lambda w, t: s.heat * (s.warm - t) * w**-0.25
+    assert loss(60, 5) / 0.505 == pytest.approx(1.16, abs=0.02) and loss(60, 9) < 0.505  # Semiadi et al. 1996
+    assert loss(35, 5) > loss(74, 5) > loss(120, 5)
 
 
 def test_wide_cells_are_refused():

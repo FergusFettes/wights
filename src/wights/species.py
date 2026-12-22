@@ -17,6 +17,7 @@ class Species(NamedTuple):
     me: float = 15.7  # MJ per kg digested organic matter
     heat: float = 0.0576  # MJ a day per degree per kg^0.5 through the coat
     warm: float = 33.3  # degrees at which that loss is nothing
+    hardy: float = 74.0  # kg; upkeep at this weight has the cold of a hill winter in it
     walk: float = 5.4e-6  # MJ per kg per m of distance from last place, there and about
     # body
     lean_j: float = 5.0  # MJ per kg lean, water and gut fill included
@@ -55,6 +56,7 @@ class Species(NamedTuple):
     milk_eff: float = 0.62
     milk_days: int = 210
     milk_fall: float = 110.0  # days
+    womb_gut: float = 0.35  # extra gut from day 210, growing from day 130
     milk_gut: float = 0.8  # extra gut at the peak
     follow_days: int = 330
     # death, chance a day

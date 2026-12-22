@@ -74,3 +74,12 @@ calf died in its first winter, so the herd still shrank.
 ## 8. The same with the measured appetite of calves
 
 Written after seeing 7. About half the calves live through winter, more in a thin herd than on Rum in 1974 (0.6 to 0.7) if the rest is right. The herd grows by 10 to 20% a year.
+
+**What happened, 8.** Wrong. Calves lived too well (0.95) and prime hinds died in late winter, 0.44 to 0.77 living, with guts full of green grass. The herd fell to about 440. Lowering winter upkeep to 0.30 changed little,
+which showed the fault: loss through the coat was charged in full on top of upkeep. Two corrections, in evidence.md, both marked as made after this.
+
+Also seen: v0 was fitted to Mitchell's weights in a thin herd, but his deer came from crowded hills. Weights are compared in full herds from here on.
+
+## 9. Full herd with the two corrections
+
+Prime hinds live at 0.90 or more. The herd stands above 2,000. Heather stays under 10% of the winter diet on the square, since green grass is taken first. Yearlings are too heavy (53 kg in September in life, over 60 here).

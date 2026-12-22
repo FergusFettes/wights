@@ -162,12 +162,14 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 g *= max(0.0, (age - 20) / 130)
             if calf[i] >= 0:
                 g *= 1 + s.milk_gut * _milk(day - born[calf[i]], s)
+            if conceived[i] >= 0:
+                g *= 1 + s.womb_gut * max(0.0, min(1.0, (day - conceived[i] - 130) / 80))
             if sex[i] == 1 and years >= s.sire_age:
                 sires += 1
                 if years >= s.rut_age and s.rut_from <= doy < s.rut_to:
                     g *= s.rut_eat
             G[i] = g
-            chill[i] = max(0.0, s.heat * w**0.5 * (s.warm - air) - keep * w75)
+            chill[i] = w75 * max(0.0, s.heat * (s.warm - air) * w**-0.25 - max(keep, s.heat * (s.warm - air) * s.hardy**-0.25))
         for i in range(n):
             if alive[i] and calf[i] >= 0:
                 j = calf[i]

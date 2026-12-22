@@ -17,4 +17,9 @@ A deer year runs from 1 June to 31 May and is named by the year it starts in.
 
 ## Seen by accident
 
-None yet.
+- A web page's remark that as many as 65% of calves may die in a bad first winter, from "more recent data".
+- Coulson et al. 2004, text: about 150 deer in the 1960s and about 300 in the 1980s and 1990s, with a ceiling reached in the early 1980s.
+- The same paper, fig. 1: the first crop ran half a year too far and showed numbers of both sexes rising steeply from 1985 to 1986.
+- The same paper, fig. 4, axis strip: low survival (0.4 to 0.45) of yearlings about 1992, and of older animals about 1988, 1992 and 1999.
+
+So a flat average near 300 after 1985, a rise in 1986 and bad years for old animals cannot count as passed tests.

@@ -43,7 +43,7 @@ class Supply:
 def smooth(rng, n, width):
     f = np.fft.rfftn(rng.standard_normal((n, n)))
     ky, kx = np.fft.fftfreq(n)[:, None], np.fft.rfftfreq(n)[None]
-    v = np.fft.irfftn(f * np.exp(-2 * (np.pi * width) ** 2 * (kx**2 + ky**2)), (n, n))
+    v = np.fft.irfftn(f * np.exp(-2 * (np.pi * width) ** 2 * (kx**2 + ky**2)), (n, n), axes=(0, 1))
     return (v - v.mean()) / v.std()
 
 

@@ -87,12 +87,12 @@ def test_plenty_grows_no_faster_than_biology():
     h = Herd(land, stock, month=5)
     founders(h, 60)
     for _ in range(8):
-        hinds = ((h.a["sex"] == 0) & (h.years > 1.2)).sum()
+        hinds = ((h.a["sex"] == 0) & (h.years > 0.5)).sum()
         born = 0
         for _ in range(12):
             h.put_stock(stock)
             born += h.step(f).births
-        assert born <= hinds + 1
+        assert born <= hinds
     assert 60 * 1.1**8 < h.n < 60 * 1.4**8
 
 

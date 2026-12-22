@@ -10,6 +10,7 @@ class Species(NamedTuple):
     gut: float = 59.0  # g organic matter of food with 0.45 digestible, mean over the year
     gut_swing: float = 13.0
     gut_quality: float = 0.58  # how much faster better food passes
+    gut_size: float = 0.25  # gut goes with weight, upkeep with its 0.75 power; equal at 74 kg
     me: float = 15.7  # MJ per kg digested organic matter
     cold: float = 0.004  # MJ per degree below comfort
     cold_small: float = 1.5  # times that under 40 kg

@@ -126,3 +126,37 @@ Mean of years 15 to 44, animals of a year or older per km2:
 Swing: the middle living draw's highest year is 3.2 times its lowest. Rum's was 1.7. Nine of 133 draws swing less than twofold.
 
 Starts of 100, 600 and 1,500 deer on 25 km2 end at the same level, 772, 711 and 728 in the last 40 years.
+
+# Third round: winter
+
+## 14. Green grass left, with the herd held fixed
+
+**Setup.** `scripts/winter.py`. A heather hill (grassland 5%, heath 65%, wet 20%, wood 10%) and the made-up square, 5 km a side. The herd is grown yeld hinds, put back to 76 kg and 10% fat at each month's start; none are
+born or die. 5, 10 and 20 per km2, three years, the last one read. So nothing here can be tuned to a number of deer.
+
+**Measured, and not used to set the stand-in:**
+
+| | live, kg/ha | where |
+|---|---|---|
+| Rush mire, November | 2,300, of which grasses, sedges and herbs 750 | Holland fig. 5.13, by eye; light sheep grazing |
+| Rush mire, December to April | 350, of which grasses, sedges and herbs 200 to 300 | same |
+| Rum's grazed greens, November 2010 | 250, 320, 250, 600 (four places) | Moore 2014, fig. 2.4, by eye, grasses and herbs |
+| The same, caged from May | 1,250, 650, 650, 950 | same |
+
+**Not independent:** Nardus grassland, 1,870 in November, 1,140 in December and 850 in April (Holland fig. 5.2), since the stand-in's die-back was set to that study. A quarter to a half of it is Nardus, which deer mostly leave.
+
+**What each outcome would mean.**
+- Green on wet ground from December to April over twice the measured 200 to 300: too much green is left, from die-back, and the mire record supplies the cure.
+- Grassland in November over 600 at 20 per km2: too much green on the greens. The cages say whether growth is too high (ungrazed over 1,250) or grazing too light.
+- Green right and heather still under half the winter diet: the fault is in how deer choose.
+- Green right and heather over half: the choice rule was right all along.
+
+**I expect** too much green on both: wet ground 350 to 500, grassland 1,000 to 1,400 at 20 per km2, ungrazed about 1,700. Heather 5 to 15% of the winter diet.
+
+## 15. The two ideas, one at a time, then together
+
+- **A, mire die-back.** Green on wet ground dies back in November as on the mire. I expect heather to rise only to 15 to 25%: heath has green too, and there is more of it.
+- **B, heather before grass runs short.** A deer with both in reach takes at least the share of heather that sheep did on a mosaic with that much grass (Milne & Grant 1987, in Milne 1991, fig. 4). Published basis: that measurement;
+  and hill deer that ate alike shares of grass and heather, with no great shift as grass ran down (Hester et al. 1999, abstract). It is not a digestive gain: mixing gave none in sheep (Milne & Bagley 1976, abstract).
+  Using it spends diet test 1, which can no longer count as a test. I expect 30 to 45% on the hill.
+- **Both:** 40 to 60%, so the hill test may still fail.

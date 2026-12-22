@@ -1,0 +1,72 @@
+"""What a kind of animal is, as numbers. Sources and ranges are in docs/numbers.md."""
+
+from typing import NamedTuple
+
+
+class Species(NamedTuple):
+    # upkeep and gut, per kg^0.75 of live weight a day
+    keep: float = 0.66  # MJ, mean over the year, free-living
+    keep_swing: float = 0.25  # share more at midsummer, less at midwinter
+    gut: float = 59.0  # g organic matter of food with 0.45 digestible, mean over the year
+    gut_swing: float = 13.0
+    gut_quality: float = 0.58  # how much faster better food passes
+    me: float = 15.7  # MJ per kg digested organic matter
+    cold: float = 0.012  # MJ per degree below comfort
+    cold_small: float = 1.5  # times that under 40 kg
+    walk: float = 5.4e-6  # MJ per kg per m of distance from last place, there and about
+    # body
+    lean_j: float = 5.0  # MJ per kg lean, water and gut fill included
+    fat_j: float = 39.3
+    lean_eff: float = 0.25  # share of spare energy kept when laid down
+    fat_eff: float = 0.5
+    adult_lean_f: float = 85.0  # kg, never short of food
+    adult_lean_m: float = 135.0
+    grow: float = 0.0035  # share of what is missing, a day
+    grown_f: float = 7.0  # years
+    grown_m: float = 8.0
+    fat_max: float = 0.22  # share of live weight at which appetite is gone
+    teeth_age: float = 8.0
+    teeth: float = 0.04  # share of intake lost a year after that
+    # breeding
+    rut_day: float = 285.0
+    rut_sd: float = 9.0
+    conceive_kg: float = 63.0  # live weight at even odds with 5% fat
+    conceive_kg_w: float = 4.0
+    conceive_fat_w: float = 0.03
+    sire_age: float = 3.0
+    gestation: int = 233
+    womb_end: float = 5.0  # MJ a day at term
+    womb_rate: float = 0.0138  # so that it is 1.7 at two thirds
+    womb_kept: float = 0.15
+    birth_kg: float = 6.5
+    milk_peak: float = 1.7  # kg a day
+    milk_j: float = 6.0  # MJ per kg
+    milk_eff: float = 0.62
+    milk_days: int = 210
+    milk_fall: float = 110.0  # days
+    milk_gut: float = 0.9  # extra gut at the peak
+    follow_days: int = 330
+    # death, chance a day
+    hunger: float = 0.04
+    hunger_at: float = 0.0  # condition (fat share, less 0.4 of lean lost) at half that
+    hunger_w: float = 0.006
+    accident_f: float = 0.00006
+    accident_m: float = 0.0001
+    newborn: float = 0.004  # over the first 30 days
+    # rut of males
+    rut_from: int = 265
+    rut_to: int = 305
+    rut_eat: float = 0.5
+    rut_keep: float = 1.2
+    # place
+    range_f: float = 1128.0  # m, radius of 400 ha
+    range_m: float = 1596.0  # 800 ha
+    looks: int = 6  # places thought of each day
+    fickle: float = 0.5  # MJ, spread of the error in judging a place
+    drift: float = 0.002  # share of the way the centre moves to today's place
+    settle: float = 200.0  # m, young home from the mother's
+    leave_day: int = 790  # age of males at leaving
+    leave_m: float = 3000.0  # mean distance
+
+
+RED_DEER = Species()

@@ -29,10 +29,10 @@ Every choice uses the state at the start of its step, and every draw is a hash o
 | Rule | Value | Source |
 |---|---|---|
 | Upkeep | 0.57 MJ/kg^0.75 a day indoors; 0.75 all-in for free animals | Arman et al., in Mitchell et al. 1977; Capellini, in Codex's notes. Both secondhand |
-| Upkeep lower in winter | 0.85 of the mean, range 0.7 to 1 | assumed; direction from Arnold et al. (not read, see below) |
+| Upkeep lower in winter | 0.75 of the mean, and 1.25 at midsummer; share 0.1 to 0.43 | assumed. Heart rate at the winter low is 60% under the summer peak (Arnold et al. 2004, abstract), which would be 0.43 with activity and milk in it |
 | Gut limit | 38 to 46 g organic matter/kg^0.75 in midwinter on hill grass, 70 in April, 82 in July on pellets; heather about 0.75 of grass | Milne et al. 1978, tables 2 and 5 |
 | Digestible share | hill grass cut in August 0.41 to 0.46, heather 0.46 to 0.47, good dried grass 0.63 to 0.71 | same |
-| Energy in digested food | 15.7 MJ/kg | feeding standard, from memory |
+| Energy in digested food | 15.7 MJ/kg, 15 to 16 | assumed: about 19 MJ in a kg digested, 0.82 of it usable |
 | Womb | 1.7 to 5.0 MJ a day over the last third, 233 days | Scott et al. 2011 |
 | Milk | peak 1.4 to 2.0 kg a day, 1.0 when short of food, for 190 to 280 days; 6.0 MJ/kg | Arman et al. 1974, abstract; energy secondhand |
 | Conception | rises with weight and fat, falls after a calf | direction Mitchell et al. 1977; slope assumed |
@@ -52,7 +52,7 @@ Distances are in metres. The rule should hold where a cell is well under a hind'
 
 | Field | Unit | Shape |
 |---|---|---|
-| `stock` | kg dry matter per ha of cell, at the start only | cell, kind |
+| `stock` | kg dry matter per ha of cell, belongs to the grower. Taken afresh at each exchange, with a working copy in between | cell, kind |
 | `growth` | kg dry matter per ha of cell in the month | month, cell, kind |
 | `loss` | share of the standing stock lost in the month | month, kind |
 | `into` | which kind the loss becomes, or none | kind |
@@ -73,9 +73,13 @@ Green grass dying back becomes dead grass, which is still food but poor. That sp
 ## Room for later
 
 A species is a table of numbers, not code. Animals carry a group number, unused now, so a pack or a camp with a store can own things. A death is an event with
-a cell, whoever causes it. A step runs any number of days, so palimpsest can ask for a month.
+a cell, whoever causes it.
+
+Time is whole months of fixed length, 365 days a year, month 0 in January. However a span is cut, the result is the same to the bit, and so is save, load and carry on.
 
 ## Not done, on purpose
+
+Grazed grass stays short and green in life. Here it dies back at the supplier's rate whether grazed or not, which probably makes winters too hard on well-grazed ground.
 
 Stags do not travel to the rut. Hinds never lack a stag while one of three years or more lives. No disease, no salt or protein, no learning of new ground beyond a slow drift of the
 home centre. Grazing does not change how grass grows next month; the supplier decides that from `eaten`.

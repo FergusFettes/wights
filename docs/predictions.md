@@ -259,3 +259,14 @@ missing piece is closed heather, on weald's side, and the way deer choose can st
 
 **What happened, 21.** Wrong, and by a lot. At 6 times the leaf area heather is 82% of the winter diet without bracken and 72% with it; at 3 times, 15 and 31%. The way deer choose can stay: whether heather passes half turns on how
 much grass grows under it, which nobody here has measured. The deer pay for it: January food falls from 0.55 to 0.29 MJ per kg^.75 a day, below their 0.50 upkeep. The multiplier has no source, so it stays a question and no default changes.
+
+## 22. Heather's leaf area as measured
+
+Found after 21: a thesis at Edinburgh (era.ed.ac.uk/handle/1842/6253, figs 5.3 and 5.4, tables 5.1 and 5.5) measured six fenced stands at Smeath Hill, April to July 2009. Layers of leaf, corrected for wood: 0.6 to 1.5 on wet peat and in
+degenerate heather, 1.6 to 2.6 in mature heather on dry peat, 2.7 to 4.4 in a pure stand on thin mineral soil, which had only bare peat beneath. Green shoots 4.3 to 9.4 t/ha. The author trusts only the last stand's leaf figures; gaps make the
+others read low. Values are read off the figures by eye.
+
+weald's heather has 1.2 layers without bracken and 0.4 with it, on 2.0 and 0.7 t/ha of green. Its leaf per kg (6 m2) fits the measurements; its mass is two to ten times too small. My 6 times in 21 made 7.1 layers without bracken, beyond
+anything measured, so its 82% cannot be used.
+
+Next run, hill, 10 per km2, no bracken, leaf scaled to 2.1 and to 3.5 layers in November. I expect heather at 2 to 10% and at 12 to 18% of the winter diet: shade as measured does not reach half by itself.

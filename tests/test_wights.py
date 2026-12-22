@@ -159,6 +159,16 @@ def test_grazed_grass_stays_young_and_dies_back_less():
     assert 0.5 * grown[0] < grown[1] < grown[0]
 
 
+def test_ungrazed_ground_grows_what_was_measured():
+    sq = Square(2000.0)
+    s, grown = sq.standing(0), 0
+    for m in range(12):
+        f = sq.food(m, s)
+        s = (s + f.growth) * (1 - f.loss) + np.eye(4)[1] * ((s + f.growth) * f.loss)[..., :1]
+        grown = grown + f.growth / sq.year(0)
+    np.testing.assert_allclose(grown, sq.yearly, rtol=0.05)
+
+
 def test_cold_follows_the_measured_loss():
     s = RED_DEER
     loss = lambda w, t: s.heat * (s.warm - t) * w**-0.25

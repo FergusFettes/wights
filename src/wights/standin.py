@@ -41,6 +41,7 @@ class Supply:
     life: float = 800.0  # degree-days a leaf lives
     fresh: float = 0.15  # digestibility lost over that life
     leaf: float = 0.033 * 0.68  # m2 of leaf in a g of green
+    stubble: float = 0.2  # layers of leaf that always remain, assumed
     chill: float = 1.0  # degrees taken off for height
     wind: float = 4.0  # and for wind at a deer's height
     vary_growth: float = 0.12  # spread between years, assumed
@@ -88,7 +89,7 @@ class Square:
         for t in range(72):
             m = t % 12
             self.old[m], self.stood[m] = age, s.copy()
-            g = self._growth(m, s, 1.0)
+            g = self.yearly * GROW[m]
             age = self._older(age, s[..., 0] + g[..., 0], g[..., 0], m, AIR[m])
             gone = (s + g) * LOSS[:, m]
             s = s + g - gone
@@ -96,10 +97,10 @@ class Square:
         self.age, self.last = None, None
 
     def _growth(self, m, stock, much):
-        """Growth falls where too little leaf stands to catch the light."""
-        light = 1 - np.exp(-0.6 * np.maximum(self.p.leaf * stock[..., 0] / 10, 0.2))
+        """The measured growth, less where grazing leaves less leaf to catch the light than ungrazed grass has."""
+        light = lambda kg: 1 - np.exp(-0.6 * np.maximum(self.p.leaf * kg / 10, self.p.stubble))
         g = self.yearly * GROW[m] * much
-        g[..., 0] *= np.minimum(1, light / (1 - np.exp(-1.8)))
+        g[..., 0] *= np.minimum(1, light(stock[..., 0]) / light(self.stood[m][..., 0]))
         return g
 
     def _older(self, age, stock, grew, m, air):

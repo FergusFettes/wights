@@ -22,7 +22,7 @@ was not consulted: the ranges are run whatever comes out.
 | Digestible, dead | 0.25 to 0.32 | 0.20 to 0.41 | 0.38 | same. High end: whole winter hill grass fed to deer (Milne 1978) |
 | Digestible, heather | 0.465 in winter, 0.56 in summer | winter 0.41 to 0.47 | 0.465 | winter **measured in deer** (Milne 1978); summer Milne 1974, in Holland's table 7.9 |
 | Grazed grass | younger grass dies back up to three times slower and digests better, by up to 0.15 over a leaf's life of 800 degree-days | life 500 to 1,000 | none | rule of Jouven et al. 2006, read in the public code of Y. Chemin's version. Losses of ungrazed grass stay as in Holland |
-| Growth against standing leaf | share of light caught, full at three layers of leaf; 330 cm2 a g, 68% leaf | none to full | none | same |
+| Growth against standing leaf | measured growth, times light caught over light caught by ungrazed grass in that month; 330 cm2 a g, 68% leaf | none to full | none | same. **Corrected after a fault:** it was first set against three layers of leaf, which cut heath grass to a seventh of its measured growth even ungrazed |
 
 ## Two rules changed
 

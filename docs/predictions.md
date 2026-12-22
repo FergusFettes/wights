@@ -83,3 +83,9 @@ Also seen: v0 was fitted to Mitchell's weights in a thin herd, but his deer came
 ## 9. Full herd with the two corrections
 
 Prime hinds live at 0.90 or more. The herd stands above 2,000. Heather stays under 10% of the winter diet on the square, since green grass is taken first. Yearlings are too heavy (53 kg in September in life, over 60 here).
+
+**What happened, 9.** The herd swung between 500 and 1,700, prime hinds at 0.78. A month-by-month trace (`scripts/crash.py`) found a fault in the new grass rule: grass on heath grew a seventh of its measured yield. Fixed.
+
+## 10. The same with the grass fault fixed
+
+More food on heath and wet ground, so more deer: 2,000 to 6,000. Prime hinds 0.88 or more. Heather still under 10% of the winter diet, a miss for test 2.

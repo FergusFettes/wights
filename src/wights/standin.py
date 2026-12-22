@@ -47,7 +47,8 @@ class Supply:
     patch: float = 0.0  # spread of growth between places about 1 km across
     chill: float = 1.0  # degrees taken off for height
     wind: float = 4.0  # and for wind at a deer's height
-    vary_growth: float = 0.12  # spread between years, assumed
+    vary_growth: float = 0.21  # spread between years: 0.22 and about 0.21 near Kirkton
+    warmth: float = 0.055  # the part of it that warmth over 4 degrees makes at Tiree
     vary_air: float = 1.0  # times Tiree's
 
 
@@ -121,9 +122,9 @@ class Square:
         warm = max(air - self.p.chill, 0) * MONTH_DAYS[m]
         return (age + warm) * (1 - new) + 0.5 * warm * new
 
-    def year(self, y):
+    def year(self, y, spread=None):
         """Growth of one year against the mean, the same whatever else was asked."""
-        return np.exp(self.p.vary_growth * np.random.default_rng([self.seed, 2, y]).standard_normal())
+        return np.exp((self.p.vary_growth if spread is None else spread) * np.random.default_rng([self.seed, 2, y]).standard_normal())
 
     def air(self, month):
         y, m = divmod(month, 12)
@@ -132,10 +133,13 @@ class Square:
         return AIR[m] + self.p.vary_air * AIR_SD[m] * np.random.default_rng([self.seed, 3, month]).standard_normal()
 
     def much(self, y):
-        """This year's growth against the mean. With real weather, by warmth over 4 degrees from April to September."""
+        """This year's growth against the mean. With real weather, warmth over 4 degrees from April to September gives
+        its part, and chance only what that leaves of the measured spread."""
         if self.weather is None:
             return self.year(y)
-        return sum(max(self.air(12 * y + m) - 4, 0) for m in range(3, 9)) / np.maximum(AIR[3:9] - 4, 0).sum()
+        rest = max(self.p.vary_growth**2 - self.p.warmth**2, 0) ** 0.5
+        warm = sum(max(self.air(12 * y + m) - 4, 0) for m in range(3, 9)) / np.maximum(AIR[3:9] - 4, 0).sum()
+        return warm * self.year(y, rest)
 
     def food(self, month, stock) -> Food:
         """stock is what stands now, kg/ha of cell by kind."""

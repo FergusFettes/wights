@@ -29,6 +29,16 @@ spread of deer is not a blind test. The order is in predictions.md, steps 8 to 1
 
 **Calf loss, fitted and labelled.** `frail`, 0.0015 a day from December to April of the first winter (20%), stands for deaths that hunger does not explain here. Set to Rum 1974 to 1976, when deer were few. Range 0 to 0.003.
 
+## Fourth round
+
+| What | Range, value used | Source | Kind |
+|---|---|---|---|
+| Growth between years | 13 to 30%, 21% used | Hill grassland beside Kirkton Face, 1981 to 1985: 2.19 to 4.05 t/ha, mean 3.64 (Tiley et al. 1986, in Holland's thesis, 6.5.5), which leaves only 22%. Nardus grassland, same hill, 417 in 1994 and 628 g/m2 in 1996 (abstract, doi 10.1111/j.1365-2494.2007.00613.x): 20 to 25% | **Measured, secondhand, few years.** The low end is the 95% limit for so few; the top is cut at 30, the limit itself being 46. Cage error is in it, so the true spread may be less |
+| Part of that from the model's own weather | 5.5% | warmth at Tiree, 1960 to 1985, by the model's rule | computed. It is taken out before chance is added, so it is not counted twice. Rain is not in the model |
+| Intake on short grass | elk rule kept; full bite at 600 to 1,900 kg/ha, 920 used | Ewes ate 0.80, 0.95, 1.87, 2.55 kg/day at 500, 800, 1,200, 1,800 kg organic matter/ha (Bircham 1981, in Hodgson 1985, fig. 1, by eye) | **Measured, in sheep.** A third of the most at 500, where the elk rule gives 58%. So it is not too low. Their mass counts dead and stem, my rule counts green, so the curve is not carried over |
+| Upkeep between animals | 4 to 8%, 6% used | van Es 1961, respiration chambers | **Measured, in cattle.** Older sets in the same book 5 to 10% |
+| Grass under heather | none found | | **Not measured. 0.7 t/ha stays an assumption** |
+
 ## Two rules changed
 
 - **Two places a day.** A deer fills up in one place and tops up in another if that pays. Before, it lived a whole day in one cell, so it never ate heather after grass.

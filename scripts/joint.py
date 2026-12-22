@@ -10,10 +10,10 @@ from wights.standin import AIR, Square, Supply
 from wights.start import founders
 
 warnings.simplefilter("ignore")
-BODY = dict(me=(15, 16), keep_summer=(0.63, 0.80), keep_winter=(0.45, 0.57), thrift=(0.20, 0.45), full=(600, 1500), bite=(95, 125), gut_x=(0.9, 1.1), gut_size=(-0.1, 0.15),
+BODY = dict(me=(15, 16), keep_summer=(0.63, 0.80), keep_winter=(0.45, 0.57), thrift=(0.20, 0.45), full=(600, 1900), bite=(95, 125), vary=(0.04, 0.08), gut_x=(0.9, 1.1), gut_size=(-0.1, 0.15),
             young_gut=(1.0, 1.4), womb_gut=(0, 0.35), milk_gut=(0.4, 1.0), lean_eff=(0.12, 0.30), heat_x=(0, 1.3), frail=(0, 0.003))  # fmt: skip
 FOOD = dict(grassland=(1900, 5000), heath_x=(0.5, 1.5), wet_x=(1.0, 2.0), wood_x=(0.4, 1.9), grass_cover=(0.05, 0.25), pick=(-0.08, 0.04), dead=(-0.08, 0.11), heather=(-0.05, 0.01),
-            life=(500, 1000), wind=(0, 8))  # fmt: skip
+            life=(500, 1000), wind=(0, 8), vary_growth=(0.13, 0.30))  # fmt: skip
 NAMES = [*BODY, *FOOD]
 RANGE = np.array([*BODY.values(), *FOOD.values()], float)
 
@@ -31,7 +31,7 @@ def build(d):
     g = d["grass_cover"]
     rest = np.array([0.45, 0.30, 0.10]) * (1 - g) / 0.85
     p = Supply(grassland=d["grassland"], heath=(700 * d["heath_x"], 1300 * d["heath_x"]), wet=(1800 * d["wet_x"], 200 * d["wet_x"]), wood=(800 * d["wood_x"], 150 * d["wood_x"]),
-               cover=(g, *rest), pick=d["pick"], dead=d["dead"], heather=d["heather"], life=d["life"], wind=d["wind"])  # fmt: skip
+               cover=(g, *rest), pick=d["pick"], dead=d["dead"], heather=d["heather"], life=d["life"], wind=d["wind"], vary_growth=d["vary_growth"])  # fmt: skip
     return RED_DEER._replace(**s), p
 
 

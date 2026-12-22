@@ -200,3 +200,16 @@ I expect heath grass to matter most, since heath is 65% of the hill, and heather
 
 Run afterwards, two landscapes: steady growth alone gives 1.1; steady air alone leaves the swing at 5.4 and 11.7. So the crashes come from growth differing between years by 12%, which is **assumed**, and unlike animals halve them or
 better. The mire die-back made the swing larger than in the second round (6 to 14 against about 3 to 8).
+
+# Fourth round: evidence
+
+## 18. The 200 draws again, with the mire die-back and three measured numbers
+
+Changed: growth between years 12% to 21% (13 to 30 in the draws), upkeep between animals none to 6% (4 to 8), full bite up to 1,900 kg/ha in the draws. The first is the largest, and it makes the crashes worse: the measured spread is
+nearly twice what I had assumed. It goes in because it is measured.
+
+1. 40 to 55% of draws die out (34% before). The living: middle half 12 to 32 deer per km2.
+2. The middle living draw swings 6 times or more (3.2 before; Rum 1.7).
+3. Rum's 24 per km2 lies in the upper half of the living draws.
+4. Growth between years is among the three numbers that matter most.
+5. Winter diet: heather on the hill with a fixed herd at 10 per km2 stays at 8 to 12%. Tests 2 and 3 still fail.

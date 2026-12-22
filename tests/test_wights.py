@@ -5,6 +5,7 @@ import pytest
 from wights import RED_DEER, Food, Herd, Land
 from wights.engine import EATEN
 from wights.standin import Square, Supply
+from wights.edge import arrivals
 from wights.start import founders
 
 
@@ -109,7 +110,7 @@ def test_nobody_breeds_alone():
 
 def test_a_poor_cell_is_shared_alike():
     land, f, stock = flat(1, 60.0)
-    h = Herd(land, stock, month=5)
+    h = Herd(land, stock, month=5, species=RED_DEER._replace(vary=0.0))
     h.add([1] * 6, 4 * 365, 90, 0.08, 50, 50)
     h.step(f)
     assert np.ptp(h.a["fat"]) <= 1 and h.stock.min() >= 0
@@ -160,12 +161,12 @@ def test_grazed_grass_stays_young_and_dies_back_less():
 
 
 def test_ungrazed_ground_grows_what_was_measured():
-    sq = Square(2000.0)
+    sq = Square(2000.0, supply=Supply(vary_growth=0.0))
     s, grown = sq.standing(0), 0
     for m in range(12):
         f = sq.food(m, s)
         s = (s + f.growth) * (1 - f.loss) + np.eye(4)[1] * ((s + f.growth) * f.loss)[..., :1]
-        grown = grown + f.growth / sq.year(0)
+        grown = grown + f.growth
     np.testing.assert_allclose(grown, sq.yearly, rtol=0.05)
 
 
@@ -195,3 +196,39 @@ def test_heather_taken_early_follows_the_measured_share():
         zero = Food(("grass", "heather"), np.zeros((n, n, 2)), np.zeros(2), np.array([-1, -1]), np.array([0.63, 0.465]), np.array([1.0, 0.75]), 12.0, 1)
         eaten = h.step(zero).eaten.sum((0, 1))
         assert eaten[1] / eaten.sum() == pytest.approx(seen, abs=0.06)
+
+
+def test_growth_between_years_has_the_measured_spread():
+    sq = Square(1000.0)
+    made = np.array([sq.much(y) for y in range(2000)])
+    assert np.log(made).std() == pytest.approx(0.21, abs=0.01)
+    t = np.loadtxt("data/tiree_monthly_1960_1985.csv", delimiter=",", skiprows=1)
+    air = {(int(r[0]), int(r[1]) - 1): (r[2] + r[3]) / 2 for r in t}
+    real = [np.log(Square(1000.0, seed=s, weather=air).much(y)) for s in range(60) for y in range(1960, 1986)]
+    assert np.std(real) == pytest.approx(0.21, abs=0.02)  # the warmth is not counted twice
+
+
+def test_open_edge_books_leavers_and_lets_stags_in():
+    s = RED_DEER._replace(open=1.0)
+    sq = Square(3000.0)
+    h = Herd(sq.land, sq.standing(5), 0, 5, s)
+    founders(h, 300)
+    left = came = 0
+    for _ in range(36):
+        came += arrivals(h, 25)
+        d = h.step(sq.food(h.month, h.standing)).deaths
+        gone = d[d[:, 2] == 3]
+        assert (gone[:, 5] == 1).all()
+        left += len(gone)
+    assert left > 0 and came > 0
+
+
+def test_upkeep_differs_between_animals_only_when_asked():
+    burnt = []
+    for vary in (0.0, 0.06):
+        land = Land(100.0, np.zeros((5, 5)), np.ones((5, 5), bool))
+        h = Herd(land, np.zeros((5, 5, 1)), 0, 6, RED_DEER._replace(vary=vary, hunger=0.0, accident_f=0.0))
+        h.add([0] * 40, 6 * 365, 80, 0.2, 250.0, 250.0)
+        h.step(Food(("grass",), np.zeros((5, 5, 1)), np.zeros(1), np.array([-1]), np.array([0.6]), np.array([1.0]), 15.0))
+        burnt.append(h.a["fat"].std() / 1e6)
+    assert burnt[1] > 3 * burnt[0]

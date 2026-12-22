@@ -11,12 +11,12 @@ ground = Square()                                # a made-up 10 km square with s
 herd = Herd(ground.land, ground.standing(5), seed=0, month=5)
 founders(herd, 300)
 for _ in range(120):
-    month = herd.step(ground.food(herd.month))   # month.eaten, month.presence, month.deaths, month.births
+    month = herd.step(ground.food(herd.month, herd.standing))   # month.eaten, month.presence, month.deaths, month.births
 ```
 
 A grower of real plants takes the place of `Square`: it gives a `Food` each month, puts its own standing crop back with `herd.put_stock`, and reads `month.eaten`.
 
-- [Design](docs/design.md), [numbers and sources](docs/numbers.md), [food](docs/food.md)
+- [Design](docs/design.md), [evidence and ranges](docs/evidence.md), [numbers and sources](docs/numbers.md), [food](docs/food.md)
 - [Predictions, written before each run, and what happened](docs/predictions.md)
 - [How the Rum record is split](docs/rum-split.md), [what the kept part will score](docs/kept-test.md)
 

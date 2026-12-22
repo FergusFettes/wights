@@ -1,5 +1,7 @@
 # The stand-in's food
 
+**Second round:** digestibility, half-full bite and die-back below are replaced by [evidence.md](evidence.md). Growth, cover and the month curve stand.
+
 Fixed and committed before the first population run. It is not to be changed after seeing how many deer it feeds. The range is run and reported instead.
 
 | What | Value | Range | Source |

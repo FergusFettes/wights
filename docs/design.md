@@ -16,7 +16,7 @@ Live weight = lean + fat (gut fill is inside lean). Food is counted in whole mil
 ## A day
 
 1. Food grows and dies back.
-2. Each animal picks today's cell: the best of a few places drawn from its home range and the place it stands on, by expected food less cost of cold and walking. Calves go with their mothers.
+2. Each animal picks today's place: the best of a few drawn from its home range and the one it stands on, by expected food less cost of cold and walking. If topping up at a second pays, it does. Calves go with their mothers.
 3. Everyone asks for food at the same moment. The best food is eaten first, as far as it can be found, until the gut is full. If a cell is asked for too much, everyone there gets the same share.
 4. Energy: keep, cold, walking, womb, milk. What is left becomes lean and fat. What is missing comes from fat, and from lean as fat runs out.
 5. Deaths: accident, newborn loss, and hunger, whose daily chance rises smoothly as fat falls.
@@ -26,16 +26,16 @@ Every choice uses the state at the start of its step, and every draw is a hash o
 
 ## What each rule rests on
 
-Every number, with its range, is in [numbers.md](numbers.md).
+Every number, with its range, is in [evidence.md](evidence.md) and [numbers.md](numbers.md).
 
 | Rule | Value | Source |
 |---|---|---|
-| Upkeep | 0.47 MJ/kg^0.75 a day, 35% more at midsummer and less at midwinter | fitted to weights by season; penned deer need 0.54 to 0.57 (Simpson and Arman, in Mitchell et al. 1977) |
-| Cold | small at 74 kg, rising steeply as bodies get smaller | fitted to calf winter survival on Rum; stands for whatever kills calves in winter |
+| Upkeep | 0.757 MJ/kg^0.75 a day in summer, 0.50 in winter, down to 0.625 of that in a deer with no fat | Haggarty et al. 1998; Simpson 1978; Coughenour |
+| Cold | what a small body loses beyond a 74 kg hind's loss | Semiadi et al. 1996 |
+| Biting | up to 107 g organic matter/kg^0.75 a day, in line with standing food to 920 kg/ha; the gut may hold less | elk, in Coughenour |
 | Growing or fattening | calves grow first; past a year, growth waits for fat and slows towards winter | fitted to weights and fat by season |
-| Gut limit | 38 to 46 g organic matter/kg^0.75 in midwinter on hill grass, 70 in April, 82 in July on pellets; heather about 0.75 of grass | Milne et al. 1978, tables 2 and 5 |
-| Digestible share | hill grass cut in August 0.41 to 0.46, heather 0.46 to 0.47, good dried grass 0.63 to 0.71 | same |
-| Energy in digested food | 15.7 MJ/kg, 15 to 16 | assumed: about 19 MJ in a kg digested, 0.82 of it usable |
+| Gut limit | 38 to 46 g organic matter/kg^0.75 in midwinter on hill grass, 82 in July; 1.36 times that in calves, 1.8 at peak milk, 1.35 late in pregnancy | Milne 1978; Webster 2000; Drew and Asher, in Mulley 2003 |
+| Energy in digested food | 15.7 MJ/kg | AFRC 1993, in Lwin et al. 2022 |
 | Womb | 1.1 to 3.4 MJ a day over the last third, 233 days | Scott et al. 2011, scaled from 117 kg hinds |
 | Milk | peak 1.7 kg a day for 210 days, 6.0 MJ/kg, cut when the hind is below 9% fat | Arman et al. 1974, abstract; the cut is fitted |
 | Conception | rises with weight and fat | direction Mitchell et al. 1977; numbers fitted |
@@ -57,10 +57,10 @@ Distances are in metres. The rule should hold where a cell is well under a hind'
 |---|---|---|
 | `stock` | kg dry matter per ha of cell, belongs to the grower. Taken afresh at each exchange, with a working copy in between | cell, kind |
 | `growth` | kg dry matter per ha of cell in the month | month, cell, kind |
-| `loss` | share of the standing stock lost in the month | month, kind |
+| `loss` | share of the standing stock lost in the month | cell, kind |
 | `into` | which kind the loss becomes, or none | kind |
-| `digest` | digestible share of organic matter | month, kind |
-| `cold` | degrees below comfort, wind and wet counted | month |
+| `digest` | digestible share of organic matter | cell, kind |
+| `air` | degrees C as a deer feels it in the open, wind counted | month |
 | `shelter` | share of the cold kept off, 0 to 1 | cell |
 | `walkable` | yes or no | cell |
 
@@ -82,7 +82,7 @@ Time is whole months of fixed length, 365 days a year, month 0 in January. Howev
 
 ## Not done, on purpose
 
-Grazed grass stays short and green in life. Here it dies back at the supplier's rate whether grazed or not, which probably makes winters too hard on well-grazed ground.
+Grazed grass stays younger, greener and dies back less, in the stand-in only; weald will take that over.
 
 Stags do not travel to the rut. Hinds never lack a stag while one of three years or more lives. No disease, no salt or protein, no learning of new ground beyond a slow drift of the
 home centre. Grazing does not change how grass grows next month; the supplier decides that from `eaten`.

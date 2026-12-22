@@ -1,1 +1,6 @@
 """Animals as individuals on a landscape someone else grows."""
+
+from .herd import Food, Herd, Land, Month
+from .species import RED_DEER, Species
+
+__all__ = ["Food", "Herd", "Land", "Month", "RED_DEER", "Species"]

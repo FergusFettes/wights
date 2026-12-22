@@ -5,13 +5,13 @@ from typing import NamedTuple
 
 class Species(NamedTuple):
     # upkeep and gut, per kg^0.75 of live weight a day
-    keep: float = 0.66  # MJ, mean over the year, free-living
-    keep_swing: float = 0.25  # share more at midsummer, less at midwinter
+    keep: float = 0.47  # MJ, mean over the year, free-living
+    keep_swing: float = 0.35  # share more at midsummer, less at midwinter
     gut: float = 59.0  # g organic matter of food with 0.45 digestible, mean over the year
     gut_swing: float = 13.0
     gut_quality: float = 0.58  # how much faster better food passes
     me: float = 15.7  # MJ per kg digested organic matter
-    cold: float = 0.012  # MJ per degree below comfort
+    cold: float = 0.004  # MJ per degree below comfort
     cold_small: float = 1.5  # times that under 40 kg
     walk: float = 5.4e-6  # MJ per kg per m of distance from last place, there and about
     # body
@@ -19,6 +19,7 @@ class Species(NamedTuple):
     fat_j: float = 39.3
     lean_eff: float = 0.25  # share of spare energy kept when laid down
     fat_eff: float = 0.5
+    body_worth: float = 0.74  # MJ out of the body that spare a MJ of food
     adult_lean_f: float = 85.0  # kg, never short of food
     adult_lean_m: float = 135.0
     grow: float = 0.0035  # share of what is missing, a day
@@ -35,9 +36,9 @@ class Species(NamedTuple):
     conceive_fat_w: float = 0.03
     sire_age: float = 3.0
     gestation: int = 233
-    womb_end: float = 5.0  # MJ a day at term
-    womb_rate: float = 0.0138  # so that it is 1.7 at two thirds
-    womb_kept: float = 0.15
+    womb_end: float = 3.4  # MJ a day at term, 5.0 in 117 kg hinds, by weight^0.75
+    womb_rate: float = 0.0138  # so that it is a third of that at two thirds
+    womb_kept: float = 0.18
     birth_kg: float = 6.5
     milk_peak: float = 1.7  # kg a day
     milk_j: float = 6.0  # MJ per kg
@@ -48,16 +49,18 @@ class Species(NamedTuple):
     follow_days: int = 330
     # death, chance a day
     hunger: float = 0.04
-    hunger_at: float = 0.0  # condition (fat share, less 0.4 of lean lost) at half that
-    hunger_w: float = 0.006
+    hunger_at: float = 0.0  # condition (fat share, less 0.4 of lean lost past the spare) at half that
+    spare_lean: float = 0.8  # share of its best lean an animal can fall to unharmed
+    hunger_w: float = 0.005
     accident_f: float = 0.00006
     accident_m: float = 0.0001
     newborn: float = 0.004  # over the first 30 days
     # rut of males
-    rut_from: int = 265
-    rut_to: int = 305
+    rut_age: float = 5.0  # years, holding hinds
+    rut_from: int = 268
+    rut_to: int = 298
     rut_eat: float = 0.5
-    rut_keep: float = 1.2
+    rut_keep: float = 1.1
     # place
     range_f: float = 1128.0  # m, radius of 400 ha
     range_m: float = 1596.0  # 800 ha

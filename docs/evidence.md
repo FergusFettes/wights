@@ -1,7 +1,8 @@
 # Evidence for food and body, second round
 
-Written and committed before any run with these values. It replaces the first round's numbers, including food numbers that were not to be moved to suit a count. They move here because a source was found, and the count
-was not consulted: the ranges are run whatever comes out.
+The first values were committed before any run. **Five rules were changed afterwards, having seen herds die or crash:** calf appetite; cold charged to grown deer, with late-pregnancy appetite; the cap on biting;
+the saving of lean deer, with winter upkeep moved from 0.45 to 0.50 and the low end of its range from 0.30 to 0.45; and the calf loss. Each but the last has a source, but the herds decided where I looked, so the
+spread of deer is not a blind test. The order is in predictions.md, steps 8 to 12.
 
 | What | Now | Range | Was | Source |
 |---|---|---|---|---|
@@ -21,7 +22,7 @@ was not consulted: the ranges are run whatever comes out.
 | Extra gut in milk | 0.8 at the peak | 0.4 to 1.0 | 0.9 | Hinds need 49 MJ in summer against 27 in autumn (Drew 1996, in Mulley 2003). No intake measured in red deer, says Mulley |
 | Growth | a kg gained costs 37 MJ, so lean is laid down at 0.20 | 0.12 to 0.30 | 0.30, by eye | 37 in stags (Fennessy 1981), 53 in calves (Webster et al. 2000) |
 | Digestible, green by month | 0.63, and 0.69 from May to July | less 0.08, plus 0.04 | 0.54 to 0.68 | Eadie & Black 1968, live part of hill Nardus grassland, in Holland's thesis, table 7.9 |
-| Digestible, dead | 0.25 to 0.32 | 0.20 to 0.41 | 0.38 | same. High end: whole winter hill grass fed to deer (Milne 1978) |
+| Digestible, dead | 0.25 to 0.32 | 0.20 to 0.41 | 0.38 | Eadie & Black, as above. High end: whole winter hill grass fed to deer (Milne 1978) |
 | Digestible, heather | 0.465 in winter, 0.56 in summer | winter 0.41 to 0.47 | 0.465 | winter **measured in deer** (Milne 1978); summer Milne 1974, in Holland's table 7.9 |
 | Grazed grass | younger grass dies back up to three times slower and digests better, by up to 0.15 over a leaf's life of 800 degree-days | life 500 to 1,000 | none | rule of Jouven et al. 2006, read in the public code of Y. Chemin's version. Losses of ungrazed grass stay as in Holland |
 | Growth against standing leaf | measured growth, times light caught over light caught by ungrazed grass in that month; 330 cm2 a g, 68% leaf | none to full | none | same. **Corrected after a fault:** it was first set against three layers of leaf, which cut heath grass to a seventh of its measured growth even ungrazed |
@@ -43,4 +44,4 @@ was not consulted: the ranges are run whatever comes out.
 
 ## Still set by eye
 
-Growth split between lean and fat (`grow`, `lean_first`, `lean_taper`, `lean_swing`, `fat_first`), conception (`conceive_*`), milk cut (`milk_fat`), tooth wear, the death curve (`hunger*`, `spare_lean`), newborn loss.
+Growth split between lean and fat (`grow`, `lean_first`, `lean_taper`, `lean_swing`, `fat_first`), conception (`conceive_*`), milk cut (`milk_fat`), tooth wear, the death curve (`hunger*`, `spare_lean`), newborn loss, and the calf loss above. Assumed without a source: the 6% fat at which saving starts, the fade of calf appetite to two years, wind at a deer's height, the stubble of leaf that always remains, 74 kg as the weight whose upkeep holds the cold.

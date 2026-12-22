@@ -24,5 +24,7 @@ A grower of real plants takes the place of `Square`: it gives a `Food` each mont
 uv run pytest
 uv run python scripts/century.py century --years 100 --film
 uv run python scripts/plot.py; uv run python scripts/film.py     # out/century.png, out/film.html
-scripts/range.sh; scripts/level.sh; scripts/animal_range.sh      # two cores, some minutes
+uv run python scripts/diet.py                                    # the diet tests
+seq 0 3 | xargs -P 2 -n 1 uv run python scripts/joint.py         # 200 draws, 15 minutes on two cores
+uv run python scripts/joint_report.py                            # the spread, out/spread.png
 ```

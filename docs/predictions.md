@@ -114,3 +114,15 @@ Mean of years 15 to 44, animals of a year or older per km2:
 2. Rum's 17 to 28 per km2 falls in the middle half.
 3. What matters most: upkeep in summer, digestibility of green, extra gut in milk, wet ground's growth.
 4. Rum's years with Tiree's weather, from Rum's 1974 density: Rum rose by 55% in 11 years. The model rises faster in most draws and swings more; Rum's 1985 count lies inside the middle 80%.
+
+**What happened, 13.**
+
+1. Miss on dying out: 67 of 200 draws (34%), half of them by year 21. Of the rest, the middle half is 20 to 42 per km2 and nine in ten 6 to 61. With the dead counted, the middle half is 2 to 37.
+2. Rum's mean of 24 lies in the middle half of the living draws; its lowest years, 17 to 19, lie just under it. 26% of living draws have a mean within Rum's 17 to 28.
+3. Mostly wrong. Gut size (+0.42), digestibility of green (+0.41), growth of grassland (+0.31), cold (-0.28) and winter upkeep (-0.27) matter most. I had named only digestibility.
+4. The middle draw reaches 390 deer in 1984, Rum 315, at the 38th percentile. Rum lies in the middle 80% in 10 of 11 years, but that band runs from 30 to 671 by 1984, so this is a weak test. The last count compared is
+1984, not 1985 as I wrote.
+
+Swing: the middle living draw's highest year is 3.2 times its lowest. Rum's was 1.7. Nine of 133 draws swing less than twofold.
+
+Starts of 100, 600 and 1,500 deer on 25 km2 end at the same level, 772, 711 and 728 in the last 40 years.

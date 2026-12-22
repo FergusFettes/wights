@@ -223,3 +223,22 @@ nearly twice what I had assumed. It goes in because it is measured.
 5. Right on the hill: 9% heather at 10 per km2. Test 2 fails with a living herd too, 16%. Test 1 still misses at 500 kg/ha. Test 3 now just passes, 0.51 and 0.62 against at least 0.50.
 
 **A correction to rounds two and three.** I set the model's swing over 30 years or more against Rum's 1.7 over 11. Over any 11 years the middle swing here is 2.5, and 13% of such spans are at or under 1.7.
+
+# Fifth round: weald's ground layer
+
+`src/wights/wealdground.py` reads weald's ground layer (feat/ground-layer, 8e3deaa) in place of the stand-in's plants, on the same made-up places: greens (wetness 0.2, base 0.9), heath (0.2, 0.1), wet ground (1.0, 0.1) and
+wood floor (light 0.11). weald's own rules and numbers, none changed. Growth between years keeps my 21%, since weald's own is under 1% on wet ground. The base and wetness of each place are my choice, made before any deer.
+
+**Seen before predicting, no deer:** ungrazed grass at the end of October 835 kg/ha on base-rich ground (cages on Rum: 650 to 1,250; my stand-in 1,700) and about 360 on acid ground. All four kinds grow on every place, so the heath has
+more grass growth (0.9 t/ha a year) than heather (0.6), and bracken 4 to 5.
+
+## 19. Diet on weald's ground
+
+1. Greens in November, fixed herd at 20 per km2: 400 to 700 kg/ha, so inside or near Rum's 250 to 600.
+2. Heather in the hill's winter diet, fixed herd at 10 per km2: 35 to 50%. More than on the stand-in because grass is scarcer, not because deer choose otherwise. It may just miss half.
+3. Without bracken: more grass and more heather, heather share about the same or lower.
+4. Deer-days on greens in winter stay near half.
+
+## 20. The spread on weald's ground
+
+Fewer deer: middle living draw 8 to 16 per km2, against 24. 35 to 60% of draws die out. Swing no smaller. If so, Rum's 24 lies in the top fifth, and either weald grows too little grass or deer on Rum had better ground than this.

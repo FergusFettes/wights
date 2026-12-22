@@ -213,3 +213,13 @@ nearly twice what I had assumed. It goes in because it is measured.
 3. Rum's 24 per km2 lies in the upper half of the living draws.
 4. Growth between years is among the three numbers that matter most.
 5. Winter diet: heather on the hill with a fixed herd at 10 per km2 stays at 8 to 12%. Tests 2 and 3 still fail.
+
+**What happened, 18.**
+
+1. Wrong. 49 of 200 draws died out (25%), not 40 to 55%. Living: middle half 13 to 36 deer per km2, nine in ten 6 to 51. The draws are a new set, so part of the fall from 34% may be chance.
+2. The middle living draw swings 4.5 times over 30 years (3.2 before), less than the 6 I expected. With growth spread at 13 to 19% it is 3.5, at 24 to 30% it is 6.5.
+3. Rum's 24 lies in the middle: the middle living draw has 24.2.
+4. Wrong. Growth between years is not among the ten that matter most for the mean number. It sets the swing instead.
+5. Right on the hill: 9% heather at 10 per km2. Test 2 fails with a living herd too, 16%. Test 1 still misses at 500 kg/ha. Test 3 now just passes, 0.51 and 0.62 against at least 0.50.
+
+**A correction to rounds two and three.** I set the model's swing over 30 years or more against Rum's 1.7 over 11. Over any 11 years the middle swing here is 2.5, and 13% of such spans are at or under 1.7.

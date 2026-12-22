@@ -242,3 +242,17 @@ more grass growth (0.9 t/ha a year) than heather (0.6), and bracken 4 to 5.
 ## 20. The spread on weald's ground
 
 Fewer deer: middle living draw 8 to 16 per km2, against 24. 35 to 60% of draws die out. Swing no smaller. If so, Rum's 24 lies in the top fifth, and either weald grows too little grass or deer on Rum had better ground than this.
+
+**What happened, 19.** Greens held up, the diet did not.
+
+1. Greens in November at 20 per km2: 481 kg/ha on the square, 317 on the hill. **Inside Rum's 250 to 600, and nothing was fitted to it.** Without bracken 1,450 and 1,321, far too high.
+2. Wrong. Heather is 4, 9 and 22% of the hill's winter diet at 5, 10 and 20 per km2; with a living herd 30%. Wet grass takes its place, 27 to 40%.
+3. Wrong. Without bracken heather is 0% with a fixed herd: grass doubles or more, and stays in reach all winter.
+4. Wrong on the hill, 5 to 18% of deer-days on greens. On the square 17 to 37%: test 3 fails.
+
+The hill and the square give nearly the same diet, since weald's heath grows as much grass as heather and carries no closed heather.
+
+## 21. Does shade under heather decide it? A question, not a rule
+
+weald's heather is its green shoots, about 0.4 layers of leaf, so it hardly shades the grass below. I raise its leaf area 3 and 6 times, no source, bracken off and on, hill, 10 per km2. If heather then passes half the winter diet, the
+missing piece is closed heather, on weald's side, and the way deer choose can stay. I expect 6 times with no bracken to give 20 to 40%, since wet grass and greens remain.

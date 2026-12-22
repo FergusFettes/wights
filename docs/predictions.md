@@ -256,3 +256,6 @@ The hill and the square give nearly the same diet, since weald's heath grows as 
 
 weald's heather is its green shoots, about 0.4 layers of leaf, so it hardly shades the grass below. I raise its leaf area 3 and 6 times, no source, bracken off and on, hill, 10 per km2. If heather then passes half the winter diet, the
 missing piece is closed heather, on weald's side, and the way deer choose can stay. I expect 6 times with no bracken to give 20 to 40%, since wet grass and greens remain.
+
+**What happened, 21.** Wrong, and by a lot. At 6 times the leaf area heather is 82% of the winter diet without bracken and 72% with it; at 3 times, 15 and 31%. The way deer choose can stay: whether heather passes half turns on how
+much grass grows under it, which nobody here has measured. The deer pay for it: January food falls from 0.55 to 0.29 MJ per kg^.75 a day, below their 0.50 upkeep. The multiplier has no source, so it stays a question and no default changes.

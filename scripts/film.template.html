@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Red deer on a made-up square</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#666;--line:#e4e4e4;--hind:#257de0;--stag:#f47230;--calf:#00b894}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--line:#333;--hind:#338ced;--stag:#e76624;--calf:#00a888}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}h1{font-size:20px;margin:0 0 4px}p{color:var(--soft);margin:0 0 12px}
+canvas{display:block;width:100%;border-radius:6px}.row{display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap}
+button{font:inherit;padding:6px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+input[type=range]{flex:1;min-width:160px}#when{font-weight:600;font-variant-numeric:tabular-nums;min-width:15em}
+.key span{display:inline-flex;align-items:center;gap:6px;margin-right:14px;color:var(--soft)}.key i{width:10px;height:10px;border-radius:50%}.key b{width:14px;height:10px;border-radius:2px}
+</style></head><body><main>
+<h1>Red deer on a made-up 10 km square</h1>
+<p>Each dot is one animal, on the hectare it was using at the end of the month. First 40 years show January and July; then the last three years, every month.</p>
+<canvas id="map" width="1400" height="1400"></canvas>
+<div class="row"><button id="play">Play</button><input id="t" type="range" min="0" value="0" aria-label="time"><span id="when"></span></div>
+<div class="row key" id="key"></div>
+<canvas id="count" width="1400" height="220"></canvas><p>Number of deer, calves included. Click to jump.</p>
+</main><script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim(),dark=()=>matchMedia('(prefers-color-scheme:dark)').matches;
+const G=()=>dark()?[[52,64,38],[50,40,48],[38,50,56],[24,46,34]]:[[222,232,196],[236,222,228],[214,226,232],[178,204,180]];
+const N=['grassland','heath','wet ground','wood'],M='January February March April May June July August September October November December'.split(' ');
+const g=raw(D.ground),n=D.cells,F=D.frames.map(f=>({...f,d:raw(f.d)}));let k=0,run=null,bg;
+function ground(){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),im=x.createImageData(n,n),C=G();
+ for(let i=0;i<n*n;i++){for(let b=0;b<3;b++){let v=0;for(let q=0;q<4;q++)v+=g[i*4+q]/255*C[q][b];im.data[i*4+b]=v}im.data[i*4+3]=255}x.putImageData(im,0,0);bg=c}
+function draw(){const c=$('map'),x=c.getContext('2d'),W=c.width,f=F[k],col=[css('--hind'),css('--stag'),css('--calf')];x.drawImage(bg,0,0,W,W);
+ for(let i=0;i<f.n;i++){const o=i*5,a=(f.d[o]|f.d[o+1]<<8)/65535*W,b=(f.d[o+2]|f.d[o+3]<<8)/65535*W,s=f.d[o+4]&3;x.fillStyle=col[s];x.beginPath();x.arc(a,b,s==2?4:5.5,0,7);x.fill()}
+ $('when').textContent=`Year ${Math.floor((f.m-5)/12)+1}, ${M[f.m%12]}: ${f.n.toLocaleString('en')} deer`;$('t').value=k;
+ const h=$('count'),y=h.getContext('2d'),mx=Math.max(...F.map(q=>q.n));y.clearRect(0,0,h.width,h.height);y.strokeStyle=css('--soft');y.lineWidth=3;y.lineJoin='round';y.beginPath();
+ F.forEach((q,i)=>{const a=i/(F.length-1)*(h.width-20)+10,b=h.height-10-q.n/mx*(h.height-30);const cut=i&&q.m-F[i-1].m>12;i&&!cut?y.lineTo(a,b):y.moveTo(a,b)});y.stroke();
+ const a=k/(F.length-1)*(h.width-20)+10,b=h.height-10-f.n/mx*(h.height-30);y.fillStyle=css('--ink');y.beginPath();y.arc(a,b,9,0,7);y.fill()}
+function key(){const C=G();$('key').innerHTML=[['hind','--hind'],['stag','--stag'],['calf','--calf']].map(q=>`<span><i style="background:var(${q[1]})"></i>${q[0]}</span>`).join('')+N.map((q,i)=>`<span><b style="background:rgb(${C[i]})"></b>${q}</span>`).join('')}
+function stop(){clearInterval(run);run=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(run)return stop();if(k==F.length-1)k=0;$('play').textContent='Pause';run=setInterval(()=>{if(k>=F.length-1)return stop();k++;draw()},260)};
+$('t').max=F.length-1;$('t').oninput=e=>{stop();k=+e.target.value;draw()};
+$('count').onclick=e=>{stop();k=Math.round(Math.max(0,Math.min(1,e.offsetX/$('count').clientWidth))*(F.length-1));draw()};
+matchMedia('(prefers-color-scheme:dark)').onchange=()=>{ground();key();draw()};ground();key();draw();
+</script></body></html>

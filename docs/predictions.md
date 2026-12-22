@@ -33,3 +33,16 @@ in the Rum building part: upkeep and its swing, growth, fat before milk and befo
 3. 100 m and 250 m cells agree within 15%. Three landscapes agree within 20%.
 4. Bad winters: calves lose most and the old next; prime hinds never fall under 0.9.
 5. Browse and heather are hardly eaten, under 3% of the food, which is wrong for real hill deer.
+
+**What happened.** 1 wrong: the mean of the last 40 years was 2,630 but it ran from 1,425 to 4,395 with no settling. The herd's growth in a year hardly depends on its size (correlation -0.07 after year 20; 0.61 with
+grass growth, -0.47 with cold). 2 wrong at the low end: with grassland at 1.9 t/ha the herd died out in 11 years. 3 roughly right for the mean of 60-year runs. 4 wrong: prime hinds fell to 0.84 in the worst
+winter, year 82. 5: see the report.
+
+## 4. Does crowding hold the herd at a level?
+
+Same weather every year, 100 years, from 500, 1,500 and 5,000 deer. If crowding works, all three meet. Predicted: they meet between 2,500 and 3,500, but slowly, still 10% or more apart after 50 years.
+
+## 5. Each animal number at both ends of its range
+
+40 years from 2,000 deer with ordinary weather, mean of the last 20. Predicted: upkeep and cold matter most, each more than doubling or halving the herd or ending it; energy in food (15 to 16) moves it by a third;
+movement numbers by under 15%.

@@ -184,3 +184,19 @@ I expect heath grass to matter most, since heath is 65% of the hill, and heather
 3. **Places differ:** growth spread by 40% between places about 1 km across. I expect a modest gain, since hinds keep to their ranges and poor places empty first.
 4. **Open edge, young stags leave:** those whose move in their third summer ends outside are gone, and others arrive from land like this one at this herd's mean density. I expect the hinds to swing as before.
 5. **Open edge, hungry deer leave too:** any deer under 4% fat whose search takes it over the edge goes. I expect the crash to look the same in the count, with leaving in place of dying.
+
+**What happened, 16.** Heather in the winter diet at 10 per km2: 10% as it is, 15% with slow greens, 16% with half the heath grass, 23% with both. Each matters about equally; together they do not reach half.
+
+**What happened, 17.** Wrong on the main point. Highest over lowest year, four landscapes:
+
+| | all deer | hinds | worst year, prime hinds living |
+|---|---|---|---|
+| as it is | 6.2 to 13.6 | 22 to 48 | 0.05 to 0.13 |
+| steady weather | 1.1 | 1.2 to 1.3 | 0.85 to 0.87 |
+| animals differ by 10% | 2.6 to 4.1 | 3.3 to 4.9 | 0.22 to 0.50 |
+| places differ by 40% | 3.6 to 7.8 | 9 to 32 | 0.09 to 0.27 |
+| young stags leave | 6.8 to 11.9 | 11 to 44 | 0.05 to 0.24 |
+| hungry deer leave too | 5.5 to 32.9 | 5 to 21 | 0.86 to 0.95, leavers not counted as dead |
+
+Run afterwards, two landscapes: steady growth alone gives 1.1; steady air alone leaves the swing at 5.4 and 11.7. So the crashes come from growth differing between years by 12%, which is **assumed**, and unlike animals halve them or
+better. The mire die-back made the swing larger than in the second round (6 to 14 against about 3 to 8).

@@ -39,6 +39,25 @@ def _milk(age, s):
     return 0.6 + 0.4 * age / 25 if age < 25 else np.exp(-(age - 25) / s.milk_fall)
 
 
+@njit(cache=True, inline="always")
+def _feed(a, b, K, order, share, worth, fill):
+    """Fill the gut from cells a and b (the same cell counts once), best food first. Returns MJ per kg^0.75 at gut 1."""
+    fill[:] = 0.0
+    left, v, p, q = 1.0, 0.0, 0, 0 if a != b else K
+    while left > 0 and (p < K or q < K):
+        if q >= K or (p < K and worth[a, order[a, p]] >= worth[b, order[b, q]]):
+            k, c, z = order[a, p], a, 0
+            p += 1
+        else:
+            k, c, z = order[b, q], b, 1
+            q += 1
+        part = min(left, share[c, k])
+        fill[z, k] = part
+        left -= part
+        v += part * worth[c, k]
+    return v
+
+
 @njit(cache=True)
 def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book):
     """Put the day's energy into the body or take what is missing out of it."""
@@ -77,20 +96,26 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     Returns (n, next_id, number of deaths written to log), or n = -1 if the room ran out."""
     ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive = A
     ny, nx, size, shelter, walkable = land
-    growth, loss, into, digest, taste, half, gutf, cold = food
+    growth, loss, into, digest, gutf, air = food
     C, K = stock.shape
     ha = size * size / 1e4
     J = 1e6
-    order = np.argsort(-digest * taste)
-    per_gut = np.empty(K)
-    for k in range(K):
-        per_gut[k] = gutf[k] * (digest[k] / 0.45) ** s.gut_quality
-    keep_day = (1 - loss) ** (1.0 / days)
+    # per cell: g of a food that fills one share of the gut, MJ in it, and the foods in order of that
+    per_gut, worth, keep_day = np.empty((C, K)), np.empty((C, K)), np.empty((C, K))
+    order = np.empty((C, K), np.int64)
+    for c in range(C):
+        for k in range(K):
+            per_gut[c, k] = gutf[k] * (digest[c, k] / 0.45) ** s.gut_quality
+            worth[c, k] = per_gut[c, k] * digest[c, k] * s.me * 1e-3
+            keep_day[c, k] = (1 - loss[c, k]) ** (1.0 / days)
+        order[c] = np.argsort(-worth[c])
     share = np.empty((C, K))
-    value = np.empty(C)
     asked = np.zeros((C, K), np.int64)
     m = len(ident)
-    req = np.zeros((m, K), np.int64)
+    req = np.zeros((m, 2, K), np.int64)
+    spots = np.zeros((m, 2), np.int64)
+    look, toll = np.empty(s.looks + 1, np.int64), np.empty(s.looks + 1)
+    fill = np.empty((2, K))
     W, FS, G, chill, milk = np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m, np.int64)
     due = np.empty(m, np.int64)
     dead = 0
@@ -98,7 +123,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
         day = day0 + d
         doy = (doy0 + d) % 365
         sun = np.cos(2 * np.pi * (doy - 172) / 365)
-        keep = s.keep * (1 + s.keep_swing * sun)
+        keep = 0.5 * (s.keep_summer + s.keep_winter) + 0.5 * (s.keep_summer - s.keep_winter) * sun
         gut = s.gut + s.gut_swing * sun
         # food grows and dies back; what a full day's grazing is worth in each cell
         for c in range(C):
@@ -107,22 +132,15 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 stock[c, k] += g
                 food_book[0, k] += g
             for k in range(K):
-                gone = stock[c, k] - np.int64(stock[c, k] * keep_day[k])
+                gone = stock[c, k] - np.int64(stock[c, k] * keep_day[c, k])
                 stock[c, k] -= gone
                 food_book[1, k] += gone
                 if into[k] >= 0:
                     stock[c, into[k]] += gone
                     food_book[0, into[k]] += gone
-            left, v = 1.0, 0.0
-            for q in range(K):
-                k = order[q]
-                b = stock[c, k] * 1e-6 / ha
-                part = left * taste[k] * b / (b + half[k])
-                left -= part
-                share[c, k] = part * per_gut[k]
-                v += part * per_gut[k] * digest[k]
+            for k in range(K):
+                share[c, k] = max(0.0, min(1.0, (stock[c, k] * 1e-6 / ha - s.leave) / (s.full - s.leave)))
                 asked[c, k] = 0
-            value[c] = v * s.me * 1e-3
         # bodies as they stand this morning
         sires = 0
         for i in range(n):
@@ -148,7 +166,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if years >= s.rut_age and s.rut_from <= doy < s.rut_to:
                     g *= s.rut_eat
             G[i] = g
-            chill[i] = s.cold * w75 * cold * (74.0 / w) ** s.cold_small
+            chill[i] = max(0.0, s.heat * w**0.5 * (s.warm - air) - keep * w75)
         for i in range(n):
             if alive[i] and calf[i] >= 0:
                 j = calf[i]
@@ -162,9 +180,10 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             sd = (s.range_m if sex[i] == 1 else s.range_f) / 2.4477
             c0 = cell[i]
             x0, y0 = (c0 % nx + 0.5) * size, (c0 // nx + 0.5) * size
-            best, bc = -1e300, c0
+            best, bc, bq = -1e300, c0, 0
             for q in range(s.looks + 1):
                 c, dist = c0, 0.0
+                look[q] = -1
                 if q > 0:
                     a, b = _pair(draw(seed, ident[i], day, 3 * q), draw(seed, ident[i], day, 3 * q + 1))
                     jx, jy = int(np.floor((hx[i] + sd * a) / size)), int(np.floor((hy[i] + sd * b) / size))
@@ -173,12 +192,25 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     c = jy * nx + jx
                     dist = np.hypot((jx + 0.5) * size - x0, (jy + 0.5) * size - y0)
                 u = draw(seed, ident[i], day, 3 * q + 2)
-                score = value[c] * G[i] - chill[i] * (1 - shelter[c]) - s.walk * W[i] * dist - s.fickle * np.log(-np.log(u))
+                look[q] = c
+                toll[q] = chill[i] * (1 - shelter[c]) + s.fickle * np.log(-np.log(u))
+                score = _feed(c, c, K, order, share, worth, fill) * G[i] - toll[q] - s.walk * W[i] * dist
                 if score > best:
-                    best, bc = score, c
-            cell[i] = bc
+                    best, bc, bq = score, c, q
+            # a second place that day, if topping up there pays
             x1, y1 = (bc % nx + 0.5) * size, (bc // nx + 0.5) * size
-            cost = min(np.int64(s.walk * W[i] * np.hypot(x1 - x0, y1 - y0) * J), fat[i])
+            alone = _feed(bc, bc, K, order, share, worth, fill) * G[i] - toll[bq]
+            c2 = bc
+            for q in range(s.looks + 1):
+                c = look[q]
+                if c < 0 or c == bc:
+                    continue
+                dist = np.hypot((c % nx + 0.5) * size - x1, (c // nx + 0.5) * size - y1)
+                score = _feed(bc, c, K, order, share, worth, fill) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
+                if score > alone:
+                    alone, c2 = score, c
+            cell[i], spots[i, 0], spots[i, 1] = bc, bc, c2
+            cost = min(np.int64(s.walk * W[i] * (np.hypot(x1 - x0, y1 - y0) + np.hypot((c2 % nx + 0.5) * size - x1, (c2 // nx + 0.5) * size - y1)) * J), fat[i])
             fat[i] -= cost
             book[WALK] += cost
             hx[i] += s.drift * (x1 - hx[i])
@@ -188,27 +220,33 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             if not alive[i]:
                 continue
             if mother[i] >= 0:
-                cell[i], hx[i], hy[i] = cell[mother[i]], hx[mother[i]], hy[mother[i]]
-            c = cell[i]
-            presence[c] += 1
-            for k in range(K):
-                r = np.int64(share[c, k] * G[i] / 0.93 * 1000)
-                req[i, k] = r
-                asked[c, k] += r
+                j = mother[i]
+                cell[i], hx[i], hy[i], spots[i, 0], spots[i, 1] = cell[j], hx[j], hy[j], spots[j, 0], spots[j, 1]
+            a, b = spots[i, 0], spots[i, 1]
+            presence[a] += 1
+            presence[b] += 1
+            _feed(a, b, K, order, share, worth, fill)
+            for q in range(2):
+                for k in range(K):
+                    c = spots[i, q]
+                    r = np.int64(fill[q, k] * per_gut[c, k] * G[i] / 0.93 * 1000)
+                    req[i, q, k] = r
+                    asked[c, k] += r
         # eating and spending
         for i in range(n):
             if not alive[i]:
                 continue
-            c = cell[i]
             years = (day - born[i]) / 365.0
             gain = np.int64(0)
-            for k in range(K):
-                if asked[c, k] > stock[c, k]:
-                    req[i, k] = np.int64(req[i, k] * (stock[c, k] / asked[c, k]) * (1 - 1e-15))
-                gain += np.int64(req[i, k] * 0.93 * digest[k] * s.me)
+            for q in range(2):
+                c = spots[i, q]
+                for k in range(K):
+                    if asked[c, k] > stock[c, k]:
+                        req[i, q, k] = np.int64(req[i, q, k] * (stock[c, k] / asked[c, k]) * (1 - 1e-15))
+                    gain += np.int64(req[i, q, k] * 0.93 * digest[c, k] * s.me)
             rut = sex[i] == 1 and years >= s.rut_age and s.rut_from <= doy < s.rut_to
             k1 = np.int64(keep * W[i] ** 0.75 * (s.rut_keep if rut else 1.0) * J)
-            k2 = np.int64(chill[i] * (1 - shelter[c]) * J)
+            k2 = np.int64(chill[i] * (1 - 0.5 * (shelter[spots[i, 0]] + shelter[spots[i, 1]])) * J)
             book[EATEN] += gain
             book[KEEP] += k1
             book[COLD] += k2
@@ -226,11 +264,12 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             _lay(s, i, net, sex, lean, fat, frame, FS[i], years, sun, book)
         for i in range(n):
             if alive[i]:
-                c = cell[i]
-                for k in range(K):
-                    stock[c, k] -= req[i, k]
-                    eaten[c, k] += req[i, k]
-                    food_book[2, k] += req[i, k]
+                for q in range(2):
+                    c = spots[i, q]
+                    for k in range(K):
+                        stock[c, k] -= req[i, q, k]
+                        eaten[c, k] += req[i, q, k]
+                        food_book[2, k] += req[i, q, k]
         # deaths
         for i in range(n):
             if not alive[i]:
@@ -288,8 +327,10 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     turn = 2 * np.pi * draw(seed, ident[i], day, 48 + 2 * q)
                     x, y = hx[i] + far * np.cos(turn), hy[i] + far * np.sin(turn)
                     jx, jy = int(np.floor(x / size)), int(np.floor(y / size))
-                    if 0 <= jx < nx and 0 <= jy < ny and walkable[jy * nx + jx] and value[jy * nx + jx] > best:
-                        best, bx, by = value[jy * nx + jx], x, y
+                    if 0 <= jx < nx and 0 <= jy < ny and walkable[jy * nx + jx]:
+                        good = _feed(jy * nx + jx, jy * nx + jx, K, order, share, worth, fill)
+                        if good > best:
+                            best, bx, by = good, x, y
                 if best >= 0:
                     hx[i], hy[i] = bx, by
                     cell[i] = int(by // size) * nx + int(bx // size)

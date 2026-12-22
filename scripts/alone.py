@@ -15,7 +15,7 @@ def run(s, n=150, years=9, seed=0, skip=3):
     rate = np.zeros(4)  # calves born, hinds over 3 at birth time, deaths of 1-8 year olds, their number
     for t in range(years * 12):
         if h.n == 0: break
-        r = h.step(sq.food(h.month)); m = r.month % 12
+        r = h.step(sq.food(h.month, h.standing)); m = r.month % 12
         # keep it thin: drop animals at random above n, families whole
         if t < skip * 12: continue
         y, sex, calf = h.years, h.a["sex"], h.a["calf"]

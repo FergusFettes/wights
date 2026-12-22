@@ -52,3 +52,15 @@ century come from weather. The weak link between size and growth seen there was 
 
 **What happened, 5.** All in [ranges.tsv](ranges.tsv), against 2,770 for the base. Upkeep 0.45 to 0.49 gives 4,690 to 680. Energy in food is worse than predicted: 15 MJ/kg leaves 113, 16 gives 3,740. Two assumed
 or fitted numbers end the herd at one end of their range: hinds' extra gut in milk at 0.4, and growth efficiency at 0.2. Cold for small bodies gives 4,040 to 2,030. Movement numbers all stay within 8%, as predicted.
+
+# Second round: numbers from sources
+
+## 6. Diet tests
+
+1. By hand the rule gives heather 0.74, 0.46, 0.13 and 0 of a full gut at 250, 500, 800 and 1,000 kg/ha of grass, so two points are at or just past the 0.15 allowed: it turns to heather too readily.
+2. Passes: heather over half the winter diet with little grassland.
+3. Passes, about 70% in winter and 80% in summer.
+
+## 7. A thin herd on the sourced numbers
+
+It dies out or nearly. Winter intake of 40 g/kg^0.75 at 0.55 digestible gives 0.35 MJ against 0.45 for upkeep, and cold adds a sixth for a grown hind and two fifths for a calf. That gap over five months is 13 kg of fat.

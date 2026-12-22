@@ -43,13 +43,11 @@ class Food:
 
     names: tuple
     growth: np.ndarray  # (ny, nx, kind)
-    loss: np.ndarray  # share of the standing stock lost in the month
+    loss: np.ndarray  # share of the standing stock lost in the month, (kind,) or (ny, nx, kind)
     into: np.ndarray  # kind that the loss becomes, or -1
-    digest: np.ndarray  # digestible share of organic matter
-    taste: np.ndarray  # share of the gut a deer would fill with it if there were plenty
-    half: np.ndarray  # kg/ha at which half of that is found
+    digest: np.ndarray  # digestible share of organic matter, (kind,) or (ny, nx, kind)
     gut: np.ndarray  # how much of it fits, against grass
-    cold: float  # degrees below comfort
+    air: float  # degrees C as a deer feels it in the open, wind counted
 
 
 @dataclass
@@ -126,6 +124,11 @@ class Herd:
         s = np.asarray(stock, float)
         self.stock = np.round(s.reshape(-1, s.shape[-1]) * self.ha * MG).astype(np.int64)
 
+    @property
+    def standing(self):
+        """Food standing now, kg per ha (ny, nx, kind)."""
+        return self.stock.reshape(*self.land.shape, -1) / (self.ha * MG)
+
     # ---- time
 
     def step(self, food: Food) -> Month:
@@ -142,11 +145,12 @@ class Herd:
         eaten, presence = np.zeros((ny * nx, K), np.int64), np.zeros(ny * nx, np.int64)
         log = np.zeros((room, 8), np.int64)
         f = lambda v, t=float: np.ascontiguousarray(np.asarray(v, t))  # noqa: E731
+        wide = lambda x: np.ascontiguousarray(np.broadcast_to(np.asarray(x, float), (ny, nx, K)).reshape(-1, K))
         grow = np.round(f(food.growth).reshape(-1, K) * self.ha * MG).astype(np.int64)
         n, next_id, dead = engine.month(
             self.s, self.seed, day_of(self.month), int(FIRST_DAY[m]), MONTH_DAYS[m], tuple(cols), n0, self.next_id,
             (ny, nx, float(self.land.size), f(self.land.shelter).ravel(), f(self.land.walkable, bool).ravel()),
-            (grow, f(food.loss), f(food.into, np.int64), f(food.digest), f(food.taste), f(food.half), f(food.gut), float(food.cold)),
+            (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air)),
             self.stock, eaten, presence, self.book, self.food_book, log,
         )  # fmt: skip
         if n < 0:
@@ -159,7 +163,7 @@ class Herd:
         self.reorder(np.flatnonzero(self.a["alive"]))
         if self.n != n0 + births - dead:
             raise ArithmeticError("head count")
-        return Month(self.month - 1, eaten.reshape(ny, nx, K) / MG, presence.reshape(ny, nx), log[:dead].copy(), births)
+        return Month(self.month - 1, eaten.reshape(ny, nx, K) / MG, presence.reshape(ny, nx) / 2, log[:dead].copy(), births)
 
     # ---- books and state
 

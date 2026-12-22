@@ -15,10 +15,10 @@ warnings.simplefilter("ignore")
 p = argparse.ArgumentParser()
 p.add_argument("name"); p.add_argument("--years", type=int, default=100); p.add_argument("--start", type=int, default=300)
 p.add_argument("--seed", type=int, default=0); p.add_argument("--size", type=float, default=100); p.add_argument("--set", nargs="*", default=[])
-p.add_argument("--supply", nargs="*", default=[]); p.add_argument("--film", action="store_true")
+p.add_argument("--supply", nargs="*", default=[]); p.add_argument("--side", type=float, default=10000); p.add_argument("--film", action="store_true")
 a = p.parse_args()
 num = lambda q: {k: eval(v) for k, v in (x.split("=") for x in q)}  # noqa: E731, S307
-sq = Square(size=a.size, seed=a.seed, supply=Supply(**num(a.supply)))
+sq = Square(side=a.side, size=a.size, seed=a.seed, supply=Supply(**num(a.supply)))
 h = Herd(sq.land, sq.standing(5), a.seed, 5, RED_DEER._replace(**num(a.set)))
 founders(h, a.start, a.seed)
 CLASS = ("yearling", "prime", "old")
@@ -31,7 +31,7 @@ for y in range(a.years):
     age = np.round((h.a["born"] * -1.0 + 365 * (h.month // 12) + 151) / 365).astype(int)  # whole years on 1 June
     row, gone, kinds = {}, [], 0
     for m in range(12):
-        o = h.step(sq.food(h.month))
+        o = h.step(sq.food(h.month, h.standing))
         gone.append(o.deaths); kinds = kinds + o.eaten.sum((0, 1)); use += o.presence
         if a.film and y >= a.years - 3 or a.film and y < 40 and m % 12 in (0, 6):
             film.append((o.month, h.a["hx"].copy(), h.a["hy"].copy(), h.a["cell"].copy(), h.a["sex"].copy(), h.years.copy(), h.fat_share.copy()))
@@ -64,7 +64,7 @@ for y in range(a.years):
     row["eaten"] = kinds.sum()
     for i, k in enumerate(("green", "dead_grass", "heather", "browse")):
         row["ate_" + k] = kinds[i]
-    row["cold"] = sq.year(y + 1)[1]; row["growth"] = sq.year(y)[0]
+    row["air"] = np.mean([sq.air(12 * y + m) for m in (11, 12, 13, 14)]); row["growth"] = sq.much(y)
     rows.append(row)
 out = {k: np.array([r.get(k, np.nan) for r in rows], float) for k in rows[0]}
 sec = time.time() - t0

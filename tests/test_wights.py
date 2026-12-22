@@ -16,13 +16,13 @@ def herd(n=150, side=3000.0, seed=0, size=100.0, month=5, species=RED_DEER, supp
 
 
 def live(sq, h, months):
-    return [h.step(sq.food(h.month)) for _ in range(months)]
+    return [h.step(sq.food(h.month, h.standing)) for _ in range(months)]
 
 
-def flat(n=2, food=0.0, size=100.0, digest=0.7, cold=0.0):
+def flat(n=2, food=0.0, size=100.0, digest=0.7, air=20.0):
     """The same single food on every cell, put back each month."""
     land = Land(size, np.zeros((n, n)), np.ones((n, n), bool))
-    f = Food(("x",), np.zeros((n, n, 1)), np.zeros(1), np.array([-1]), np.array([digest]), np.ones(1), np.full(1, 1.0), np.ones(1), cold)
+    f = Food(("x",), np.zeros((n, n, 1)), np.zeros(1), np.array([-1]), np.array([digest]), np.ones(1), air)
     return land, f, np.full((n, n, 1), food)
 
 
@@ -67,9 +67,10 @@ def test_save_and_carry_on():
     sq, h = herd()
     live(sq, h, 7)
     saved = {k: np.array(v) for k, v in h.state().items()}
-    g = Herd(sq.land, sq.standing(5))
+    g, sq2 = Herd(sq.land, sq.standing(5)), Square(3000.0)
     g.load(saved)
-    live(sq, h, 9), live(sq, g, 9)
+    sq2.load(sq.state())
+    live(sq, h, 9), live(sq2, g, 9)
     assert h.digest() == g.digest()
 
 
@@ -107,7 +108,7 @@ def test_nobody_breeds_alone():
 
 
 def test_a_poor_cell_is_shared_alike():
-    land, f, stock = flat(1, 5.0)
+    land, f, stock = flat(1, 60.0)
     h = Herd(land, stock, month=5)
     h.add([1] * 6, 4 * 365, 90, 0.08, 50, 50)
     h.step(f)
@@ -140,6 +141,29 @@ def test_home_range_is_near_the_size_put_in(size):
             spots[who].append(np.hypot(a, b) * r / 2.4477)
         assert np.quantile(spots[who], 0.95) == pytest.approx(r, rel=0.05)
     assert len(x) == 2
+
+
+def test_grazed_grass_stays_young_and_dies_back_less():
+    sq = Square(1000.0, 100.0, 0, Supply(cover=(1.0, 0.0, 0.0, 0.0)))
+    a, b = sq.standing(4), sq.standing(4)
+    other = Square(1000.0, 100.0, 0, Supply(cover=(1.0, 0.0, 0.0, 0.0)))
+    grown = [0, 0]
+    for m in range(4, 9):
+        fa, fb = sq.food(m, a), other.food(m, b)
+        for i, (s, f) in enumerate(((a, fa), (b, fb))):
+            gone = f.loss * (s + f.growth)
+            grown[i] += f.growth[..., 0].mean()
+            s += f.growth - gone
+        b[..., 0] = np.minimum(b[..., 0], 600)
+    assert (fb.digest[..., 0] > fa.digest[..., 0]).all() and (fb.loss[..., 0] <= fa.loss[..., 0]).all()
+    assert 0.5 * grown[0] < grown[1] < grown[0]
+
+
+def test_small_deer_feel_the_cold_first():
+    s = RED_DEER
+    heat = lambda w, t: max(0, s.heat * w**0.5 * (s.warm - t) - 0.505 * w**0.75) / (0.505 * w**0.75)
+    assert heat(60, 5) == pytest.approx(0.16, abs=0.02) and heat(60, 9) < 0.01  # Semiadi et al. 1996
+    assert heat(35, 5) > heat(74, 5) > heat(120, 5)
 
 
 def test_wide_cells_are_refused():

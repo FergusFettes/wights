@@ -9,7 +9,7 @@ n, months = int(sys.argv[1]), int(sys.argv[2])
 sq = Square(); h = Herd(sq.land, sq.standing(5), month=5); founders(h, n)
 for _ in range(months):
     b0 = h.book.copy(); m0 = h.n
-    f = sq.food(h.month); r = h.step(f); b = (h.book - b0) / 1e6 / max(m0, 1) / 30
+    f = sq.food(h.month, h.standing); r = h.step(f); b = (h.book - b0) / 1e6 / max(m0, 1) / 30
     y, k, fs, s = h.years, h.kg, h.fat_share, h.a["sex"]
     ad = lambda q: f"{k[q].mean():5.0f} {fs[q].mean():.2f}" if q.any() else "    -    -"
     why = np.bincount(r.deaths[:, 2], minlength=3)

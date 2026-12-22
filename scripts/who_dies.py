@@ -9,7 +9,7 @@ s = RED_DEER._replace(**{k: float(v) for k, v in (a.split("=") for a in sys.argv
 sq = Square(); h = Herd(sq.land, sq.standing(5), month=5, species=s); founders(h, n)
 ages = np.zeros(20, int); edges = [0, 1, 2, 9, 40]; at = np.zeros((2, 4)); dead = np.zeros((2, 4, 3)); when = np.zeros((4, 12)); births = np.zeros(20); could = np.zeros(20); sizes = []
 for t in range(12 * years):
-    age0 = dict(zip(h.a["ident"], h.years)); r = h.step(sq.food(h.month))
+    age0 = dict(zip(h.a["ident"], h.years)); r = h.step(sq.food(h.month, h.standing))
     if t < 12 * skip: continue
     y = h.years; c = np.digitize(y, edges) - 1
     np.add.at(at, (h.a["sex"], c), 1 / 12)

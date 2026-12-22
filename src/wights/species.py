@@ -5,20 +5,22 @@ from typing import NamedTuple
 
 class Species(NamedTuple):
     # upkeep and gut, per kg^0.75 of live weight a day
-    keep: float = 0.47  # MJ, mean over the year, free-living
-    keep_swing: float = 0.35  # share more at midsummer, less at midwinter
+    keep_summer: float = 0.757  # MJ
+    keep_winter: float = 0.45
     gut: float = 59.0  # g organic matter of food with 0.45 digestible, mean over the year
     gut_swing: float = 13.0
     gut_quality: float = 0.58  # how much faster better food passes
-    gut_size: float = 0.05  # gut goes with weight, upkeep with its 0.75 power; equal at 74 kg
+    gut_size: float = 0.0  # power of weight, over 0.75
+    full: float = 920.0  # kg/ha of a food at which a day there fills the gut
+    leave: float = 20.0  # kg/ha that cannot be bitten off
     me: float = 15.7  # MJ per kg digested organic matter
-    cold: float = 0.0005  # MJ per degree below comfort
-    cold_small: float = 4.0  # how much worse for the small, as a power of weight; the line above is for 74 kg
+    heat: float = 0.0576  # MJ a day per degree per kg^0.5 through the coat
+    warm: float = 33.3  # degrees at which that loss is nothing
     walk: float = 5.4e-6  # MJ per kg per m of distance from last place, there and about
     # body
     lean_j: float = 5.0  # MJ per kg lean, water and gut fill included
     fat_j: float = 39.3
-    lean_eff: float = 0.3  # share of spare energy kept when laid down
+    lean_eff: float = 0.2  # share of spare energy kept when laid down
     fat_eff: float = 0.5
     body_worth: float = 0.74  # MJ out of the body that spare a MJ of food
     adult_lean_f: float = 85.0  # kg, never short of food
@@ -52,7 +54,7 @@ class Species(NamedTuple):
     milk_eff: float = 0.62
     milk_days: int = 210
     milk_fall: float = 110.0  # days
-    milk_gut: float = 0.9  # extra gut at the peak
+    milk_gut: float = 0.8  # extra gut at the peak
     follow_days: int = 330
     # death, chance a day
     hunger: float = 0.04

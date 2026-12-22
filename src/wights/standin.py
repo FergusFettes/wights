@@ -1,15 +1,16 @@
-"""A made-up 10 km square with seasons, standing in for a grower. Numbers and sources: docs/food.md."""
+"""A made-up 10 km square with seasons, standing in for a grower. Numbers and sources: docs/food.md and docs/evidence.md."""
 
 from dataclasses import dataclass
 
 import numpy as np
 
-from .herd import Food, Land
+from .herd import MONTH_DAYS, Food, Land
 
 KINDS = ("green", "dead", "heather", "browse")
 GROUNDS = ("grassland", "heath", "wet", "wood")
 #                     J  F  M     A     M     J     J     A     S     O     N  D
 GROW = np.array([0, 0, 0.01, 0.06, 0.18, 0.25, 0.22, 0.13, 0.10, 0.05, 0, 0])
+# Share lost a month where nothing grazes.
 LOSS = np.array([
     [0.15, 0.12, 0.10, 0.05, 0.08, 0.10, 0.12, 0.15, 0.20, 0.30, 0.30, 0.20],
     [0.08, 0.08, 0.08, 0.15, 0.25, 0.25, 0.25, 0.25, 0.20, 0.10, 0.08, 0.08],
@@ -17,12 +18,13 @@ LOSS = np.array([
     [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.10, 0.30, 0.20, 0.05],
 ])  # fmt: skip
 DIGEST = np.array([
-    [0.54, 0.54, 0.54, 0.62, 0.68, 0.68, 0.63, 0.61, 0.58, 0.56, 0.54, 0.54],
-    [0.38] * 12,
-    [0.465] * 12,
+    [0.63, 0.64, 0.63, 0.63, 0.69, 0.69, 0.69, 0.63, 0.63, 0.63, 0.63, 0.63],
+    [0.28, 0.27, 0.30, 0.30, 0.32, 0.32, 0.32, 0.30, 0.30, 0.28, 0.28, 0.25],
+    [0.465, 0.465, 0.465, 0.465, 0.56, 0.56, 0.56, 0.48, 0.465, 0.465, 0.465, 0.465],
     [0.45, 0.45, 0.45, 0.50, 0.60, 0.60, 0.58, 0.55, 0.52, 0.48, 0.45, 0.45],
 ])  # fmt: skip
-COLD = np.array([9, 9, 7, 4, 1, 0, 0, 0, 1, 3, 6, 8.0])  # assumed, degrees below comfort for a wet windy hill
+AIR = np.array([5.0, 4.8, 5.8, 7.4, 9.7, 12.0, 13.3, 13.5, 12.2, 10.4, 7.1, 5.9])  # Tiree 1960 to 1985, C
+AIR_SD = np.array([1.2, 1.2, 0.9, 0.8, 0.8, 0.8, 0.7, 0.7, 0.6, 0.9, 0.9, 1.0])
 SHELTER = np.array([0.2, 0.1, 0.0, 0.7])
 
 
@@ -34,10 +36,15 @@ class Supply:
     wood: tuple = (800.0, 150.0)  # grass, browse
     cover: tuple = (0.15, 0.45, 0.30, 0.10)
     pick: float = 0.0  # added to the digestibility of green
-    dead: float = 0.38
-    half: float = 300.0
+    dead: float = 0.0  # and of dead
+    heather: float = 0.0  # and of heather
+    life: float = 800.0  # degree-days a leaf lives
+    fresh: float = 0.15  # digestibility lost over that life
+    leaf: float = 0.033 * 0.68  # m2 of leaf in a g of green
+    chill: float = 1.0  # degrees taken off for height
+    wind: float = 4.0  # and for wind at a deer's height
     vary_growth: float = 0.12  # spread between years, assumed
-    vary_cold: float = 0.25
+    vary_air: float = 1.0  # times Tiree's
 
 
 def smooth(rng, n, width):
@@ -48,8 +55,10 @@ def smooth(rng, n, width):
 
 
 class Square:
-    def __init__(self, side=10000.0, size=100.0, seed=0, supply=Supply()):
-        self.p, self.seed = supply, seed
+    """Holds the age of the grass, so give each herd its own. weather, if given, maps (year, month) to air temperature."""
+
+    def __init__(self, side=10000.0, size=100.0, seed=0, supply=Supply(), weather=None):
+        self.p, self.seed, self.weather = supply, seed, weather
         fine = int(side // 50)
         rng = np.random.default_rng([seed, 1])
         wet, tree = smooth(rng, fine, 500 / 50), smooth(rng, fine, 300 / 50)
@@ -71,28 +80,74 @@ class Square:
         yearly[2, 0], yearly[2, 2] = supply.wet
         yearly[3, 0], yearly[3, 3] = supply.wood
         self.yearly = self.cover @ yearly
+        self._ungrazed()
+
+    def _ungrazed(self):
+        """Stock and grass age by month where nothing grazes, in the mean year."""
+        s, age, self.old, self.stood = np.zeros_like(self.yearly), np.zeros(self.land.shape), np.zeros((12, *self.land.shape)), {}
+        for t in range(72):
+            m = t % 12
+            self.old[m], self.stood[m] = age, s.copy()
+            g = self._growth(m, s, 1.0)
+            age = self._older(age, s[..., 0] + g[..., 0], g[..., 0], m, AIR[m])
+            gone = (s + g) * LOSS[:, m]
+            s = s + g - gone
+            s[..., 1] += gone[..., 0]
+        self.age, self.last = None, None
+
+    def _growth(self, m, stock, much):
+        """Growth falls where too little leaf stands to catch the light."""
+        light = 1 - np.exp(-0.6 * np.maximum(self.p.leaf * stock[..., 0] / 10, 0.2))
+        g = self.yearly * GROW[m] * much
+        g[..., 0] *= np.minimum(1, light / (1 - np.exp(-1.8)))
+        return g
+
+    def _older(self, age, stock, grew, m, air):
+        new = np.minimum(1, grew / np.maximum(stock, 1e-9))
+        warm = max(air - self.p.chill, 0) * MONTH_DAYS[m]
+        return (age + warm) * (1 - new) + 0.5 * warm * new
 
     def year(self, y):
-        """Growth and cold of one year against the mean, the same whatever else was asked."""
-        a, b = np.random.default_rng([self.seed, 2, y]).standard_normal(2)
-        return np.exp(self.p.vary_growth * a), np.exp(self.p.vary_cold * b)
+        """Growth of one year against the mean, the same whatever else was asked."""
+        return np.exp(self.p.vary_growth * np.random.default_rng([self.seed, 2, y]).standard_normal())
 
-    def food(self, month) -> Food:
+    def air(self, month):
         y, m = divmod(month, 12)
-        grow, _ = self.year(y)
-        _, cold = self.year(y + (m >= 6))  # one winter, one draw
-        d = DIGEST[:, m].copy()
-        d[0] += self.p.pick
-        d[1] = self.p.dead
-        return Food(KINDS, self.yearly * GROW[m] * grow, LOSS[:, m], np.array([1, -1, -1, -1]), d,
-                    np.array([1.0, 0.8, 0.7, 0.8]), np.full(4, self.p.half), np.array([1.0, 1.0, 0.75, 0.9]), COLD[m] * cold)  # fmt: skip
+        if self.weather is not None:
+            return self.weather[y, m]
+        return AIR[m] + self.p.vary_air * AIR_SD[m] * np.random.default_rng([self.seed, 3, month]).standard_normal()
 
-    def standing(self, month=0, years=4):
-        """Food standing at a date if nothing had grazed it."""
-        s = np.zeros_like(self.yearly)
-        for t in range(month - 12 * years, month):
-            s += self.yearly * GROW[t % 12]
-            gone = s * LOSS[:, t % 12]
-            s -= gone
-            s[..., 1] += gone[..., 0]
-        return s
+    def much(self, y):
+        """This year's growth against the mean. With real weather, by warmth over 4 degrees from April to September."""
+        if self.weather is None:
+            return self.year(y)
+        return sum(max(self.air(12 * y + m) - 4, 0) for m in range(3, 9)) / np.maximum(AIR[3:9] - 4, 0).sum()
+
+    def food(self, month, stock) -> Food:
+        """stock is what stands now, kg/ha of cell by kind."""
+        y, m = divmod(month, 12)
+        stock = np.asarray(stock, float)
+        if self.age is None:
+            self.age = self.old[m].copy()
+        else:
+            self.age = self._older(self.age, stock[..., 0], self.last[0], *self.last[1:])
+        air = self.air(month)
+        grow = self._growth(m, stock, self.much(y))
+        self.last = (grow[..., 0], m, air)
+        stage = lambda a: np.clip(3 * a / self.p.life, 1, 3)
+        loss, digest = np.empty(stock.shape), np.empty(stock.shape)
+        loss[:], digest[:] = LOSS[:, m], DIGEST[:, m] + np.array([self.p.pick, self.p.dead, self.p.heather, 0])
+        loss[..., 0] *= stage(self.age) / stage(self.old[m])
+        digest[..., 0] += self.p.fresh * (np.minimum(self.old[m], self.p.life) - np.minimum(self.age, self.p.life)) / self.p.life
+        return Food(KINDS, grow, np.minimum(loss, 0.95), np.array([1, -1, -1, -1]), np.clip(digest, 0.15, 0.85),
+                    np.array([1.0, 1.0, 0.75, 0.9]), air - self.p.chill - self.p.wind)  # fmt: skip
+
+    def standing(self, month=0):
+        """Food standing at the start of a month if nothing had grazed it."""
+        return self.stood[month % 12].copy()
+
+    def state(self):
+        return {"age": self.age, "last": self.last}
+
+    def load(self, state):
+        self.age, self.last = state["age"], state["last"]

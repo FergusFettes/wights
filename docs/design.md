@@ -26,21 +26,24 @@ Every choice uses the state at the start of its step, and every draw is a hash o
 
 ## What each rule rests on
 
+Every number, with its range, is in [numbers.md](numbers.md).
+
 | Rule | Value | Source |
 |---|---|---|
-| Upkeep | 0.57 MJ/kg^0.75 a day indoors; 0.75 all-in for free animals | Arman et al., in Mitchell et al. 1977; Capellini, in Codex's notes. Both secondhand |
-| Upkeep lower in winter | 0.75 of the mean, and 1.25 at midsummer; share 0.1 to 0.43 | assumed. Heart rate at the winter low is 60% under the summer peak (Arnold et al. 2004, abstract), which would be 0.43 with activity and milk in it |
+| Upkeep | 0.47 MJ/kg^0.75 a day, 35% more at midsummer and less at midwinter | fitted to weights by season; penned deer need 0.54 to 0.57 (Simpson and Arman, in Mitchell et al. 1977) |
+| Cold | small at 74 kg, rising steeply as bodies get smaller | fitted to calf winter survival on Rum; stands for whatever kills calves in winter |
+| Growing or fattening | calves grow first; past a year, growth waits for fat and slows towards winter | fitted to weights and fat by season |
 | Gut limit | 38 to 46 g organic matter/kg^0.75 in midwinter on hill grass, 70 in April, 82 in July on pellets; heather about 0.75 of grass | Milne et al. 1978, tables 2 and 5 |
 | Digestible share | hill grass cut in August 0.41 to 0.46, heather 0.46 to 0.47, good dried grass 0.63 to 0.71 | same |
 | Energy in digested food | 15.7 MJ/kg, 15 to 16 | assumed: about 19 MJ in a kg digested, 0.82 of it usable |
-| Womb | 1.7 to 5.0 MJ a day over the last third, 233 days | Scott et al. 2011 |
-| Milk | peak 1.4 to 2.0 kg a day, 1.0 when short of food, for 190 to 280 days; 6.0 MJ/kg | Arman et al. 1974, abstract; energy secondhand |
-| Conception | rises with weight and fat, falls after a calf | direction Mitchell et al. 1977; slope assumed |
+| Womb | 1.1 to 3.4 MJ a day over the last third, 233 days | Scott et al. 2011, scaled from 117 kg hinds |
+| Milk | peak 1.7 kg a day for 210 days, 6.0 MJ/kg, cut when the hind is below 9% fat | Arman et al. 1974, abstract; the cut is fitted |
+| Conception | rises with weight and fat | direction Mitchell et al. 1977; numbers fitted |
 | Weights and fat to check against | by class and season | Mitchell et al. 1977, tables 8 and 9 |
 | Old age | worn teeth cut intake from about 8 years, few pass 20 | Mitchell et al. 1977; slope assumed |
-| Rut | stags eat about half for a month and lose 11 to 15% | same |
+| Rut | stags of five and more eat half for 30 days; in life they lose 11 to 15% | same |
 | Home range | hinds 400 ha, stags 800 ha on Rum | Lowe 1966, in Mitchell et al. 1977 |
-| Hunger and death | chance against fat | assumed shape, checked on the Rum building part |
+| Hunger and death | daily chance rises smoothly as fat nears nothing, and with lean lost past a fifth | assumed shape, fitted on the Rum building part |
 | Leaving | young stags move a few km | assumed, 1 to 10 km |
 
 **Movement is put in, not predicted.** A home range of the right size is an input. What the model predicts is which part of it is used, and when.

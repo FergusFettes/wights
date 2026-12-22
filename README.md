@@ -18,6 +18,7 @@ A grower of real plants takes the place of `Square`: it gives a `Food` each mont
 
 - [Design](docs/design.md), [evidence and ranges](docs/evidence.md), [numbers and sources](docs/numbers.md), [food](docs/food.md)
 - [Predictions, written before each run, and what happened](docs/predictions.md)
+- [A field study that would settle the winter diet](docs/field-study.md)
 - [How the Rum record is split](docs/rum-split.md), [what the kept part will score](docs/kept-test.md)
 
 ```

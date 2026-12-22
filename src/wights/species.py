@@ -12,7 +12,8 @@ class Species(NamedTuple):
     gut_quality: float = 0.58  # how much faster better food passes
     gut_size: float = 0.0  # power of weight, over 0.75
     young_gut: float = 1.36  # times that in the first year, back to one at two years
-    full: float = 920.0  # kg/ha of a food at which a day there fills the gut
+    bite: float = 107.0  # g organic matter that can be bitten off in a day where there is plenty
+    full: float = 920.0  # kg/ha of a food from which there is plenty
     leave: float = 20.0  # kg/ha that cannot be bitten off
     me: float = 15.7  # MJ per kg digested organic matter
     heat: float = 0.0576  # MJ a day per degree per kg^0.5 through the coat
@@ -67,6 +68,7 @@ class Species(NamedTuple):
     accident_f: float = 0.00006
     accident_m: float = 0.0001
     newborn: float = 0.004  # over the first 30 days
+    frail: float = 0.0015  # first winter, December to April, whatever the cause: SET TO RUM 1974 TO 1976
     # rut of males
     rut_age: float = 5.0  # years, holding hinds
     rut_from: int = 268

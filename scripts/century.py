@@ -41,9 +41,9 @@ for y in range(a.years):
             for name, q in (("calf", yr < 1), ("yrl", (yr >= 1) & (yr < 2) & (s == 0)), ("hind", (yr > 4) & (s == 0)), ("stag", (yr > 5) & (s == 1))):
                 row[f"{name}_{tag}"] = k[q].mean() if q.any() else np.nan
         if m in (7, 8, 9):
-            winter = o.eaten.sum((0, 1)) + (winter if m > 7 else 0)
+            wfood = o.eaten.sum((0, 1)) + (wfood if m > 7 else 0)
         if m in (0, 1, 2):
-            summer = o.eaten.sum((0, 1)) + (summer if m > 0 else 0)
+            sfood = o.eaten.sum((0, 1)) + (sfood if m > 0 else 0)
         if m == 4:
             s, yr, k = h.a["sex"], h.years, h.kg
             row["hind_kg"] = k[(s == 0) & (yr > 4)].mean(); row["stag_kg"] = k[(s == 1) & (yr > 5)].mean()
@@ -70,8 +70,8 @@ for y in range(a.years):
     row["dams4"] = np.isin(who["ident"][(who["sex"] == 0) & (age > 3)], dams).mean()
     row["births"] = newborn.sum()
     row["per_hind"] = newborn.sum() / max(((who["sex"] == 0) & (age >= 3)).sum(), 1)
-    row["heather_winter"], row["heather_summer"] = winter[2] / winter.sum(), summer[2] / summer.sum()
-    row["dead_winter"] = winter[1] / winter.sum()
+    row["heather_winter"], row["heather_summer"] = wfood[2] / wfood.sum(), sfood[2] / sfood.sum()
+    row["dead_winter"] = wfood[1] / wfood.sum()
     row["eaten"] = kinds.sum()
     for i, k in enumerate(("green", "dead_grass", "heather", "browse")):
         row["ate_" + k] = kinds[i]

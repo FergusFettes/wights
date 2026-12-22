@@ -13,6 +13,7 @@ was not consulted: the ranges are run whatever comes out.
 | Extra gut in late pregnancy | 0.35 from day 210, rising from day 130 | 0 to 0.35 | none | **Added at the same time.** Hinds went from 23 to 31 MJ a day between weeks 18 and 30 (Asher et al. 2000, in Mulley 2003) |
 | Air | Tiree monthly means 1960 to 1985, less 1 for height, less 4 for wind | wind 0 to 8 | "degrees below comfort" | Met Office station record. Wind: 11 km/h at a deer's height, assumed, at Semiadi's 2.2 degrees for 6 km/h |
 | Full intake reached at | 920 kg/ha, straight line from 20 | 600 to 1,500 | half at 300, no maximum | Elk: Wickstrom et al. 1984 and Hudson & Watkins 1986, in Coughenour's Yellowstone model. Secondhand. Farm deer are said to need 1,400 to 2,000 on improved grass (Mulley 2003) |
+| Most that can be bitten in a day | 107 g organic matter/kg^0.75, in line with standing food up to 920 kg/ha | 95 to 125 | gut filled in line with standing food | **Changed after seeing the herds of step 10.** Elk eat at most 2.7 to 3.1% of their weight a day (Watkins et al. 1991, in Coughenour), 106 to 122 g dry. The cap is on biting, so big appetites (milk, calves) need more grass |
 | What the gut holds | 38 to 46 g/kg^0.75 in midwinter, 82 in July | x 0.9 to x 1.1 | same | **Measured**: Milne et al. 1978 |
 | Gut against size | as upkeep, power 0.75 | -0.1 to 0.15 more | 0.05 more, by eye | Calves ate 84 to 97 g dry matter/kg^0.75 (Webster et al. 2000, abstract), no less than adults |
 | Extra gut in the first year | 1.36 times an adult's, back to one at two years | 1.0 to 1.4 | none | **Added after the first thin herd lost every calf.** Calves in winter ate 83.5 g dry matter/kg^0.75 of pellets (Webster et al. 2000), about 78 organic, against 57.3 for adult deer in November (Milne 1978, table 2). The fade to two years is assumed |
@@ -23,6 +24,8 @@ was not consulted: the ranges are run whatever comes out.
 | Digestible, heather | 0.465 in winter, 0.56 in summer | winter 0.41 to 0.47 | 0.465 | winter **measured in deer** (Milne 1978); summer Milne 1974, in Holland's table 7.9 |
 | Grazed grass | younger grass dies back up to three times slower and digests better, by up to 0.15 over a leaf's life of 800 degree-days | life 500 to 1,000 | none | rule of Jouven et al. 2006, read in the public code of Y. Chemin's version. Losses of ungrazed grass stay as in Holland |
 | Growth against standing leaf | measured growth, times light caught over light caught by ungrazed grass in that month; 330 cm2 a g, 68% leaf | none to full | none | same. **Corrected after a fault:** it was first set against three layers of leaf, which cut heath grass to a seventh of its measured growth even ungrazed |
+
+**Calf loss, fitted and labelled.** `frail`, 0.0015 a day from December to April of the first winter (20%), stands for deaths that hunger does not explain here. Set to Rum 1974 to 1976, when deer were few. Range 0 to 0.003.
 
 ## Two rules changed
 

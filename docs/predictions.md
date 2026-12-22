@@ -89,3 +89,10 @@ Prime hinds live at 0.90 or more. The herd stands above 2,000. Heather stays und
 ## 10. The same with the grass fault fixed
 
 More food on heath and wet ground, so more deer: 2,000 to 6,000. Prime hinds 0.88 or more. Heather still under 10% of the winter diet, a miss for test 2.
+
+**What happened, 10.** On a 5 km square the herd swung round 730, 29 per km2, more than wished: prime hinds 0.71. Weights came right without fitting: hinds 72 to 83 kg through the year, 80 in autumn. Heather reached a
+quarter of the diet by March in the full square, more than I said.
+
+## 11. Biting capped separately from the gut, and a labelled calf loss
+
+Hinds in milk are held back first, so they go into winter thinner, fewer calve, and the herd overshoots less. Prime hinds 0.85 to 0.93. Calves 0.6 to 0.75 through winter. Heather test 1 passes at all four points.

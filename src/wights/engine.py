@@ -40,8 +40,9 @@ def _milk(age, s):
 
 
 @njit(cache=True, inline="always")
-def _feed(a, b, K, order, share, worth, fill):
-    """Fill the gut from cells a and b (the same cell counts once), best food first. Returns MJ per kg^0.75 at gut 1."""
+def _feed(a, b, K, order, share, worth, fill, able):
+    """Fill the gut from cells a and b (the same cell counts once), best food first. share is the part of a
+    gut that can be bitten in a day by a deer whose gut is as big as its bite; able is bite over gut. Returns MJ at gut 1."""
     fill[:] = 0.0
     left, v, p, q = 1.0, 0.0, 0, 0 if a != b else K
     while left > 0 and (p < K or q < K):
@@ -51,7 +52,7 @@ def _feed(a, b, K, order, share, worth, fill):
         else:
             k, c, z = order[b, q], b, 1
             q += 1
-        part = min(left, share[c, k])
+        part = min(left, share[c, k] * able)
         fill[z, k] = part
         left -= part
         v += part * worth[c, k]
@@ -139,7 +140,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     stock[c, into[k]] += gone
                     food_book[0, into[k]] += gone
             for k in range(K):
-                share[c, k] = max(0.0, min(1.0, (stock[c, k] * 1e-6 / ha - s.leave) / (s.full - s.leave)))
+                share[c, k] = s.bite / per_gut[c, k] * max(0.0, min(1.0, (stock[c, k] * 1e-6 / ha - s.leave) / (s.full - s.leave)))
                 asked[c, k] = 0
         # bodies as they stand this morning
         sires = 0
@@ -184,6 +185,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             c0 = cell[i]
             x0, y0 = (c0 % nx + 0.5) * size, (c0 // nx + 0.5) * size
             best, bc, bq = -1e300, c0, 0
+            able = W[i] ** 0.75 / max(G[i], 1e-9)
             for q in range(s.looks + 1):
                 c, dist = c0, 0.0
                 look[q] = -1
@@ -197,19 +199,19 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 u = draw(seed, ident[i], day, 3 * q + 2)
                 look[q] = c
                 toll[q] = chill[i] * (1 - shelter[c]) + s.fickle * np.log(-np.log(u))
-                score = _feed(c, c, K, order, share, worth, fill) * G[i] - toll[q] - s.walk * W[i] * dist
+                score = _feed(c, c, K, order, share, worth, fill, able) * G[i] - toll[q] - s.walk * W[i] * dist
                 if score > best:
                     best, bc, bq = score, c, q
             # a second place that day, if topping up there pays
             x1, y1 = (bc % nx + 0.5) * size, (bc // nx + 0.5) * size
-            alone = _feed(bc, bc, K, order, share, worth, fill) * G[i] - toll[bq]
+            alone = _feed(bc, bc, K, order, share, worth, fill, able) * G[i] - toll[bq]
             c2 = bc
             for q in range(s.looks + 1):
                 c = look[q]
                 if c < 0 or c == bc:
                     continue
                 dist = np.hypot((c % nx + 0.5) * size - x1, (c // nx + 0.5) * size - y1)
-                score = _feed(bc, c, K, order, share, worth, fill) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
+                score = _feed(bc, c, K, order, share, worth, fill, able) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
                 if score > alone:
                     alone, c2 = score, c
             cell[i], spots[i, 0], spots[i, 1] = bc, bc, c2
@@ -228,7 +230,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             a, b = spots[i, 0], spots[i, 1]
             presence[a] += 1
             presence[b] += 1
-            _feed(a, b, K, order, share, worth, fill)
+            _feed(a, b, K, order, share, worth, fill, W[i] ** 0.75 / max(G[i], 1e-9))
             for q in range(2):
                 for k in range(K):
                     c = spots[i, q]
@@ -284,7 +286,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             x = (fs - 0.4 * max(0.0, s.spare_lean - low) - s.hunger_at) / s.hunger_w
             p = 1.0 if low < 0.55 else s.hunger / (1 + np.exp(min(x, 50.0)))
             a = s.accident_m if sex[i] == 1 else s.accident_f
-            b = s.newborn if age < 30 else 0.0
+            b = s.newborn if age < 30 else (s.frail if age < 365 and (doy >= 334 or doy < 120) else 0.0)
             u = draw(seed, ident[i], day, 40)
             if u >= p + a + b:
                 continue
@@ -331,7 +333,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     x, y = hx[i] + far * np.cos(turn), hy[i] + far * np.sin(turn)
                     jx, jy = int(np.floor(x / size)), int(np.floor(y / size))
                     if 0 <= jx < nx and 0 <= jy < ny and walkable[jy * nx + jx]:
-                        good = _feed(jy * nx + jx, jy * nx + jx, K, order, share, worth, fill)
+                        good = _feed(jy * nx + jx, jy * nx + jx, K, order, share, worth, fill, 1 / gut)
                         if good > best:
                             best, bx, by = good, x, y
                 if best >= 0:

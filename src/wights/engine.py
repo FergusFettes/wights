@@ -117,7 +117,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     spots = np.zeros((m, 2), np.int64)
     look, toll = np.empty(s.looks + 1, np.int64), np.empty(s.looks + 1)
     fill = np.empty((2, K))
-    W, FS, G, chill, milk = np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m, np.int64)
+    W, FS, G, chill, milk, base = np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m, np.int64), np.zeros(m)
     due = np.empty(m, np.int64)
     dead = 0
     for d in range(days):
@@ -170,12 +170,13 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if years >= s.rut_age and s.rut_from <= doy < s.rut_to:
                     g *= s.rut_eat
             G[i] = g
-            chill[i] = w75 * max(0.0, s.heat * (s.warm - air) * w**-0.25 - max(keep, s.heat * (s.warm - air) * s.hardy**-0.25))
+            base[i] = keep * (1 - s.thrift * (1 - min(1.0, fs / s.thrift_fat)))
+            chill[i] = w75 * max(0.0, s.heat * (s.warm - air) * w**-0.25 - max(base[i], s.heat * (s.warm - air) * s.hardy**-0.25))
         for i in range(n):
             if alive[i] and calf[i] >= 0:
                 j = calf[i]
                 can = s.milk_peak * s.milk_j * _milk(day - born[j], s) * max(0.1, min(1.0, FS[i] / s.milk_fat)) * min(1.2, W[i] / 70)
-                want = max(0.0, keep * W[j] ** 0.75 + 8.0)
+                want = max(0.0, base[j] * W[j] ** 0.75 + 8.0)
                 milk[j] = np.int64(min(can, want) * J)
         # where to
         for i in range(n):
@@ -250,7 +251,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                         req[i, q, k] = np.int64(req[i, q, k] * (stock[c, k] / asked[c, k]) * (1 - 1e-15))
                     gain += np.int64(req[i, q, k] * 0.93 * digest[c, k] * s.me)
             rut = sex[i] == 1 and years >= s.rut_age and s.rut_from <= doy < s.rut_to
-            k1 = np.int64(keep * W[i] ** 0.75 * (s.rut_keep if rut else 1.0) * J)
+            k1 = np.int64(base[i] * W[i] ** 0.75 * (s.rut_keep if rut else 1.0) * J)
             k2 = np.int64(chill[i] * (1 - 0.5 * (shelter[spots[i, 0]] + shelter[spots[i, 1]])) * J)
             book[EATEN] += gain
             book[KEEP] += k1

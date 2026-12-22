@@ -96,3 +96,9 @@ quarter of the diet by March in the full square, more than I said.
 ## 11. Biting capped separately from the gut, and a labelled calf loss
 
 Hinds in milk are held back first, so they go into winter thinner, fewer calve, and the herd overshoots less. Prime hinds 0.85 to 0.93. Calves 0.6 to 0.75 through winter. Heather test 1 passes at all four points.
+
+**What happened, 11.** Wrong. Boom and crash got worse: one of two landscapes died out. Heather test 1 now passes at 250 and misses at 500 (0.09 against 0.30). All deer run out of green grass in the same weeks and die together.
+
+## 12. Lean deer spend less. The last rule changed before the joint range
+
+Softer crashes, no dying out at base values, 15 to 50 deer per km2, still swinging more than Rum did. Whatever this gives is what gets reported.

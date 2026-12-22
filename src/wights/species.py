@@ -6,7 +6,9 @@ from typing import NamedTuple
 class Species(NamedTuple):
     # upkeep and gut, per kg^0.75 of live weight a day
     keep_summer: float = 0.757  # MJ
-    keep_winter: float = 0.45
+    keep_winter: float = 0.50
+    thrift: float = 0.375  # share of upkeep a deer with no fat does without
+    thrift_fat: float = 0.06  # fat share from which it spends in full
     gut: float = 59.0  # g organic matter of food with 0.45 digestible, mean over the year
     gut_swing: float = 13.0
     gut_quality: float = 0.58  # how much faster better food passes

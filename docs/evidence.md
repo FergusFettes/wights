@@ -1,0 +1,39 @@
+# Evidence for food and body, second round
+
+Written and committed before any run with these values. It replaces the first round's numbers, including food numbers that were not to be moved to suit a count. They move here because a source was found, and the count
+was not consulted: the ranges are run whatever comes out.
+
+| What | Now | Range | Was | Source |
+|---|---|---|---|---|
+| Energy in digested food | 15.7 MJ/kg | 15 to 16 | 15.7, no source | **AFRC 1993: ME = 0.0157 x digestible organic matter**, quoted in Lwin et al. 2022 (doi 10.1071/AN21510), table 1. Secondhand. A New Zealand laboratory uses 0.016 |
+| Upkeep, summer | 0.757 MJ/kg^0.75 a day | 0.63 to 0.80 | 0.63 | **Measured** in five free hinds, doubly labelled water: Haggarty et al. 1998. Low end: Fennessy et al. 1981, stags fed outdoors |
+| Upkeep, winter | 0.45 | 0.30 to 0.57 | 0.31 | 0.45 to 0.55 in chambers (Simpson et al. 1978, in Fennessy 1981), 0.57 in pens (Fennessy). Free deer: heart rate in winter is 60% under the summer peak (Arnold et al. 2004, abstract), which would give 0.30. Stags fed outdoors in winter needed 0.85 |
+| Heat lost below comfort | 0.0576 MJ a day per degree per kg^0.5, nothing lost until this passes upkeep | x 0 to x 1.3 | fourth power of smallness | **Measured** in four young deer: 16% more heat at 5 than at 20 degrees, comfort limit 8.9 in still air and 11.1 in a 6 km/h wind (Semiadi et al. 1996, abstract). I take 60 kg for their weight. The square root of weight is surface over coat depth, assumed |
+| Air | Tiree monthly means 1960 to 1985, less 1 for height, less 4 for wind | wind 0 to 8 | "degrees below comfort" | Met Office station record. Wind: 11 km/h at a deer's height, assumed, at Semiadi's 2.2 degrees for 6 km/h |
+| Full intake reached at | 920 kg/ha, straight line from 20 | 600 to 1,500 | half at 300, no maximum | Elk: Wickstrom et al. 1984 and Hudson & Watkins 1986, in Coughenour's Yellowstone model. Secondhand. Farm deer are said to need 1,400 to 2,000 on improved grass (Mulley 2003) |
+| What the gut holds | 38 to 46 g/kg^0.75 in midwinter, 82 in July | x 0.9 to x 1.1 | same | **Measured**: Milne et al. 1978 |
+| Gut against size | as upkeep, power 0.75 | -0.1 to 0.15 more | 0.05 more, by eye | Calves ate 84 to 97 g dry matter/kg^0.75 (Webster et al. 2000, abstract), no less than adults |
+| Extra gut in milk | 0.8 at the peak | 0.4 to 1.0 | 0.9 | Hinds need 49 MJ in summer against 27 in autumn (Drew 1996, in Mulley 2003). No intake measured in red deer, says Mulley |
+| Growth | a kg gained costs 37 MJ, so lean is laid down at 0.20 | 0.12 to 0.30 | 0.30, by eye | 37 in stags (Fennessy 1981), 53 in calves (Webster et al. 2000) |
+| Digestible, green by month | 0.63, and 0.69 from May to July | less 0.08, plus 0.04 | 0.54 to 0.68 | Eadie & Black 1968, live part of hill Nardus grassland, in Holland's thesis, table 7.9 |
+| Digestible, dead | 0.25 to 0.32 | 0.20 to 0.41 | 0.38 | same. High end: whole winter hill grass fed to deer (Milne 1978) |
+| Digestible, heather | 0.465 in winter, 0.56 in summer | winter 0.41 to 0.47 | 0.465 | winter **measured in deer** (Milne 1978); summer Milne 1974, in Holland's table 7.9 |
+| Grazed grass | younger grass dies back up to three times slower and digests better, by up to 0.15 over a leaf's life of 800 degree-days | life 500 to 1,000 | none | rule of Jouven et al. 2006, read in the public code of Y. Chemin's version. Losses of ungrazed grass stay as in Holland |
+| Growth against standing leaf | share of light caught, full at three layers of leaf; 330 cm2 a g, 68% leaf | none to full | none | same |
+
+## Two rules changed
+
+- **Two places a day.** A deer fills up in one place and tops up in another if that pays. Before, it lived a whole day in one cell, so it never ate heather after grass.
+- **Taste is gone.** Food is taken by energy per gut fill. The old discounts (0.8 dead, 0.7 heather) had no source.
+
+## Tests that nothing was fitted to
+
+1. **Heather against grass.** With 25% pasture and 75% heather, heather in a sheep's diet falls from 0.60 at 250 kg/ha of grass to 0.30 at 500, 0.10 at 800 and 0.04 at 1,000 (Milne & Grant 1987, in Milne 1991, fig. 4,
+   read by eye). Deer and sheep on a heather and grass mosaic ate similar shares (Hester et al. 1999, abstract). **Pass:** within 0.15 at each of the four points.
+2. **Season.** Heather is 58% of Highland deer dung in spring and 77% in winter, the rest mostly grass (Jayakody et al. 2011, abstract). In plantations, heaths are 30 to 60% of winter rumens (Gorman et al. 1999, secondhand).
+   **Pass:** on a heather hill with 5% grassland, over half the winter diet is heather, and more in winter than in summer.
+3. **Rum.** 78% of feeding on Agrostis-Festuca in summer and 65% in winter (secondhand, wildlifeonline.me.uk). **Pass:** on the made-up square, grassland gets 50 to 90% of deer-days in both seasons.
+
+## Still set by eye
+
+Growth split between lean and fat (`grow`, `lean_first`, `lean_taper`, `lean_swing`, `fat_first`), conception (`conceive_*`), milk cut (`milk_fat`), tooth wear, the death curve (`hunger*`, `spare_lean`), newborn loss.

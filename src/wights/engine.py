@@ -192,11 +192,18 @@ def _early(a, b, K, order, share, per_gut, fill, able, grass, h):
 
 
 @njit(cache=True)
-def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book):
+def built(s, seed, who):
+    """How large this animal grows, against the mean of its sex: one draw for life."""
+    return np.exp(s.build * _pair(draw(seed, who, 0, 60), draw(seed, who, 0, 61))[1]) if s.build > 0 else 1.0
+
+
+@njit(cache=True)
+def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book, big):
     """Put the day's energy into the body or take what is missing out of it."""
     if net >= 0:
         kg = lean[i] / (s.lean_j * 1e6)
         top, grown = (s.adult_lean_m, s.grown_m) if sex[i] == 1 else (s.adult_lean_f, s.grown_f)
+        top *= big
         if lean[i] < frame[i]:
             part, gain = 0.6, 0.01 * frame[i] / (s.lean_j * 1e6)
         else:
@@ -491,7 +498,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 cost = np.int64(milk[calf[i]] / s.milk_eff)
                 book[MILK_HEAT] += cost - milk[calf[i]]
                 net -= cost
-            _lay(s, i, net, sex, lean, fat, frame, FS[i], years, sun, book)
+            _lay(s, i, net, sex, lean, fat, frame, FS[i], years, sun, book, built(s, seed, ident[i]))
         for i in range(n):
             if alive[i]:
                 for q in range(2):

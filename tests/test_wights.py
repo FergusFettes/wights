@@ -475,3 +475,12 @@ def test_crowded_hinds_breed_less_by_the_named_rule():
             h.step(sq.food(10, h.standing))
             got.append((h.a["conceived"][(h.a["sex"] == 0) & (h.years > 2)] >= 0).mean())
         assert abs(np.mean(got) - told) < 0.12, (n, got)
+
+
+def test_animals_grow_to_their_own_size():
+    """With build 0.08 the size drawn for life has mean near 1 and that spread; with 0 all are alike."""
+    from wights.engine import built
+
+    v = np.array([built(RED_DEER._replace(build=0.08), 5, i) for i in range(4000)])
+    assert abs(v.mean() - 1) < 0.01 and abs(np.log(v).std() - 0.08) < 0.005
+    assert built(RED_DEER, 5, 7) == 1.0

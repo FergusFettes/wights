@@ -893,3 +893,13 @@ Told: ours, choosing for food, keep half within 480 to 560 m, a third too wide, 
 **What happened, 53.** Told wrong: ours are not too wide. Four draws, January, April, July and October: half of a hind's days within 361 to 500 m of the month's middle (build animals 359 to 447 by season), nine in ten within 781 to 922 (838 to 1647). So the 400 ha holds up against measured hinds, short only of their long days, for trips are off in these runs. Our hinds do differ less from one another: 140 to 700 m for the
 middle eight in ten, theirs 135 to 1062.
 So homes are the right size and still mean nothing (52). The likely reason, not tested: each hind goes where food is best within her range, ranges overlap, and good ground is eaten down until it is worth no more than poor. Closer kin or narrower homes would not mend that. What did go with living was a hind's own fat and weight.
+
+## 54. Deer that grow to different sizes
+
+Found in Albon et al. 1983, figure 4: the milk hinds shot on four hills differ in carcase weight by 0.084 to 0.114 of the mean (middles of equal groups, read by eye; years and parts of a hill pooled). Ours, pooled over years in the same way, by 0.059: every hind grows towards the same 85 kg of lean. `build=0.08` gives each animal its own full grown size for life, not inherited, so that the two together come near the
+four hills' 0.10. That is an upper value, since part of theirs is good and bad ground. Everything else as in 50; the 17 draws.
+1. Milk hinds' weights differ by 0.085 to 0.11.
+2. Prime hinds alive in the worst of Rum's years, middle draw: 0.73 to between 0.74 and 0.80. A help, not a cure: size spreads need as well as store.
+3. Worst year of all hinds 0.79 to between 0.79 and 0.84; hinds 1984 over 1974 stays within 0.1 of 1.38.
+4. Calving by number of hinds: milk slope within 0.01 of -0.030. Growth when few: 11 to 13 of 17 over the mark, 12 now.
+If prime hinds gain under 0.03 it does not mend the crash, and the next look is at how much a winter of 50 deer per km2 leaves to eat, not at the deer.

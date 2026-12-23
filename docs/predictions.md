@@ -869,3 +869,8 @@ early years, when Rum's stood at 0.68 to 0.91: the brake there, but a half or a 
 1 failed for milk hinds (0.030, told 0.04 to 0.08) and held for yeld. 2, 3 held. 4 held: 5 of 17 fall under 0.144, fewer than half, so the rule may go on. 5: none died out, swing under 1.6, but deer 16.6 per km2, more than told.
 The level is out by a factor near two at both ends, the fall between them about right in proportion. My milk hinds weigh 81 to 83 kg in October, 49 to 50 kg of carcase by the paper's 0.60; at 17 deer per km2 half conceive at 49. For Rum's block to reach 0.8 to 0.9 its mothers must have been heavier than that, or felt less crowded than all deer counted
 together: there the hinds trebled while the total rose by half. Neither is known, and nothing is tuned. `breed=1` goes on as the body for the next step; the default stays until the steps are done.
+
+## 51. Step 2 looked at before it is built: calves already have their brake
+
+From the runs of 48, the deer as they were. Calves dead from October to June, middle winter: 0.15 under 9 hinds per km2, 0.28 to 12.5, 0.31 above. Rum, October to April (1985 paper): 0.08, and 0.22 above 12.5. So mine rise with number about as Rum's do, from a level somewhat high, and over two months more. Birth weight did not follow density on Rum at all. Making calves of thin mothers lighter would add deaths
+where there are too many already, so step 2 is not built. What is wrong is among prime hinds: middle loss 0.02, 0.04, 0.12, but one crowded winter in ten takes over half. Rum's two sources differ on calves (0.69 of hind calves alive in 1974 in one, 12.5 % of calves dead in the other); over which months each counts must be read before either is a mark.

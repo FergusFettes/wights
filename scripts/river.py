@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from wold.gates import spread
+from wold.gates import gait, spread
 
 from wights import Herd
 from wights.reluctance import RED_DEER, RED_DEER_LIMITS
@@ -30,7 +30,7 @@ def paths(crossing: np.ndarray) -> np.ndarray:
     cost, z = np.ones((n, n)), np.zeros((n, n))
     cost[:, COL] = crossing
     none = np.empty(0, np.int64)
-    out = np.stack([spread(cost, CELL, i, z, 0.0, none)[0] for i in range(n * n)])
+    out = np.stack([spread(cost, CELL, i, z, gait(), none)[0] for i in range(n * n)])
     np.fill_diagonal(out, 0)
     return out
 

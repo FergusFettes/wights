@@ -376,3 +376,6 @@ I expect 0.3 to 0.6 for the narrowest, 0.1 to 0.3 for 50 to 200 m, 0.02 to 0.1 f
 animals stand behind a class, I give the count and no ratio.
 
 This shows dislike, energy and the lie of the land together. It is not yet a number for the table.
+
+**A change under 24 and 25.** wold's path search now steps in 16 directions, not 8, and no longer lets a way slip between two river pixels that touch at a corner for nothing. The numbers above are from the old search. All cases run again when
+limits become chances.

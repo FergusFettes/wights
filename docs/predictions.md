@@ -616,3 +616,9 @@ trips crossed free. Now judged from where it is; a test holds that at no chance 
 Before the new runs: crossings in step with the chance; first groups later than seen with the fault, at 1 in 100,000 in fewer than one herd in five within 300 years. Norway, build: a little fewer wide crossings, by 5 to 25 %, as most homes there are on the deer's own shore: about 0.75, 0.9 and 1.1 at 200 m, 500 m and 1 km.
 
 Looked for the same fault elsewhere: every use of a deer's home in the engine. Places thought of, trips and leaving start from home, as meant; distance, water, food, shelter and cold are judged from the cell the deer is in. No other case.
+
+Norway, build, mended engine: engine over tracks 0.73, 0.78 (0.62 to 1.01), 1.04 (0.73 to 1.48), 1.29 (0.85 to 2.04), 0.90 (0.39 to 3.30) at 50 m, 200 m, 500 m, 1 km and 2 km. With the fault it was 0.72, 0.77, 0.99, 1.31, 0.84. I had said 5 to 25 % fewer wide ones; they hardly moved, 500 m up by 5 %.
+
+## 38. The second and last look at the test animals, part A only
+
+Engine frozen at d0a3fa5. Same mark as in 34: at 200 m, 500 m and 1 km the ratio within a factor of 2 and its band taking in 1, all three. As the mend hardly moved build, I expect it hardly to move test: 0.95, 1.65 and 1.95, bands missing 1 at 500 m and 1 km, so a FAIL again. The fault does not explain the first miss.

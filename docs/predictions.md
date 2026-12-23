@@ -798,3 +798,11 @@ PASS: at least five of six in the 95 % range and none outside the 99.9 %. No thi
 **Added before the 40 were run (draw 0 alone had been seen, not its hinds).** 45 of Rum's stags were shot when they strayed from the block to 1983 (Clutton-Brock et al. 1985), and stags moved out; mine do neither. So the total is an unfair
 measure and hinds are the fair one: 88 in 1974, 195 in 1985, 2.22 times, never falling by more than 6 % in a year.
 5. Hinds in 1985 over 1974 in the middle draw 1.3 to 2.0, below Rum: with the stags kept, the food is shared by more. Rum inside the middle 80 %.
+
+**What happened, 45.** 1 held: total 1985 over 1974 in the middle 1.09, 0.20 to 2.07 for the middle 80 %, Rum 1.55 inside. 2 held: 13 of 40 died out, 12 of them among the 20 draws that pick food least. 3 held: living swing 1.65. 4 near: heather 5 % of the winter diet in the Rum years, 11 % over the hundred. **5 failed**: hinds 0.74 in
+the middle, 0.17 to 1.90, where Rum's rose to 2.22: outside, and too few. Rum's worst fall in a year was 6 %, the middle draw's 29 %. So weald's hill feeds deer worse than Rum's did, and the total had hidden it.
+
+## 46. Why herds die out: a question asked of the same draws
+
+Herds that died kept shrinking with 10 to 20 deer on 25 km2, so not for want of food. I put 60 deer (2.4 per km2) on weald's plants for each of the 40 draws, ten years, and take the yearly growth over years 3 to 10. I expect: at least 11 of the 13 that died to shrink when few, at most 4 of the other 27; the middle draw to grow by 5 to 12 % a year. Red
+deer let into good empty country grow by some 20 to 30 % a year (to be sourced before it is used). If so the fault is that these deer cannot live on the hill even alone, and draws that cannot are no picture of red deer: a check by growth when few, not by density.

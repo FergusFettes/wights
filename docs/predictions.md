@@ -738,3 +738,18 @@ abstract gives no group size, and the thesis did not open (nmbu.brage.unit.no no
 
 Too few work where others come often, too many where they do not: the true curve is flatter than 1 - exp(-14 r). At 0.000003 tries begun by a hind in calf worked in 15 of 29, by any other hind in 6 of 19, by young deer in 5 of 33, by a stag in 1 of 30. So who comes first decides it when others are rare, and one hind in calf is half a herd: the floor of section 42.
 The rule is not to be used for long histories. The next one takes its shares from section 42, and must be tried at chances not yet run.
+
+**What happened, 42.** 60 tries each, nobody ever joining; give or take 8 to 13 %.
+
+| who | told | steady | d6 |
+|---|---|---|---|
+| hind in calf | 20 % | 17 % | 13 % |
+| the same with a calf at foot | 30 % | 53 % | 33 % |
+| with calf and yearling | 40 % | 88 % | 78 % |
+| two hinds in calf | 45 % | 55 % | 48 % |
+| hind in calf and stag | 80 % | 85 % | 75 % |
+| two hinds in calf, calf, two yearlings | 65 % | 100 % | 100 % |
+
+Calf and yearling double or better what I said. The 100 % says little: such a party is all but a group by the mark (three hinds, one calf) on the day it lands. The mark is not a lasting herd; how many of these groups live fifty years more is not measured.
+Correction to 41: a hind in calf quite alone founds in 15 %, not half. The 15 of 29 there had calves at foot in part, and others who came later.
+What it means for rare rivers: at 1 in a million a try of today's lone crossers worked in 3 of 33. If each crossing were a hind with calf and yearling it would be about 8 in 10, so nine times sooner at the same number of crossings. Company matters more there than anything else tried, and the engine leaves the yearling behind.

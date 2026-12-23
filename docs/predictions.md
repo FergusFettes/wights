@@ -309,3 +309,6 @@ I expect:
 - real depths: nearly the same as no river with the high limit. With the low limit the river is shut in winter; the east bank still fills, more slowly, and the herd is split by winter;
 - fords on one side: crossings gather in the southernmost open kilometre, as deer from the south go round. Fewer than half as many cross from the south as from the north;
 - the 100 m for a wade changes nothing that shows.
+
+Added before any run, once wold's depths were in: two real rivers, on their riffles. The Spey at 1,011 km2 can be waded in one month of twelve with the low limit and always with the high; a middle-sized river near it (416 km2) in four, July to October,
+with the low limit. So the high limit is one case, wading all year. For the Spey with the low limit I expect a slow leak: the east bank reaches a tenth to a third of all deer-days by year ten.

@@ -117,7 +117,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     """All days of one month, in place. A holds the animal columns in the order of herd.COLS, with room for births.
     Returns (n, next_id, number of deaths written to log), or n = -1 if the room ran out."""
     ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive = A
-    ny, nx, size, shelter, walkable = land
+    ny, nx, size, shelter, walkable, path, trips = land  # path: metres of walking each trip is worth, from cell to cell, or empty
+    paths = path.size > 0
     growth, loss, into, digest, gutf, air, h = food
     C, K = stock.shape
     ha = size * size / 1e4
@@ -224,7 +225,9 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     if not walkable[jy * nx + jx]:
                         continue
                     c = jy * nx + jx
-                    dist = np.hypot((jx + 0.5) * size - x0, (jy + 0.5) * size - y0)
+                    dist = path[c0, c] if paths else np.hypot((jx + 0.5) * size - x0, (jy + 0.5) * size - y0)
+                    if not np.isfinite(dist):
+                        continue
                 u = draw(seed, ident[i], day, 3 * q + 2)
                 look[q] = c
                 toll[q] = chill[i] * (1 - shelter[c]) + s.fickle * np.log(-np.log(u))
@@ -239,12 +242,18 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 c = look[q]
                 if c < 0 or c == bc:
                     continue
-                dist = np.hypot((c % nx + 0.5) * size - x1, (c // nx + 0.5) * size - y1)
+                dist = path[bc, c] if paths else np.hypot((c % nx + 0.5) * size - x1, (c // nx + 0.5) * size - y1)
                 score = _feed(bc, c, K, order, share, worth, fill, able) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
                 if score > alone:
                     alone, c2 = score, c
             cell[i], spots[i, 0], spots[i, 1] = bc, bc, c2
-            cost = min(np.int64(s.walk * W[i] * (np.hypot(x1 - x0, y1 - y0) + np.hypot((c2 % nx + 0.5) * size - x1, (c2 // nx + 0.5) * size - y1)) * J), fat[i])
+            if paths:
+                gone = path[c0, bc] + path[bc, c2]
+                trips[c0, bc] += 1
+                trips[bc, c2] += 1
+            else:
+                gone = np.hypot(x1 - x0, y1 - y0) + np.hypot((c2 % nx + 0.5) * size - x1, (c2 // nx + 0.5) * size - y1)
+            cost = min(np.int64(s.walk * W[i] * gone * J), fat[i])
             fat[i] -= cost
             book[WALK] += cost
             hx[i] += s.drift * (x1 - hx[i])
@@ -370,7 +379,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                         away[i] = True  # goes tomorrow
                         best = -1.0
                         break
-                    if 0 <= jx < nx and 0 <= jy < ny and walkable[jy * nx + jx]:
+                    if 0 <= jx < nx and 0 <= jy < ny and walkable[jy * nx + jx] and (not paths or np.isfinite(path[cell[i], jy * nx + jx])):
                         good = _feed(jy * nx + jx, jy * nx + jx, K, order, share, worth, fill, 1 / gut)
                         if good > best:
                             best, bx, by = good, x, y

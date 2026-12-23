@@ -27,10 +27,14 @@ class Land:
     size: float  # m, side of a cell
     shelter: np.ndarray  # (ny, nx), 0 to 1
     walkable: np.ndarray  # (ny, nx)
+    path: np.ndarray | None = None  # (cells, cells), metres of level walking each trip is worth, inf if there is no way. None: straight lines. May be swapped between months
+    trips: np.ndarray | None = None  # (cells, cells), trips made so far; filled in only where there is a path
 
     def __post_init__(self):
         if self.size > 500:
             raise ValueError(f"cells of {self.size:g} m are too wide: a hind's range is about 1,100 m in radius")
+        if self.path is not None and self.trips is None:
+            self.trips = np.zeros(self.path.shape, np.int64)
 
     @property
     def shape(self):
@@ -150,7 +154,8 @@ class Herd:
         grow = np.round(f(food.growth).reshape(-1, K) * self.ha * MG).astype(np.int64)
         n, next_id, dead = engine.month(
             self.s, self.seed, day_of(self.month), int(FIRST_DAY[m]), MONTH_DAYS[m], tuple(cols), n0, self.next_id,
-            (ny, nx, float(self.land.size), f(self.land.shelter).ravel(), f(self.land.walkable, bool).ravel()),
+            (ny, nx, float(self.land.size), f(self.land.shelter).ravel(), f(self.land.walkable, bool).ravel(),
+             np.empty((0, 0)) if self.land.path is None else f(self.land.path), np.empty((0, 0), np.int64) if self.land.path is None else self.land.trips),
             (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub),
             self.stock, eaten, presence, self.book, self.food_book, log,
         )  # fmt: skip

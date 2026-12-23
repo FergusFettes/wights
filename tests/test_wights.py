@@ -232,3 +232,28 @@ def test_upkeep_differs_between_animals_only_when_asked():
         h.step(Food(("grass",), np.zeros((5, 5, 1)), np.zeros(1), np.array([-1]), np.array([0.6]), np.array([1.0]), 15.0))
         burnt.append(h.a["fat"].std() / 1e6)
     assert burnt[1] > 3 * burnt[0]
+
+
+def test_paths_as_straight_lines_change_nothing_and_a_wall_holds():
+    from wights import Herd
+    from wights.standin import Square
+    from wights.start import founders
+
+    def live(path, side=2000.0):
+        sq = Square(side, 100.0, 1)
+        sq.land.path = path
+        if path is not None:
+            sq.land.trips = np.zeros(path.shape, np.int64)
+        h = Herd(sq.land, sq.standing(5), 1, 5)
+        founders(h, 40, 1)
+        for _ in range(14):
+            h.step(sq.food(h.month, h.standing))
+        return h
+
+    y, x = np.divmod(np.arange(400), 20)
+    line = np.hypot(100.0 * (x[:, None] - x), 100.0 * (y[:, None] - y))
+    a, b = live(None), live(line)
+    assert a.digest() == b.digest() and b.land.trips.sum() > 0
+    walled = np.where((x[:, None] < 10) == (x < 10), line, np.inf)
+    w = live(walled)
+    assert w.land.trips[np.isinf(walled)].sum() == 0

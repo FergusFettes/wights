@@ -827,3 +827,6 @@ If the crash stays, heather is not what is missing, and the way all deer starve 
 
 Asked by the orchestrator before heather is credited. The 17 draws, heather as it is, Rum's open years. I expect: in the worst winter prime hinds (2 to 8) fall to 0.5 to 0.7 alive, near the calves' 0.3 to 0.5, where Rum's own prime hinds never fell below 0.92; within one October the fat of hinds of a kind is spread by 0.10 to 0.20 of its mean,
 far narrower than larders show. If prime hinds hold and only calves and old fall, food is the fault and not likeness.
+
+**What happened, 48.** As feared, and worse: in the worst winter all ages go together, and prime hinds more than calves. Alive to June, middle draw: hinds of 2 to 8 0.48 (Rum's worst 0.92), hind calves 0.58 (0.39), old hinds 0.26 (0.52), prime stags 0.70 (0.91). In every other winter mine do about as Rum's: prime hinds 0.96, calves 0.74. October fat among hinds of 4 to 8 with a calf is spread by
+0.11 of its mean, weight by 0.054; without a calf 0.17 and 0.088. No measured spread is at hand yet. So it is not simply too little food: a winter that on Rum takes calves and the old takes everyone here at once. The bad winters are 1981 to 1982 (8 of 17) and 1983 to 1984 (5).

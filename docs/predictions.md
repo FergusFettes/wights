@@ -570,3 +570,12 @@ A great river, with one chance a look all year: 0.001, 0.0001, 0.00001, 0.000001
 2. Years to the first deer are spread as chance waits are: the 90 % point is 5 to 10 times the middle divided by 1.5, that is about 3.3 times the middle. With r crossings a deer-year and N deer the middle is 0.69 / (r N).
 3. The first over is a stag in more than half, as stags range and trip wider.
 4. A breeding group needs three hinds, so it is not one wait but several: at 0.001 5 to 20 times later than the first deer; at 0.0001 in fewer than half the herds in 300 years; at 0.00001 in none. Rare crossers die alone before the next comes, so the wait for a group grows faster than one over the chance.
+
+## 36. Low days: how long one waits at a ford (wold's card 3.14)
+
+Daily mean flows 1991 to 2020 at 32 Scottish build gauges of 50 km2 or more (SEPA, Open Government Licence). Every Spey gauge is a test gauge, so the Spey itself is not looked at: its days are to come from a rule read off the others. For each gauge and month: daily flow over that month's mean, and the runs of days above a
+flow. A ford is shut while depth times speed is over 0.5 m2/s.
+1. January's middle day carries 0.65 to 0.75 of the month's mean, and one day in ten under 0.35 of it. July's middle day 0.5 to 0.65.
+2. The spread of days falls with drained area: rivers under 100 km2 swing about 1.5 times as far as those over 1,000.
+3. A river whose mean January flow is just too much to wade is open on 60 to 70 % of January days; one with twice that, on 25 to 40 %.
+4. Shut runs in January: middle 2 to 4 days, nine in ten under 14, longest in thirty years about two months. So 'no way in January' for the working wader on the Spey (mean flow about 2.5 times what can be waded) becomes: open one day in four or five, wait of about a week in the middle and three or more now and then.

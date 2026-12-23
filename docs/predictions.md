@@ -692,3 +692,29 @@ So the mating fault did not shift the dates beyond chance, and my warning about 
 
 The Spey on the network of 23 December, 15:07, 20 herds of 30 years each. First deer over within weeks in all. A breeding group over, 10 50 90 %: bold 1, 3, 6 years; working 1, 3, 7; shy 2, 4, 8; all herds. Said: within 5 years in the middle, right; nine in ten within 5, wrong. Crossings from bold to shy fall sixfold, not by less than half as said.
 Drowned in 1,000 deer-years: 1.4, 7.3 and 46. The last is one deer in twenty a year and rests on assumed numbers only: find a measured rate.
+
+**What happened, 40.** 100 herds, none died out.
+
+| chance | pasture | herds | years to first deer, middle | to a group, 10 50 90 % | never in 300 years | first deer or spells that led to a group |
+|---|---|---|---|---|---|---|
+| 0.0001 | steady | 20 | 3.1 | 6, 9, 14 | 0 | 20 of 20 |
+| 0.0001 | d6 | 20 | 2.9 | 6, 11, 27 | 0 | 20 of 22 |
+| 0.00001 | steady | 20 | 9.9 | 14, 25, 127 | 0 | 20 of 29 |
+| 0.00001 | d6 | 20 | 16.9 | 26, 84, none | 2 | 18 of 53 |
+| 0.000001 | steady | 10 | 147 | 239, none, none | 8 | 2 of 17 |
+| 0.000001 | d6 | 10 | 178 | none | 9 | 1 of 16 |
+
+1 PART: fewer than one spell in three only at the rarest (3 of 33); 38 of 82 at 0.00001, 40 of 42 at 0.0001. 2 PART: at 0.00001 spells begun by hinds led to a group in 20 of 28, by stags in 10 of 30, by young deer in 8 of 24; at 0.0001 who comes first does not matter. 3 PART: at 0.0001 the time goes within the spell, as said; at 0.00001 22 years in failed tries on d6 but none in the middle steady herd.
+4 PASS at 0.0001: 0.344 and 0.338 once put per deer on the near bank and unit of chance. At 0.00001 they part by 2.5 (25 and 84 years), so there the pasture does count.
+What the group waits for: a second comer within the life of the first. A lone deer lives there about 14 years and leaves nothing. Of the 17 years of a try that works at 0.00001, half goes until both sexes are grown there.
+
+## 41. A rule for the wait, tried at two chances not yet run
+
+Seen after the fact: spells led to a group in 95, 46 and 9 %, and the chance that another deer comes over within 14 years is about 100, 47 and 6 %. So: deer come at 12.8 x deer on the near bank x chance a year; a spell works if another comes within 14 years (`scripts/river_law.py`). Its forecast for 20 herds each, on 420 deer (steady) and 310 (d6):
+
+| chance | pasture | a group within 50 years | within 300 |
+|---|---|---|---|
+| 0.00003 | steady, d6 | 98, 92 % | 100, 100 % |
+| 0.000003 | steady, d6 | 10, 6 % | 55, 37 % |
+
+It passes if all four counts of herds within 50 years, and the two within 300 at 0.000003, lie inside the 95 % range of 20 draws at the share told. The numbers 12.8 and 14 are not to be changed afterwards. It leaves out that hinds found better than stags, and swings of the herd.

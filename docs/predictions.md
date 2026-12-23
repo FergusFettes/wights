@@ -579,3 +579,18 @@ flow. A ford is shut while depth times speed is over 0.5 m2/s.
 2. The spread of days falls with drained area: rivers under 100 km2 swing about 1.5 times as far as those over 1,000.
 3. A river whose mean January flow is just too much to wade is open on 60 to 70 % of January days; one with twice that, on 25 to 40 %.
 4. Shut runs in January: middle 2 to 4 days, nine in ten under 14, longest in thirty years about two months. So 'no way in January' for the working wader on the Spey (mean flow about 2.5 times what can be waded) becomes: open one day in four or five, wait of about a week in the middle and three or more now and then.
+
+**What happened, 36.** 32 build gauges, 16 to 30 years each.
+1. Held: in the middle gauge January's middle day carries 0.69 of the month's mean, one day in ten under 0.24; July 0.52.
+2. Wrong: rivers of 50 to 150 km2 swing only 1.1 times as far as those over 400 in January. Size does not set it.
+3. Held: at the month's mean just too much, open on 67 % of January days; at twice that, 37 %.
+4. Half wrong. On the Spey the January mean is 2.7 times what the working wader can cross (limit 0.5 m2/s). By the seven large build rivers that is one of two things:
+
+| January, Spey's ratio | open days | wait, middle, nine in ten, longest | Januaries with no open day |
+|---|---|---|---|
+| days like the Findhorn, Brora, Forth | 28 to 29 % | 4 to 7, 24 to 42, 70 to 89 days | one in ten |
+| days like the Don | 1 to 3 % | 100 to 130, 160 to 180, 190 to 570 days | eight or nine in ten |
+
+The Findhorn falls fast between spates; the Don is fed from the ground and hardly falls below half its mean. So on one river of the same size winter is a wait of days, and on the other the ford is shut till May. Which the Spey is cannot be asked of its gauges, which are test. With the bold limit (1.0) it is open on about 65 % of days either
+way; with the timid (0.3), 3 to 9 % or never. July is open on 65 to 76 % of days for the working wader. The limits are still assumed.
+Next: what sets the kind of river, from the rock under its basin, learned on build and asked once of test.

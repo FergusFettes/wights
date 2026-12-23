@@ -784,3 +784,11 @@ A try begins 15 x deer on the near bank x chance a year. It works with chance al
 | 0.0000005 | d6 | 60 | within 300 | 5.0 | 1 to 10 | 0 to 13 |
 
 PASS: at least five of six in the 95 % range and none outside the 99.9 %. No third form after this, pass or fail.
+
+## 45. Deer on weald's own plants (e6bec75), against Rum to 1985
+
+40 draws of the bodies as in 33, 25 km2, no trees; plants all weald's, as they are, bracken arriving; good and poor years as measured. Rum starts from 1974's density of the stand-in runs. Rum's counts: 1985 over 1974 1.55, highest over lowest 1.66. Not fitted: only the draws are compared.
+1. 1985 over 1974 in the middle draw between 1.0 and 1.8, Rum inside the middle 80 %.
+2. 30 to 45 % of draws die out in 100 years, as on the older weald ground; those with deer that pick their food least go first.
+3. The living swing 1.5 to 2.2 times within 12 counts (stand-in about 2.5).
+4. Heather 1 to 10 % of the winter diet, far below the half seen on Rum: weald's heather stands at a quarter or less of what is measured.

@@ -26,7 +26,7 @@ class WealdPlants(Square):
         self.frac = np.stack([c[..., 0], c[..., 1] + c[..., 3], c[..., 2]], -1)
         ground = SyntheticGround(Grid(*self.land.shape, size), t_mean=AIR.mean() - supply.chill, t_amp=np.ptp(AIR) / 2, precip=rain, site_fraction=self.frac, classes=PLACES)
         self.plants = runner("bins", ground, seed_rain=0.0, ground_layer="simple", ground_step="months")
-        self.start, self.settle, self.next = start, settle, start
+        self.start, self.settle, self.next = start, settle, None  # next: the month the deer ask for next, once they have begun
         self.state = self.plants.init_state()
         for t in range(12 * settle + start):
             self.table = self._month(t, AIR[t % 12])
@@ -48,13 +48,16 @@ class WealdPlants(Square):
         return self._cells(self.state["gl_live"]).copy(), self._cells(self.state["gl_dead"]).copy()
 
     def standing(self, month=0):
-        if month % 12 != self.next % 12:
-            raise ValueError(f"weald's plants stand at the start of month {self.next % 12}")
+        now = self.start if self.next is None else self.next % 12
+        if month % 12 != now:
+            raise ValueError(f"weald's plants stand at the start of month {now}")
         (live, dead), (g, h, _, w) = self._held(), self.k
         return np.stack([live[..., g], dead[..., g] + dead[..., w], live[..., h], live[..., w]], -1)
 
     def food(self, month, stock) -> Food:
         """stock is what the deer left, kg/ha of cell by kind: weald's plants are set to it, then live the month."""
+        if self.next is None and month % 12 == self.start:
+            self.next, self.zero = month, 12 * (month // 12)
         if month != self.next:
             raise ValueError(f"month {month} asked, {self.next} is next")
         g, h, _, w = self.k
@@ -64,7 +67,7 @@ class WealdPlants(Square):
         dead[..., g], dead[..., w] = stock[..., 1] * dead[..., g] / both, stock[..., 1] * dead[..., w] / both
         self.state = self.plants.set_ground(self.state, live, dead)
         air, m = self.air(month), month % 12
-        t = self._month(12 * self.settle + month, air, self.much(month // 12))
+        t = self._month(12 * self.settle + month - self.zero, air, self.much(month // 12))
         self.next, self.table = month + 1, t
         grow, gone, offered = self._cells(t["growth"]), self._cells(t["to_dead"]), np.asarray(t["live"]) + np.asarray(t["to_dead"])
         dig = self._cells(t["digest_live"] * offered) / np.maximum(self._cells(offered), 1e-30)

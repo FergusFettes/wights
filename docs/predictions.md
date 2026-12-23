@@ -379,3 +379,6 @@ This shows dislike, energy and the lie of the land together. It is not yet a num
 
 **A change under 24 and 25.** wold's path search now steps in 16 directions, not 8, and no longer lets a way slip between two river pixels that touch at a corner for nothing. The numbers above are from the old search. All cases run again when
 limits become chances.
+
+**24 and 25 again, with 16 directions and no free slips between river pixels.** Nothing changes that matters. Crossings a deer a year on the Spey with the low limit: 1 never swimming, 6 shy, 22 bold (24 with no river). East bank in year ten:
+0.22, 0.29, 0.28 (0.29). The last 200 m of the fords, high limit: 34%, 28% and 5%.

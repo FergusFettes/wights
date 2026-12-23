@@ -874,3 +874,10 @@ together: there the hinds trebled while the total rose by half. Neither is known
 
 From the runs of 48, the deer as they were. Calves dead from October to June, middle winter: 0.15 under 9 hinds per km2, 0.28 to 12.5, 0.31 above. Rum, October to April (1985 paper): 0.08, and 0.22 above 12.5. So mine rise with number about as Rum's do, from a level somewhat high, and over two months more. Birth weight did not follow density on Rum at all. Making calves of thin mothers lighter would add deaths
 where there are too many already, so step 2 is not built. What is wrong is among prime hinds: middle loss 0.02, 0.04, 0.12, but one crowded winter in ten takes over half. Rum's two sources differ on calves (0.69 of hind calves alive in 1974 in one, 12.5 % of calves dead in the other); over which months each counts must be read before either is a mark.
+
+**Two checks at the paper (50).** Albon et al. count all deer of the spring count over the area (527 on 15.3 km2 is their 34.4), as `breed=1` does. Rum's milk hinds shot over the whole island weighed about 51 kg of carcase in the middle, 85 kg live (80 to 90 on the four hills), mine 81 to 83: light by a few per cent; and about 0.51 of them were fertile at 16.7 deer per km2, mine 0.45. All read off figure 4.
+So with the rule my mothers breed like those of Rum as a whole, and the North Block's were better than the island's. What they cost over summer is not far out.
+
+## 52. Does her patch decide a hind's worst winter? A look before anything is built
+
+Daughters already settle 200 m from their mothers, so patches exist. The 17 draws, breed=1, Rum's open years. If patches differed as they should, prime hinds in the worst winter would live or die by the square kilometre. I expect they do not: spread of survival between squares under 1.5 times chance alone, and a hind's weight and fat to tell more than greens near her home, since every deer walks to the same greens.

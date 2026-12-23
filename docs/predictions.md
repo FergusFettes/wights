@@ -538,3 +538,20 @@ B. Willingness fitted anew to the test animals. PASS if that at 200 m is within 
 One test animal lived wholly off the water map and is left out: found when the first try stopped on it, before any result was printed.
 
 C. Trips a deer-year. PASS if hinds and stags are each within 1.5 times of 6.4 and 11. I expect hinds to pass and stags, being few, to be the likelier miss.
+
+**What happened, 34.** Looked at once, 23 December. 131 animals, 92 hinds and 39 stags, 106 deer-years.
+
+| A. Changes of side, engine with trips over tracks | build | test |
+|---|---|---|
+| 50 m or more | 0.72 (0.58 to 0.93) | 0.87 (0.73 to 1.07) |
+| 200 m or more | 0.77 (0.59 to 1.01) | 0.93 (0.74 to 1.21) |
+| 500 m or more | 0.99 (0.66 to 1.45) | 1.65 (1.19 to 2.40) |
+| 1 km or more | 1.31 (0.84 to 2.13) | 2.04 (1.27 to 3.79) |
+| 2 km or more | 0.84 (0.39 to 3.13) | 1.56 (0.71 to 26) |
+
+A. FAIL. Right at 200 m; at 500 m the band misses 1, and at 1 km it does and the ratio is just past 2. The engine crosses wide water too often, up to twice.
+B. PASS. Willingness at 200 m 0.31 (0.22 to 0.40), at the low edge of build's band; fall with width 0.28 (0.04 to 0.62).
+C. FAIL, narrowly. Hinds 9.8 trips a deer-year, 1.53 times build's 6.4; stags 12.1, 1.10 times 11.
+
+I expected all to pass, with stags the likelier miss; it was hinds. Test deer are less willing than build deer and go on more trips, so more trips do not explain the excess. Nothing is changed on this account. Until other deer are to hand, wide crossings from the engine are to be read as right within
+about a factor of 2, and more likely too many than too few; without trips it had almost none.

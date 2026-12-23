@@ -718,3 +718,11 @@ Seen after the fact: spells led to a group in 95, 46 and 9 %, and the chance tha
 | 0.000003 | steady, d6 | 10, 6 % | 55, 37 % |
 
 It passes if all four counts of herds within 50 years, and the two within 300 at 0.000003, lie inside the 95 % range of 20 draws at the share told. The numbers 12.8 and 14 are not to be changed afterwards. It leaves out that hinds found better than stags, and swings of the herd.
+
+## 42. Who can found a herd without help
+
+Rule 41 asks for a second comer. It leaves out a hind in calf, whose son can sire at three, and deer that cross together. Neither depends on another rare crossing, so each puts a floor under the share of tries that work, and at the rarest rivers the wait then grows as one over the chance and not as its square. So: a few deer put on empty ground of 2.5 km square in November, nobody ever
+joining them, up to 50 years; it works when three hinds of over a year live there in a year with a calf born. 60 draws each on steady and d6. In calf where a hind is two or more; ages 2 to 10 at random. I expect to work:
+one hind in calf 20 %; one hind in calf with her calf at foot 30 %; with calf and yearling 40 %; two hinds in calf 45 %; a hind in calf and a stag 80 %; a family of two hinds in calf, a calf and two yearlings 65 %; one stag 0.
+Sources for who goes together: Scottish best practice guide on red deer, 'social groups of a hind, her calf, and yearling are common'; on Rum the middle hind party was 7 in summer and 5 in winter (Clutton-Brock et al. 1982, secondhand from wildlifeonline.me.uk). Group size at swims: not found. Fjaerli 2014 photographed 177 deer that crossed a Norwegian fjord, 2.7 hinds to a stag, but the
+abstract gives no group size, and the thesis did not open (nmbu.brage.unit.no not found, nva.sikt.no empty). Refused: pmc.ncbi.nlm.nih.gov PMC1691684 and PMC6468013 ask for a browser check.

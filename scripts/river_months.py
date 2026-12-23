@@ -17,7 +17,7 @@ if __name__ == "__main__":
     for r in rows:
         x, y, area = PLACES[r["river"]]
         off, m = np.hypot(n.x - x, n.y - y), int(r["month"])
-        k = np.argmin(off + (np.abs(n.area_km2 - area) > 0.02 * area) * 1e6)
+        k = np.argmin(off + (np.abs(n.area_km2 - area) > 0.05 * area) * 1e6)
         if off[k] > 1000:
             raise SystemExit(f"{r['river']}: no stretch of {area} km2 within 1 km of its place; the network has changed there")
         r |= {"depth_m": f"{depth[k, m]:.3f}", "speed_m_s": f"{speed[k, m]:.3f}", "run_speed_m_s": f"{run[k, m]:.3f}", "flow_m3_s": f"{n.flow[k, m]:.2f}", "width_m": f"{width[k, m]:.1f}"}

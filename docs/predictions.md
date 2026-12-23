@@ -342,3 +342,17 @@ I expect, on the Spey with the low wading limit:
 With fords in the north half only and the high wading limit:
 - bold: the gathering at the last ford mostly goes, to 5 to 10% of crossings (35% without swimming, 3% on an even river);
 - shy: it stays, 25 to 35%, because the swim costs more than most ways round.
+
+**What happened, 25.** All seven cases of 24 ran again and gave the same numbers.
+
+| map | swimming | months open | east bank's share, year 3, 5, 10 | crossings a deer a year | crossings in the last 200 m of the fords |
+|---|---|---|---|---|---|
+| Spey, low limit | never | 1 | 0.05 0.08 0.21 | 1 | |
+| | shy | 5 | 0.09 0.15 0.28 | 6 | |
+| | bold | 12 | 0.11 0.20 0.30 | 22 | |
+| Spey, high limit, fords in the north half | never | 12 | 0.11 0.20 0.27 | 18 | 35% |
+| | shy | 12 | 0.12 0.20 0.29 | 19 | 27% |
+| | bold | 12 | 0.11 0.20 0.28 | 23 | 5% |
+
+Bold swimmers live as if the river were not there, as expected, and their paths no longer gather at the last ford. Shy ones cross from April to October only, not in May and June when wold's Spey runs fastest, and still gather at fords. They
+cross a little more than I said (6, against 2 to 5), and their east bank fills a little further (0.28, against 0.22 to 0.27). So whether paths gather at fords depends on what a swim costs a deer, more than on whether it can swim.

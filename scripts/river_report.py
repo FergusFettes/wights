@@ -31,5 +31,12 @@ for c in CASES:
     winter = np.isin(month, (11, 0, 1, 2))
     print(f"{c:18s} " + " ".join(f"{east[y]:.2f}" for y in (0, 2, 4, 9)) + f" | {np.mean(stock[:, 1] / stock[:, 0]):.2f} | {alive} | {np.mean(cr.sum(1) / head):.0f} | {cr[:, winter].sum() / max(cr.sum(), 1):.2f}")
     if cr.sum():
-        where = sum(crossed_at(x["a"], x["b"], x["trips"], {"shy": 1000, "bold": 200}.get(c.split("_")[-1], np.inf) if c.startswith("fords") else 100) for x in v)
+        where = np.zeros(N)
+        for x in v:
+            swam = x["swam"] if "swam" in x else np.zeros(x["a"].size, bool)
+            for k in (False, True):
+                q = swam == k
+                south = 100 if not c.startswith("fords") else {"shy": 1000, "bold": 200}.get(c.split("_")[-1], np.inf) if k else np.inf
+                if q.any():
+                    where += crossed_at(x["a"][q], x["b"][q], x["trips"][q], south)
         print(" " * 19 + "crossings by km from the north, %:", (where.reshape(5, 10).sum(1) / where.sum() * 100).round().astype(int), " last 200 m of the fords:", f"{where[23:25].sum() / where.sum():.0%}")

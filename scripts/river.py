@@ -67,10 +67,10 @@ def main(kind, river, limit, years, swim=""):
         months.append(can)
     print(kind, river, limit, swim, "months waded", sum(a for a, _ in months), "swum", [m + 1 for m, (_, b) in enumerate(months) if b])
     for seed in range(3):
-        live(f"{kind}_{river}_{limit}" + (f"_{swim}" if swim else ""), years, seed, [known[c] for c in months], [any(c) for c in months])
+        live(f"{kind}_{river}_{limit}" + (f"_{swim}" if swim else ""), years, seed, [known[c] for c in months], [any(c) for c in months], [b for _, b in months])
 
 
-def live(name, years, seed, ways, passable):
+def live(name, years, seed, ways, passable, swum):
     n = round(SIDE / CELL)
     sq = Square(SIDE, CELL, seed)
     sq.land.walkable[:, COL] = False  # nobody feeds in the river, on any map, so food is the same on all four
@@ -81,21 +81,21 @@ def live(name, years, seed, ways, passable):
     herd.a["hx"] = herd.a["hx"] % ((COL - 1) * CELL)  # all begin on the west bank
     herd.a["cell"] = (herd.a["hy"] // CELL).astype(int) * n + (herd.a["hx"] // CELL).astype(int)
     out = dict(days=[], eaten=[], stock=[], crossings=[], alive=[], can=[])
-    over = np.zeros((n * n, n * n), np.int64)
+    over = np.zeros((2, n * n, n * n), np.int64)  # in months without swimming, and with
     for _ in range(12 * years):
-        can = passable[herd.month % 12]
-        sq.land.path = ways[herd.month % 12]
+        m = herd.month % 12
+        can, sq.land.path = passable[m], ways[m]
         before = sq.land.trips.copy()
         o = herd.step(sq.food(herd.month, herd.standing))
         made = sq.land.trips - before
         cross = made * ((x[:, None] < COL) != (x < COL))
-        over += cross
+        over[int(swum[m])] += cross
         bank = lambda v: np.array([v[:, :COL].sum(), v[:, COL + 1:].sum()])  # noqa: E731
         for k, v in dict(days=bank(o.presence), eaten=bank(o.eaten.sum(-1)), stock=bank(herd.standing.sum(-1)), crossings=cross.sum(), alive=herd.n, can=can).items():
             out[k].append(v)
-    a, b = np.nonzero(over)
+    s, a, b = np.nonzero(over)
     Path("out/river").mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(f"out/river/{name}_{seed}.npz", start=herd.month - 12 * years, **{k: np.array(v) for k, v in out.items()}, a=a, b=b, trips=over[a, b])
+    np.savez_compressed(f"out/river/{name}_{seed}.npz", start=herd.month - 12 * years, **{k: np.array(v) for k, v in out.items()}, swam=s.astype(bool), a=a, b=b, trips=over[s, a, b])
 
 
 if __name__ == "__main__":

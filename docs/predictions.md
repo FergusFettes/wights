@@ -804,5 +804,7 @@ the middle, 0.17 to 1.90, where Rum's rose to 2.22: outside, and too few. Rum's 
 
 ## 46. Why herds die out: a question asked of the same draws
 
-Herds that died kept shrinking with 10 to 20 deer on 25 km2, so not for want of food. I put 60 deer (2.4 per km2) on weald's plants for each of the 40 draws, ten years, and take the yearly growth over years 3 to 10. I expect: at least 11 of the 13 that died to shrink when few, at most 4 of the other 27; the middle draw to grow by 5 to 12 % a year. Red
-deer let into good empty country grow by some 20 to 30 % a year (to be sourced before it is used). If so the fault is that these deer cannot live on the hill even alone, and draws that cannot are no picture of red deer: a check by growth when few, not by density.
+Herds that died kept shrinking with 10 to 20 deer on 25 km2, so not for want of food. I put 60 deer (2.4 per km2) on weald's plants for each of the 40 draws, ten years, and take the yearly growth over years 3 to 10. I expect: at least 11 of the 13 that died to shrink when few, at most 4 of the other 27; the middle draw to grow by 5 to 12 % a year.  If so the fault is that these deer cannot live on the hill even alone, and draws that cannot are no picture of red deer: a check by growth when few, not by density.
+
+**The mark, written before the outcome was read.** Red deer and elk let into empty country, or after heavy killing, grew at 0.19 to 0.38 a year (natural log), seven studies, mean 0.30 (Forsyth et al. 2010, NZ J. Ecol. 34, table 1; the studies themselves not read). Rum's hinds went from 57 to 129 from 1971 to 1976, 0.163 a year, with 14 and more deer per km2
+there already. So hinds that are few on a hill like Rum's must grow by at least 0.16 a year; a draw that does not is not red deer, whatever density it gives. Stags on Rum were shot when they strayed, so hinds are counted.

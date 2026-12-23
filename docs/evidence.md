@@ -63,6 +63,8 @@ spread of deer is not a blind test. The order is in predictions.md, steps 8 to 1
 - **Fjord crossings** (Fjaerli 2014, thesis, Norwegian): 177 deer taken by camera to have crossed a fjord 1 to 1.5 km wide, 2012 and 2013: 89 hinds, 52 calves, 33 stags, 3 unknown. 2.7 hinds a stag, against 2.45 among deer seen by hunters there: no difference shown.
   162 of 177 used one route. Middle dates 22 September and 5 May. Mostly in the dark, more at low tide, fewer in rain. Hinds may be counted twice. These are yearly moves between known ranges, not first arrivals. No drowning was reported, nor looked for.
 
+- **Growth when few** (Forsyth et al. 2010, NZ J. Ecol. 34:277, table 1): 0.19 to 0.38 a year, mean 0.30, seven studies of red deer and elk outside New Zealand; those studies not read here. Its own deer rose faster than births allow, by coming in from outside. Open access.
+
 ## Still set by eye
 
 Growth split between lean and fat (`grow`, `lean_first`, `lean_taper`, `lean_swing`, `fat_first`), conception (`conceive_*`), milk cut (`milk_fat`), tooth wear, the death curve (`hunger*`, `spare_lean`), newborn loss, and the calf loss above. Assumed without a source: the 6% fat at which saving starts, the fade of calf appetite to two years, wind at a deer's height, the stubble of leaf that always remains, 74 kg as the weight whose upkeep holds the cold.

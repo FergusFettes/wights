@@ -362,3 +362,17 @@ cross a little more than I said (6, against 2 to 5), and their east bank fills a
 294 red deer (Zenodo 4993117, CC0), dealt by animal from the ids alone: 133 build, 132 test, 29 sealed. Only build is read here. First the time between fixes. I expect one or two hours for most animals. In an hour a deer rarely
 goes more than 1 km, so if the way round by the nearest shallow place or river head is several km longer, two fixes on opposite banks are a crossing. The rule, set before looking: go on if at least half the build animals have a
 middle gap of 2 hours or less; if not, stop.
+
+**The gaps, build animals.** 98% have a middle gap of 2 hours or less, most of 1 hour; half of all hourly steps are under 48 m, 99% under 943 m. So go on.
+
+## 27. Norwegian deer: crossings used against crossings available
+
+Water is Kartverket's N250 map: sea, lakes, and rivers wide enough to be drawn as areas. Narrower rivers are lines there and are counted apart, as deer may wade them. A crossing is two fixes up to 2 h apart, both on land, with
+water across the straight line between them, on different sides, and no way round on land shorter than the deer could have walked (3 km). Available: the same starting points and step lengths, turned to random directions. Used over
+available is 1 if deer do not mind the water. Crossings within 300 m of a road bridge are counted apart. Steps start within 1 km of the water. By width: under 50 m, 50 to 200 m, 200 m to 1 km, over 1 km. Deer-years watched are given, so
+that no crossings means a rate below 3 over that time, not none. The map is coarse, about 50 to 100 m, and fixes err by some tens of metres, so the narrowest class is the least sure.
+
+I expect 0.3 to 0.6 for the narrowest, 0.1 to 0.3 for 50 to 200 m, 0.02 to 0.1 for 200 m to 1 km, and a handful of crossings over 1 km, by few animals. More in May to October than in winter. If fewer than 30 crossings or 10
+animals stand behind a class, I give the count and no ratio.
+
+This shows dislike, energy and the lie of the land together. It is not yet a number for the table.

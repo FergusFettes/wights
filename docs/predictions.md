@@ -505,3 +505,16 @@ The file gives sex and no age, and nothing says any animal was young. So young d
 A far look now and then was not enough: a deer that weighs food against 1.3 MJ for 3 km of walking almost never goes. So a trip is now simply taken, at the measured rate, distance and length (section 31), whatever the food; the walking is still paid. Nothing is fitted. No going between two grounds, which
 the tracks have. Ground is 20 km a side, so that trips have room, not 12. Engine over tracks was 0.53, 0.47, 0.26, 0.11 and 0 for 50 m, 200 m, 500 m, 1 km and 2 km.
 I expect about 0.55, 0.55, 0.5, 0.5 and 0.4: trips are few against daily moves, so the narrow crossings hardly change and the wide ones come most of the way. The rest I would put down to going between grounds, and to daily moves of 0.5 to 2 km, which stay half of the real ones.
+
+**What happened, 32.** Engine over tracks, build animals, 20 km squares:
+
+| | no trips | trips | I said |
+|---|---|---|---|
+| 50 m or more | 0.57 (0.45 to 0.74) | 0.72 (0.58 to 0.93) | 0.55 |
+| 200 m or more | 0.45 (0.31 to 0.62) | 0.77 (0.59 to 1.01) | 0.55 |
+| 500 m or more | 0.38 (0.17 to 0.65) | 0.99 (0.66 to 1.45) | 0.5 |
+| 1 km or more | 0.09 (0.04 to 0.17) | 1.31 (0.84 to 2.13) | 0.5 |
+| 2 km or more | 0.00 | 0.84 (0.39 to 3.13) | 0.4 |
+
+Better than I said at every width: from 200 m up the bands take in 1. Narrow crossings stay short, 0.72, as daily moves of 0.5 to 2 km are half the real ones. What it does not show: trips and crossings were measured on the same animals, so this says the engine puts the two together rightly, not that it holds for
+other deer. The test animals say that. Some trips are a change of ground broken off, and the engine has no change of ground, so part of the match at 1 km may stand in for that.

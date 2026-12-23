@@ -1,9 +1,10 @@
 """Deer beside a river, on four maps: does it hold them, and do paths gather at fords? River depths by month come from wold.
 
-uv run --with wold-rivers scripts/river.py MAP RIVER LIMIT YEARS     seeds 0 to 2, out/river/<MAP>_<RIVER>_<LIMIT>_<SEED>.npz
+uv run --with wold-rivers scripts/river.py MAP RIVER LIMIT YEARS [SWIM]     seeds 0 to 2, out/river/<MAP>_<RIVER>_<LIMIT>[_<SWIM>]_<SEED>.npz
 MAP: open (no river), wall (cannot be crossed), river (depth by month), fords (depth by month, but only shallow in the north half)
 RIVER: spey (1011 km2 drained) or middle, riffle depths and speeds of wold in data/river_months.csv
-LIMIT: low or high wading limit, both assumed"""
+LIMIT: low or high wading limit, both assumed
+SWIM: shy or bold, how readily they swim where they cannot wade, both assumed; left out, they never do"""
 
 import sys
 from pathlib import Path
@@ -18,6 +19,9 @@ from wights.start import founders
 SIDE, CELL, COL = 5000.0, 100.0, 25
 WADE = 100.0  # metres of walking one wade is worth. Assumed
 LIMITS = {"low": (0.5, 0.5), "high": (1.2, 1.5)}  # depth m, and depth times speed m2/s. Assumed: none measured for deer
+# Fastest current, coldest water (taken as the month's air), and what a swim costs in metres of walking. Assumed: nobody has measured any
+# of them for red deer. They swim the runs, which are deeper and slower than the riffles they wade.
+SWIM = {"shy": (0.7, 5.0, 1000.0), "bold": (1.2, 0.0, 200.0)}
 START = 200  # 8 per km2
 
 
@@ -32,29 +36,45 @@ def paths(crossing: np.ndarray) -> np.ndarray:
     return out
 
 
-def shallow(river: str, month: int, limit: str) -> bool:
+def state(river: str, month: int):
     rows = np.genfromtxt("data/river_months.csv", delimiter=",", names=True, dtype=None, encoding="utf-8")
-    r = rows[(rows["river"] == river) & (rows["month"] == month)][0]
+    return rows[(rows["river"] == river) & (rows["month"] == month)][0]
+
+
+def shallow(river: str, month: int, limit: str) -> bool:
+    r = state(river, month)
     d, v = r["depth_m"], r["speed_m_s"]
     deep, push = LIMITS[limit]
     return d <= deep and d * v <= push
 
 
-def main(kind, river, limit, years):
+def swims(river: str, month: int, how: str) -> bool:
+    r = state(river, month)
+    return r["run_speed_m_s"] <= SWIM[how][0] and r["air_c"] >= SWIM[how][1]
+
+
+def main(kind, river, limit, years, swim=""):
     n = round(SIDE / CELL)
     north = np.arange(n) < n // 2
     shut, wade, free = np.full(n, np.inf), np.full(n, 1 + WADE / CELL), np.ones(n)
-    ways = {"shut": paths(shut), "open": paths({"open": free, "wall": shut, "river": wade, "fords": np.where(north, wade, np.inf)}[kind])}
-    can = [kind in ("open", "wall") or shallow(river, m, limit) for m in range(12)]
+    shoal = {"open": free, "wall": shut, "river": wade, "fords": np.where(north, wade, np.inf)}[kind]
+    known, months = {}, []
+    for m in range(12):
+        can = kind in ("open", "wall") or shallow(river, m, limit), bool(swim) and swims(river, m, swim)
+        if can not in known:
+            across = shoal if can[0] else shut
+            known[can] = paths(np.minimum(across, 1 + SWIM[swim][2] / CELL) if can[1] else across)
+        months.append(can)
+    print(kind, river, limit, swim, "months waded", sum(a for a, _ in months), "swum", [m + 1 for m, (_, b) in enumerate(months) if b])
     for seed in range(3):
-        live(kind, river, limit, years, seed, ways, can)
+        live(f"{kind}_{river}_{limit}" + (f"_{swim}" if swim else ""), years, seed, [known[c] for c in months], [any(c) for c in months])
 
 
-def live(kind, river, limit, years, seed, ways, fordable):
+def live(name, years, seed, ways, passable):
     n = round(SIDE / CELL)
     sq = Square(SIDE, CELL, seed)
     sq.land.walkable[:, COL] = False  # nobody feeds in the river, on any map, so food is the same on all four
-    sq.land.path, sq.land.trips = ways["open"], np.zeros((n * n, n * n), np.int64)
+    sq.land.path, sq.land.trips = ways[0], np.zeros((n * n, n * n), np.int64)
     herd = Herd(sq.land, sq.standing(5), seed, 5)
     founders(herd, START, seed)
     x = np.arange(n * n) % n
@@ -63,8 +83,8 @@ def live(kind, river, limit, years, seed, ways, fordable):
     out = dict(days=[], eaten=[], stock=[], crossings=[], alive=[], can=[])
     over = np.zeros((n * n, n * n), np.int64)
     for _ in range(12 * years):
-        can = fordable[herd.month % 12]
-        sq.land.path = ways["open"] if can else ways["shut"]
+        can = passable[herd.month % 12]
+        sq.land.path = ways[herd.month % 12]
         before = sq.land.trips.copy()
         o = herd.step(sq.food(herd.month, herd.standing))
         made = sq.land.trips - before
@@ -75,8 +95,8 @@ def live(kind, river, limit, years, seed, ways, fordable):
             out[k].append(v)
     a, b = np.nonzero(over)
     Path("out/river").mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(f"out/river/{kind}_{river}_{limit}_{seed}.npz", start=herd.month - 12 * years, **{k: np.array(v) for k, v in out.items()}, a=a, b=b, trips=over[a, b])
+    np.savez_compressed(f"out/river/{name}_{seed}.npz", start=herd.month - 12 * years, **{k: np.array(v) for k, v in out.items()}, a=a, b=b, trips=over[a, b])
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4], int(sys.argv[4]))
+    main(*sys.argv[1:4], int(sys.argv[4]), *sys.argv[5:])

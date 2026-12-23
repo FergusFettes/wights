@@ -2,18 +2,17 @@
 
 import numpy as np
 
-CASES = ["open_spey_high", "wall_spey_high", "river_spey_high", "river_spey_low", "river_middle_low", "fords_spey_high", "fords_middle_low"]
+CASES = ["open_spey_high", "wall_spey_high", "river_spey_high", "river_spey_low", "river_middle_low", "fords_spey_high", "fords_middle_low", "river_spey_low_shy", "river_spey_low_bold", "fords_spey_high_shy", "fords_spey_high_bold"]
 N, COL = 50, 25
 
 
-def crossed_at(a, b, trips, fords):
-    """Row where each trip crosses: on the straight line, or the ford nearest to it in cost if only the north half is shallow."""
+def crossed_at(a, b, trips, south):
+    """Row where each trip crosses: the cheapest, near the straight line. A wade costs 100 m; `south` is what crossing the south half costs."""
     ra, ca, rb, cb = a // N, a % N, b // N, b % N
     rows = np.arange(N)
     gap = lambda r1, c1, r2, c2: np.maximum(abs(r1 - r2), abs(c1 - c2)) + 0.41421 * np.minimum(abs(r1 - r2), abs(c1 - c2))  # noqa: E731
     d = gap(ra[:, None], ca[:, None], rows, COL) + gap(rb[:, None], cb[:, None], rows, COL)
-    if fords:
-        d[:, N // 2:] = np.inf
+    d[:, N // 2:] += (south - 100) / 100
     straight = ra + (rb - ra) * (COL - ca) / (cb - ca)
     pick = (d + 1e-4 * abs(rows - straight[:, None])).argmin(1)  # among equals, the one nearest the straight line
     return np.bincount(pick, trips, N)
@@ -32,5 +31,5 @@ for c in CASES:
     winter = np.isin(month, (11, 0, 1, 2))
     print(f"{c:18s} " + " ".join(f"{east[y]:.2f}" for y in (0, 2, 4, 9)) + f" | {np.mean(stock[:, 1] / stock[:, 0]):.2f} | {alive} | {np.mean(cr.sum(1) / head):.0f} | {cr[:, winter].sum() / max(cr.sum(), 1):.2f}")
     if cr.sum():
-        where = sum(crossed_at(x["a"], x["b"], x["trips"], c.startswith("fords")) for x in v)
+        where = sum(crossed_at(x["a"], x["b"], x["trips"], {"shy": 1000, "bold": 200}.get(c.split("_")[-1], np.inf) if c.startswith("fords") else 100) for x in v)
         print(" " * 19 + "crossings by km from the north, %:", (where.reshape(5, 10).sum(1) / where.sum() * 100).round().astype(int), " last 200 m of the fords:", f"{where[23:25].sum() / where.sum():.0%}")

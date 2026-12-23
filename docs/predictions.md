@@ -330,3 +330,15 @@ The low limit stops all crossing from December to March, and the leak over the S
 0.48 trips start in the south for each from the north, against 0.7.
 Wrong: with no river I expected both banks alike in three years. After ten the east bank still has 0.29 of the deer-days. Homes drift slowly, so these deer are slow to fill empty land, river or none.
 Which limit is true decides everything for a river like the Spey, and nobody has measured it. The herds differ more from each other than the maps do, so three seeds cannot rank the numbers of deer beyond "cannot be crossed is worst".
+
+## 25. If deer swim
+
+Red deer swim, so a river too deep to wade is not a wall. What stops them is taken to be fast or cold water. Nobody has measured either for red deer, nor the cost, so two guesses: shy (water up to 0.7 m/s and at least 5 C, a swim worth 1,000 m of
+walking) and bold (1.2 m/s, 0 C, 200 m). They swim the runs, where wold's Spey goes 0.5 to 0.7 m/s. Water is taken to be as warm as the month's air.
+
+I expect, on the Spey with the low wading limit:
+- bold: as if there were no river, with somewhat fewer crossings (15 to 20 a deer a year against 23);
+- shy: crossings only from summer to autumn, 2 to 5 a deer a year; east bank 0.22 to 0.27 by year ten.
+With fords in the north half only and the high wading limit:
+- bold: the gathering at the last ford mostly goes, to 5 to 10% of crossings (35% without swimming, 3% on an even river);
+- shy: it stays, 25 to 35%, because the swim costs more than most ways round.

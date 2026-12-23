@@ -822,3 +822,8 @@ weald's heather holds a quarter or less of the green mass measured at Smeath Hil
 3. Hinds 1985 over 1974, middle draw: 1.5 to 2.2, Rum's 2.22 inside the middle 80 %; as it is, 1.0 to 1.5.
 4. None of the 17 dies out in 100 years. Density rises by a tenth to a half; it is told, not judged.
 If the crash stays, heather is not what is missing, and the way all deer starve in the same weeks is next.
+
+## 48. Who dies in the bad winter, and how alike the deer are
+
+Asked by the orchestrator before heather is credited. The 17 draws, heather as it is, Rum's open years. I expect: in the worst winter prime hinds (2 to 8) fall to 0.5 to 0.7 alive, near the calves' 0.3 to 0.5, where Rum's own prime hinds never fell below 0.92; within one October the fat of hinds of a kind is spread by 0.10 to 0.20 of its mean,
+far narrower than larders show. If prime hinds hold and only calves and old fall, food is the fault and not likeness.

@@ -280,6 +280,9 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 look[q] = -1
                 if q > 0:
                     a, b = _pair(draw(seed, ident[i], day, 3 * q), draw(seed, ident[i], day, 3 * q + 1))
+                    if s.roam > 0 and q == s.looks and draw(seed + 104729, ident[i], day, 0) < s.roam:  # now and then its last look is far off
+                        r, turn = s.roam_m * draw(seed + 104729, ident[i], day, 1) ** (-1.0 / s.roam_fall), 2 * np.pi * draw(seed + 104729, ident[i], day, 2)
+                        a, b = r * np.cos(turn) / sd, r * np.sin(turn) / sd
                     jx, jy = int(np.floor((hx[i] + sd * a) / size)), int(np.floor((hy[i] + sd * b) / size))
                     if jx < 0 or jy < 0 or jx >= nx or jy >= ny:
                         away[i] |= s.open >= 2 and FS[i] < s.leave_fat and day - born[i] > s.follow_days

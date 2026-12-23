@@ -476,3 +476,26 @@ The same pattern as the crossings: about half in the middle, almost none far out
 winter ground, so their far moves may be more than a Scottish deer's.
 
 Cells of 50 m over 100 m on the same two parts, counted alike: 1.12 and 0.99 at 50 m or more, 1.14 and 0.90 at 200 m, 1.17 and 1.06 at 500 m, so within a fifth, as asked. At 1 km there are 3 crossings against 8, too few to say.
+
+## 31. Three kinds of long move
+
+Build tracks, one place a day. Home on a day is the middle place of the 31 days around it. A trip is a run of days 2 km or more from home that ends within 15 days. A change of ground is a move of home by 2 km or more: back again if home later comes within 1 km of where it
+was, otherwise not back while watched, which may be leaving for good or only a track that ends too soon. I expect a third to a half of animals to change ground and most of those watched for ten months or more to come back; trips by over half of the animals, a few a year each, mostly
+of 1 to 3 days and under 5 km; stags' trips bunched in September and October; and at most one in ten of those watched for ten months or more not back.
+
+**What happened, 31.** 105 hinds and 28 stags.
+
+| | hinds | stags |
+|---|---|---|
+| changed ground by 2 km or more | 85 of 105 | 28 of 28 |
+| of those watched 300 days or more | 40 of 52 | 14 of 14 |
+| of these, came back | 34 | 12 |
+| of these, not back while watched | 6 | 2 |
+| how far, middle and nine in ten, km | 9.2 and 41 | 21 and 80 |
+| trips a deer-year | 6.4 | 11.0 |
+| trip, days, middle and nine in ten | 2 and 5 | 2 and 5 |
+| trip, km from home, middle, nine in ten, 99 in 100 | 3.1, 10.1, 19.3 | 3.3, 7.3, 17.4 |
+
+Far more change ground than I said (four in five, not a third to a half), and most come back, as I said. Trips: more animals (112 of 133) and more often than I said, 1 to 3 days as I said. Stags' trips peak in May (74 of 293) and not in the rut (73 in September and October together); hinds' too peak in May. May is when they change
+ground, so some trips are a change of ground begun and broken off. 8 of 66 watched 300 days or more were not back, one in eight against my one in ten at most; that is a ceiling for leaving for good, as the watch may just have ended too soon.
+The file gives sex and no age, and nothing says any animal was young. So young deer leaving home stays a guess: low, working and high.

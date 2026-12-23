@@ -86,6 +86,9 @@ class Species(NamedTuple):
     range_m: float = 1596.0  # 800 ha
     looks: int = 6  # places thought of each day
     fickle: float = 0.5  # MJ, spread of the error in judging a place
+    roam: float = 0.0  # chance a day that one of the looks is far off; 0 is off, until fitted to the Norwegian build tracks and Rum is run again
+    roam_m: float = 2000.0  # m, the least of such a look
+    roam_fall: float = 1.8  # chance of one beyond r falls as r to the power of minus this
     drift: float = 0.002  # share of the way the centre moves to today's place
     settle: float = 200.0  # m, young home from the mother's
     leave_day: int = 790  # age of males at leaving

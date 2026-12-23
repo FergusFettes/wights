@@ -328,3 +328,21 @@ def test_drowned_deer_are_counted_and_the_books_still_close():
 def test_crossings_do_not_depend_on_cell_size():
     fine, wide = (_by_water(s, months=8, drowned=0.0)[0].land.swims.sum() for s in (50.0, 100.0))
     assert fine == pytest.approx(wide, rel=0.2)
+
+
+def test_far_looks_make_far_moves_and_none_without():
+    from wights import Herd
+    from wights.standin import Square
+    from wights.start import founders
+
+    def far(roam):
+        sq = Square(9000.0, 300.0, 0)
+        y, x = np.divmod(np.arange(900), 30)
+        d = 300.0 * np.hypot(x[:, None] - x, y[:, None] - y)
+        sq.land.path, sq.land.trips = d, np.zeros(d.shape, np.int64)
+        h = Herd(sq.land, sq.standing(5), 1, 5, RED_DEER._replace(roam=roam))
+        founders(h, 60, 1)
+        h.step(sq.food(h.month, h.standing))
+        return sq.land.trips[d > 4500].sum()
+
+    assert far(0.0) == 0 < far(0.5)

@@ -813,3 +813,12 @@ there already. So hinds that are few on a hill like Rum's must grow by at least 
 So herds died because those draws were not red deer. Picking matters most (rank correlation 0.61): its low end lets deer eat no better than the mean of the sward. The 17 are the draws to go on with: 0 3 5 6 8 11 12 13 18 20 22 23 27 31 32 35 39.
 
 Still wrong among the 17: Rum's hinds 1985 over 1974 0.98 in the middle (0.49 to 1.92), Rum 2.22. They climb as Rum's did and then lose half or more in one winter, most often 1981 to 1982, where Rum's worst loss was 6 % and its prime hinds never fell below 0.92 a year. Mine also start with 9.8 hinds per km2, Rum had 7.3; that is to be set right.
+
+## 47. Heather at the mass measured on real hills
+
+weald's heather holds a quarter or less of the green mass measured at Smeath Hill (4.3 to 9.4 t/ha). Trial, by name: growth 1.77 t/ha a year, loss 0.034 a month, so that full cover holds about 4.3. The growth is from an abstract, the loss only follows from it. The 17 draws of 46, both arms begun with Rum's own share of hinds (88 of 206), Tiree's weather, then 100 years.
+1. Heather in the winter diet of the 100 years rises from 16 % to 30 to 50 %.
+2. The worst winter's loss of hinds in the Rum years, middle draw, shrinks from about a half to 15 to 30 %; Rum's 6 % is still not met.
+3. Hinds 1985 over 1974, middle draw: 1.5 to 2.2, Rum's 2.22 inside the middle 80 %; as it is, 1.0 to 1.5.
+4. None of the 17 dies out in 100 years. Density rises by a tenth to a half; it is told, not judged.
+If the crash stays, heather is not what is missing, and the way all deer starve in the same weeks is next.

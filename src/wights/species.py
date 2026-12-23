@@ -86,8 +86,8 @@ class Species(NamedTuple):
     range_m: float = 1596.0  # 800 ha
     looks: int = 6  # places thought of each day
     fickle: float = 0.5  # MJ, spread of the error in judging a place
-    trips_f: float = 0.0  # trips a year, hinds, taken whatever the food; 0 is off until Rum is run again. Norwegian build deer 6.4 (docs/predictions.md 31)
-    trips_m: float = 0.0  # stags; measured 11
+    trips_f: float = 6.4  # trips of 2 km or more a year, hinds, taken whatever the food: Norwegian build deer (docs/predictions.md 31); see TRIPS
+    trips_m: float = 11.0  # stags
     trip_m: float = 2000.0  # m from home, the least
     trip_fall: float = 1.6  # chance of a trip beyond r falls as r to the power of minus this: middle 3.1 km, nine in ten within 8.4; measured 3.1 and 10.1 (hinds), 3.3 and 7.3 (stags)
     trip_most: float = 20_000.0  # m
@@ -99,3 +99,11 @@ class Species(NamedTuple):
 
 
 RED_DEER = Species()
+# Trips by name, for RED_DEER._replace(**TRIPS["off"]). Low and high are what single build animals did, a quarter and nine in ten of the way up;
+# high was set after the test look, which gave 9.8 and 12.1. With `middle`, crossings of 500 m or more came out up to twice too many on the test animals.
+TRIPS = {
+    "off": {"trips_f": 0.0, "trips_m": 0.0},
+    "low": {"trips_f": 1.3, "trips_m": 3.9},
+    "middle": {"trips_f": 6.4, "trips_m": 11.0},
+    "high": {"trips_f": 15.0, "trips_m": 18.7},
+}

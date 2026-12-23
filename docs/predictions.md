@@ -555,3 +555,5 @@ C. FAIL, narrowly. Hinds 9.8 trips a deer-year, 1.53 times build's 6.4; stags 12
 
 I expected all to pass, with stags the likelier miss; it was hinds. Test deer are less willing than build deer and go on more trips, so more trips do not explain the excess. Nothing is changed on this account. Until other deer are to hand, wide crossings from the engine are to be read as right within
 about a factor of 2, and more likely too many than too few; without trips it had almost none.
+
+So trips are on by default (the orchestrator's decision), at build's rates and not trimmed to the test; `TRIPS` holds off, low, middle and high for long runs.

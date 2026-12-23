@@ -8,7 +8,8 @@ import sys
 import numpy as np
 from joint import build, draws, run, tiree
 
-TRIPS = dict(trips_f=6.4, trips_m=11.0)
+from wights import TRIPS
+
 NAMES = ("deer", "hinds", "winter calves alive", "prime hinds alive", "heather in winter", "calving over 3", "calving at 3", "hind kg in October", "prime stags alive")
 
 if __name__ == "__main__":
@@ -17,7 +18,7 @@ if __name__ == "__main__":
         out = []
         for i in range(part * 10, part * 10 + 10):
             s, p = build(D[i])
-            out.append([run(k, p, 11, 430, first=12 * 1974 + 5, seed=i % 5, weather=w) for k in (s, s._replace(**TRIPS))])
+            out.append([run(k, p, 11, 430, first=12 * 1974 + 5, seed=i % 5, weather=w) for k in (s._replace(**TRIPS["off"]), s._replace(**TRIPS["middle"]))])
         np.savez(f"out/rum_trips_{part}.npz", out=out)
     else:
         z = np.concatenate([np.load(f"out/rum_trips_{p}.npz")["out"] for p in range(4)])

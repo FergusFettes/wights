@@ -5,7 +5,7 @@ from norway_crossings import clean
 from norway_daily import SLACK, STEP
 from norway_gaps import build
 
-from wights import Herd
+from wights import RED_DEER, TRIPS, Herd
 from wights.standin import Square
 from wights.start import founders
 
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     for s, name in ((0, "hinds"), (1, "stags")):
         sq = Square(side, cell, 0)
         sq.land.path, sq.land.trips = d, np.zeros(d.shape, np.int64)
-        h = Herd(sq.land, sq.standing(5), 1, 5)
+        h = Herd(sq.land, sq.standing(5), 1, 5, RED_DEER._replace(**TRIPS["off"]))
         founders(h, 60, 1)
         h.a["sex"][:] = s
         for _ in range(3):

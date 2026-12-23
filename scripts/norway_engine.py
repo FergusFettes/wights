@@ -9,7 +9,7 @@ import numpy as np
 from norway_crossings import width
 from norway_gaps import PART, build
 
-from wights import RED_DEER, Herd
+from wights import RED_DEER, TRIPS, Herd
 from wights.standin import Square
 from wights.start import founders
 
@@ -38,7 +38,7 @@ if __name__ == "__main__":
     water = np.load("out/norway/water.npz")["water"] > 0
     trips = "trips" if sys.argv[4:] == ["trips"] else ""
     name = trips + ("" if PART == "build" else PART)
-    deer_kind = RED_DEER._replace(trips_f=6.4, trips_m=11.0) if trips else RED_DEER
+    deer_kind = RED_DEER._replace(**TRIPS["middle" if trips else "off"])
     f, n = size // RES, SIDE // size
     deer, _ = build()
     swims, lived, drowned = np.zeros((2, 100), np.int64), np.zeros(2), 0

@@ -10,7 +10,7 @@ SOURCE = Path("data/raw/norway/reddeerGPSdata.txt")
 
 
 def build():
-    """{id: (seconds, east, north, region)} in order of time. Lines of other animals are dropped on their id, before the rest is parsed."""
+    """{id: (seconds, east, north, region, sex)} in order of time. Lines of other animals are dropped on their id, before the rest is parsed."""
     with open("data/norway/split.csv") as f:
         mine = {r["id"] for r in csv.DictReader(f) if r["part"] == "build"}
     rows, bad = {}, 0
@@ -21,15 +21,15 @@ def build():
             i = i.strip('"')
             if i not in mine:
                 continue
-            when, east, north, region, _ = (v.strip().strip('"') for v in rest.split(","))
+            when, east, north, region, sex = (v.strip().strip('"') for v in rest.split(","))
             try:
-                rows.setdefault(i, []).append((datetime.fromisoformat(when).timestamp(), float(east), float(north), region))
+                rows.setdefault(i, []).append((datetime.fromisoformat(when).timestamp(), float(east), float(north), region, sex))
             except ValueError:
                 bad += 1
     out = {}
     for i, r in rows.items():
         r.sort()
-        out[i] = np.array([x[0] for x in r]), np.array([x[1] for x in r]), np.array([x[2] for x in r]), r[0][3]
+        out[i] = np.array([x[0] for x in r]), np.array([x[1] for x in r]), np.array([x[2] for x in r]), r[0][3], r[0][4]
     return out, bad
 
 
@@ -44,6 +44,6 @@ if __name__ == "__main__":
         k = [i for i in deer if deer[i][3] == region]
         print(region, len(k), "animals, middle gap", np.median([np.median(gap[i]) for i in k]).round(1), "h, east", *(int(f([f(deer[i][1]) for i in k])) for f in (np.min, np.max)),
               "north", *(int(f([f(deer[i][2]) for i in k])) for f in (np.min, np.max)))
-    step = np.concatenate([np.hypot(np.diff(e), np.diff(n))[(np.diff(t) > 1800) & (np.diff(t) < 5400)] for t, e, n, _ in deer.values()])
+    step = np.concatenate([np.hypot(np.diff(e), np.diff(n))[(np.diff(t) > 1800) & (np.diff(t) < 5400)] for t, e, n, *_ in deer.values()])
     if step.size:
         print("steps of about an hour:", step.size, "metres at 50, 90, 99, 99.9 %", np.percentile(step, (50, 90, 99, 99.9)).round())

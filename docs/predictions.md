@@ -404,3 +404,18 @@ out. These deer live among fjords and may be used to it. The test animals have n
 
 Build only. Willingness is used over available, fitted as a (w / 200 m)^-b for crossings of 50 m or more away from roads, with whole animals drawn again for the spread. I expect b of 0.1 to 0.4; stags 1.3 to 2 times as willing as hinds, most of all in
 September and October; and swims of 500 m or more shared about evenly, as there are more hinds.
+
+**What happened, 28.** 105 hinds over 89 deer-years, 28 stags over 22. Used over available, away from roads:
+
+| | hinds | stags |
+|---|---|---|
+| 50 m or more | 0.45 (0.34 to 0.57) | 0.59 (0.43 to 0.73) |
+| 500 m or more | 0.20 (0.10 to 0.35), 13 swims by 10 | 0.44 (0.29 to 0.63), 11 by 9 |
+| 1 km or more | 2 swims by 2 | 3 by 3 |
+| December to March | 0.22 | 0.25 |
+| April to August | 0.55 | 0.52 |
+| September and October | 0.45 | 0.68 |
+
+For both together, willingness is 0.41 at 200 m (0.29 to 0.55) and falls as width to the power -0.21 (-0.48 to +0.02): 0.30 at 1 km (0.14 to 0.53), 0.24 at 3 km (0.08 to 0.52). Past 1 km that is the line drawn on, not data. b lies in what I said; stags are 1.3 times as willing,
+1.5 in the rut; the long swims are shared about evenly. The bands of stags and hinds overlap but for the long swims. Hinds cross wide water too, about 146 times in 1,000 deer-years for 500 m or more, so a far bank need not wait for a stag.
+1,000 draws of the fit are in data/norway/willing.csv, to carry the spread into runs. Fjord deer; lakes and sea more than rivers.

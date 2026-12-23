@@ -113,7 +113,7 @@ def main():
     rng = np.random.default_rng(0)
     deer, _ = build()
     steps, who, hours, month, later, dropped = [], [], [], [], [], 0
-    for k, (t, e, n, _) in enumerate(deer.values()):
+    for k, (t, e, n, *_) in enumerate(deer.values()):
         t, e, n, d = clean(t, e, n, water)
         dropped += d
         gap, far = np.diff(t) / 3600, np.hypot(np.diff(e), np.diff(n))
@@ -175,7 +175,8 @@ def main():
     for k in (3, 4):
         r, (p5, p95), a, _ = ratio(land & (brook == k), cb == k)
         print(f"rivers drawn as lines, width class {k}: met {a.sum()}, used/available {r:.2f} ({p5:.2f} to {p95:.2f})")
-    np.savez_compressed("out/norway/crossings_build.npz", animal=who[got], width=wide[got], at=at[got], bridge=near[got], month=month[got], stayed=stayed)
+    np.savez_compressed("out/norway/crossings_build.npz", animal=who[got], width=wide[got], at=at[got], bridge=near[got], month=month[got], stayed=stayed, sex=np.array([v[4] for v in deer.values()]),
+                        years=np.bincount(who, hours, len(deer)) / 8766, scale=n_used / n_can, can_animal=cwho[q], can_width=cw[q], can_bridge=cnear[q], can_month=cm[q])
 
 
 if __name__ == "__main__":

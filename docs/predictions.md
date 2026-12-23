@@ -881,3 +881,6 @@ So with the rule my mothers breed like those of Rum as a whole, and the North Bl
 ## 52. Does her patch decide a hind's worst winter? A look before anything is built
 
 Daughters already settle 200 m from their mothers, so patches exist. The 17 draws, breed=1, Rum's open years. If patches differed as they should, prime hinds in the worst winter would live or die by the square kilometre. I expect they do not: spread of survival between squares under 1.5 times chance alone, and a hind's weight and fat to tell more than greens near her home, since every deer walks to the same greens.
+
+**What happened, 52.** As told. In the worst winter 0.73 of prime hinds live in the middle draw, and survival differs between square kilometres by 0.12, where chance alone gives 0.13. Greens near home (from none to all of the ground within 500 m) go with living at -0.01, deer near home at 0.00; fat in October at 0.42 and weight at 0.31, a calf at 0.01. The hill is one table. So homes exist and mean nothing: a hind looks at places over all of her
+1.1 km radius alike. How real hinds spread their days about the centre of their range can be measured on the Norwegian build animals.

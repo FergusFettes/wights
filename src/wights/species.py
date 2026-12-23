@@ -100,7 +100,7 @@ class Species(NamedTuple):
 
 RED_DEER = Species()
 # Trips by name, for RED_DEER._replace(**TRIPS["off"]). Low and high are what single build animals did, a quarter and nine in ten of the way up;
-# high was set after the test look, which gave 9.8 and 12.1. With `middle`, crossings of 500 m or more came out up to twice too many on the test animals.
+# high was set after the test look, which gave 9.8 and 12.1. With `middle`, crossings of 500 m or more came out 1.7 to 1.8 times too many on the test animals.
 TRIPS = {
     "off": {"trips_f": 0.0, "trips_m": 0.0},
     "low": {"trips_f": 1.3, "trips_m": 3.9},

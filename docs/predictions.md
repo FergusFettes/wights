@@ -622,3 +622,15 @@ Norway, build, mended engine: engine over tracks 0.73, 0.78 (0.62 to 1.01), 1.04
 ## 38. The second and last look at the test animals, part A only
 
 Engine frozen at d0a3fa5. Same mark as in 34: at 200 m, 500 m and 1 km the ratio within a factor of 2 and its band taking in 1, all three. As the mend hardly moved build, I expect it hardly to move test: 0.95, 1.65 and 1.95, bands missing 1 at 500 m and 1 km, so a FAIL again. The fault does not explain the first miss.
+
+**What happened, 38. Second look, 23 December. FAIL, as forecast.** Engine over tracks on the test animals, mended engine, and beside it the first look with the fault:
+
+| | second look | first look, faulty engine | forecast |
+|---|---|---|---|
+| 50 m or more | 0.89 (0.74 to 1.08) | 0.87 | |
+| 200 m or more | 0.93 (0.72 to 1.21) | 0.93 | 0.95 |
+| 500 m or more | 1.66 (1.16 to 2.43) | 1.65 | 1.65 |
+| 1 km or more | 1.80 (1.11 to 3.35) | 2.04 | 1.95 |
+| 2 km or more | 1.71 (0.76 to 27) | 1.56 | |
+
+The middle ratios are now all within 2, but the bands miss 1 at 500 m and 1 km. So on other deer the engine crosses wide water 1.7 to 1.8 times too often, and why is open. Build and test together put the truth between 1 and 1.8 times. The test animals are used up for this question; the 29 sealed stay shut.

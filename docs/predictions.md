@@ -851,3 +851,21 @@ early years, when Rum's stood at 0.68 to 0.91: the brake there, but a half or a 
 3. Hinds 1984 over 1974: 1.3 to 1.9 (Rum 2.2).
 4. Growth when few falls; I fear 4 to 8 of the 17 drop under the mark of 0.144. If more than half do, the rule is too hard on hinds that are few and is not taken as it stands.
 5. A hundred years: fewer deer, 10 to 15 per km2 told and not judged, swing under 1.6, none dies out.
+
+**What happened, 49.** The brake is missing: my milk hinds calve at 0.93 when hinds are few and 0.89 when many (Rum 0.82 and 0.41). They lose 0.013 for each hind more per km2 (told 0.01 to 0.03), yeld hinds 0.011. The early level told, 0.55 to 0.75, was wrong. In mine it is the yeld hinds that fail when crowded, 0.90 to 0.63, the wrong way round; Rum's stay at 0.86.
+
+**What happened, 50.** The brake works, too hard on mothers at every number.
+
+| | as they were | with the rule | Rum |
+|---|---|---|---|
+| milk hinds calving, few and many hinds | 0.93, 0.89 | 0.45, 0.24 | 0.82, 0.41 |
+| yeld hinds | 0.90, 0.63 | 0.79, 0.63 | 0.92, 0.86 |
+| lost by milk hinds for a hind more per km2 | 0.013 | 0.030 | 0.058 |
+| hinds left after the worst winter | 0.55 | 0.79 | 0.94 |
+| hinds 1984 over 1974 | 1.32 | 1.38 | 2.20 |
+| growth when few | 0.18 | 0.15 | 0.144 |
+| 100 years: swing; worst year; prime hinds a year | 1.66; 0.54; 0.85 | 1.50; 0.65; 0.91 | |
+
+1 failed for milk hinds (0.030, told 0.04 to 0.08) and held for yeld. 2, 3 held. 4 held: 5 of 17 fall under 0.144, fewer than half, so the rule may go on. 5: none died out, swing under 1.6, but deer 16.6 per km2, more than told.
+The level is out by a factor near two at both ends, the fall between them about right in proportion. My milk hinds weigh 81 to 83 kg in October, 49 to 50 kg of carcase by the paper's 0.60; at 17 deer per km2 half conceive at 49. For Rum's block to reach 0.8 to 0.9 its mothers must have been heavier than that, or felt less crowded than all deer counted
+together: there the hinds trebled while the total rose by half. Neither is known, and nothing is tuned. `breed=1` goes on as the body for the next step; the default stays until the steps are done.

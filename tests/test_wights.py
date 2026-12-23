@@ -346,3 +346,12 @@ def test_trips_make_far_moves_and_none_without():
         return sq.land.trips[d > 4500].sum()
 
     assert far(0.0) == 0 < far(11.0)
+
+
+def test_fast_water_never_shuts_and_is_ordered():
+    from wights.reluctance import FAST
+
+    for f in FAST.values():
+        c = [f.chance(p) for p in (0.0, 0.5, 1.0, 5.0, 50.0)]
+        assert c[0] == 1 and all(a > b > 0 for a, b in zip(c, c[1:], strict=False)) and f.chance(f.half) == 0.5
+    assert FAST["low"].chance(2.0) > FAST["working"].chance(2.0) > FAST["high"].chance(2.0)

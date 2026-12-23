@@ -557,3 +557,16 @@ I expected all to pass, with stags the likelier miss; it was hinds. Test deer ar
 about a factor of 2, and more likely too many than too few; without trips it had almost none.
 
 So trips are on by default (the orchestrator's decision), at build's rates and not trimmed to the test; `TRIPS` holds off, low, middle and high for long runs.
+
+## 35. Chances in place of walls: who reaches the far bank first, and when a breeding group is there
+
+A 5 km square cut by a river, all deer on one bank at the start. A place across is taken up with the measured willingness times a chance that falls with depth times speed: half at 0.5 m2/s (bold 1.5), then as the power 4 (bold 2, shy 8), never nothing. All three are assumed, and so is drowning (0.1 % a crossing at
+the half point, bold 0.02, shy 1, growing as the square). First breeding group: three hinds living across, and a calf born there that year.
+
+The Spey (0.43 to 0.76 m deep), 20 herds of 30 years each. In summer a look across is taken up at 0.3 to 0.6 at every level, so no level holds deer: first deer across within 1 year and a breeding group within 5 years in nine herds of ten, at all three; crossings fall from bold to shy by less than half.
+
+A great river, with one chance a look all year: 0.001, 0.0001, 0.00001, 0.000001; 300 years (60 for the first), 20 herds (10 for the last).
+1. Crossings in 1,000 deer-years go down in step with the chance, within what counting allows, so a rare one can be worked out from a common one.
+2. Years to the first deer are spread as chance waits are: the 90 % point is 5 to 10 times the middle divided by 1.5, that is about 3.3 times the middle. With r crossings a deer-year and N deer the middle is 0.69 / (r N).
+3. The first over is a stag in more than half, as stags range and trip wider.
+4. A breeding group needs three hinds, so it is not one wait but several: at 0.001 5 to 20 times later than the first deer; at 0.0001 in fewer than half the herds in 300 years; at 0.00001 in none. Rare crossers die alone before the next comes, so the wait for a group grows faster than one over the chance.

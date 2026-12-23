@@ -73,3 +73,21 @@ class Water(NamedTuple):
 
 
 WATER = Water()
+
+
+class Fast(NamedTuple):
+    """What fast or deep water does to the willingness of `Water`: half at `half`, then falling as a power, so never nothing. All ASSUMED: no track or
+    paper found says how red deer meet fast rivers. The tail is what decides rare crossings, and is the least known of all."""
+
+    half: float  # depth times speed, m2/s, at which half would still go
+    tail: float  # power it falls by beyond
+    drown: float  # chance of drowning in one crossing at `half`; grows as the square of depth times speed
+
+    def chance(self, push: float) -> float:
+        return 1.0 / (1.0 + (push / self.half) ** self.tail)
+
+    def drowned(self, push: float) -> float:
+        return min(1.0, self.drown * (push / self.half) ** 2)
+
+
+FAST = {"low": Fast(1.5, 2.0, 0.0002), "working": Fast(0.5, 4.0, 0.001), "high": Fast(0.5, 8.0, 0.01)}  # bold, working, shy

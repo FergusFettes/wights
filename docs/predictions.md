@@ -297,3 +297,15 @@ Test 2 fails in every version. Deer-days on greens in winter: at best 39% on the
 
 Deaths as predicted (35 to 60%). Living herds not: I expected 8 to 16. The swing fell, where I expected no less. The middle at 100 years is only known to 9 to 33 (resampling), so these rows cannot be ranked finely.
 What decides a draw is how much better than average deer pick their food: 10 of the 15 draws below the middle of that range die out at 100 years, 2 of the 15 above it.
+
+## 24. A river through the range
+
+Deer choose places by food less the walk. The walk is now the cheapest way round, not a straight line. A 5 km square with a river down the middle, 200 deer all starting on the west bank, ten years, three seeds. Four maps: no river; a river
+nothing can cross; a river as deep each month as wold gives; the same, but shallow only in its north half. Wading limits are assumed, low (0.5 m) and high (1.2 m); one wade costs as much as 100 m of walking.
+
+I expect:
+- no river: both banks grazed alike within three years;
+- cannot be crossed: no deer on the east bank, more standing food there, and fewer deer in all;
+- real depths: nearly the same as no river with the high limit. With the low limit the river is shut in winter; the east bank still fills, more slowly, and the herd is split by winter;
+- fords on one side: crossings gather in the southernmost open kilometre, as deer from the south go round. Fewer than half as many cross from the south as from the north;
+- the 100 m for a wade changes nothing that shows.

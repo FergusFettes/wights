@@ -356,3 +356,9 @@ With fords in the north half only and the high wading limit:
 
 Bold swimmers live as if the river were not there, as expected, and their paths no longer gather at the last ford. Shy ones cross from April to October only, not in May and June when wold's Spey runs fastest, and still gather at fords. They
 cross a little more than I said (6, against 2 to 5), and their east bank fills a little further (0.28, against 0.22 to 0.27). So whether paths gather at fords depends on what a swim costs a deer, more than on whether it can swim.
+
+## 26. Norwegian deer: can a crossing be told from a walk round?
+
+294 red deer (Zenodo 4993117, CC0), dealt by animal from the ids alone: 133 build, 132 test, 29 sealed. Only build is read here. First the time between fixes. I expect one or two hours for most animals. In an hour a deer rarely
+goes more than 1 km, so if the way round by the nearest shallow place or river head is several km longer, two fixes on opposite banks are a crossing. The rule, set before looking: go on if at least half the build animals have a
+middle gap of 2 hours or less; if not, stop.

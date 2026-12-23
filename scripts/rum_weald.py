@@ -18,7 +18,7 @@ if __name__ == "__main__":
         from wights.wealdplants import WealdPlants
 
         D, w = draws(), tiree()
-        w |= {(1986, m): AIR[m] for m in range(5)}  # after the count of June 1985; that year is left out below but for its count
+        w |= {(1986, m): AIR[m] for m in range(12)}  # after the count of June 1985; that year is left out below but for its count
         for i in range(int(sys.argv[1]), int(sys.argv[2])):
             s, p = build(D[i])
             rum = run(s, p, 12, 430, first=12 * 1974 + 5, seed=i % 5, weather=w, ground=WealdPlants)

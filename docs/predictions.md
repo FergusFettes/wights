@@ -448,3 +448,29 @@ The two were not counted alike, so nothing is to be tuned on this table. The eng
 
 Now the engine too takes the shortest way across, from a map of widths made on the 25 m water, whatever the cell; it counts from place to place, the way back included; and the tracks are thinned to one fix in about 12 hours. I expect the tracks to fall by thinning to a third at 50 m and to
 two thirds at 200 m, the engine to fall by a third at 200 m and by half at 500 m for width, and rise by a third for the ways back. So the engine ends within 1.5 times at 200 m, under at 1 km, and still with no swim of 2 km, as nothing in it roams that far.
+
+**What happened, 30.** Changes of side in 1,000 deer-years, a place in about 12 hours for both, 100 m cells:
+
+| | engine | tracks | engine over tracks |
+|---|---|---|---|
+| 50 m or more | 7,597 | 14,450 | 0.53 (0.41 to 0.68) |
+| 200 m or more | 1,369 | 2,943 | 0.47 (0.27 to 0.71) |
+| 500 m or more | 242 | 914 | 0.26 (0.15 to 0.42) |
+| 1 km or more | 26 | 234 | 0.11 (0.03 to 0.22) |
+| 2 km or more | 0 | 63 | 0.00 |
+
+The thinned tracks rose at 200 m and more, where I said they would fall: a straight line over 12 hours also crosses water the deer went round, so these are changes of side, not all swims. The engine is judged by the same line. It is short everywhere, and shorter the wider
+the water; I had said within 1.5 times at 200 m. If roaming is the cause, engine moves on dry ground must fall short of the tracks' in the same way: near alike in the middle, far too few beyond 2 km. If instead the moves are alike, willingness is too low.
+
+Moves in about 12 hours, water aside (scripts/norway_moves.py), of 1,000:
+
+| | tracks, hinds | engine, hinds | tracks, stags | engine, stags |
+|---|---|---|---|---|
+| beyond 500 m | 423 | 234 | 431 | 245 |
+| beyond 1 km | 157 | 70 | 190 | 106 |
+| beyond 2 km | 38 | 1.3 | 55 | 7 |
+| beyond 3 km | 19 | 0 | 30 | 0 |
+| beyond 5 km | 7 | 0 | 13 | 0 |
+
+The same pattern as the crossings: about half in the middle, almost none far out. So the cause is mostly how far they roam; willingness stays as measured. Engine deer think of places on a bell around home, which has no far tail. These are Norwegian deer, some of which move between summer and
+winter ground, so their far moves may be more than a Scottish deer's.

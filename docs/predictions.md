@@ -430,3 +430,21 @@ I expect the engine within a factor of 1.5 at 200 m, at half or less at 500 m an
 
 **The river table changed, 23 December.** wold's snow now melts at a measured rate, so data/river_months.csv is made again by scripts/river_months.py, which gives the old table exactly from the old network. The Spey's riffles are 0.74 m deep in January and 0.50 in July (0.66 and 0.63
 before), and the middle river's 0.58 and 0.38. Every river result above this line used the old table.
+
+**What happened, 29.** Swims in 1,000 deer-years, all build ground, 100 m cells, stags and hinds in the tracks' mix; tracks include those near roads:
+
+| | engine | tracks |
+|---|---|---|
+| 50 m or more | 4,902 | 17,408 |
+| 200 m or more | 2,079 | 1,231 (137 swims) |
+| 500 m or more | 361 | 234 (26) |
+| 1 km or more | 38 | 45 (5) |
+| 2 km or more | 0 | 18 (2) |
+
+Wrong at 200 m (1.7 times, I said within 1.5) and at 500 m and 1 km, where I expected far too few. Cells of 50 m over 100 m, two parts: 1.05 and 0.86 at 200 m, as said; 1.07 and 0.63 at 500 m, not.
+The two were not counted alike, so nothing is to be tuned on this table. The engine took width along the way and the tracks the shortest way across; the engine places a deer twice a day and the tracks every hour or two; and the engine did not count the way back from the day's second place.
+
+## 30. The same, counted alike
+
+Now the engine too takes the shortest way across, from a map of widths made on the 25 m water, whatever the cell; it counts from place to place, the way back included; and the tracks are thinned to one fix in about 12 hours. I expect the tracks to fall by thinning to a third at 50 m and to
+two thirds at 200 m, the engine to fall by a third at 200 m and by half at 500 m for width, and rise by a third for the ways back. So the engine ends within 1.5 times at 200 m, under at 1 km, and still with no swim of 2 km, as nothing in it roams that far.

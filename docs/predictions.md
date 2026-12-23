@@ -947,3 +947,11 @@ written for plants with one kind of grass. Mended: every green that dies back to
 grass alone, on ground where over half of what stands is dead. With all herbage, some 1,070 to 1,470 kg/ha from March to October, the measured share of heather is under 0.04. So that measurement never said our deer eat too little heather. What speaks for more is dung from hills with more heather than ours, and plantations; feeding on Rum is 65 % on Agrostis-Festuca in winter (secondhand). The case is open, not made.
 
 **56, the rule read as written.** Told: as `build=0.08` alone: heather 0.10 to 0.14 of the winter diet, prime hinds in the worst winter within 0.03, none dies out, 9 to 12 over the growth mark. A check of the reading, not a cure.
+
+## 57. Whether a first group lasts fifty years
+
+The working body from here: `breed=1`, `build=0.08`, and heather read as the pasture's herbage or off, which is to be the same; defaults unchanged. Five parties of 1 to 5 deer set down in November on 25 km2 of empty hill, weald's plants, the 17 draws, two tries each, 34 a party, nobody ever joining. Ages 2 to 10 at random, grown hinds in calf. No wolves, no people, no harm from
+inbreeding, a stag anywhere on the ground is found: all of these flatter small groups.
+Told, alive after fifty years: a hind in calf alone 10 to 25 %; with calf and yearling 55 to 80 %; hind and stag 60 to 85 %; three hinds and a calf, the waiting rule's mark, without a stag 80 to 95 %; with one 90 to 100 %. Nearly all that are lost go within 12 years and never had more than 8 deer. No herd that has reached 20 dies out. The living stand at 150 to 400 deer after fifty years.
+If the mark lasts under 80 % the waiting rule's dates are of groups, and lasting herds come later by one over that share.
+Correction to 56: weald's heather has Milne's 0.465 in winter. The 0.42 was one of our own draws, which shift it by up to 0.05.

@@ -518,3 +518,8 @@ I expect about 0.55, 0.55, 0.5, 0.5 and 0.4: trips are few against daily moves, 
 
 Better than I said at every width: from 200 m up the bands take in 1. Narrow crossings stay short, 0.72, as daily moves of 0.5 to 2 km are half the real ones. What it does not show: trips and crossings were measured on the same animals, so this says the engine puts the two together rightly, not that it holds for
 other deer. The test animals say that. Some trips are a change of ground broken off, and the engine has no change of ground, so part of the match at 1 km may stand in for that.
+
+## 33. Rum's open years with trips
+
+The first 40 of the 200 draws, Rum 1974 to 1985 only, each run twice with the same seed, trips off and on, on the same 5 km square. A trip that would end off the square is not taken, so fewer happen than measured, as on an island. Trips cost little: 6 to 11 a year at 3 km is about 1 in 200 of a year's
+energy. I expect the count over the years to change by under 3 % in the middle draw, calving and winter survival by under 0.02, and no more draws dying out than one either way. If so trips can be on by default.

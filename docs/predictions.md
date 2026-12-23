@@ -427,3 +427,6 @@ that animal, even food, for one year, and their swims are counted in 1,000 deer-
 
 I expect the engine within a factor of 1.5 at 200 m, at half or less at 500 m and at a quarter or less at 1 km, as its deer look only about 1.1 (hinds) or 2 km (stags) from home, while the long swims came in moves of 2 to 6 km. Cells of 50 and 100 m agree within a fifth at
 200 m. If the long swims are short, the thing to mend is how far they roam now and then, not their willingness.
+
+**The river table changed, 23 December.** wold's snow now melts at a measured rate, so data/river_months.csv is made again by scripts/river_months.py, which gives the old table exactly from the old network. The Spey's riffles are 0.74 m deep in January and 0.50 in July (0.66 and 0.63
+before), and the middle river's 0.58 and 0.38. Every river result above this line used the old table.

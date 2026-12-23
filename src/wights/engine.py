@@ -462,7 +462,11 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             able = W[i] ** 0.75 / max(G[i], 1e-9)
             _feed(a, b, K, order, share, worth, fill, able)
             if s.early > 0 and h >= 0:
-                _early(a, b, K, order, share, per_gut, fill, able, max(stock[a, 0], stock[b, 0]) * 1e-6 / ha, h)
+                green_a, green_b = stock[a, 0], stock[b, 0]
+                for k in range(1, K):
+                    if k != h and into[k] >= 0:  # every other green that dies back to litter: the grass of wet ground
+                        green_a, green_b = green_a + stock[a, k], green_b + stock[b, k]
+                _early(a, b, K, order, share, per_gut, fill, able, max(green_a, green_b) * 1e-6 / ha, h)
             for q in range(2):
                 for k in range(K):
                     c = spots[i, q]

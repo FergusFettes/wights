@@ -69,7 +69,7 @@ class Food:
     digest: np.ndarray  # digestible share of organic matter, (kind,) or (ny, nx, kind)
     gut: np.ndarray  # how much of it fits, against grass
     air: float  # degrees C as a deer feels it in the open, wind counted
-    shrub: int = -1  # the kind taken early if Species.early; the first kind is then the grass
+    shrub: int = -1  # the kind taken early if Species.early; the first kind, and any other that dies back to litter, is then the grass
 
 
 @dataclass

@@ -22,3 +22,5 @@ In git:
 
 Only in `raw/`, never in git: `norway` (Zenodo 4993117, CC0); `n250` (N250 Kartdata © Kartverket, CC BY 4.0); `sepa` (Open Government Licence); every paper and thesis in `sources.tsv`, read here and not passed on.
 National River Flow Archive flows are held only in wold's `data/raw/nrfa`: not to be passed on, and deleted or fetched anew by 17 January 2027.
+
+`rum_calving_1985paper.csv`: hinds, stags and calving of milk and yeld hinds on Rum's North Block, 1971 to 1983, 12 km2; Clutton-Brock, Major & Guinness 1985, J. Anim. Ecol. 54, table 1, read from the scan. The exam for the breeding brake: never fitted to. Its hinds differ a little from `rum_counts_building.csv`, another count.

@@ -758,3 +758,29 @@ What it means for rare rivers: at 1 in a million a try of today's lone crossers 
 
 `Species.party`: 0 none, as before; 1 a yearling whose mother lives crosses only with her; 2 so do her daughters of any age. Assumed, no source on parties at swims. What a bound deer would have crossed alone it now crosses in company, so crossings per deer stay as measured and events get fewer. Low, working, high.
 On steady and d6 at 0.000003, 20 herds each, against section 41's herds at party 0. I expect crossings per deer within a fifth of those at 0; the share of tries that work from 27 of 111 to about 45 % at 1 and 60 % at 2; but fewer tries, so a group over within 300 years only somewhat oftener: of 40 herds 27 at 0, 31 at 1, 32 at 2, and the middle wait 1.3 to 2 times shorter, not nine.
+
+**What happened, 43. Families crossing whole change nothing overall; I was wrong.** 20 herds a line, 0.000003.
+
+| pasture | party | tries | worked | group within 50 years | within 300 | groups per million deer-years, both pastures |
+|---|---|---|---|---|---|---|
+| steady | 0, 1, 2 | 48, 59, 67 | 38, 29, 27 % | 7, 4, 2 | 18, 17, 18 | |
+| d6 | 0, 1, 2 | 63, 52, 43 | 14, 17, 30 % | 2, 4, 5 | 9, 9, 13 | |
+| both | 0, 1, 2 | 111, 111, 110 | 24, 23, 28 % | 9, 8, 7 | 27, 26, 31 | 11, 10, 12 |
+
+I said 45 and 60 % would work. Parties of three or more did as section 42 has it (at party 1, 13 of 20 worked; at party 2, 22 of 27), but they are only a fifth to a quarter of tries; most are still one deer, above all stags. So low, working and high give one answer, and party size need not be known for the wait.
+Tries for each deer-year stayed the same within a fifth. Crossings per deer were not logged in the older herds, so that they stayed the same is by the way it is built and not shown.
+
+## 44. The rule, second form, tried at three chances not yet run
+
+A try begins 15 x deer on the near bank x chance a year. It works with chance alone + (1 - alone)(1 - exp(-life x tries a year)). Fitted once to all herds of 40 to 43: steady alone 0.165 (0.01 to 0.29), life 9.0 years (5 to 15); d6 0.120 (0.03 to 0.21), 5.8 years (3 to 9). A failed try takes 14 years, one that works 9. Forecast, party 1, 440 deer (steady) and 310 (d6):
+
+| chance | pasture | herds | count | told | 95 % range | 99.9 % range |
+|---|---|---|---|---|---|---|
+| 0.000017 | steady | 20 | group within 50 years | 17.4 | 14 to 20 | 12 to 20 |
+| 0.000017 | d6 | 20 | within 50 | 11.9 | 8 to 16 | 5 to 18 |
+| 0.000006 | steady | 20 | within 300 | 19.4 | 18 to 20 | 16 to 20 |
+| 0.000006 | d6 | 20 | within 300 | 15.9 | 12 to 19 | 9 to 20 |
+| 0.0000005 | steady | 60 | within 300 | 9.6 | 4 to 16 | 2 to 20 |
+| 0.0000005 | d6 | 60 | within 300 | 5.0 | 1 to 10 | 0 to 13 |
+
+PASS: at least five of six in the 95 % range and none outside the 99.9 %. No third form after this, pass or fail.

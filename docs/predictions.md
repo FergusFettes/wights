@@ -594,3 +594,9 @@ flow. A ford is shut while depth times speed is over 0.5 m2/s.
 The Findhorn falls fast between spates; the Don is fed from the ground and hardly falls below half its mean. So on one river of the same size winter is a wait of days, and on the other the ford is shut till May. Which the Spey is cannot be asked of its gauges, which are test. With the bold limit (1.0) it is open on about 65 % of days either
 way; with the timid (0.3), 3 to 9 % or never. July is open on 65 to 76 % of days for the working wader. The limits are still assumed.
 Next: what sets the kind of river, from the rock under its basin, learned on build and asked once of test.
+
+## 37. What makes a river fall between spates
+
+Base flow index: the share of a river's flow left under its smoothed 5-day lows (Institute of Hydrology's way: lows of 5-day blocks, a turning point where 0.9 of it is under both neighbours). From the 32 build gauges. I expect 0.25 to 0.7, the Don 0.6 to 0.7, the Findhorn 0.35 to 0.45; that it orders the gauges by
+January days open at 2.7 times with a rank correlation of -0.8 or stronger, and by the wait of one in ten at +0.8. Then rock, lochs above the gauge and snow, one or two terms, scored on gauges left out one basin at a time; I expect rock and drift to give half its variance and lochs to add little, there being few.
+The Spey's own months wait for wold's mended network.

@@ -603,3 +603,6 @@ The Spey's own months wait for wold's mended network.
 
 **What happened, 37, first part.** Index 0.15 (Falloch) to 0.75 (Urie); the Don 0.60 to 0.68 and the Findhorn 0.34 to 0.37, about as I said. With a January mean 2.5 times what can be waded, its rank correlation with days open is -0.90, with the middle wait 0.93, with the wait of one in ten 0.95; for drained area -0.23, 0.24 and 0.24.
 Up to about 0.45 the ford is open 21 to 48 % of days and the middle wait is under 16 days; by 0.55 to 0.58 it is about four weeks; from 0.6 up, 2 to 6 % and three months or more. It is a steep step, not a slope, so a small error in the index near 0.5 to 0.6 matters much.
+
+Second part, before the fit. Candidates, all of the land above the gauge: rain a year (log), share of peat, of sand, gravel and alluvium, of ground with no drift mapped, of granite and basic igneous rock, of sandstone and conglomerate, loch area (share), mean temperature December to February for snow. At most two, chosen by the least error with
+whole hydrometric areas left out, and chosen anew inside every fold. To pass on build: error 0.10 or less against the spread of the index (about 0.16), and right side of 0.5 for nine gauges in ten. I expect rain to come first, as wet western basins never dry out between storms, then peat or no drift; lochs and snow not chosen; error 0.09 to 0.11.

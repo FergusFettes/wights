@@ -86,9 +86,12 @@ class Species(NamedTuple):
     range_m: float = 1596.0  # 800 ha
     looks: int = 6  # places thought of each day
     fickle: float = 0.5  # MJ, spread of the error in judging a place
-    roam: float = 0.0  # chance a day that one of the looks is far off; 0 is off, until fitted to the Norwegian build tracks and Rum is run again
-    roam_m: float = 2000.0  # m, the least of such a look
-    roam_fall: float = 1.8  # chance of one beyond r falls as r to the power of minus this
+    trips_f: float = 0.0  # trips a year, hinds, taken whatever the food; 0 is off until Rum is run again. Norwegian build deer 6.4 (docs/predictions.md 31)
+    trips_m: float = 0.0  # stags; measured 11
+    trip_m: float = 2000.0  # m from home, the least
+    trip_fall: float = 1.6  # chance of a trip beyond r falls as r to the power of minus this: middle 3.1 km, nine in ten within 8.4; measured 3.1 and 10.1 (hinds), 3.3 and 7.3 (stags)
+    trip_most: float = 20_000.0  # m
+    trip_days: float = 2.5  # mean length; measured middle 2, nine in ten 5
     drift: float = 0.002  # share of the way the centre moves to today's place
     settle: float = 200.0  # m, young home from the mother's
     leave_day: int = 790  # age of males at leaving

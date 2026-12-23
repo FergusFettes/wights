@@ -330,19 +330,19 @@ def test_crossings_do_not_depend_on_cell_size():
     assert fine == pytest.approx(wide, rel=0.2)
 
 
-def test_far_looks_make_far_moves_and_none_without():
+def test_trips_make_far_moves_and_none_without():
     from wights import Herd
     from wights.standin import Square
     from wights.start import founders
 
-    def far(roam):
+    def far(trips):
         sq = Square(9000.0, 300.0, 0)
         y, x = np.divmod(np.arange(900), 30)
         d = 300.0 * np.hypot(x[:, None] - x, y[:, None] - y)
         sq.land.path, sq.land.trips = d, np.zeros(d.shape, np.int64)
-        h = Herd(sq.land, sq.standing(5), 1, 5, RED_DEER._replace(roam=roam))
+        h = Herd(sq.land, sq.standing(5), 1, 5, RED_DEER._replace(trips_f=trips, trips_m=trips))
         founders(h, 60, 1)
         h.step(sq.food(h.month, h.standing))
         return sq.land.trips[d > 4500].sum()
 
-    assert far(0.0) == 0 < far(0.5)
+    assert far(0.0) == 0 < far(11.0)

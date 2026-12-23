@@ -1,6 +1,6 @@
 """Engine deer on the water where the Norwegian build animals lived: swims in 1,000 deer-years, against the tracks (docs/predictions.md 29).
 
-uv run --with numba --with scipy python scripts/norway_engine.py CELL PART PARTS     prints counts; out/norway/engine_<CELL>_<PART>.npz"""
+uv run --with numba --with scipy python scripts/norway_engine.py CELL PART PARTS [trips]     prints counts; out/norway/engine_<CELL>[trips]_<PART>.npz"""
 
 import sys
 
@@ -9,11 +9,11 @@ import numpy as np
 from norway_crossings import width
 from norway_gaps import build
 
-from wights import Herd
+from wights import RED_DEER, Herd
 from wights.standin import Square
 from wights.start import founders
 
-SIDE, DEER, RES, WEST, NORTH = 12_000, 40, 25, 270_000, 7_115_000
+SIDE, DEER, RES, WEST, NORTH = 20_000, 40, 25, 270_000, 7_115_000
 
 
 @nb.njit(cache=True)
@@ -36,6 +36,8 @@ def across(water, r0, c0, n, f):
 if __name__ == "__main__":
     size, part, parts = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     water = np.load("out/norway/water.npz")["water"] > 0
+    trips = "trips" if sys.argv[4:] == ["trips"] else ""
+    deer_kind = RED_DEER._replace(trips_f=6.4, trips_m=11.0) if trips else RED_DEER
     f, n = size // RES, SIDE // size
     deer, _ = build()
     swims, lived, drowned = np.zeros((2, 100), np.int64), np.zeros(2), 0
@@ -58,7 +60,7 @@ if __name__ == "__main__":
         if dry.sum() < 100:
             continue
         x, y = x[ok][dry], y[ok][dry]
-        herd = Herd(sq.land, sq.standing(5), int(k), 5)
+        herd = Herd(sq.land, sq.standing(5), int(k), 5, deer_kind)
         founders(herd, DEER, int(k))
         at = rng.integers(0, len(x), herd.n)
         herd.a["hx"], herd.a["hy"] = x[at].copy(), y[at].copy()
@@ -69,5 +71,5 @@ if __name__ == "__main__":
             o = herd.step(sq.food(herd.month, herd.standing))
             drowned += int((o.deaths[:, 2] == 4).sum())
         swims += sq.land.swims
-    np.savez(f"out/norway/engine_{size}_{part}.npz", swims=swims, lived=lived, drowned=drowned)
-    print(size, part, "deer-years", lived.round(), "drowned", drowned, {lo: (1000 * swims[:, lo // 50:].sum(1) / lived).round() for lo in (50, 200, 500, 1000)})
+    np.savez(f"out/norway/engine_{size}{trips}_{part}.npz", swims=swims, lived=lived, drowned=drowned)
+    print(size, trips, part, "deer-years", lived.round(), "drowned", drowned, {lo: (1000 * swims[:, lo // 50:].sum(1) / lived).round() for lo in (50, 200, 500, 1000)})

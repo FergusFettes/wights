@@ -7,6 +7,7 @@ import numpy as np
 from numba import njit
 
 ACCIDENT, NEWBORN, HUNGER, LEFT, DROWNED = 0, 1, 2, 3, 4
+TRIP_MAX = 15  # days
 CAUSES = ("accident", "newborn", "hunger", "left", "drowned")
 # energy book, J
 EATEN, KEEP, COLD, WALK, WOMB_HEAT, MILK_HEAT, LAID_HEAT, DEAD = range(8)
@@ -84,6 +85,28 @@ def over(wet, ny, nx, size, c0, c, detour):
                     far[i + a, j + b] = e
                     heapq.heappush(heap, (e, i + a, j + b))
     return most
+
+
+@njit(cache=True)
+def _trip(s, seed, who, sex, day, x, y, land, wet, swim):
+    """The cell a deer is away at today on a trip from its home at x, y, or -1. All is drawn from the day it set out, so nothing need be kept."""
+    ny, nx, size, walkable, home = land
+    rate = (s.trips_m if sex == 1 else s.trips_f) / 365.0
+    for back in range(TRIP_MAX):
+        out = day - back
+        if draw(seed + 104729, who, out, 0) >= rate or draw(seed + 104729, who, out, 1) >= (1 - 1 / s.trip_days) ** back:
+            continue
+        r, turn = min(s.trip_m * draw(seed + 104729, who, out, 2) ** (-1.0 / s.trip_fall), s.trip_most), 2 * np.pi * draw(seed + 104729, who, out, 3)
+        jx, jy = int(np.floor((x + r * np.cos(turn)) / size)), int(np.floor((y + r * np.sin(turn)) / size))
+        if jx < 0 or jy < 0 or jx >= nx or jy >= ny or not walkable[jy * nx + jx]:
+            continue
+        c = jy * nx + jx
+        if wet.size > 0 and walkable[home]:
+            wide = over(wet, ny, nx, size, home, c, swim[5])
+            if wide > 0 and draw(seed + 104729, who, out, 4) > _willing(wide, swim, sex):
+                continue
+        return c
+    return -1
 
 
 @njit(cache=True, inline="always")
@@ -280,9 +303,6 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 look[q] = -1
                 if q > 0:
                     a, b = _pair(draw(seed, ident[i], day, 3 * q), draw(seed, ident[i], day, 3 * q + 1))
-                    if s.roam > 0 and q == s.looks and draw(seed + 104729, ident[i], day, 0) < s.roam:  # now and then its last look is far off
-                        r, turn = s.roam_m * draw(seed + 104729, ident[i], day, 1) ** (-1.0 / s.roam_fall), 2 * np.pi * draw(seed + 104729, ident[i], day, 2)
-                        a, b = r * np.cos(turn) / sd, r * np.sin(turn) / sd
                     jx, jy = int(np.floor((hx[i] + sd * a) / size)), int(np.floor((hy[i] + sd * b) / size))
                     if jx < 0 or jy < 0 or jx >= nx or jy >= ny:
                         away[i] |= s.open >= 2 and FS[i] < s.leave_fat and day - born[i] > s.follow_days
@@ -303,13 +323,21 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 score = _feed(c, c, K, order, share, worth, fill, able) * G[i] - toll[q] - s.walk * W[i] * dist
                 if score > best:
                     best, bc, bq = score, c, q
+            away_at = -1
+            if s.trips_f > 0 or s.trips_m > 0:
+                home = min(max(int(hy[i] // size), 0), ny - 1) * nx + min(max(int(hx[i] // size), 0), nx - 1)
+                away_at = _trip(s, seed, ident[i], sex[i], day, hx[i], hy[i], (ny, nx, size, walkable, home), wet, swim)
+                if away_at >= 0 and paths and not np.isfinite(path[c0, away_at]):
+                    away_at = -1
+                if away_at >= 0:
+                    bc = away_at
             # a second place that day, if topping up there pays
             x1, y1 = (bc % nx + 0.5) * size, (bc // nx + 0.5) * size
             alone = _feed(bc, bc, K, order, share, worth, fill, able) * G[i] - toll[bq]
             c2 = bc
             for q in range(s.looks + 1):
                 c = look[q]
-                if c < 0 or c == bc:
+                if away_at >= 0 or c < 0 or c == bc:
                     continue
                 if water:
                     wide = over(wet, ny, nx, size, bc, c, swim[5])
@@ -336,8 +364,9 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             cost = min(np.int64(s.walk * W[i] * gone * J), fat[i])
             fat[i] -= cost
             book[WALK] += cost
-            hx[i] += s.drift * (x1 - hx[i])
-            hy[i] += s.drift * (y1 - hy[i])
+            if away_at < 0:
+                hx[i] += s.drift * (x1 - hx[i])
+                hy[i] += s.drift * (y1 - hy[i])
         # asking
         for i in range(n):
             if not alive[i]:

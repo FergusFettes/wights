@@ -499,3 +499,9 @@ of 1 to 3 days and under 5 km; stags' trips bunched in September and October; an
 Far more change ground than I said (four in five, not a third to a half), and most come back, as I said. Trips: more animals (112 of 133) and more often than I said, 1 to 3 days as I said. Stags' trips peak in May (74 of 293) and not in the rut (73 in September and October together); hinds' too peak in May. May is when they change
 ground, so some trips are a change of ground begun and broken off. 8 of 66 watched 300 days or more were not back, one in eight against my one in ten at most; that is a ceiling for leaving for good, as the watch may just have ended too soon.
 The file gives sex and no age, and nothing says any animal was young. So young deer leaving home stays a guess: low, working and high.
+
+## 32. Trips at the measured rate, and the crossings they were not fitted to
+
+A far look now and then was not enough: a deer that weighs food against 1.3 MJ for 3 km of walking almost never goes. So a trip is now simply taken, at the measured rate, distance and length (section 31), whatever the food; the walking is still paid. Nothing is fitted. No going between two grounds, which
+the tracks have. Ground is 20 km a side, so that trips have room, not 12. Engine over tracks was 0.53, 0.47, 0.26, 0.11 and 0 for 50 m, 200 m, 500 m, 1 km and 2 km.
+I expect about 0.55, 0.55, 0.5, 0.5 and 0.4: trips are few against daily moves, so the narrow crossings hardly change and the wide ones come most of the way. The rest I would put down to going between grounds, and to daily moves of 0.5 to 2 km, which stay half of the real ones.

@@ -914,3 +914,18 @@ drawn and the 0.13 to 0.30 measured near Kirkton, and weald's weather alone make
 
 The 17 draws, breed=1, build=0.08, Rum's open years: green grass, dead grass and heather standing in October and in March, by year, beside prime hinds alive.
 Told: green grass in March is eaten to the last bite (under 40 kg/ha over the hill) in good and bad winters alike; dead grass and heather stay plentiful, over 300 kg/ha each. A bad winter is told by deer per kg of October's green grass (rank under -0.5 within a draw), better than by heather or by warmth.
+
+**What happened, 55.** Middle draw, kg/ha over the hill:
+
+| | worst winter | the five best |
+|---|---|---|
+| deer per km2, October | 29.7 | 22.4 |
+| green, dry and wet ground, October | 773 | 1155 |
+| green, March | 186 | 290 |
+| dead grass, October and March | 696, 881 | 957, 1312 |
+| heather, October and March | 1002, 680 | 1165, 794 |
+| prime hinds alive | 0.76 | 0.99 |
+
+Told wrong: green is not eaten to the last bite, 186 kg/ha stands in March of the worst winter, and in the one herd looked at cell by cell none had under 40. Told right: dead grass and heather stay plentiful; deer per kg of October's green goes with prime hinds alive at -0.63, October heather at 0.18 and winter's warmth at -0.01. So the deer starve among plenty of food too poor to keep them (dead grass 0.38 to 0.40 digestible,
+heather 0.42, green 0.57 to 0.65), and the winter is settled by October. All stocks are middles over draws of separate winters and do not add up to one hill.
+A floor of short grass (20 kg/ha) and slower eating on thin grass are both in already. Where eating slows is drawn from 600 to 1,900 kg/ha and is not among the eight numbers that go most with deep crashes. Seaweed is not in. A web search for it showed me a secondhand share of time Rum's deer spend on it, perhaps counted after 1985: not used and not written down.

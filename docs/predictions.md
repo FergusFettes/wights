@@ -678,3 +678,17 @@ empty to empty or to a group. I expect:
 2. Most spells that end in a group began with a hind over two, often carrying; those begun by a stag alone mostly fail.
 3. From first deer to group, more of the time goes in failed spells and empty years than within the spell that works at 0.00001; at 0.0001 the other way.
 4. The two pastures agree within a factor of 2 on the middle wait at 0.0001, once put per deer on the near bank.
+
+**What happened, 35, breeding groups, both faults mended.** Swinging pasture, so read to 50 years only.
+
+| | herds | a group over within 10 years | within 50 years | the same before the mating fault was mended |
+|---|---|---|---|---|
+| 0.001 | 20 | 100 % | 100 % | 100, 100 % |
+| 0.0001 | 20 | 55 % | 95 % | 55, 95 % |
+| 0.00001 | 20 | 10 % | 60 % | 5, 65 % |
+| 0.000001 | 10 | 0 % | 0 % | 0, 10 % |
+
+So the mating fault did not shift the dates beyond chance, and my warning about them was larger than the harm, but the herd that grew from one unmated hind was real. My forecast was too slow: the middle is 4 years at 0.001 (said 5 to 8), 10 at 0.0001 (15 to 40), 41 at 0.00001 (fewer than half ever); none at 0.000001, as said. A group comes sooner after the first deer than several separate waits would give.
+
+The Spey on the network of 23 December, 15:07, 20 herds of 30 years each. First deer over within weeks in all. A breeding group over, 10 50 90 %: bold 1, 3, 6 years; working 1, 3, 7; shy 2, 4, 8; all herds. Said: within 5 years in the middle, right; nine in ten within 5, wrong. Crossings from bold to shy fall sixfold, not by less than half as said.
+Drowned in 1,000 deer-years: 1.4, 7.3 and 46. The last is one deer in twenty a year and rests on assumed numbers only: find a measured rate.

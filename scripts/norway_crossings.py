@@ -1,6 +1,6 @@
 """Crossings used against crossings available, Norwegian red deer, build animals only (docs/predictions.md 27).
 
-uv run --with numba python scripts/norway_crossings.py     needs out/norway/water.npz"""
+uv run --with numba python scripts/norway_crossings.py     needs norway_water.py and norway_roads.py"""
 
 import heapq
 
@@ -109,7 +109,7 @@ def clean(t, e, n, water):
 def main():
     nb.set_num_threads(2)
     g = np.load("out/norway/water.npz")
-    water, lines, bridges = g["water"], g["lines"], cKDTree(g["bridges"])
+    water, lines, bridges = g["water"], g["lines"], cKDTree(np.r_[g["bridges"], np.load("out/norway/road_crossings.npy")])
     rng = np.random.default_rng(0)
     deer, _ = build()
     steps, who, hours, month, later, dropped = [], [], [], [], [], 0
@@ -151,7 +151,7 @@ def main():
         r = f * a[pick].sum(1) / np.maximum(b[pick].sum(1), 1)
         return f * a.sum() / max(b.sum(), 1), np.percentile(r, (5, 95)), a, b
 
-    for name, un, cn in (("away from bridges", ~near, ~cnear), ("within 300 m of a bridge", near, cnear)):
+    for name, un, cn in (("away from roads over water", ~near, ~cnear), ("within 300 m of a road over water", near, cnear)):
         print(name)
         for lo, hi in zip(CLASSES[:-1], CLASSES[1:], strict=True):
             u, c = un & (wide >= lo) & (wide < hi), cn & (cw >= lo) & (cw < hi)
@@ -163,6 +163,14 @@ def main():
     for name, m in (("May to October", np.isin(month, range(4, 10))), ("November to April", ~np.isin(month, range(4, 10)))):
         r, (p5, p95), a, _ = ratio(~near & np.isfinite(wide) & m, ~cnear & np.isfinite(cw) & np.tile(m, TURNS))
         print(f"{name}: used {a.sum()}, used/available {r:.2f} ({p5:.2f} to {p95:.2f})")
+    # The rare ones: how often, and by how many animals, for every deer-year watched.
+    for lo in (200, 500, 1000, 2000):
+        u = ~near & (wide >= lo)
+        print(f"swims of {lo} m or more, no road near: {u.sum()} by {len(np.unique(who[u]))} of {len(ids)} animals, {1000 * u.sum() / (hours.sum() / 8766):.0f} in 1,000 deer-years")
+    far = np.flatnonzero(~near & (wide >= 500))
+    print("swims of 500 m or more: width m, m from fix to fix, hours, least speed over the water m/s, month")
+    for i in far[np.argsort(-wide[far])]:
+        print(f"  {wide[i]:.0f} {d[i]:.0f} {hours[i]:.1f} {wide[i] / hours[i] / 3600:.2f} {month[i] + 1}")
     cb = np.concatenate([c[3] for c in can])
     for k in (3, 4):
         r, (p5, p95), a, _ = ratio(land & (brook == k), cb == k)

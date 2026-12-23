@@ -382,3 +382,20 @@ limits become chances.
 
 **24 and 25 again, with 16 directions and no free slips between river pixels.** Nothing changes that matters. Crossings a deer a year on the Spey with the low limit: 1 never swimming, 6 shy, 22 bold (24 with no river). East bank in year ten:
 0.22, 0.29, 0.28 (0.29). The last 200 m of the fords, high limit: 34%, 28% and 5%.
+
+**What happened, 27.** Build animals only: 131 with usable steps, 850,000 steps, 111 deer-years. A first count left out most bridges, as N250 marks only 365; it now sets apart every place where a road runs over water. Away from those:
+
+| water, m wide | crossings | animals | used over available (90%) | I said |
+|---|---|---|---|---|
+| under 50 | 353 | 44 | 0.72 (0.57 to 0.89) | 0.3 to 0.6 |
+| 50 to 200 | 1,119 | 76 | 0.49 (0.40 to 0.59) | 0.1 to 0.3 |
+| 200 to 1,000 | 116 | 35 | 0.43 (0.30 to 0.56) | 0.02 to 0.1 |
+| over 1,000 | 5 | 5 | too few | a handful |
+
+May to October 0.58, November to April 0.39. Rivers drawn as lines hardly matter: 0.96 and 0.89.
+
+I was wrong about the main thing: deer mind water much less than I thought, and between 50 m and 1 km the width hardly tells. Of 131 animals 36 swam 200 m or more. The rare ones, for 1,000 deer-years: 1,090 of 200 m or more, 220 of 500 m, 45 of 1 km, 18 of 2 km (2 swims, so
+anything from 2 to 65). The 24 swims of 500 m or more all need under 0.6 m/s, and none falls in December to February.
+
+What this cannot say: how fast the water ran, as most of it is lake and fjord; how many drowned, as the tracks do not tell; what a crossing costs in metres of walking, as effort, dislike and what lies on the far bank are in one number. Boats and ice are not ruled
+out. These deer live among fjords and may be used to it. The test animals have not been read.

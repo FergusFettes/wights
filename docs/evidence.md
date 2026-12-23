@@ -52,6 +52,17 @@ spread of deer is not a blind test. The order is in predictions.md, steps 8 to 1
    **Pass:** on a heather hill with 5% grassland, over half the winter diet is heather, and more in winter than in summer.
 3. **Rum.** 78% of feeding on Agrostis-Festuca in summer and 65% in winter (secondhand, wildlifeonline.me.uk). **Pass:** on the made-up square, grassland gets 50 to 90% of deer-days in both seasons.
 
+## Read at the paper, 23 December 2026
+
+- **Rum to 1983** (Clutton-Brock, Major & Guinness 1985, J. Anim. Ecol. 54): 16 rising to 21 deer over a year old per km2, with no crash. Held back by fewer hinds calving and more calves dying in winter, about equally; summer calf deaths and birth weight
+  did not follow density. 12 a year per km2 kept by culling on the rest of the island.
+- **Hill sheep** (Armstrong et al. 1997, J. Appl. Ecol. 34): with grass at hand little heather is eaten; it becomes a large share only once grass runs short in winter, and digestible intake then falls. Feeding is shared among plant types by what each
+  would yield and by its area, on purpose, so that animals also use worse ground than the best. A model, not a count.
+- **St Kilda** (Crawley et al. 2021, J. Ecol. 109): sheep with no predator and no cull, limited by winter food, 908 to 2,208 over 1985 to 2011: a swing of 2.4 and no dying out. Growth fenced from grazing 12.6 t/ha a year on the best grass (manured, by the sea), 5.1 on
+  Nardus, 1.3 on Plantago sward. More green heather went over winter when sheep were many.
+- **Fjord crossings** (Fjaerli 2014, thesis, Norwegian): 177 deer taken by camera to have crossed a fjord 1 to 1.5 km wide, 2012 and 2013: 89 hinds, 52 calves, 33 stags, 3 unknown. 2.7 hinds a stag, against 2.45 among deer seen by hunters there: no difference shown.
+  162 of 177 used one route. Middle dates 22 September and 5 May. Mostly in the dark, more at low tide, fewer in rain. Hinds may be counted twice. These are yearly moves between known ranges, not first arrivals. No drowning was reported, nor looked for.
+
 ## Still set by eye
 
 Growth split between lean and fat (`grow`, `lean_first`, `lean_taper`, `lean_swing`, `fat_first`), conception (`conceive_*`), milk cut (`milk_fat`), tooth wear, the death curve (`hunger*`, `spare_lean`), newborn loss, and the calf loss above. Assumed without a source: the 6% fat at which saving starts, the fade of calf appetite to two years, wind at a deer's height, the stubble of leaf that always remains, 74 kg as the weight whose upkeep holds the cold.

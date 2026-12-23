@@ -10,10 +10,10 @@ from joint import NAMES, build, draws, run, tiree
 
 from wights.standin import AIR
 
-SEEN = np.loadtxt("data/rum_counts_building.csv", delimiter=",", skiprows=1)[:, 1]
+SEEN, HINDS = np.loadtxt("data/rum_counts_building.csv", delimiter=",", skiprows=1)[:, 1:3].T
 
 if __name__ == "__main__":
-    Path("out/rum_weald").mkdir(exist_ok=True)
+    Path("out/rum_weald").mkdir(parents=True, exist_ok=True)
     if sys.argv[1] != "tell":
         from wights.wealdplants import WealdPlants
 
@@ -32,6 +32,8 @@ if __name__ == "__main__":
         gone, km = long[:, -1, 0] == 0, 25.0
         q = lambda v: np.round(np.nanquantile(v, (0.1, 0.5, 0.9)), 2)  # noqa: E731
         print(f"{len(z)} draws. Rum: count in 1985 over 1974, 10 50 90 %: {q(n[:, -1])}, seen {SEEN[-1] / SEEN[0]:.2f}; highest over lowest {q(n.max(1) / np.maximum(n.min(1), 1e-9))}, seen {SEEN.max() / SEEN.min():.2f}; died out {(n[:, -1] == 0).sum()}")
+        h = rum[:, :, 1] / np.maximum(rum[:, :1, 1], 1)
+        print(f"  hinds, 1985 over 1974 {q(h[:, -1])}, seen {HINDS[-1] / HINDS[0]:.2f}; worst year's fall {q((rum[:, 1:, 1] / np.maximum(rum[:, :-1, 1], 1)).min(1))}, seen {(HINDS[1:] / HINDS[:-1]).min():.2f}")
         print("  hinds that calved, over 3:", q(np.nanmean(rum[:, :11, 5], 1)), "; calves through winter:", q(np.nanmean(rum[:, :11, 2], 1)), "; heather in winter:", q(np.nanmean(rum[:, :11, 4], 1)))
         late = long[~gone, 20:, 0]
         s = np.array([np.median([v[i : i + 12].max() / max(v[i : i + 12].min(), 1) for i in range(len(v) - 11)]) for v in late])

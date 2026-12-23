@@ -792,3 +792,7 @@ PASS: at least five of six in the 95 % range and none outside the 99.9 %. No thi
 2. 30 to 45 % of draws die out in 100 years, as on the older weald ground; those with deer that pick their food least go first.
 3. The living swing 1.5 to 2.2 times within 12 counts (stand-in about 2.5).
 4. Heather 1 to 10 % of the winter diet, far below the half seen on Rum: weald's heather stands at a quarter or less of what is measured.
+
+**Added before the 40 were run (draw 0 alone had been seen, not its hinds).** 45 of Rum's stags were shot when they strayed from the block to 1983 (Clutton-Brock et al. 1985), and stags moved out; mine do neither. So the total is an unfair
+measure and hinds are the fair one: 88 in 1974, 195 in 1985, 2.22 times, never falling by more than 6 % in a year.
+5. Hinds in 1985 over 1974 in the middle draw 1.3 to 2.0, below Rum: with the stags kept, the food is shared by more. Rum inside the middle 80 %.

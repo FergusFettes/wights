@@ -903,3 +903,14 @@ four hills' 0.10. That is an upper value, since part of theirs is good and bad g
 3. Worst year of all hinds 0.79 to between 0.79 and 0.84; hinds 1984 over 1974 stays within 0.1 of 1.38.
 4. Calving by number of hinds: milk slope within 0.01 of -0.030. Growth when few: 11 to 13 of 17 over the mark, 12 now.
 If prime hinds gain under 0.03 it does not mend the crash, and the next look is at how much a winter of 50 deer per km2 leaves to eat, not at the deer.
+
+**What happened, 54.** 1 held: milk hinds differ by 0.092. 2 held for the middle of the draws (0.725 to 0.763) but that flatters it: draw by draw prime hinds gain 0.012 (0.002 to 0.022), up in 12 of 17. 3 held: worst year of all hinds 0.80, hinds 1984 over 1974 1.45. 4 held: milk slope -0.032, 11 of 17 over the growth mark. Under the 0.03 set before the run, so size does not mend the crash. It is kept as an option, being
+nearer to measured deer. A hundred years: swing 1.47, worst year 0.61.
+
+**Looked at after it.** Over the 17 draws the depth of the worst winter goes with how much growth is drawn to differ between years (rank -0.61) and how choosy deer are for good bites (+0.56); of 24 numbers the best would reach 0.54 by chance. Fault looked for: warmth counted both by weald and by our own part. Not so: with next to no deer grass on weald's plants differs between years by 0.04 to 0.15, less than the 0.16 to 0.30
+drawn and the 0.13 to 0.30 measured near Kirkton, and weald's weather alone makes 0.01 to 0.03 (`scripts/growth_swing.py`, four draws). If anything our years are too alike.
+
+## 55. What is left to eat in winter
+
+The 17 draws, breed=1, build=0.08, Rum's open years: green grass, dead grass and heather standing in October and in March, by year, beside prime hinds alive.
+Told: green grass in March is eaten to the last bite (under 40 kg/ha over the hill) in good and bad winters alike; dead grass and heather stay plentiful, over 300 kg/ha each. A bad winter is told by deer per kg of October's green grass (rank under -0.5 within a draw), better than by heather or by warmth.

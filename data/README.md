@@ -15,7 +15,7 @@ In git:
 | `rum_counts_building.csv`, `rum_rates_building.csv` | numbers read off figures of Coulson et al. 2004, Ecology | none given for the figures; look at before a release |
 | `tiree_monthly_1960_1985.csv` | Met Office historic station data, Tiree | Open Government Licence |
 | `norway/split.csv`, `norway/willing.csv` | made from the GPS data of 294 red deer, Zenodo 4993117 | CC0 |
-| `river_months.csv` | wold's river network: OS Terrain 50, OS Open Rivers, HadUK-Grid | Open Government Licence |
+| `river_months.csv` | wold's river network britain-280331b6: OS Terrain 50, OS Open Rivers, HadUK-Grid | Open Government Licence |
 | `base_flow.csv` | made from SEPA daily flows, 32 gauges. Contains SEPA data © Scottish Environment Protection Agency and database right 2026 | Open Government Licence |
 | `basins_scotland.csv` | HadUK-Grid © Met Office; British Geological Survey 1:625,000 © UKRI; gauge places from the National River Flow Archive | Open Government Licence; for gauge places look at before a release |
 | the same, column `loch` | HydroLAKES v1.0, Messager et al. 2016 | CC BY 4.0 |

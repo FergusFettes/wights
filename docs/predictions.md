@@ -726,3 +726,15 @@ joining them, up to 50 years; it works when three hinds of over a year live ther
 one hind in calf 20 %; one hind in calf with her calf at foot 30 %; with calf and yearling 40 %; two hinds in calf 45 %; a hind in calf and a stag 80 %; a family of two hinds in calf, a calf and two yearlings 65 %; one stag 0.
 Sources for who goes together: Scottish best practice guide on red deer, 'social groups of a hind, her calf, and yearling are common'; on Rum the middle hind party was 7 in summer and 5 in winter (Clutton-Brock et al. 1982, secondhand from wildlifeonline.me.uk). Group size at swims: not found. Fjaerli 2014 photographed 177 deer that crossed a Norwegian fjord, 2.7 hinds to a stag, but the
 abstract gives no group size, and the thesis did not open (nmbu.brage.unit.no not found, nva.sikt.no empty). Refused: pmc.ncbi.nlm.nih.gov PMC1691684 and PMC6468013 ask for a browser check.
+
+**What happened, 41. FAIL: three of six counts out of range.** 20 herds each; told, and its 95 % range, in brackets.
+
+| chance | pasture | group within 50 years | within 300 | tries that worked, told |
+|---|---|---|---|---|
+| 0.00003 | steady | 19 (20; 18 to 20) | 20 (20) | 20 of 27, 74 % (90 %) |
+| 0.00003 | d6 | **15** (18; 16 to 20) | 20 (20) | 20 of 32, 62 % (81 %) |
+| 0.000003 | steady | **7** (2; 0 to 5) | **18** (11; 7 to 15) | 18 of 48, 38 % (20 %) |
+| 0.000003 | d6 | 2 (1; 0 to 4) | 9 (7; 3 to 12) | 9 of 63, 14 % (15 %) |
+
+Too few work where others come often, too many where they do not: the true curve is flatter than 1 - exp(-14 r). At 0.000003 tries begun by a hind in calf worked in 15 of 29, by any other hind in 6 of 19, by young deer in 5 of 33, by a stag in 1 of 30. So who comes first decides it when others are rare, and one hind in calf is half a herd: the floor of section 42.
+The rule is not to be used for long histories. The next one takes its shares from section 42, and must be tried at chances not yet run.

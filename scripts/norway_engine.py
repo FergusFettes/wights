@@ -1,10 +1,12 @@
 """Engine deer on the water where the Norwegian build animals lived: swims in 1,000 deer-years, against the tracks (docs/predictions.md 29).
 
-uv run --with scipy python scripts/norway_engine.py CELL PART PARTS     prints counts; out/norway/engine_<CELL>_<PART>.npz"""
+uv run --with numba --with scipy python scripts/norway_engine.py CELL PART PARTS     prints counts; out/norway/engine_<CELL>_<PART>.npz"""
 
 import sys
 
+import numba as nb
 import numpy as np
+from norway_crossings import width
 from norway_gaps import build
 
 from wights import Herd
@@ -12,6 +14,24 @@ from wights.standin import Square
 from wights.start import founders
 
 SIDE, DEER, RES, WEST, NORTH = 12_000, 40, 25, 270_000, 7_115_000
+
+
+@nb.njit(cache=True)
+def across(water, r0, c0, n, f):
+    """Shortest way across, m, at the water pixel nearest the middle of each cell of n x n, by the rule the tracks were counted by; at least a pixel."""
+    out = np.zeros((n, n))
+    for i in range(n):
+        for j in range(n):
+            best, at = np.inf, (-1, -1)
+            for a in range(r0 + i * f, r0 + (i + 1) * f):
+                for b in range(c0 + j * f, c0 + (j + 1) * f):
+                    d = (a + 0.5 - r0 - (i + 0.5) * f) ** 2 + (b + 0.5 - c0 - (j + 0.5) * f) ** 2
+                    if water[a, b] and d < best:
+                        best, at = d, (a, b)
+            if at[0] >= 0:
+                out[i, j] = max(width(water, WEST + (at[1] + 0.5) * RES, NORTH - (at[0] + 0.5) * RES), RES)
+    return out
+
 
 if __name__ == "__main__":
     size, part, parts = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
@@ -25,12 +45,11 @@ if __name__ == "__main__":
         rng = np.random.default_rng(int(i) if str(i).isdigit() else k)
         r0 = int((NORTH - np.median(north)) // RES) - n * f // 2
         c0 = int((np.median(e) - WEST) // RES) - n * f // 2
-        if r0 < 0 or c0 < 0 or r0 + n * f > water.shape[0] or c0 + n * f > water.shape[1]:
+        if r0 < 0 or c0 < 0 or r0 + n * f > water.shape[0] or c0 + n * f > water.shape[1] or min(r0, c0, water.shape[0] - r0 - n * f, water.shape[1] - c0 - n * f) < 201:
             continue
         share = water[r0:r0 + n * f, c0:c0 + n * f].reshape(n, f, n, f).mean((1, 3))
         sq = Square(SIDE, size, 0)
-        sq.land.wet = np.where(share >= 0.25, share * size, 0.0)  # all of a cell from three quarters on
-        sq.land.wet[share >= 0.75] = size
+        sq.land.wet = np.where(share >= 0.25, across(water, r0, c0, n, f), 0.0)
         sq.land.walkable[:] = sq.land.wet == 0
         x, y = e - (WEST + c0 * RES), (NORTH - r0 * RES) - north
         ok = (x > 0) & (y > 0) & (x < SIDE) & (y < SIDE)

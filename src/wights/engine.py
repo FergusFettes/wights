@@ -37,24 +37,23 @@ def _pair(u, v):
 @njit(cache=True)
 def over(wet, ny, nx, size, c0, c, detour):
     """Width, m, of the widest water on the straight way between two dry cells, 0 if there is none or if a way round on land is no longer than
-    `detour`. `wet` is the width of the water in each cell, 0 where dry; water wider than a cell is as wide as its run of cells."""
+    `detour`. `wet` is the shortest way across the water at each cell, m, 0 where dry. Of the longest stretch of water met, the middle counts."""
     r0, q0, r1, q1 = c0 // nx, c0 % nx, c // nx, c % nx
     n = 4 * max(abs(r1 - r0), abs(q1 - q0))
     if n == 0:
         return 0.0
-    step = np.hypot(r1 - r0, q1 - q0) * size / n
-    most, run, thin, pr, pq = 0.0, 0.0, 0.0, r0, q0
+    most, run, best, end, pr, pq = 0.0, 0, 0, 0, r0, q0
     for k in range(1, n + 1):
         r, q = int(np.floor(r0 + 0.5 + (r1 - r0) * k / n)), int(np.floor(q0 + 0.5 + (q1 - q0) * k / n))
-        w = wet[r * nx + q]
         if r != pr and q != pq:  # through a corner: a slanting river is not slipped by
             most = max(most, min(wet[pr * nx + q], wet[r * nx + pq]))
-        if w > 0:
-            run, thin = run + step, max(thin, w)
-            most = max(most, thin if thin < size else max(run, size))
-        else:
-            run, thin = 0.0, 0.0
+        run = run + 1 if wet[r * nx + q] > 0 else 0
+        if run > best:
+            best, end = run, k
         pr, pq = r, q
+    if best > 0:
+        k = end - (best - 1) // 2
+        most = wet[int(np.floor(r0 + 0.5 + (r1 - r0) * k / n)) * nx + int(np.floor(q0 + 0.5 + (q1 - q0) * k / n))]
     if most == 0:
         return 0.0
     # Is there a way round? It would stay within half of `detour` of the middle.
@@ -204,7 +203,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     due = np.empty(m, np.int64)
     dead = 0
     away = np.zeros(m, np.bool_)
-    swam = np.zeros(m)  # m, today
+    swam = np.zeros(m)  # m, since the last count of deaths
+    spots[:n, 1] = cell[:n]  # where each was last
     for d in range(days):
         day = day0 + d
         doy = (doy0 + d) % 365
@@ -268,7 +268,6 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 milk[j] = np.int64(min(can, want) * J)
         # where to
         for i in range(n):
-            swam[i] = 0.0
             if not alive[i] or mother[i] >= 0:
                 continue
             sd = (s.range_m if sex[i] == 1 else s.range_f) / 2.4477
@@ -317,9 +316,10 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 score = _feed(bc, c, K, order, share, worth, fill, able) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
                 if score > alone:
                     alone, c2 = score, c
+            last = spots[i, 1]
             cell[i], spots[i, 0], spots[i, 1] = bc, bc, c2
             if water:
-                for a, b in ((c0, bc), (bc, c2)):
+                for a, b in ((last, bc), (bc, c2)):  # from its last place, so the way back counts
                     wide = over(wet, ny, nx, size, a, b, swim[5]) if a != b else 0.0
                     if wide > 0:
                         swam[i] += wide
@@ -411,6 +411,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             if mother[i] >= 0:
                 away[i] = away[mother[i]]
             sunk = swam[i] > 0 and draw(seed + 7919, ident[i], day, 62) < 1 - np.exp(-swim[4] * swam[i] / 1000)
+            swam[i] = 0.0
             if u >= p + a + b and not away[i] and not sunk:
                 continue
             why = DROWNED if sunk else LEFT if u >= p + a + b else (HUNGER if u < p else (ACCIDENT if u < p + a else NEWBORN))
@@ -471,8 +472,10 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     hx[i], hy[i] = bx, by
                     if water:
                         c = int(by // size) * nx + int(bx // size)
-                        wide = over(wet, ny, nx, size, cell[i], c, swim[5]) if c != cell[i] else 0.0
+                        wide = over(wet, ny, nx, size, spots[i, 1], c, swim[5]) if c != spots[i, 1] else 0.0
+                        spots[i, 1] = c
                         if wide > 0:
+                            swam[i] += wide
                             swims[sex[i], min(int(wide / 50), swims.shape[1] - 1)] += 1
                     cell[i] = int(by // size) * nx + int(bx // size)
         if n + nd > m:

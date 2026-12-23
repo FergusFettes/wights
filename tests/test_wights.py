@@ -279,8 +279,8 @@ def test_water_is_as_wide_as_it_is_and_a_short_way_round_makes_it_nothing():
     f = lambda w, a, b: over(w.ravel(), n, n, 100.0, a, b, 3000.0)  # noqa: E731
     assert f(wet, at(40, 35), at(40, 38)) == 0 and f(wet, at(40, 35), at(45, 45)) == 30
     lake = np.zeros((n, n))
-    lake[:, 40:46] = 100.0
-    assert f(lake, at(40, 38), at(40, 48)) == pytest.approx(600, abs=60)
+    lake[:, 40:46] = 600.0
+    assert f(lake, at(40, 38), at(40, 48)) == f(lake, at(40, 38), at(43, 48)) == 600
     lake[:35] = 0  # its shore is near: 5 cells up and 5 down
     assert f(lake, at(40, 38), at(40, 48)) == 0 and f(lake, at(70, 38), at(70, 48)) > 500
     slant = np.zeros((n, n))

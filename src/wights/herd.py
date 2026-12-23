@@ -30,7 +30,7 @@ class Land:
     walkable: np.ndarray  # (ny, nx)
     path: np.ndarray | None = None  # (cells, cells), metres of level walking each trip is worth, inf if there is no way. None: straight lines. May be swapped between months
     trips: np.ndarray | None = None  # (cells, cells), trips made so far; filled in only where there is a path
-    wet: np.ndarray | None = None  # (ny, nx), m, width of the water in a cell, 0 where dry; the cell's own size or more in wide water. Wet cells must not be walkable
+    wet: np.ndarray | None = None  # (ny, nx), m, the shortest way across the water at a cell, 0 where dry, however small the cells. Wet cells must not be walkable
     water: Water = WATER  # how willing they are to cross it
     swims: np.ndarray = field(default_factory=lambda: np.zeros((2, 100), np.int64))  # crossings by hinds and stags, by width in steps of 50 m, the last one 4,950 m or more
 

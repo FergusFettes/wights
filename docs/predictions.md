@@ -399,3 +399,8 @@ anything from 2 to 65). The 24 swims of 500 m or more all need under 0.6 m/s, an
 
 What this cannot say: how fast the water ran, as most of it is lake and fjord; how many drowned, as the tracks do not tell; what a crossing costs in metres of walking, as effort, dislike and what lies on the far bank are in one number. Boats and ice are not ruled
 out. These deer live among fjords and may be used to it. The test animals have not been read.
+
+## 28. Norwegian deer: stags against hinds, and how willingness falls with width
+
+Build only. Willingness is used over available, fitted as a (w / 200 m)^-b for crossings of 50 m or more away from roads, with whole animals drawn again for the spread. I expect b of 0.1 to 0.4; stags 1.3 to 2 times as willing as hinds, most of all in
+September and October; and swims of 500 m or more shared about evenly, as there are more hinds.

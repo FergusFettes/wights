@@ -458,3 +458,20 @@ def test_a_party_goes_over_the_water_whole_and_never_without_the_mother():
         assert sq.land.swims.sum() > 50 and both > 50
         apart[party] = split / both
     assert max(apart[1], apart[2]) < 0.01 < 0.03 < apart[0], apart
+
+
+def test_crowded_hinds_breed_less_by_the_named_rule():
+    """Hinds of 70 kg without calves at 2 and at 13 deer per km2: Albon et al. 1983 give 0.80 and 0.54."""
+    sq = Square(5000.0, 100.0, 0)
+    for n, told in ((60, 0.80), (330, 0.54)):
+        got = []
+        for seed in range(8 if n < 100 else 3):
+            h = Herd(sq.land, sq.standing(9), seed, 9, RED_DEER._replace(breed=1.0))
+            founders(h, n, seed)
+            kg = h.kg
+            for k in ("lean", "fat", "frame"):
+                h.a[k][:] = (h.a[k] * 70.0 / kg).astype(np.int64)
+            h.step(sq.food(9, h.standing))
+            h.step(sq.food(10, h.standing))
+            got.append((h.a["conceived"][(h.a["sex"] == 0) & (h.years > 2)] >= 0).mean())
+        assert abs(np.mean(got) - told) < 0.12, (n, got)

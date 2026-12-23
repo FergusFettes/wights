@@ -51,6 +51,18 @@ class Species(NamedTuple):
     conceive_kg_w: float = 4.0
     conceive_fat: float = 0.07
     conceive_fat_w: float = 0.02
+    # Conception by Albon, Mitchell & Staines 1983: top / (1 + exp(-(live kg - at - crowd x deer per km2) / w)), a curve for hinds without a calf and one for hinds with.
+    # Five hills of 1.6 to 34 deer per km2, table 3 and figs 4 and 5; carcase to live by 0.66 and 0.60, theirs. The milk curve is read off the figures. 0: the rule above; 1: theirs
+    breed: float = 0.0
+    yeld_at: float = 62.9
+    yeld_crowd: float = 0.476
+    yeld_w: float = 3.8
+    yeld_top: float = 0.98
+    milk_at: float = 62.6
+    milk_crowd: float = 0.94
+    milk_w: float = 6.7
+    milk_top: float = 0.80
+    crowd_m: float = 5000.0  # deer of a year and over are counted in squares of this side; the hills were 15 to 230 km2: assumed
     sire_age: float = 3.0
     gestation: int = 233
     womb_end: float = 3.4  # MJ a day at term, 5.0 in 117 kg hinds, by weight^0.75

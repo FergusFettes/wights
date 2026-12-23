@@ -539,6 +539,15 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
         # rut, leaving, births
         nd = 0
         year = day // 365
+        side = max(1, int(s.crowd_m / size))
+        across = (nx + side - 1) // side
+        crowd = np.zeros(1)
+        if s.breed > 0 and abs(doy - s.rut_day) < 5 * s.rut_sd + 1:
+            crowd = np.zeros(((ny + side - 1) // side) * across)
+            for i in range(n):
+                if alive[i] and day - born[i] >= 365:
+                    r, c = cell[i] // nx // side, cell[i] % nx // side
+                    crowd[r * across + c] += 1e6 / (size * size * min(side, ny - r * side) * min(side, nx - c * side))
         for i in range(n):
             if not alive[i]:
                 continue
@@ -548,7 +557,14 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     a, b = _pair(draw(seed, ident[i], year, 43), draw(seed, ident[i], year, 44))
                     if doy == int(np.floor(s.rut_day + s.rut_sd * a)):
                         x = (W[i] - s.conceive_kg) / s.conceive_kg_w + (FS[i] - s.conceive_fat) / s.conceive_fat_w
-                        if draw(seed, ident[i], day, 45) < 1 / (1 + np.exp(-x)):
+                        top = 1.0
+                        if s.breed > 0:
+                            d = crowd[cell[i] // nx // side * across + cell[i] % nx // side]
+                            dry = s.yeld_at + s.yeld_crowd * d
+                            x, top = (W[i] - dry) / s.yeld_w, s.yeld_top
+                            if calf[i] >= 0:
+                                x, top = min(x, (W[i] - s.milk_at - s.milk_crowd * d) / s.milk_w), s.milk_top
+                        if draw(seed, ident[i], day, 45) < top / (1 + np.exp(-x)):
                             conceived[i] = day
                 elif conceived[i] >= 0 and day - conceived[i] >= s.gestation:
                     due[nd] = i

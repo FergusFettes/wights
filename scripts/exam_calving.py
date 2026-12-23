@@ -56,4 +56,6 @@ else:
         share = lambda few, k: a[few, k + 1].sum() / max(a[few, k].sum(), 1)  # noqa: E731
         lo, hi = a[:, 0] < 9, a[:, 0] > 12.5
         print(f"{name}: {len(z)} draws; milk {q(slope[:, 0])}, yeld {q(slope[:, 1])}; under 9 hinds milk {share(lo, 1):.2f} yeld {share(lo, 3):.2f}; over 12.5 milk {share(hi, 1):.2f} yeld {share(hi, 3):.2f}")
+        h = np.array([o[:, 0] for o in z])
+        print(f"   hinds 1984 over 1974 {q(h[:, -1] / h[:, 0])}, Rum 2.20; worst year {q((h[:, 1:] / h[:, :-1]).min(1))}, Rum 0.94; most hinds per km2 {q(h.max(1))}, Rum 13.8 to 1983")
         print(f"   October, under 9 | over 12.5 hinds: milk hinds {np.nanmean(a[lo, 5]):.1f} | {np.nanmean(a[hi, 5]):.1f} kg, fat {np.nanmean(a[lo, 6]):.3f} | {np.nanmean(a[hi, 6]):.3f}; yeld {np.nanmean(a[lo, 7]):.1f} | {np.nanmean(a[hi, 7]):.1f} kg, fat {np.nanmean(a[lo, 8]):.3f} | {np.nanmean(a[hi, 8]):.3f}")

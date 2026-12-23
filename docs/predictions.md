@@ -842,3 +842,12 @@ Starting with Rum's own share of hinds helps by itself: 1.32 against 0.98, and R
 
 The 17 draws, Rum's open years, heather as it is. Each October a hind over 3 either has a living calf (milk) or not (yeld); does she calve next June? Rum, 1971 to 1983: milk hinds lose 0.058 of calving for each hind more per km2, yeld hinds 0.007. I expect mine: milk hinds 0.01 to 0.03, yeld hinds under 0.01, and milk hinds at 0.55 to 0.75 in the
 early years, when Rum's stood at 0.68 to 0.91: the brake there, but a half or a third as strong.
+
+## 50. The breeding brake: conception by weight and crowding, as measured on five hills
+
+`breed=1`: Albon, Mitchell & Staines 1983, separate curves for hinds with and without a calf, nothing tuned. The 17 draws as they are otherwise. The curves come from shot deer on whole hills, Rum's among them to 1978; the exam is the North Block's own calving.
+1. Exam: milk hinds lose 0.04 to 0.08 of calving for each hind more per km2 (Rum 0.058), yeld hinds 0.01 to 0.03 (Rum 0.007). At few hinds milk hinds calve at 0.45 to 0.65, too low, for their curve stops at 0.8 and Rum's stood at 0.8 to 0.9.
+2. The worst winter in the Rum years, middle draw: 0.70 to 0.85 of hinds left (0.60 now, Rum 0.94).
+3. Hinds 1984 over 1974: 1.3 to 1.9 (Rum 2.2).
+4. Growth when few falls; I fear 4 to 8 of the 17 drop under the mark of 0.144. If more than half do, the rule is too hard on hinds that are few and is not taken as it stands.
+5. A hundred years: fewer deer, 10 to 15 per km2 told and not judged, swing under 1.6, none dies out.

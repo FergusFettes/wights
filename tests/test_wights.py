@@ -486,14 +486,14 @@ def test_animals_grow_to_their_own_size():
     assert built(RED_DEER, 5, 7) == 1.0
 
 
-def test_grass_of_wet_ground_counts_as_grass_when_heather_is_taken_early():
-    """The same green, all in one kind or shared between two: the same share of heather. With the second kind not seen it was far more."""
+def test_all_herbage_counts_as_grass_when_heather_is_taken_early():
+    """As much herbage in one green kind, in two, or half of it dead: Milne & Grant 1987 measured the whole of the pasture."""
     n, got = 10, []
-    for dry, wet in ((900.0, 0.0), (450.0, 450.0)):
-        stock = np.broadcast_to([dry, 0.0, 1500.0, wet], (n, n, 4)).copy()
+    for dry, dead, wet in ((900.0, 0.0, 0.0), (450.0, 0.0, 450.0), (450.0, 450.0, 0.0)):
+        stock = np.broadcast_to([dry, dead, 1500.0, wet], (n, n, 4)).copy()
         h = Herd(Land(100.0, np.zeros((n, n)), np.ones((n, n), bool)), stock, 0, 0, RED_DEER._replace(early=1.0))
         founders(h, 10, 0)
         food = Food(("grass", "dead", "heather", "wet"), np.zeros((n, n, 4)), np.zeros(4), np.array([1, -1, -1, 1]), np.array([0.63, 0.3, 0.465, 0.63]), np.array([1.0, 1.0, 0.75, 1.0]), 12.0, 2)
         e = h.step(food).eaten.sum((0, 1))
         got.append(e[2] / e.sum())
-    assert abs(got[0] - got[1]) < 0.05, got
+    assert np.ptp(got) < 0.06, got

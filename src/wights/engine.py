@@ -172,7 +172,7 @@ def _feed(a, b, K, order, share, worth, fill, able):
 
 @njit(cache=True)
 def _early(a, b, K, order, share, per_gut, fill, able, grass, h):
-    """Give kind h at least the share of the diet that sheep gave heather with this much grass standing (kg/ha)."""
+    """Give kind h at least the share of the diet that sheep gave heather with this much herbage standing on the pasture, green and dead (kg/ha)."""
     x = max(share[a, h], share[b, h] if a != b else 0.0) * able
     total = fill.sum()
     if x <= 0 or total <= 0:
@@ -462,11 +462,11 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             able = W[i] ** 0.75 / max(G[i], 1e-9)
             _feed(a, b, K, order, share, worth, fill, able)
             if s.early > 0 and h >= 0:
-                green_a, green_b = stock[a, 0], stock[b, 0]
-                for k in range(1, K):
-                    if k != h and into[k] >= 0:  # every other green that dies back to litter: the grass of wet ground
-                        green_a, green_b = green_a + stock[a, k], green_b + stock[b, k]
-                _early(a, b, K, order, share, per_gut, fill, able, max(green_a, green_b) * 1e-6 / ha, h)
+                all_a, all_b = 0, 0  # herbage as the pasture was measured: grasses, and the litter they die into
+                for k in range(K):
+                    if k != h and (k == 0 or into[k] >= 0 or (into == k).any()):
+                        all_a, all_b = all_a + stock[a, k], all_b + stock[b, k]
+                _early(a, b, K, order, share, per_gut, fill, able, max(all_a, all_b) * 1e-6 / ha, h)
             for q in range(2):
                 for k in range(K):
                     c = spots[i, q]

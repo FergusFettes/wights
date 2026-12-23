@@ -47,7 +47,7 @@ spread of deer is not a blind test. The order is in predictions.md, steps 8 to 1
 ## Tests that nothing was fitted to
 
 1. **Heather against grass.** With 25% pasture and 75% heather, heather in a sheep's diet falls from 0.60 at 250 kg/ha of grass to 0.30 at 500, 0.10 at 800 and 0.04 at 1,000 (Milne & Grant 1987, in Milne 1991, fig. 4,
-   read by eye). Deer and sheep on a heather and grass mosaic ate similar shares (Hester et al. 1999, abstract). **Pass:** within 0.15 at each of the four points.
+   read by eye; the paper's words are herbage biomass of a grass pasture, dry matter: green and dead, by the hectare of pasture). Deer and sheep on a heather and grass mosaic ate similar shares (Hester et al. 1999, abstract). **Pass:** within 0.15 at each of the four points.
 2. **Season.** Heather is 58% of Highland deer dung in spring and 77% in winter, the rest mostly grass (Jayakody et al. 2011, abstract). In plantations, heaths are 30 to 60% of winter rumens (Gorman et al. 1999, secondhand).
    **Pass:** on a heather hill with 5% grassland, over half the winter diet is heather, and more in winter than in summer.
 3. **Rum.** 78% of feeding on Agrostis-Festuca in summer and 65% in winter (secondhand, wildlifeonline.me.uk). **Pass:** on the made-up square, grassland gets 50 to 90% of deer-days in both seasons.

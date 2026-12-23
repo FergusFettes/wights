@@ -884,3 +884,12 @@ Daughters already settle 200 m from their mothers, so patches exist. The 17 draw
 
 **What happened, 52.** As told. In the worst winter 0.73 of prime hinds live in the middle draw, and survival differs between square kilometres by 0.12, where chance alone gives 0.13. Greens near home (from none to all of the ground within 500 m) go with living at -0.01, deer near home at 0.00; fat in October at 0.42 and weight at 0.31, a calf at 0.01. The hill is one table. So homes exist and mean nothing: a hind looks at places over all of her
 1.1 km radius alike. How real hinds spread their days about the centre of their range can be measured on the Norwegian build animals.
+
+## 53. How tightly a hind keeps to the middle of her month: ours against the Norwegian build animals
+
+Build animals, one fix a day, months of 20 days or more (`scripts/norway_home.py`): half of a hind's days lie within 359 m of the month's middle in winter, 359 in spring, 390 in summer, 447 in autumn, and nine in ten within 838, 1099, 1049 and 1647. Between hinds the middle runs from about 170 to 1000 m. Ours were given the 400 ha of a range by Lowe, secondhand; roaming it all alike would give half within 543 m.
+Told: ours, choosing for food, keep half within 480 to 560 m, a third too wide, and hardly differ from one another. A tighter month would be a small change; I do not expect it alone to give patches a meaning.
+
+**What happened, 53.** Told wrong: ours are not too wide. Four draws, January, April, July and October: half of a hind's days within 361 to 500 m of the month's middle (build animals 359 to 447 by season), nine in ten within 781 to 922 (838 to 1647). So the 400 ha holds up against measured hinds, short only of their long days, for trips are off in these runs. Our hinds do differ less from one another: 140 to 700 m for the
+middle eight in ten, theirs 135 to 1062.
+So homes are the right size and still mean nothing (52). The likely reason, not tested: each hind goes where food is best within her range, ranges overlap, and good ground is eaten down until it is worth no more than poor. Closer kin or narrower homes would not mend that. What did go with living was a hind's own fat and weight.

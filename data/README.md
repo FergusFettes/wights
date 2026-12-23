@@ -5,3 +5,20 @@ by eye. Each cohort enters the figure the year after its birth, so these are tak
 1 October to 15 May. Emigration is the share leaving the study area in a year.
 
 `sources.tsv`: addresses. `scripts/fetch.sh` fetches them into `raw/`, which is not in git. Some hold years after 1985: see `docs/rum-split.md` before opening any.
+
+## Licences
+
+In git:
+
+| File | From | Licence |
+|---|---|---|
+| `rum_counts_building.csv`, `rum_rates_building.csv` | numbers read off figures of Coulson et al. 2004, Ecology | none given for the figures; look at before a release |
+| `tiree_monthly_1960_1985.csv` | Met Office historic station data, Tiree | Open Government Licence |
+| `norway/split.csv`, `norway/willing.csv` | made from the GPS data of 294 red deer, Zenodo 4993117 | CC0 |
+| `river_months.csv` | wold's river network: OS Terrain 50, OS Open Rivers, HadUK-Grid | Open Government Licence |
+| `base_flow.csv` | made from SEPA daily flows, 32 gauges. Contains SEPA data © Scottish Environment Protection Agency and database right 2026 | Open Government Licence |
+| `basins_scotland.csv` | HadUK-Grid © Met Office; British Geological Survey 1:625,000 © UKRI; gauge places from the National River Flow Archive | Open Government Licence; for gauge places look at before a release |
+| the same, column `loch` | HydroLAKES v1.0, Messager et al. 2016 | CC BY 4.0 |
+
+Only in `raw/`, never in git: `norway` (Zenodo 4993117, CC0); `n250` (N250 Kartdata © Kartverket, CC BY 4.0); `sepa` (Open Government Licence); every paper and thesis in `sources.tsv`, read here and not passed on.
+National River Flow Archive flows are held only in wold's `data/raw/nrfa`: not to be passed on, and deleted or fetched anew by 17 January 2027.

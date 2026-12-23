@@ -1,0 +1,81 @@
+"""weald's own ground layer as the deer's food, a month at a time through runner.ground_month; what is eaten is gone from it.
+Needs weald at e583b6b or later: uv run --with "weald @ git+file://weald@e583b6b" ...
+Open hill only: no trees grow, and the stand-in's woods count as heath."""
+
+import jax
+import numpy as np
+
+jax.config.update("jax_enable_x64", True)
+from weald.bench.common import runner  # noqa: E402
+from weald.ground.contract import Grid, SiteClass  # noqa: E402
+from weald.ground.synthetic import SyntheticGround  # noqa: E402
+
+from .herd import Food  # noqa: E402
+from .standin import AIR, Square, Supply  # noqa: E402
+
+KINDS = ("grass", "dead", "heather", "wet grass")  # dead is that of both grasses; bracken and dead heather are not eaten
+PLACES = (SiteClass("greens", 0.2, base_status=0.9), SiteClass("heath", 0.2, base_status=0.1), SiteClass("wet", 1.0, base_status=0.1))
+
+
+class WealdPlants(Square):
+    """The stand-in's map of grounds and its weather, weald's plants. settle: years weald's plants have had before the deer come, in `start`, a month from 0."""
+
+    def __init__(self, side=10000.0, size=100.0, seed=0, supply=Supply(), weather=None, settle=30, rain=2000.0, start=5):
+        super().__init__(side, size, seed, supply, weather)
+        c = self.cover
+        self.frac = np.stack([c[..., 0], c[..., 1] + c[..., 3], c[..., 2]], -1)
+        ground = SyntheticGround(Grid(*self.land.shape, size), t_mean=AIR.mean() - supply.chill, t_amp=np.ptp(AIR) / 2, precip=rain, site_fraction=self.frac, classes=PLACES)
+        self.plants = runner("bins", ground, seed_rain=0.0, ground_layer="simple", ground_step="months")
+        self.start, self.settle, self.next = start, settle, start
+        self.state = self.plants.init_state()
+        for t in range(12 * settle + start):
+            self.table = self._month(t, AIR[t % 12])
+        self.k = [list(self.table["kinds"]).index(n) for n in ("grass", "dwarf_shrub", "bracken", "wet_grass")]
+
+    def _month(self, t, air):
+        """Month t since weald's plants began; the trees' year, empty here, closes the one before."""
+        y, m = divmod(t, 12)
+        if m == 0 and y > 0:
+            self.state = self.plants.run(range(y - 1, y), seed=self.seed, state=self.state)[0]
+        self.state, table = self.plants.ground_month(self.state, m, y, seed=self.seed, tas_m=np.full(self.land.shape, max(air - self.p.chill, 0.0)))
+        return table
+
+    def _cells(self, x):
+        """kg per ha of cell from kg per ha of stand."""
+        return (np.asarray(x) * self.frac[..., None]).sum(-2)
+
+    def _held(self):
+        return self._cells(self.state["gl_live"]).copy(), self._cells(self.state["gl_dead"]).copy()
+
+    def standing(self, month=0):
+        if month % 12 != self.next % 12:
+            raise ValueError(f"weald's plants stand at the start of month {self.next % 12}")
+        (live, dead), (g, h, _, w) = self._held(), self.k
+        return np.stack([live[..., g], dead[..., g] + dead[..., w], live[..., h], live[..., w]], -1)
+
+    def food(self, month, stock) -> Food:
+        """stock is what the deer left, kg/ha of cell by kind: weald's plants are set to it, then live the month."""
+        if month != self.next:
+            raise ValueError(f"month {month} asked, {self.next} is next")
+        g, h, _, w = self.k
+        live, dead = self._held()
+        both = np.maximum(dead[..., g] + dead[..., w], 1e-30)
+        live[..., g], live[..., h], live[..., w] = stock[..., 0], stock[..., 2], stock[..., 3]
+        dead[..., g], dead[..., w] = stock[..., 1] * dead[..., g] / both, stock[..., 1] * dead[..., w] / both
+        self.state = self.plants.set_ground(self.state, live, dead)
+        air, m = self.air(month), month % 12
+        t = self._month(12 * self.settle + month, air)
+        self.next, self.table = month + 1, t
+        grow, gone, offered = self._cells(t["growth"]), self._cells(t["to_dead"]), np.asarray(t["live"]) + np.asarray(t["to_dead"])
+        dig = self._cells(t["digest_live"] * offered) / np.maximum(self._cells(offered), 1e-30)
+        rotted, had = self._cells(t["decayed"]), dead + gone
+        n = (*self.land.shape, len(KINDS))
+        growth, loss, digest = np.zeros(n), np.zeros(n), np.zeros(n)
+        for i, k, more in ((0, g, self.p.pick), (2, h, self.p.heather), (3, w, self.p.pick)):
+            growth[..., i] = grow[..., k]
+            loss[..., i] = np.minimum(gone[..., k] / np.maximum(live[..., k] + grow[..., k], 1e-30), 0.95)
+            digest[..., i] = np.where(dig[..., k] > 0, dig[..., k] + more, 0.45)
+        loss[..., 1] = np.minimum((rotted[..., g] + rotted[..., w]) / np.maximum(had[..., g] + had[..., w], 1e-30), 0.95)
+        dd = self._cells(np.asarray(t["digest_dead"]) * np.asarray(t["dead"])) / np.maximum(self._cells(t["dead"]), 1e-30)
+        digest[..., 1] = np.where(dd[..., g] > 0, dd[..., g], 0.3) + self.p.dead
+        return Food(KINDS, growth, loss, np.array([1, -1, -1, 1]), np.clip(digest, 0.15, 0.85), np.array([1.0, 1.0, 0.75, 1.0]), air - self.p.chill - self.p.wind, 2)

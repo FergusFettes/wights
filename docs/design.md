@@ -87,10 +87,10 @@ Grazed grass stays younger, greener and dies back less, in the stand-in only; we
 Stags do not travel to the rut. Hinds never lack a stag while one of three years or more stands on the same piece of ground, water parting the pieces. No disease, no salt or protein, no learning of new ground beyond a slow drift of the
 home centre. Grazing does not change how grass grows next month; the supplier decides that from `eaten`.
 
-## Agreed with weald, not built yet
+## weald's plants as food (`wealdplants.py`, weald e583b6b)
 
 `runner.ground_month(state, m, tas_m) -> state, table`: one month of its ground layer; deer graze; `set_ground` gives back what is left. Months 0 to 11 in order, then the tree year, which does not step the ground again. Tree floor light is a year behind; kinds arrive at m = 0; the trees' establishment factor is summed by month, so grazing helps seedlings the same year.
-Dead heather and bracken are not eaten. It replaces `wealdground.py`.
+Dead heather and bracken are not eaten. It replaces `wealdground.py`, which stays only while its old rounds may need rerunning. Growth does not yet differ between years but by weather; asked of weald.
 
 ## Asked for and refused
 

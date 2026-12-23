@@ -84,7 +84,7 @@ Time is whole months of fixed length, 365 days a year, month 0 in January. Howev
 
 Grazed grass stays younger, greener and dies back less, in the stand-in only; weald will take that over.
 
-Stags do not travel to the rut. Hinds never lack a stag while one of three years or more lives. No disease, no salt or protein, no learning of new ground beyond a slow drift of the
+Stags do not travel to the rut. Hinds never lack a stag while one of three years or more stands on the same piece of ground, water parting the pieces. No disease, no salt or protein, no learning of new ground beyond a slow drift of the
 home centre. Grazing does not change how grass grows next month; the supplier decides that from `eaten`.
 
 ## Asked for and refused

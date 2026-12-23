@@ -376,3 +376,26 @@ def test_nobody_crosses_at_no_chance_wherever_its_home_is():
         for _ in range(12):
             h.step(sq.food(h.month, h.standing))
         assert sq.land.swims.sum() == 0 and (h.a["cell"] % 50 < 25).all(), home
+
+
+def test_a_hind_over_the_water_from_every_stag_has_no_calf():
+    from wights import Herd
+    from wights.reluctance import WATER
+    from wights.standin import Square
+    from wights.start import founders
+
+    born = {}
+    for stags_too in (False, True):
+        sq = Square(5000.0, 100.0, 1)
+        sq.land.wet = np.zeros((50, 50))
+        sq.land.wet[:, 25] = 40.0
+        sq.land.walkable[:, 25] = False
+        sq.land.water = WATER._replace(at_200=0.0, round_m=0.0)
+        h = Herd(sq.land, sq.standing(5), 1, 5)
+        founders(h, 150, 1)
+        over = np.ones(h.n, bool) if stags_too else h.a["sex"] == 0
+        h.a["hx"] = h.a["hx"] % 2300 + np.where(over, 2650, 0)
+        h.a["cell"] = (h.a["hy"] // 100).astype(int) * 50 + (h.a["hx"] // 100).astype(int)
+        h.a["conceived"][:], h.a["womb"][:] = -1, 0
+        born[stags_too] = sum(h.step(sq.food(h.month, h.standing)).births for _ in range(16))
+    assert born[False] == 0 and born[True] > 0, born

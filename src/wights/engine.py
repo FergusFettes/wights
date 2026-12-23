@@ -196,6 +196,27 @@ def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book):
 
 
 @njit(cache=True)
+def banks(wet, ny, nx):
+    """Which piece of ground each cell belongs to, pieces being parted by water. Water is of no piece, -1."""
+    bank, todo = np.full(ny * nx, -1, np.int64), np.empty(ny * nx, np.int64)
+    pieces = 0
+    for c0 in range(ny * nx):
+        if wet[c0] > 0 or bank[c0] >= 0:
+            continue
+        bank[c0], todo[0], left = pieces, c0, 1
+        while left:
+            left -= 1
+            c = todo[left]
+            y, x = c // nx, c % nx
+            for e, ok in ((c - 1, x > 0), (c + 1, x < nx - 1), (c - nx, y > 0), (c + nx, y < ny - 1)):
+                if ok and wet[e] <= 0 and bank[e] < 0:
+                    bank[e], todo[left] = pieces, e
+                    left += 1
+        pieces += 1
+    return bank
+
+
+@njit(cache=True)
 def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, presence, book, food_book, log):
     """All days of one month, in place. A holds the animal columns in the order of herd.COLS, with room for births.
     Returns (n, next_id, number of deaths written to log), or n = -1 if the room ran out."""
@@ -223,6 +244,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     look, toll = np.empty(s.looks + 1, np.int64), np.empty(s.looks + 1)
     fill = np.empty((2, K))
     W, FS, G, chill, milk, base = np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m, np.int64), np.zeros(m)
+    bank = banks(wet, ny, nx) if water else np.zeros(C, np.int64)  # a hind needs a stag on her own piece of ground
+    sires = np.zeros(max(bank.max(), 0) + 1, np.int64)
     due = np.empty(m, np.int64)
     dead = 0
     away = np.zeros(m, np.bool_)
@@ -251,7 +274,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 share[c, k] = s.bite / per_gut[c, k] * max(0.0, min(1.0, (stock[c, k] * 1e-6 / ha - s.leave) / (s.full - s.leave)))
                 asked[c, k] = 0
         # bodies as they stand this morning
-        sires = 0
+        sires[:] = 0
         for i in range(n):
             milk[i] = 0
             if not alive[i]:
@@ -274,7 +297,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             if conceived[i] >= 0:
                 g *= 1 + s.womb_gut * max(0.0, min(1.0, (day - conceived[i] - 130) / 80))
             if sex[i] == 1 and years >= s.sire_age:
-                sires += 1
+                if bank[cell[i]] >= 0:
+                    sires[bank[cell[i]]] += 1
                 if years >= s.rut_age and s.rut_from <= doy < s.rut_to:
                     g *= s.rut_eat
             G[i] = g
@@ -470,7 +494,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 continue
             age = day - born[i]
             if sex[i] == 0:
-                if conceived[i] < 0 and age > 430 and sires > 0:
+                if conceived[i] < 0 and age > 430 and bank[cell[i]] >= 0 and sires[bank[cell[i]]] > 0:
                     a, b = _pair(draw(seed, ident[i], year, 43), draw(seed, ident[i], year, 44))
                     if doy == int(np.floor(s.rut_day + s.rut_sd * a)):
                         x = (W[i] - s.conceive_kg) / s.conceive_kg_w + (FS[i] - s.conceive_fat) / s.conceive_fat_w

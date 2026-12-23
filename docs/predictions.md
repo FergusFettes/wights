@@ -634,3 +634,20 @@ Engine frozen at d0a3fa5. Same mark as in 34: at 200 m, 500 m and 1 km the ratio
 | 2 km or more | 1.71 (0.76 to 27) | 1.56 | |
 
 The middle ratios are now all within 2, but the bands miss 1 at 500 m and 1 km. So on other deer the engine crosses wide water 1.7 to 1.8 times too often, and why is open. Build and test together put the truth between 1 and 1.8 times. The test animals are used up for this question; the 29 sealed stay shut.
+
+**What happened, 35, the great river, first deer only.** 70 herds, with trips judged from where the deer is.
+
+| chance a look | herds | crossings in 1,000 deer-years | over the chance | years to the first deer, 10 50 90 % | never in the run |
+|---|---|---|---|---|---|
+| 0.001 | 20 | 12.8 | 12,800 | 0.2, 0.7, 1.6 | 0 in 60 years |
+| 0.0001 | 20 | 1.25 | 12,500 | 1.1, 3.8, 6.6 | 0 in 300 |
+| 0.00001 | 20 | 0.14 | 14,000 | 2.5, 10.9, 54 | 0 in 300 |
+| 0.000001 | 10 | 0.02 (13 crossings) | 20,000 | 34, 184, none | 3 in 300 |
+
+1 PASS: in step with the chance, so a rare rate can be worked out from a common one. 2 PART: the 90 % point is 2.3, 1.7 and 5 times the middle, about 3.3 said; the middle itself is 0.5 to 3.5 times what 0.69 / (r N) gives. 3 NOT SHOWN: a stag first in 40 of 70, which even odds give often enough.
+
+**A second fault: a hind across had calves with every stag on the other bank.** A stag of three or more anywhere on the land was enough, as docs/design.md said; one hind alone, no stag ever over, grew to 198 deer. Now he must stand on ground joined to hers without water; a test holds it. Land without water is the same to the bit.
+No date of a first breeding group from before this stands, at the Spey or the great river. First deer and crossings before anyone has settled over are not touched. The Norwegian runs, build and both looks, had it too: it could only change births there, not whether a deer swims, so I expect little, but have not run them again, and the test animals are not to be asked a third time.
+Also seen: on this 25 km2 stand-in pasture herds swing between about 1 and 1,000 deer, and 8 of the 50 herds run for 300 years died out whole. That bears on any first date late in a run.
+
+Before the new runs, first breeding group: at 0.001 the middle 5 to 8 years; at 0.0001 15 to 40 and nearly all within 300; at 0.00001 in fewer than half the herds; at 0.000001 in none of ten. The Spey: within 5 years in the middle at all three levels, as both sexes cross every summer.

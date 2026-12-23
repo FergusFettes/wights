@@ -651,3 +651,8 @@ No date of a first breeding group from before this stands, at the Spey or the gr
 Also seen: on this 25 km2 stand-in pasture herds swing between about 1 and 1,000 deer, and 8 of the 50 herds run for 300 years died out whole. That bears on any first date late in a run.
 
 Before the new runs, first breeding group: at 0.001 the middle 5 to 8 years; at 0.0001 15 to 40 and nearly all within 300; at 0.00001 in fewer than half the herds; at 0.000001 in none of ten. The Spey: within 5 years in the middle at all three levels, as both sexes cross every summer.
+
+## 39. A pasture that behaves
+
+Rum's 12 counts of 1974 to 1985 lie within 1.7 times of each other. A pasture passes when, over 100 years less the first 20, half or more of all spans of 12 counts are at or under 2, no herd of three dies out, and the least count stays over a quarter of the middle. Tried: the base pasture at 25, 100 and 196 km2, one with uneven growth at 100, and the four draws of the joint fit that
+keep nearest to Rum's counts to 1985, at 100 km2. I expect size to stop the dying out but not the swing, as all ground shares its weather; uneven growth little; the Rum draws to swing least, two or three of four passing. Density is not looked at in choosing.

@@ -808,3 +808,8 @@ Herds that died kept shrinking with 10 to 20 deer on 25 km2, so not for want of 
 
 **The mark, written before the outcome was read.** Red deer and elk let into empty country, or after heavy killing, grew at 0.19 to 0.38 a year (natural log), seven studies, mean 0.30 (Forsyth et al. 2010, NZ J. Ecol. 34, table 1; the studies themselves not read). Rum's hinds went from 57 to 129 from 1971 to 1976, 0.163 a year, with 14 and more deer per km2
 there already. So hinds that are few on a hill like Rum's must grow by at least 0.16 a year; a draw that does not is not red deer, whatever density it gives. Stags on Rum were shot when they strayed, so hinds are counted.
+
+**What happened, 46.** Half wrong, and more useful than the forecast. Hinds when few grow 0.14 a year in the middle draw (-0.04 to 0.22), more than I said. Of the 13 that died out 7 shrink when few, not 11; of the 27 that lived none does. **By the mark of 0.16 a year 17 draws pass, and none of the 17 died out in 100 years; all 13 deaths are among the 23 that fail it.**
+So herds died because those draws were not red deer. Picking matters most (rank correlation 0.61): its low end lets deer eat no better than the mean of the sward. The 17 are the draws to go on with: 0 3 5 6 8 11 12 13 18 20 22 23 27 31 32 35 39.
+
+Still wrong among the 17: Rum's hinds 1985 over 1974 0.98 in the middle (0.49 to 1.92), Rum 2.22. They climb as Rum's did and then lose half or more in one winter, most often 1981 to 1982, where Rum's worst loss was 6 % and its prime hinds never fell below 0.92 a year. Mine also start with 9.8 hinds per km2, Rum had 7.3; that is to be set right.

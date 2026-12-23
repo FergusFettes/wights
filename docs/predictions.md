@@ -833,3 +833,12 @@ far narrower than larders show. If prime hinds hold and only calves and old fall
 The winters that kill were not cold on Tiree (November to April 8.3 and 8.9, middle 8.4). What goes before is number: in October before the crash most of the 17 hold 32 to 52 deer per km2 of all ages; Rum's count of June, over a year old, reached 27. So mine climb past what the hill feeds and fall; Rum's slowed in time by fewer calves. The brake is too weak and too late, and then too sudden.
 
 **Correction to 46.** The paper's table gives 117 hinds in 1976, not 129 (that is another count's figure): 57 to 117 is 0.144 a year, not 0.163. The mark should have been 0.144. The same 17 draws pass at either, and none of them died out, so nothing drawn from it changes.
+
+**What happened, 47.** Wrong, and the other way. With heather as measured, the hundred years hold 3.5 deer per km2 in the middle (17.7 as it is), 2 of 17 die out, hinds 1985 over 1974 are 0.19 (1.32 as it is), the worst winter is harder (0.32 of hinds left, against 0.60). Heather is 19 % of the winter diet, not 30 to 50.
+Why: heather shades the grass out. In June on heath 675 kg/ha of grass become 367, on the greens 1,128 become 801, and the greens then carry 2.1 t/ha of heather, where a real green has next to none. The measured stands were heather stands, and I put their mass on every kind of ground. So the trial does not say what heather does where it belongs; it stays off, and heather is not credited.
+Starting with Rum's own share of hinds helps by itself: 1.32 against 0.98, and Rum's 2.22 now lies inside the middle 80 % (0.54 to 2.31).
+
+## 49. How my mothers do in Rum's exam, before anything is changed
+
+The 17 draws, Rum's open years, heather as it is. Each October a hind over 3 either has a living calf (milk) or not (yeld); does she calve next June? Rum, 1971 to 1983: milk hinds lose 0.058 of calving for each hind more per km2, yeld hinds 0.007. I expect mine: milk hinds 0.01 to 0.03, yeld hinds under 0.01, and milk hinds at 0.55 to 0.75 in the
+early years, when Rum's stood at 0.68 to 0.91: the brake there, but a half or a third as strong.

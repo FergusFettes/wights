@@ -355,3 +355,24 @@ def test_fast_water_never_shuts_and_is_ordered():
         c = [f.chance(p) for p in (0.0, 0.5, 1.0, 5.0, 50.0)]
         assert c[0] == 1 and all(a > b > 0 for a, b in zip(c, c[1:], strict=False)) and f.chance(f.half) == 0.5
     assert FAST["low"].chance(2.0) > FAST["working"].chance(2.0) > FAST["high"].chance(2.0)
+
+
+def test_nobody_crosses_at_no_chance_wherever_its_home_is():
+    from wights import Herd
+    from wights.reluctance import WATER
+    from wights.standin import Square
+    from wights.start import founders
+
+    for home in (1000.0, 2550.0, 4000.0):  # on its own bank, over the water, on the far bank
+        sq = Square(5000.0, 100.0, 1)
+        sq.land.wet = np.zeros((50, 50))
+        sq.land.wet[:, 25] = 40.0
+        sq.land.walkable[:, 25] = False
+        sq.land.water = WATER._replace(at_200=0.0, round_m=0.0)
+        h = Herd(sq.land, sq.standing(5), 1, 5)
+        founders(h, 150, 1)
+        h.a["cell"] = (h.a["hy"] // 100).astype(int) * 50 + (h.a["hx"] % 2400 // 100).astype(int)
+        h.a["hx"][:] = home
+        for _ in range(12):
+            h.step(sq.food(h.month, h.standing))
+        assert sq.land.swims.sum() == 0 and (h.a["cell"] % 50 < 25).all(), home

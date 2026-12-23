@@ -89,8 +89,8 @@ def over(wet, ny, nx, size, c0, c, detour):
 
 @njit(cache=True)
 def _trip(s, seed, who, sex, day, x, y, land, wet, swim):
-    """The cell a deer is away at today on a trip from its home at x, y, or -1. All is drawn from the day it set out, so nothing need be kept."""
-    ny, nx, size, walkable, home = land
+    """The cell a deer is away at today on a trip from its home at x, y, or -1. Water is judged from the cell it is in, `now`. All is drawn from the day it set out, so nothing need be kept."""
+    ny, nx, size, walkable, now = land
     rate = (s.trips_m if sex == 1 else s.trips_f) / 365.0
     for back in range(TRIP_MAX):
         out = day - back
@@ -101,8 +101,8 @@ def _trip(s, seed, who, sex, day, x, y, land, wet, swim):
         if jx < 0 or jy < 0 or jx >= nx or jy >= ny or not walkable[jy * nx + jx]:
             continue
         c = jy * nx + jx
-        if wet.size > 0 and walkable[home]:
-            wide = over(wet, ny, nx, size, home, c, swim[5])
+        if wet.size > 0:
+            wide = over(wet, ny, nx, size, now, c, swim[5])
             if wide > 0 and draw(seed + 104729, who, out, 4) > _willing(wide, swim, sex):
                 continue
         return c
@@ -325,8 +325,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     best, bc, bq = score, c, q
             away_at = -1
             if s.trips_f > 0 or s.trips_m > 0:
-                home = min(max(int(hy[i] // size), 0), ny - 1) * nx + min(max(int(hx[i] // size), 0), nx - 1)
-                away_at = _trip(s, seed, ident[i], sex[i], day, hx[i], hy[i], (ny, nx, size, walkable, home), wet, swim)
+                away_at = _trip(s, seed, ident[i], sex[i], day, hx[i], hy[i], (ny, nx, size, walkable, c0), wet, swim)
                 if away_at >= 0 and paths and not np.isfinite(path[c0, away_at]):
                     away_at = -1
                 if away_at >= 0:

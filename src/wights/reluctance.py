@@ -1,17 +1,22 @@
 """What an animal will walk to avoid. One table per species, every cost in one unit: metres of level walking it would accept instead.
 
-Some things also have a limit, past which no detour is long enough. A limit is not a cost, so it stands beside it in its own unit."""
+Some things also have a limit, past which no detour is long enough. A limit is not a cost, so it stands beside it in its own unit.
+
+Only dislike belongs here. The energy a thing costs is paid in fat by the engine. A track shows both together, so a measured entry has
+the energy cost taken off first, and its note says how."""
 
 from typing import NamedTuple
 
 TAGS = ("measured", "tuned", "assumed")
 LEVELS = ("low", "working", "high")
+GROUPS = ("effort", "fear")  # apart, so that an animal bold with water need not be bold with people
 
 
 class Reluctance(NamedTuple):
     low: float  # a bold animal
     working: float
     high: float  # a shy one
+    group: str  # one of GROUPS
     per: str  # what one cost is paid for: `crossing`, or `metre` of such ground
     tag: str
     note: str
@@ -39,8 +44,8 @@ class Limit(NamedTuple):
 
 NEVER = float("inf")
 RED_DEER = {
-    "wade": Reluctance(0.0, 100.0, 500.0, "crossing", "assumed", "nobody has measured it; 100 gives the same crossings as no river (docs/predictions.md 24)"),
-    "swim": Reluctance(200.0, 1000.0, NEVER, "crossing", "assumed", "nobody has measured it; decides whether paths gather at fords (docs/predictions.md 25)"),
+    "wade": Reluctance(0.0, 100.0, 500.0, "effort", "crossing", "assumed", "nobody has measured it; 100 gives the same crossings as no river (docs/predictions.md 24)"),
+    "swim": Reluctance(200.0, 1000.0, NEVER, "effort", "crossing", "assumed", "nobody has measured it; decides whether paths gather at fords (docs/predictions.md 25)"),
 }
 RED_DEER_LIMITS = {
     "wade_depth": Limit(1.2, 0.5, 0.5, "m", True, "assumed", "none found for red deer"),

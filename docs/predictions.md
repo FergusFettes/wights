@@ -312,3 +312,21 @@ I expect:
 
 Added before any run, once wold's depths were in: two real rivers, on their riffles. The Spey at 1,011 km2 can be waded in one month of twelve with the low limit and always with the high; a middle-sized river near it (416 km2) in four, July to October,
 with the low limit. So the high limit is one case, wading all year. For the Spey with the low limit I expect a slow leak: the east bank reaches a tenth to a third of all deer-days by year ten.
+
+**What happened, 24.** Means of three herds; shares of deer-days are of both banks together.
+
+| map | wadable | east bank's share, year 3, 5, 10 | food standing east over west | deer at the end, three herds | crossings a deer a year |
+|---|---|---|---|---|---|
+| no river | | 0.11 0.21 0.29 | 1.08 | 354 450 1186 | 23 |
+| cannot be crossed | never | 0 0 0 | 1.27 | 237 130 986 | 0 |
+| Spey, high limit | all year | 0.11 0.21 0.29 | 1.08 | 339 445 1163 | 23 |
+| Spey, low limit | 1 month | 0.05 0.08 0.21 | 1.22 | 449 293 1122 | 1 |
+| middle river, low limit | 4 months | 0.06 0.11 0.25 | 1.15 | 397 249 1169 | 5 |
+| Spey, high, fords in the north half | all year | 0.11 0.20 0.27 | 1.08 | 347 426 1179 | 18 |
+| middle, low, fords in the north half | 4 months | 0.05 0.10 0.22 | 1.16 | 402 250 1182 | 4 |
+
+Right: a river that cannot be crossed keeps every deer on its bank, leaves a quarter more food on the other and feeds fewer deer in every herd. A river that can always be waded might as well not be there, so the 100 m for a wade does not show.
+The low limit stops all crossing from December to March, and the leak over the Spey is inside my range (0.21). Fords on one side gather the paths: the last 200 m before the deep water take 35 to 37% of crossings, against 3% without, and 0.46 to
+0.48 trips start in the south for each from the north, against 0.7.
+Wrong: with no river I expected both banks alike in three years. After ten the east bank still has 0.29 of the deer-days. Homes drift slowly, so these deer are slow to fill empty land, river or none.
+Which limit is true decides everything for a river like the Spey, and nobody has measured it. The herds differ more from each other than the maps do, so three seeds cannot rank the numbers of deer beyond "cannot be crossed is worst".

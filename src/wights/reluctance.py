@@ -54,3 +54,22 @@ RED_DEER_LIMITS = {
     "swim_speed": Limit(1.2, 0.7, 0.7, "m/s", True, "assumed", "none found for red deer"),
     "swim_water": Limit(0.0, 5.0, 5.0, "C", False, "assumed", "none found for red deer; water taken to be as warm as the month's air"),
 }
+
+
+class Water(NamedTuple):
+    """The chance that a deer takes up a place it thinks of across water, where no way round on land is short. It falls with width and never
+    reaches zero. Measured on 131 red deer of the Norwegian fjords (Zenodo 4993117, build animals; docs/predictions.md 27 and 28): lakes and sea more
+    than rivers, so it says nothing of fast water."""
+
+    at_200: float = 0.38  # hinds, water 200 m wide; both sexes 0.41 (0.29 to 0.55)
+    fall: float = 0.21  # as width to the power of minus this (-0.02 to 0.48)
+    stags: float = 1.3  # stags over hinds
+    months: tuple = (0.49, 0.49, 0.49, 1.2, 1.2, 1.2, 1.2, 1.2, 1.0, 1.0, 0.65, 0.49)  # hinds, each season over the year
+    drowned: float = 0.005  # a km swum. ASSUMED, 0.001 to 0.03: a track does not say who drowned
+    round_m: float = 3000.0  # a way on land no longer than this is taken instead; the rule the tracks were counted by
+
+    def month(self, m: int) -> tuple:
+        return float(self.at_200), float(self.fall), float(self.stags), float(self.months[m % 12]), float(self.drowned), float(self.round_m)
+
+
+WATER = Water()

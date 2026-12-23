@@ -267,3 +267,64 @@ def test_reluctance_table_is_whole_and_in_order():
     for m in RED_DEER_LIMITS.values():
         assert m.tag in TAGS and m.note and (m.low >= m.working >= m.high if m.most else m.low <= m.working <= m.high)
     assert RED_DEER_LIMITS["swim_water"].allows(3, "low") and not RED_DEER_LIMITS["swim_water"].allows(3)
+
+
+def test_water_is_as_wide_as_it_is_and_a_short_way_round_makes_it_nothing():
+    from wights.engine import over
+
+    n = 80
+    at = lambda r, q: r * n + q  # noqa: E731
+    wet = np.zeros((n, n))
+    wet[:, 40] = 30.0  # a river 30 m wide in cells of 100 m
+    f = lambda w, a, b: over(w.ravel(), n, n, 100.0, a, b, 3000.0)  # noqa: E731
+    assert f(wet, at(40, 35), at(40, 38)) == 0 and f(wet, at(40, 35), at(45, 45)) == 30
+    lake = np.zeros((n, n))
+    lake[:, 40:46] = 100.0
+    assert f(lake, at(40, 38), at(40, 48)) == pytest.approx(600, abs=60)
+    lake[:35] = 0  # its shore is near: 5 cells up and 5 down
+    assert f(lake, at(40, 38), at(40, 48)) == 0 and f(lake, at(70, 38), at(70, 48)) > 500
+    slant = np.zeros((n, n))
+    slant[np.arange(n), np.arange(n)] = 20.0
+    assert all(f(slant, at(40 + k, 38), at(38, 40 + k)) == 20 for k in range(1, 6))
+
+
+def _by_water(size, months=14, deer=80, side=2400.0, **water):
+    """Deer on even ground with a river 60 m wide down the middle."""
+    from wights import Herd
+    from wights.reluctance import WATER
+    from wights.standin import Square
+    from wights.start import founders
+
+    sq = Square(side, size, 1)
+    n, mid = round(side / size), round(side / size) // 2
+    sq.land.wet = np.zeros((n, n))
+    sq.land.wet[:, mid] = 60.0
+    sq.land.walkable[:, mid] = False
+    sq.land.water = WATER._replace(months=(1.0,) * 12, **water)
+    h = Herd(sq.land, sq.standing(5), 1, 5)
+    founders(h, deer, 1)
+    x = h.a["cell"] % n
+    h.a["cell"] = np.where(x == mid, h.a["cell"] - 1, h.a["cell"])
+    body, food0 = h.body_joules(), h.stock.sum(0)
+    out = [h.step(sq.food(h.month, h.standing)) for _ in range(months)]
+    return h, out, body, food0
+
+
+def test_crossings_fall_with_reluctance_and_never_stop():
+    n = [_by_water(100.0, at_200=a, drowned=0.0)[0].land.swims.sum() for a in (1.0, 0.1, 0.001)]
+    assert n[0] > 4 * n[1] > 0 and n[1] > 20 * n[2] > 0
+
+
+def test_drowned_deer_are_counted_and_the_books_still_close():
+    from wights.engine import DROWNED
+
+    h, out, body, food0 = _by_water(100.0, drowned=1.0)
+    dead = np.concatenate([o.deaths for o in out])
+    assert (dead[:, 2] == DROWNED).sum() > 0
+    book = h.books()
+    assert body + book.pop("eaten") == h.body_joules() + sum(book.values())
+
+
+def test_crossings_do_not_depend_on_cell_size():
+    fine, wide = (_by_water(s, months=8, drowned=0.0)[0].land.swims.sum() for s in (50.0, 100.0))
+    assert fine == pytest.approx(wide, rel=0.2)

@@ -1,11 +1,12 @@
 """The herd between months: columns, books, save and load."""
 
 import hashlib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
 from . import engine
+from .reluctance import WATER, Water
 from .species import RED_DEER, Species
 
 MONTH_DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
@@ -29,12 +30,17 @@ class Land:
     walkable: np.ndarray  # (ny, nx)
     path: np.ndarray | None = None  # (cells, cells), metres of level walking each trip is worth, inf if there is no way. None: straight lines. May be swapped between months
     trips: np.ndarray | None = None  # (cells, cells), trips made so far; filled in only where there is a path
+    wet: np.ndarray | None = None  # (ny, nx), m, width of the water in a cell, 0 where dry; the cell's own size or more in wide water. Wet cells must not be walkable
+    water: Water = WATER  # how willing they are to cross it
+    swims: np.ndarray = field(default_factory=lambda: np.zeros((2, 100), np.int64))  # crossings by hinds and stags, by width in steps of 50 m, the last one 4,950 m or more
 
     def __post_init__(self):
         if self.size > 500:
             raise ValueError(f"cells of {self.size:g} m are too wide: a hind's range is about 1,100 m in radius")
         if self.path is not None and self.trips is None:
             self.trips = np.zeros(self.path.shape, np.int64)
+        if self.wet is not None and (self.walkable & (np.asarray(self.wet) > 0)).any():
+            raise ValueError("wet cells must not be walkable")
 
     @property
     def shape(self):
@@ -155,7 +161,8 @@ class Herd:
         n, next_id, dead = engine.month(
             self.s, self.seed, day_of(self.month), int(FIRST_DAY[m]), MONTH_DAYS[m], tuple(cols), n0, self.next_id,
             (ny, nx, float(self.land.size), f(self.land.shelter).ravel(), f(self.land.walkable, bool).ravel(),
-             np.empty((0, 0)) if self.land.path is None else f(self.land.path), np.empty((0, 0), np.int64) if self.land.path is None else self.land.trips),
+             np.empty((0, 0)) if self.land.path is None else f(self.land.path), np.empty((0, 0), np.int64) if self.land.path is None else self.land.trips,
+             np.empty(0) if self.land.wet is None else f(self.land.wet).ravel(), self.land.water.month(m), self.land.swims),
             (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub),
             self.stock, eaten, presence, self.book, self.food_book, log,
         )  # fmt: skip

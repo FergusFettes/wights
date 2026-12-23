@@ -419,3 +419,11 @@ September and October; and swims of 500 m or more shared about evenly, as there 
 For both together, willingness is 0.41 at 200 m (0.29 to 0.55) and falls as width to the power -0.21 (-0.48 to +0.02): 0.30 at 1 km (0.14 to 0.53), 0.24 at 3 km (0.08 to 0.52). Past 1 km that is the line drawn on, not data. b lies in what I said; stags are 1.3 times as willing,
 1.5 in the rut; the long swims are shared about evenly. The bands of stags and hinds overlap but for the long swims. Hinds cross wide water too, about 146 times in 1,000 deer-years for 500 m or more, so a far bank need not wait for a stag.
 1,000 draws of the fit are in data/norway/willing.csv, to carry the spread into runs. Fjord deer; lakes and sea more than rivers.
+
+## 29. Do the engine's deer swim as often as Norway's?
+
+The engine now judges water itself: its width along the way, and whether a way round on land is under 3 km, the rule the tracks were counted by. Willingness is the measured one. Engine deer are put on the N250 water where each build animal lived, homes at fixes of
+that animal, even food, for one year, and their swims are counted in 1,000 deer-years. Norway, build, away from roads: 1,090 of 200 m or more, 220 of 500 m, 45 of 1 km; with those near roads, which the engine cannot tell apart, 1,230 of 200 m or more.
+
+I expect the engine within a factor of 1.5 at 200 m, at half or less at 500 m and at a quarter or less at 1 km, as its deer look only about 1.1 (hinds) or 2 km (stags) from home, while the long swims came in moves of 2 to 6 km. Cells of 50 and 100 m agree within a fifth at
+200 m. If the long swims are short, the thing to mend is how far they roam now and then, not their willingness.

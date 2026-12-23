@@ -18,6 +18,8 @@ COLS = {
 }  # fmt: skip
 MG = 1e6
 
+SEEN = 1 << 20  # pairs of cells whose way over the water is kept, 16 MB
+
 
 def day_of(month: int) -> int:
     return 365 * (month // 12) + int(FIRST_DAY[month % 12])
@@ -41,6 +43,15 @@ class Land:
             self.trips = np.zeros(self.path.shape, np.int64)
         if self.wet is not None and (self.walkable & (np.asarray(self.wet) > 0)).any():
             raise ValueError("wet cells must not be walkable")
+
+    def seen(self):
+        """Cells to the nearest water, and a table of ways over it asked before; made anew when the water, the size or the way round changes."""
+        if self.wet is None:
+            return np.empty(1, np.int64), np.empty(1, np.int64), np.empty(1)
+        now = (np.asarray(self.wet, float).tobytes(), self.shape, self.size, self.water.round_m)
+        if now != getattr(self, "_seen_for", None):
+            self._seen_for, self._seen = now, (engine.nearest(np.asarray(self.wet, float).ravel(), *self.shape), np.full(SEEN, -1, np.int64), np.zeros(SEEN))
+        return self._seen
 
     @property
     def shape(self):
@@ -162,7 +173,7 @@ class Herd:
             self.s, self.seed, day_of(self.month), int(FIRST_DAY[m]), MONTH_DAYS[m], tuple(cols), n0, self.next_id,
             (ny, nx, float(self.land.size), f(self.land.shelter).ravel(), f(self.land.walkable, bool).ravel(),
              np.empty((0, 0)) if self.land.path is None else f(self.land.path), np.empty((0, 0), np.int64) if self.land.path is None else self.land.trips,
-             np.empty(0) if self.land.wet is None else f(self.land.wet).ravel(), self.land.water.month(m), self.land.swims),
+             np.empty(0) if self.land.wet is None else f(self.land.wet).ravel(), self.land.water.month(m), self.land.swims, self.land.seen()),
             (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub),
             self.stock, eaten, presence, self.book, self.food_book, log,
         )  # fmt: skip

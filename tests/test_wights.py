@@ -399,3 +399,31 @@ def test_a_hind_over_the_water_from_every_stag_has_no_calf():
         h.a["conceived"][:], h.a["womb"][:] = -1, 0
         born[stags_too] = sum(h.step(sq.food(h.month, h.standing)).births for _ in range(16))
     assert born[False] == 0 and born[True] > 0, born
+
+
+def test_the_short_cut_over_water_answers_as_the_full_search_does():
+    from wights import engine
+    from wights.reluctance import WATER
+    from wights.standin import Square, smooth
+
+    n, rng = 60, np.random.default_rng(0)
+    sq = Square(6000.0, 100.0, 1)
+    z = smooth(rng, n, 5)
+    sq.land.wet = np.where(z > np.quantile(z, 0.9), 200.0, 0.0)
+    dry = np.flatnonzero(sq.land.wet.ravel() == 0)
+    a = rng.choice(dry, 20000)
+    b = rng.choice(dry, 20000)
+    close = a + rng.integers(-6, 7, 20000) * n + rng.integers(-6, 7, 20000)
+    ok = (close >= 0) & (close < n * n)
+    b[:15000] = np.where(ok & (sq.land.wet.ravel()[np.where(ok, close, 0)] == 0), close, b)[:15000]
+    for round_m in (0.0, 1500.0):
+        sq.land.water = WATER._replace(round_m=round_m)
+        wet, met = sq.land.wet.ravel(), 0
+        for _ in range(2):  # asked, then looked up
+            for i, j in zip(a, b):
+                w = engine.over(wet, n, n, 100.0, i, j, round_m)
+                assert engine.width(sq.land.seen(), wet, n, n, 100.0, i, j, round_m) == w
+                met += w > 0
+        assert met > 1000
+    sq.land.wet = np.zeros((n, n))
+    assert engine.width(sq.land.seen(), sq.land.wet.ravel(), n, n, 100.0, a[0], b[0], 0.0) == 0

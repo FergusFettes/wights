@@ -474,3 +474,5 @@ Moves in about 12 hours, water aside (scripts/norway_moves.py), of 1,000:
 
 The same pattern as the crossings: about half in the middle, almost none far out. So the cause is mostly how far they roam; willingness stays as measured. Engine deer think of places on a bell around home, which has no far tail. These are Norwegian deer, some of which move between summer and
 winter ground, so their far moves may be more than a Scottish deer's.
+
+Cells of 50 m over 100 m on the same two parts, counted alike: 1.12 and 0.99 at 50 m or more, 1.14 and 0.90 at 200 m, 1.17 and 1.06 at 500 m, so within a fifth, as asked. At 1 km there are 3 crossings against 8, too few to say.

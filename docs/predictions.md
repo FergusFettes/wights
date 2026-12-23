@@ -523,3 +523,16 @@ other deer. The test animals say that. Some trips are a change of ground broken 
 
 The first 40 of the 200 draws, Rum 1974 to 1985 only, each run twice with the same seed, trips off and on, on the same 5 km square. A trip that would end off the square is not taken, so fewer happen than measured, as on an island. Trips cost little: 6 to 11 a year at 3 km is about 1 in 200 of a year's
 energy. I expect the count over the years to change by under 3 % in the middle draw, calving and winter survival by under 0.02, and no more draws dying out than one either way. If so trips can be on by default.
+
+**What happened, 33.** 40 draws, none died out either way. With trips the count changes by -1.5 % in the middle draw (nine in ten between -5.4 and +0.3 at the ends), hinds by -1.8 %, calving and survival by 0.002 or less, calving at three by -0.011. All as I said, so Rum's open years give no reason to keep trips off.
+
+## 34. The one look at the Norwegian test animals
+
+132 animals, dealt by animal, so other deer on much the same ground and not other country. One look, totals only. Nothing is to be changed after it on its account. Written before it:
+
+A. Changes of side in about 12 hours, engine with trips on the ground of the test animals, over their own tracks. PASS if at 200 m, 500 m and 1 km or more the ratio is within a factor of 2 and its band takes in 1, all three. I expect a pass: 0.65 to 1, 0.7 to 1.4, 0.8 to 1.8. At 50 m or more, not marked, 0.6 to 0.85;
+at 2 km or more too few to mark.
+
+B. Willingness fitted anew to the test animals. PASS if that at 200 m is within 0.29 to 0.55 and its fall with width within -0.02 to 0.48, the bands from build. I expect 0.35 to 0.5 and 0.1 to 0.35.
+
+C. Trips a deer-year. PASS if hinds and stags are each within 1.5 times of 6.4 and 11. I expect hinds to pass and stags, being few, to be the likelier miss.

@@ -3,9 +3,10 @@
 uv run --with scipy python scripts/norway_width.py     writes data/norway/willing.csv: 1,000 draws of a and b"""
 
 import numpy as np
+from norway_gaps import PART
 from scipy.optimize import minimize
 
-z = np.load("out/norway/crossings_build.npz")
+z = np.load(f"out/norway/crossings_{PART}.npz")
 sex, years, scale = z["sex"], z["years"], float(z["scale"])
 A = len(sex)
 rng = np.random.default_rng(0)
@@ -51,4 +52,5 @@ print(f"willingness at 200 m: {a:.2f} ({np.percentile(draws[:, 0], 5):.2f} to {n
 for w in (50, 200, 1000, 3000, 10_000):
     v = draws[:, 0] * (w / 200) ** -draws[:, 1]
     print(f"  {w} m: {a * (w / 200) ** -b:.2f} ({np.percentile(v, 5):.2f} to {np.percentile(v, 95):.2f})")
-np.savetxt("data/norway/willing.csv", draws, "%.4f", ",", header="a,b", comments="")
+if PART == "build":
+    np.savetxt("data/norway/willing.csv", draws, "%.4f", ",", header="a,b", comments="")

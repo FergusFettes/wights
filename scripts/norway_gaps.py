@@ -1,18 +1,23 @@
-"""Time and distance between fixes of the Norwegian red deer, build animals only. uv run python scripts/norway_gaps.py"""
+"""Time and distance between fixes of the Norwegian red deer, build animals only. uv run python scripts/norway_gaps.py
+
+DEER_PART=test makes every norway script that reads tracks use the test animals: for the one look of norway_look.sh only."""
 
 import csv
+import os
 from datetime import datetime
 from pathlib import Path
 
 import numpy as np
 
+PART = os.environ.get("DEER_PART", "build")
+assert PART in ("build", "test"), "the sealed animals stay sealed"
 SOURCE = Path("data/raw/norway/reddeerGPSdata.txt")
 
 
 def build():
     """{id: (seconds, east, north, region, sex)} in order of time. Lines of other animals are dropped on their id, before the rest is parsed."""
     with open("data/norway/split.csv") as f:
-        mine = {r["id"] for r in csv.DictReader(f) if r["part"] == "build"}
+        mine = {r["id"] for r in csv.DictReader(f) if r["part"] == PART}
     rows, bad = {}, 0
     with open(SOURCE, encoding="latin-1", newline="") as f:
         next(f)

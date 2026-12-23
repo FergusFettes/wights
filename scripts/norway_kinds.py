@@ -2,7 +2,7 @@
 
 import numpy as np
 from norway_crossings import clean
-from norway_gaps import build
+from norway_gaps import PART, build
 
 FAR, NEAR, HALF, LONG = 2000.0, 1000.0, 15, 300  # m from home, m to be back, days each side, days watched
 
@@ -43,4 +43,4 @@ if __name__ == "__main__":
         q = tr[tr[:, 1] == s]
         years = a[:, 2].sum() / 365.25
         print(f"  trips {len(q)} by {len(np.unique(q[:, 0]))} of {len(a)}, {len(q) / years:.1f} a deer-year; days {np.percentile(q[:, 2], (50, 90))}; km from home {(np.percentile(q[:, 3], (50, 90, 99)) / 1000).round(1)}; by month {np.bincount(q[:, 4].astype(int), minlength=12)}")
-    np.savez("out/norway/kinds_build.npz", deer=r, trips=tr)
+    np.savez(f"out/norway/kinds_{PART}.npz", deer=r, trips=tr)

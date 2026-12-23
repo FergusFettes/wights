@@ -6,7 +6,7 @@ import heapq
 
 import numba as nb
 import numpy as np
-from norway_gaps import build
+from norway_gaps import PART, build
 from scipy.spatial import cKDTree
 
 RES, WEST, NORTH = 25, 270_000, 7_115_000
@@ -98,7 +98,8 @@ def judge(water, lines, s):
 def clean(t, e, n, water):
     """Without fixes in water, or thrown far out and straight back."""
     i, j = ((NORTH - n) // RES).astype(int), ((e - WEST) // RES).astype(int)
-    ok = water[i, j] == 0
+    on = (i >= 0) & (j >= 0) & (i < water.shape[0]) & (j < water.shape[1])
+    ok = on & (water[i.clip(0, water.shape[0] - 1), j.clip(0, water.shape[1] - 1)] == 0)
     dx, dy = np.diff(e), np.diff(n)
     d = np.hypot(dx, dy)
     back = (d[:-1] > 500) & (d[1:] > 500) & (dx[:-1] * dx[1:] + dy[:-1] * dy[1:] < -0.97 * d[:-1] * d[1:])
@@ -169,13 +170,13 @@ def main():
         print(f"swims of {lo} m or more, no road near: {u.sum()} by {len(np.unique(who[u]))} of {len(ids)} animals, {1000 * u.sum() / (hours.sum() / 8766):.0f} in 1,000 deer-years")
     far = np.flatnonzero(~near & (wide >= 500))
     print("swims of 500 m or more: width m, m from fix to fix, hours, least speed over the water m/s, month")
-    for i in far[np.argsort(-wide[far])]:
+    for i in far[np.argsort(-wide[far])] if PART == "build" else ():
         print(f"  {wide[i]:.0f} {d[i]:.0f} {hours[i]:.1f} {wide[i] / hours[i] / 3600:.2f} {month[i] + 1}")
     cb = np.concatenate([c[3] for c in can])
     for k in (3, 4):
         r, (p5, p95), a, _ = ratio(land & (brook == k), cb == k)
         print(f"rivers drawn as lines, width class {k}: met {a.sum()}, used/available {r:.2f} ({p5:.2f} to {p95:.2f})")
-    np.savez_compressed("out/norway/crossings_build.npz", animal=who[got], width=wide[got], at=at[got], bridge=near[got], month=month[got], stayed=stayed, sex=np.array([v[4] for v in deer.values()]),
+    np.savez_compressed(f"out/norway/crossings_{PART}.npz", animal=who[got], width=wide[got], at=at[got], bridge=near[got], month=month[got], stayed=stayed, sex=np.array([v[4] for v in deer.values()]),
                         years=np.bincount(who, hours, len(deer)) / 8766, scale=n_used / n_can, can_animal=cwho[q], can_width=cw[q], can_bridge=cnear[q], can_month=cm[q])
 
 

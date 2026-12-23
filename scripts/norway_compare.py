@@ -4,11 +4,12 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from norway_gaps import PART
 
 cell = sys.argv[1] if len(sys.argv) > 1 else "100"
-parts = [np.load(p) for p in sorted(Path("out/norway").glob(f"engine_{cell}_*.npz"))]
+parts = [np.load(p) for p in sorted(Path("out/norway").glob(f"engine_{cell}{"" if PART == "build" else PART}_*.npz"))]
 swims, lived = np.array([p["swims"] for p in parts]), np.array([p["lived"] for p in parts])
-t = np.load("out/norway/daily_build.npz")
+t = np.load(f"out/norway/daily_{PART}.npz")
 mix = np.array([t["years"][t["sex"] == s].sum() for s in "fm"])
 mix /= mix.sum()
 rng = np.random.default_rng(0)

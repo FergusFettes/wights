@@ -7,7 +7,7 @@ import sys
 import numba as nb
 import numpy as np
 from norway_crossings import width
-from norway_gaps import build
+from norway_gaps import PART, build
 
 from wights import RED_DEER, Herd
 from wights.standin import Square
@@ -37,6 +37,7 @@ if __name__ == "__main__":
     size, part, parts = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     water = np.load("out/norway/water.npz")["water"] > 0
     trips = "trips" if sys.argv[4:] == ["trips"] else ""
+    name = trips + ("" if PART == "build" else PART)
     deer_kind = RED_DEER._replace(trips_f=6.4, trips_m=11.0) if trips else RED_DEER
     f, n = size // RES, SIDE // size
     deer, _ = build()
@@ -71,5 +72,5 @@ if __name__ == "__main__":
             o = herd.step(sq.food(herd.month, herd.standing))
             drowned += int((o.deaths[:, 2] == 4).sum())
         swims += sq.land.swims
-    np.savez(f"out/norway/engine_{size}{trips}_{part}.npz", swims=swims, lived=lived, drowned=drowned)
+    np.savez(f"out/norway/engine_{size}{name}_{part}.npz", swims=swims, lived=lived, drowned=drowned)
     print(size, trips, part, "deer-years", lived.round(), "drowned", drowned, {lo: (1000 * swims[:, lo // 50:].sum(1) / lived).round() for lo in (50, 200, 500, 1000)})

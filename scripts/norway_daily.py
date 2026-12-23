@@ -5,7 +5,7 @@ uv run --with numba --with scipy python scripts/norway_daily.py     needs norway
 import numba as nb
 import numpy as np
 from norway_crossings import clean, judge
-from norway_gaps import build
+from norway_gaps import PART, build
 
 STEP, SLACK = 12.0, 2.1  # hours
 
@@ -30,7 +30,7 @@ if __name__ == "__main__":
             if len(s):
                 w = judge(g["water"], g["lines"], s)[1]
                 n[k] += [(w >= lo).sum() / 4 for lo in widths]
-    np.savez("out/norway/daily_build.npz", n=n, years=years, sex=sex)
+    np.savez(f"out/norway/daily_{PART}.npz", n=n, years=years, sex=sex)
     print("deer-years", {x: years[sex == x].sum().round(1) for x in "fm"})
     pick = rng.integers(0, len(deer), (2000, len(deer)))
     for q, lo in enumerate(widths):

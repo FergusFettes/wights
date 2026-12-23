@@ -4,7 +4,7 @@ uv run --with numba --with scipy python scripts/norway_daily.py     needs norway
 
 import numba as nb
 import numpy as np
-from norway_crossings import clean, judge
+from norway_crossings import clean, judge, on_map
 from norway_gaps import PART, build
 
 STEP, SLACK = 12.0, 2.1  # hours
@@ -12,7 +12,7 @@ STEP, SLACK = 12.0, 2.1  # hours
 if __name__ == "__main__":
     nb.set_num_threads(2)
     g = np.load("out/norway/water.npz")
-    deer, _ = build()
+    deer = on_map(build()[0], g["water"])
     sex = np.array([v[4] for v in deer.values()])
     rng = np.random.default_rng(0)
     n, years = np.zeros((len(deer), 5)), np.zeros(len(deer))

@@ -1,14 +1,14 @@
 """Long moves of the Norwegian build deer by kind: trips, seasonal grounds, not back (docs/predictions.md 31). uv run --with numba --with scipy python scripts/norway_kinds.py"""
 
 import numpy as np
-from norway_crossings import clean
+from norway_crossings import clean, on_map
 from norway_gaps import PART, build
 
 FAR, NEAR, HALF, LONG = 2000.0, 1000.0, 15, 300  # m from home, m to be back, days each side, days watched
 
 if __name__ == "__main__":
     water = np.load("out/norway/water.npz")["water"]
-    deer, _ = build()
+    deer = on_map(build()[0], water)
     rows, trips = [], []
     for k, (t, e, n, _, sex) in enumerate(deer.values()):
         t, e, n, _ = clean(t, e, n, water)

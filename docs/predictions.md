@@ -535,4 +535,6 @@ at 2 km or more too few to mark.
 
 B. Willingness fitted anew to the test animals. PASS if that at 200 m is within 0.29 to 0.55 and its fall with width within -0.02 to 0.48, the bands from build. I expect 0.35 to 0.5 and 0.1 to 0.35.
 
+One test animal lived wholly off the water map and is left out: found when the first try stopped on it, before any result was printed.
+
 C. Trips a deer-year. PASS if hinds and stags are each within 1.5 times of 6.4 and 11. I expect hinds to pass and stags, being few, to be the likelier miss.

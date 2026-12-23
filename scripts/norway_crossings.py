@@ -107,12 +107,17 @@ def clean(t, e, n, water):
     return t[ok], e[ok], n[ok], int((~ok).sum())
 
 
+def on_map(deer, water):
+    """Without animals that have no fix on the water map."""
+    return {i: v for i, v in deer.items() if len(clean(*v[:3], water)[0]) > 1}
+
+
 def main():
     nb.set_num_threads(2)
     g = np.load("out/norway/water.npz")
     water, lines, bridges = g["water"], g["lines"], cKDTree(np.r_[g["bridges"], np.load("out/norway/road_crossings.npy")])
     rng = np.random.default_rng(0)
-    deer, _ = build()
+    deer = on_map(build()[0], water)
     steps, who, hours, month, later, dropped = [], [], [], [], [], 0
     for k, (t, e, n, *_) in enumerate(deer.values()):
         t, e, n, d = clean(t, e, n, water)

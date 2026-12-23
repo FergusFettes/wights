@@ -88,7 +88,35 @@ def over(wet, ny, nx, size, c0, c, detour):
 
 
 @njit(cache=True)
-def _trip(s, seed, who, sex, day, x, y, land, wet, swim):
+def nearest(wet, ny, nx):
+    """Cells to the nearest water, the larger of rows and columns, so no straight way shorter than this meets any."""
+    d = np.where(wet > 0, 0, ny + nx).reshape(ny, nx)
+    for turn in (1, -1):
+        for i in range(ny):
+            for j in range(nx):
+                y, x = (i, j) if turn > 0 else (ny - 1 - i, nx - 1 - j)
+                for r, q in ((y - turn, x - 1), (y - turn, x), (y - turn, x + 1), (y, x - turn)):
+                    if 0 <= r < ny and 0 <= q < nx:
+                        d[y, x] = min(d[y, x], d[r, q] + 1)
+    return d.ravel()
+
+
+@njit(cache=True, inline="always")
+def width(seen, wet, ny, nx, size, c0, c, detour):
+    """over(), but at once where no water is near enough to matter, and looked up if asked before. Each cell's answers lie together, 16 by 16 cells round it."""
+    near, pairs, wide = seen
+    r, q = c // nx, c % nx
+    if max(abs(r - c0 // nx), abs(q - c0 % nx)) < near[c0]:
+        return 0.0
+    pair = c0 * ny * nx + c
+    k = (c0 * 256 + (r & 15) * 16 + (q & 15)) & (len(pairs) - 1)
+    if pairs[k] != pair:
+        pairs[k], wide[k] = pair, over(wet, ny, nx, size, c0, c, detour)
+    return wide[k]
+
+
+@njit(cache=True)
+def _trip(s, seed, who, sex, day, x, y, land, wet, swim, seen):
     """The cell a deer is away at today on a trip from its home at x, y, or -1. Water is judged from the cell it is in, `now`. All is drawn from the day it set out, so nothing need be kept."""
     ny, nx, size, walkable, now = land
     rate = (s.trips_m if sex == 1 else s.trips_f) / 365.0
@@ -102,7 +130,7 @@ def _trip(s, seed, who, sex, day, x, y, land, wet, swim):
             continue
         c = jy * nx + jx
         if wet.size > 0:
-            wide = over(wet, ny, nx, size, now, c, swim[5])
+            wide = width(seen, wet, ny, nx, size, now, c, swim[5])
             if wide > 0 and draw(seed + 104729, who, out, 4) > _willing(wide, swim, sex):
                 continue
         return c
@@ -216,12 +244,12 @@ def banks(wet, ny, nx):
     return bank
 
 
-@njit(cache=True)
+@njit(cache=True, nogil=True)
 def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, presence, book, food_book, log):
     """All days of one month, in place. A holds the animal columns in the order of herd.COLS, with room for births.
     Returns (n, next_id, number of deaths written to log), or n = -1 if the room ran out."""
     ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive = A
-    ny, nx, size, shelter, walkable, path, trips, wet, swim, swims = land  # path: metres of walking each trip is worth, from cell to cell, or empty
+    ny, nx, size, shelter, walkable, path, trips, wet, swim, swims, seen = land  # path: metres of walking each trip is worth, from cell to cell, or empty
     paths, water = path.size > 0, wet.size > 0  # swim: willingness at 200 m, its fall with width, stags over hinds, the month's part, drowned a km, way round m
     growth, loss, into, digest, gutf, air, h = food
     C, K = stock.shape
@@ -338,7 +366,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     if not np.isfinite(dist):
                         continue
                     if water:
-                        wide = over(wet, ny, nx, size, c0, c, swim[5])
+                        wide = width(seen, wet, ny, nx, size, c0, c, swim[5])
                         if wide > 0 and draw(seed + 7919, ident[i], day, q) > _willing(wide, swim, sex[i]):
                             continue
                 u = draw(seed, ident[i], day, 3 * q + 2)
@@ -349,7 +377,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     best, bc, bq = score, c, q
             away_at = -1
             if s.trips_f > 0 or s.trips_m > 0:
-                away_at = _trip(s, seed, ident[i], sex[i], day, hx[i], hy[i], (ny, nx, size, walkable, c0), wet, swim)
+                away_at = _trip(s, seed, ident[i], sex[i], day, hx[i], hy[i], (ny, nx, size, walkable, c0), wet, swim, seen)
                 if away_at >= 0 and paths and not np.isfinite(path[c0, away_at]):
                     away_at = -1
                 if away_at >= 0:
@@ -363,7 +391,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if away_at >= 0 or c < 0 or c == bc:
                     continue
                 if water:
-                    wide = over(wet, ny, nx, size, bc, c, swim[5])
+                    wide = width(seen, wet, ny, nx, size, bc, c, swim[5])
                     if wide > 0 and draw(seed + 7919, ident[i], day, 32 + q) > _willing(wide, swim, sex[i]):
                         continue
                 dist = path[bc, c] if paths else np.hypot((c % nx + 0.5) * size - x1, (c // nx + 0.5) * size - y1)
@@ -374,7 +402,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             cell[i], spots[i, 0], spots[i, 1] = bc, bc, c2
             if water:
                 for a, b in ((last, bc), (bc, c2)):  # from its last place, so the way back counts
-                    wide = over(wet, ny, nx, size, a, b, swim[5]) if a != b else 0.0
+                    wide = width(seen, wet, ny, nx, size, a, b, swim[5]) if a != b else 0.0
                     if wide > 0:
                         swam[i] += wide
                         swims[sex[i], min(int(wide / 50), swims.shape[1] - 1)] += 1
@@ -517,7 +545,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                         break
                     if 0 <= jx < nx and 0 <= jy < ny and walkable[jy * nx + jx] and (not paths or np.isfinite(path[cell[i], jy * nx + jx])):
                         if water:
-                            wide = over(wet, ny, nx, size, cell[i], jy * nx + jx, swim[5])
+                            wide = width(seen, wet, ny, nx, size, cell[i], jy * nx + jx, swim[5])
                             if wide > 0 and draw(seed + 7919, ident[i], day, 47 + q) > _willing(wide, swim, sex[i]):
                                 continue
                         good = _feed(jy * nx + jx, jy * nx + jx, K, order, share, worth, fill, 1 / gut)
@@ -527,7 +555,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     hx[i], hy[i] = bx, by
                     if water:
                         c = int(by // size) * nx + int(bx // size)
-                        wide = over(wet, ny, nx, size, spots[i, 1], c, swim[5]) if c != spots[i, 1] else 0.0
+                        wide = width(seen, wet, ny, nx, size, spots[i, 1], c, swim[5]) if c != spots[i, 1] else 0.0
                         spots[i, 1] = c
                         if wide > 0:
                             swam[i] += wide

@@ -96,3 +96,7 @@ Dead heather and bracken are not eaten. It replaces `wealdground.py`, which stay
 
 PMC4525327 and PMC3280896 (red deer in winter, Arnold and others): PMC asks for a human, the public API gave errors. Hall et al. 2023 at oro.open.ac.uk/93412, and wiley.com: refused.
 Clutton-Brock, Major & Guinness 1985 (doi 10.2307/4381) is not openly available and is the one most worth fetching. It covers 1971 to 1983 and so lies wholly in the building part.
+
+## wold's national store, when deer first use it
+
+Take gb-01851de. Its floodplains carry 2.2 flood days a year, where gb-d2f7cd1 carries 10: never compare runs across the two without setting that alike (wold, 23 December 2026).

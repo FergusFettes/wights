@@ -66,3 +66,5 @@ if __name__ == "__main__":
         for c in sys.argv[3:]:
             share, w = waits(sys.argv[1], float(sys.argv[2]), float(c))
             print(f"{sys.argv[1]}, {sys.argv[2]} deer, chance {c}: a try works in {share:.0%}; a group within 50 years {np.mean(w <= 50):.0%}, within 300 {np.mean(w <= 300):.0%}; years, 10 50 90 %: {np.round(np.quantile(w, (0.1, 0.5, 0.9)))}")
+            if float(c) < 1e-6:
+                print("   LATE: at 5e-7 twice the groups came that this tells, so true waits are about half as long; below 5e-7 nothing was run (docs/waiting-rule.md)")

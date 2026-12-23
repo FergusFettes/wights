@@ -753,3 +753,8 @@ The rule is not to be used for long histories. The next one takes its shares fro
 Calf and yearling double or better what I said. The 100 % says little: such a party is all but a group by the mark (three hinds, one calf) on the day it lands. The mark is not a lasting herd; how many of these groups live fifty years more is not measured.
 Correction to 41: a hind in calf quite alone founds in 15 %, not half. The 15 of 29 there had calves at foot in part, and others who came later.
 What it means for rare rivers: at 1 in a million a try of today's lone crossers worked in 3 of 33. If each crossing were a hind with calf and yearling it would be about 8 in 10, so nine times sooner at the same number of crossings. Company matters more there than anything else tried, and the engine leaves the yearling behind.
+
+## 43. Parties that cross whole, at the same crossings per deer
+
+`Species.party`: 0 none, as before; 1 a yearling whose mother lives crosses only with her; 2 so do her daughters of any age. Assumed, no source on parties at swims. What a bound deer would have crossed alone it now crosses in company, so crossings per deer stay as measured and events get fewer. Low, working, high.
+On steady and d6 at 0.000003, 20 herds each, against section 41's herds at party 0. I expect crossings per deer within a fifth of those at 0; the share of tries that work from 27 of 111 to about 45 % at 1 and 60 % at 2; but fewer tries, so a group over within 300 years only somewhat oftener: of 40 herds 27 at 0, 31 at 1, 32 at 2, and the middle wait 1.3 to 2 times shorter, not nine.

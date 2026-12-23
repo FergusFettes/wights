@@ -274,6 +274,15 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     W, FS, G, chill, milk, base = np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m, np.int64), np.zeros(m)
     bank = banks(wet, ny, nx) if water else np.zeros(C, np.int64)  # a hind needs a stag on her own piece of ground
     sires = np.zeros(max(bank.max(), 0) + 1, np.int64)
+    # who crosses water only with its mother: her place in the columns, or -1
+    lead = np.full(m, -1, np.int64)
+    if water and s.party > 0:
+        by = np.argsort(ident[:n])
+        for i in range(n):
+            if dam[i] >= 0:
+                k = np.searchsorted(ident[:n][by], dam[i])
+                if k < n and ident[by[k]] == dam[i]:
+                    lead[i] = by[k]
     due = np.empty(m, np.int64)
     dead = 0
     away = np.zeros(m, np.bool_)
@@ -341,6 +350,19 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 can = s.milk_peak * s.milk_j * _milk(day - born[j], s) * max(0.1, min(1.0, FS[i] / s.milk_fat)) * min(1.2, W[i] / 70)
                 want = max(0.0, base[j] * W[j] ** 0.75 + 8.0)
                 milk[j] = np.int64(min(can, want) * J)
+        # a party goes over whole: the bound follow the morning after
+        if water and s.party > 0:
+            for i in range(n):
+                j = lead[i]
+                if j < 0 or not alive[i] or mother[i] >= 0:
+                    continue
+                if not alive[j] or not (day - born[i] < 730 or (s.party > 1 and sex[i] == 0)):
+                    lead[i] = -1
+                elif bank[cell[i]] != bank[cell[j]]:
+                    wide = width(seen, wet, ny, nx, size, cell[i], cell[j], swim[5])
+                    swam[i] += wide
+                    swims[sex[i], min(int(wide / 50), swims.shape[1] - 1)] += 1
+                    cell[i], spots[i, 0], spots[i, 1] = cell[j], cell[j], cell[j]
         # where to
         for i in range(n):
             if not alive[i] or mother[i] >= 0:
@@ -367,7 +389,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                         continue
                     if water:
                         wide = width(seen, wet, ny, nx, size, c0, c, swim[5])
-                        if wide > 0 and draw(seed + 7919, ident[i], day, q) > _willing(wide, swim, sex[i]):
+                        if wide > 0 and ((lead[i] >= 0 and bank[c] != bank[c0]) or draw(seed + 7919, ident[i], day, q) > _willing(wide, swim, sex[i])):
                             continue
                 u = draw(seed, ident[i], day, 3 * q + 2)
                 look[q] = c
@@ -378,7 +400,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             away_at = -1
             if s.trips_f > 0 or s.trips_m > 0:
                 away_at = _trip(s, seed, ident[i], sex[i], day, hx[i], hy[i], (ny, nx, size, walkable, c0), wet, swim, seen)
-                if away_at >= 0 and paths and not np.isfinite(path[c0, away_at]):
+                if away_at >= 0 and ((paths and not np.isfinite(path[c0, away_at])) or (lead[i] >= 0 and bank[away_at] != bank[c0])):
                     away_at = -1
                 if away_at >= 0:
                     bc = away_at
@@ -392,7 +414,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     continue
                 if water:
                     wide = width(seen, wet, ny, nx, size, bc, c, swim[5])
-                    if wide > 0 and draw(seed + 7919, ident[i], day, 32 + q) > _willing(wide, swim, sex[i]):
+                    if wide > 0 and ((lead[i] >= 0 and bank[c] != bank[bc]) or draw(seed + 7919, ident[i], day, 32 + q) > _willing(wide, swim, sex[i])):
                         continue
                 dist = path[bc, c] if paths else np.hypot((c % nx + 0.5) * size - x1, (c // nx + 0.5) * size - y1)
                 score = _feed(bc, c, K, order, share, worth, fill, able) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist

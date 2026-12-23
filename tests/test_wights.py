@@ -427,3 +427,34 @@ def test_the_short_cut_over_water_answers_as_the_full_search_does():
         assert met > 1000
     sq.land.wet = np.zeros((n, n))
     assert engine.width(sq.land.seen(), sq.land.wet.ravel(), n, n, 100.0, a[0], b[0], 0.0) == 0
+
+
+def test_a_party_goes_over_the_water_whole_and_never_without_the_mother():
+    from wights import RED_DEER, Herd
+    from wights.reluctance import WATER
+    from wights.standin import Square
+    from wights.start import founders
+
+    apart = {}
+    for party in (0, 1, 2):
+        sq = Square(5000.0, 100.0, 1)
+        sq.land.wet = np.zeros((50, 50))
+        sq.land.wet[:, 25] = 40.0
+        sq.land.walkable[:, 25] = False
+        sq.land.water = WATER._replace(at_200=0.02, fall=0.0, round_m=0.0, drowned=0.0)
+        h = Herd(sq.land, sq.standing(5), 1, 5, RED_DEER._replace(party=party))
+        founders(h, 150, 1)
+        h.a["hx"] = h.a["hx"] % 2300
+        h.a["cell"] = (h.a["hy"] // 100).astype(int) * 50 + (h.a["hx"] // 100).astype(int)
+        split = both = 0
+        for _ in range(48):
+            h.step(sq.food(h.month, h.standing))
+            at = dict(zip(h.a["ident"], h.a["cell"] % 50 > 25))
+            young = (h.years < 1.9) & (h.years > 1) if party < 2 else (h.years > 1) & (h.a["sex"] == 0)
+            for i in np.flatnonzero(young):
+                if h.a["dam"][i] in at:
+                    both += 1
+                    split += at[h.a["dam"][i]] != at[h.a["ident"][i]]
+        assert sq.land.swims.sum() > 50 and both > 50
+        apart[party] = split / both
+    assert max(apart[1], apart[2]) < 0.01 < 0.03 < apart[0], apart

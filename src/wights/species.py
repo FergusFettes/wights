@@ -65,6 +65,7 @@ class Species(NamedTuple):
     milk_fall: float = 110.0  # days
     womb_gut: float = 0.35  # extra gut from day 210, growing from day 130
     milk_gut: float = 0.8  # extra gut at the peak
+    party: int = 0  # who crosses water only with a living mother: 0 none, 1 yearlings, 2 daughters of any age too; assumed
     follow_days: int = 330
     # death, chance a day
     hunger: float = 0.04

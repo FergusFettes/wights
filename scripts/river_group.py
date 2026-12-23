@@ -1,5 +1,5 @@
 """What the first breeding group over a rarely crossed river waits for (docs/predictions.md 40).
-uv run python scripts/river_group.py PASTURE CHANCE YEARS SEED...     PASTURE: steady or d6; out/group/<PASTURE>_<CHANCE>_<SEED>.npz
+uv run python scripts/river_group.py PASTURE CHANCE YEARS SEED...     PASTURE: steady or d6, with +1 or +2 for Species.party; out/group/<PASTURE>_<CHANCE>_<SEED>.npz
 uv run python scripts/river_group.py tell"""
 
 import sys
@@ -17,7 +17,9 @@ from wights.start import founders
 def live(pasture, chance, years, seed):
     wide, water = waters(chance)
     n = round(SIDE / CELL)
-    species, supply = (RED_DEER, Supply(vary_growth=0.0, vary_air=0.0)) if pasture == "steady" else build(draws()[int(pasture[1:])])
+    place, _, party = pasture.partition("+")
+    species, supply = (RED_DEER, Supply(vary_growth=0.0, vary_air=0.0)) if place == "steady" else build(draws()[int(place[1:])])
+    species = species._replace(party=int(party or 0))
     sq = Square(SIDE, CELL, seed, supply)
     sq.land.wet = np.zeros((n, n))
     sq.land.wet[:, COL] = wide
@@ -43,7 +45,7 @@ def live(pasture, chance, years, seed):
             break
         if herd.n == 0:
             break
-    np.savez(f"out/group/{pasture}_{chance}_{seed}.npz", over=np.array(over), group=group, years=years)
+    np.savez(f"out/group/{pasture}_{chance}_{seed}.npz", over=np.array(over), group=group, years=years, swims=sq.land.swims.sum())
 
 
 def spells(over):

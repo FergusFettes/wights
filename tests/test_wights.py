@@ -257,3 +257,13 @@ def test_paths_as_straight_lines_change_nothing_and_a_wall_holds():
     walled = np.where((x[:, None] < 10) == (x < 10), line, np.inf)
     w = live(walled)
     assert w.land.trips[np.isinf(walled)].sum() == 0
+
+
+def test_reluctance_table_is_whole_and_in_order():
+    from wights.reluctance import RED_DEER, RED_DEER_LIMITS, TAGS
+
+    for r in RED_DEER.values():
+        assert r.low <= r.working <= r.high and r.per in ("crossing", "metre") and r.tag in TAGS and r.note
+    for m in RED_DEER_LIMITS.values():
+        assert m.tag in TAGS and m.note and (m.low >= m.working >= m.high if m.most else m.low <= m.working <= m.high)
+    assert RED_DEER_LIMITS["swim_water"].allows(3, "low") and not RED_DEER_LIMITS["swim_water"].allows(3)

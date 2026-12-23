@@ -1,0 +1,50 @@
+"""What an animal will walk to avoid. One table per species, every cost in one unit: metres of level walking it would accept instead.
+
+Some things also have a limit, past which no detour is long enough. A limit is not a cost, so it stands beside it in its own unit."""
+
+from typing import NamedTuple
+
+TAGS = ("measured", "tuned", "assumed")
+LEVELS = ("low", "working", "high")
+
+
+class Reluctance(NamedTuple):
+    low: float  # a bold animal
+    working: float
+    high: float  # a shy one
+    per: str  # what one cost is paid for: `crossing`, or `metre` of such ground
+    tag: str
+    note: str
+
+    def at(self, level: str = "working") -> float:
+        if level not in LEVELS:
+            raise ValueError(f"{level!r} is not one of {LEVELS}")
+        return getattr(self, level)
+
+
+class Limit(NamedTuple):
+    low: float  # the bold animal's, as in Reluctance
+    working: float
+    high: float
+    unit: str
+    most: bool  # True: will not go over it. False: will not go under it
+    tag: str
+    note: str
+
+    at = Reluctance.at
+
+    def allows(self, value: float, level: str = "working") -> bool:
+        return value <= self.at(level) if self.most else value >= self.at(level)
+
+
+NEVER = float("inf")
+RED_DEER = {
+    "wade": Reluctance(0.0, 100.0, 500.0, "crossing", "assumed", "nobody has measured it; 100 gives the same crossings as no river (docs/predictions.md 24)"),
+    "swim": Reluctance(200.0, 1000.0, NEVER, "crossing", "assumed", "nobody has measured it; decides whether paths gather at fords (docs/predictions.md 25)"),
+}
+RED_DEER_LIMITS = {
+    "wade_depth": Limit(1.2, 0.5, 0.5, "m", True, "assumed", "none found for red deer"),
+    "wade_push": Limit(1.5, 0.5, 0.5, "m2/s", True, "assumed", "depth times speed; 0.5 is a cautious value for people"),
+    "swim_speed": Limit(1.2, 0.7, 0.7, "m/s", True, "assumed", "none found for red deer"),
+    "swim_water": Limit(0.0, 5.0, 5.0, "C", False, "assumed", "none found for red deer; water taken to be as warm as the month's air"),
+}

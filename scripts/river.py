@@ -13,15 +13,14 @@ import numpy as np
 from wold.gates import spread
 
 from wights import Herd
+from wights.reluctance import RED_DEER, RED_DEER_LIMITS
 from wights.standin import Square
 from wights.start import founders
 
 SIDE, CELL, COL = 5000.0, 100.0, 25
-WADE = 100.0  # metres of walking one wade is worth. Assumed
-LIMITS = {"low": (0.5, 0.5), "high": (1.2, 1.5)}  # depth m, and depth times speed m2/s. Assumed: none measured for deer
-# Fastest current, coldest water (taken as the month's air), and what a swim costs in metres of walking. Assumed: nobody has measured any
-# of them for red deer. They swim the runs, which are deeper and slower than the riffles they wade.
-SWIM = {"shy": (0.7, 5.0, 1000.0), "bold": (1.2, 0.0, 200.0)}
+# The script's names for the levels of wights.reluctance. A `low` wading limit is the working one, a `high` one the bold animal's.
+WADES, SWIMS = {"low": "working", "high": "low"}, {"shy": "working", "bold": "low"}
+WADE = RED_DEER["wade"].at()
 START = 200  # 8 per km2
 
 
@@ -44,13 +43,12 @@ def state(river: str, month: int):
 def shallow(river: str, month: int, limit: str) -> bool:
     r = state(river, month)
     d, v = r["depth_m"], r["speed_m_s"]
-    deep, push = LIMITS[limit]
-    return d <= deep and d * v <= push
+    return RED_DEER_LIMITS["wade_depth"].allows(d, WADES[limit]) and RED_DEER_LIMITS["wade_push"].allows(d * v, WADES[limit])
 
 
 def swims(river: str, month: int, how: str) -> bool:
     r = state(river, month)
-    return r["run_speed_m_s"] <= SWIM[how][0] and r["air_c"] >= SWIM[how][1]
+    return RED_DEER_LIMITS["swim_speed"].allows(r["run_speed_m_s"], SWIMS[how]) and RED_DEER_LIMITS["swim_water"].allows(r["air_c"], SWIMS[how])
 
 
 def main(kind, river, limit, years, swim=""):
@@ -63,7 +61,7 @@ def main(kind, river, limit, years, swim=""):
         can = kind in ("open", "wall") or shallow(river, m, limit), bool(swim) and swims(river, m, swim)
         if can not in known:
             across = shoal if can[0] else shut
-            known[can] = paths(np.minimum(across, 1 + SWIM[swim][2] / CELL) if can[1] else across)
+            known[can] = paths(np.minimum(across, 1 + RED_DEER["swim"].at(SWIMS[swim]) / CELL) if can[1] else across)
         months.append(can)
     print(kind, river, limit, swim, "months waded", sum(a for a, _ in months), "swum", [m + 1 for m, (_, b) in enumerate(months) if b])
     for seed in range(3):

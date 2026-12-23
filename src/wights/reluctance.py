@@ -1,6 +1,7 @@
 """What an animal will walk to avoid. One table per species, every cost in one unit: metres of level walking it would accept instead.
 
-Some things also have a limit, past which no detour is long enough. A limit is not a cost, so it stands beside it in its own unit.
+Some things also have a limit, in its own unit. Today a limit is a wall, which is wrong over long times: a crossing that one deer in ten
+thousand makes can found a herd. Each is to become a chance that falls away and never reaches zero, with drowning.
 
 Only dislike belongs here. The energy a thing costs is paid in fat by the engine. A track shows both together, so a measured entry has
 the energy cost taken off first, and its note says how."""

@@ -30,7 +30,7 @@ if __name__ == "__main__":
         rum, long = (np.array([q[k] for q in z]) for k in ("rum", "long"))
         n = rum[:, :, 0] / rum[:, :1, 0]
         gone, km = long[:, -1, 0] == 0, 25.0
-        q = lambda v: np.round(np.nanquantile(v, (0.1, 0.5, 0.9)), 2)  # noqa: E731
+        q = lambda v: np.round(np.nanquantile(v, (0.1, 0.5, 0.9)), 2)
         print(f"{len(z)} draws. Rum: count in 1985 over 1974, 10 50 90 %: {q(n[:, -1])}, seen {SEEN[-1] / SEEN[0]:.2f}; highest over lowest {q(n.max(1) / np.maximum(n.min(1), 1e-9))}, seen {SEEN.max() / SEEN.min():.2f}; died out {(n[:, -1] == 0).sum()}")
         h = rum[:, :, 1] / np.maximum(rum[:, :1, 1], 1)
         print(f"  hinds, 1985 over 1974 {q(h[:, -1])}, seen {HINDS[-1] / HINDS[0]:.2f}; worst year's fall {q((rum[:, 1:, 1] / np.maximum(rum[:, :-1, 1], 1)).min(1))}, seen {(HINDS[1:] / HINDS[:-1]).min():.2f}")
@@ -39,6 +39,6 @@ if __name__ == "__main__":
         s = np.array([np.median([v[i : i + 12].max() / max(v[i : i + 12].min(), 1) for i in range(len(v) - 11)]) for v in late])
         print(f"100 years: died out {gone.sum()}; living, deer per km2 {q(np.median(late, 1) / km)}; swing within 12 counts {q(s)}; heather in winter {q(np.nanmean(long[~gone, 20:, 4], 1))}")
         D = draws()[ids]
-        rank = lambda v: np.argsort(np.argsort(v)).astype(float)  # noqa: E731
+        rank = lambda v: np.argsort(np.argsort(v)).astype(float)
         c = [np.corrcoef(rank(D[:, k]), rank(np.where(gone, 0, np.nanmedian(long[:, 20:, 0], 1))))[0, 1] for k in range(len(NAMES))]
         print("  what goes with more deer, rank correlation:", ", ".join(f"{NAMES[k]} {c[k]:+.2f}" for k in np.argsort(-np.abs(c))[:7]))

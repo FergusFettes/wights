@@ -785,6 +785,8 @@ A try begins 15 x deer on the near bank x chance a year. It works with chance al
 
 PASS: at least five of six in the 95 % range and none outside the 99.9 %. No third form after this, pass or fail.
 
+**What happened, 44.** PASS, by the mark: five of six in range, none outside the wide one. Seen, in the table's order: 18, 12, 20, 16, 17, 10. The miss is at the rarest chance, 27 groups against 15 told in all. The chance that a try works held; tries began about 1.6 times oftener than told. Page: `docs/waiting-rule.md`.
+
 ## 45. Deer on weald's own plants (e6bec75), against Rum to 1985
 
 40 draws of the bodies as in 33, 25 km2, no trees; plants all weald's, as they are, bracken arriving; good and poor years as measured. Rum starts from 1974's density of the stand-in runs. Rum's counts: 1985 over 1974 1.55, highest over lowest 1.66. Not fitted: only the draws are compared.

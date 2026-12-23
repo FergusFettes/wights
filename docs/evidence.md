@@ -65,7 +65,7 @@ spread of deer is not a blind test. The order is in predictions.md, steps 8 to 1
 
 - **Growth when few** (Forsyth et al. 2010, NZ J. Ecol. 34:277, table 1): 0.19 to 0.38 a year, mean 0.30, seven studies of red deer and elk outside New Zealand; those studies not read here. Its own deer rose faster than births allow, by coming in from outside. Open access.
 
-- **Weight and conception** (Albon, Mitchell & Staines 1983, J. Anim. Ecol. 52:969): five Scottish hills, 1.6 to 34.4 deer per km2, some 2,600 yeld and 510 milk hinds shot. Carcase weight at which half conceive rises 0.314 kg for each deer more per km2 in yeld hinds and 0.564 in milk hinds: 45.4 and about 50 kg on Rum, 42.8 yeld at Glen Dye, 52.5 and about 59 on
+- **Weight and conception** (Albon, Mitchell & Staines 1983, J. Anim. Ecol. 52:969): five Scottish hills, 1.6 to 34.4 deer per km2, 2,543 yeld and 614 milk hinds shot. Carcase weight at which half conceive rises 0.314 kg for each deer more per km2 in yeld hinds and 0.564 in milk hinds: 45.4 and about 50 kg on Rum, 42.8 yeld at Glen Dye, 52.5 and about 59 on
   Scarba. Yeld curves reach 0.98, Rum's milk hinds about 0.8. Live weight is carcase over 0.66 for yeld and 0.60 for milk hinds. Kidney fat did not explain it. Why crowding should act beyond weight they do not know: food just before the rut, or suckling. Rum in it is 1957 to 1978, whole island, not the North Block's exam. Milk values read off the figures by eye.
 
 ## Still set by eye

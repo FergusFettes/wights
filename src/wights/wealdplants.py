@@ -1,5 +1,5 @@
 """weald's own ground layer as the deer's food, a month at a time through runner.ground_month; what is eaten is gone from it.
-Needs weald at e583b6b or later: uv run --with "weald @ git+file://weald@e583b6b" ...
+Needs weald at e6bec75 or later: uv run --with "weald @ git+file://weald@e6bec75" ...
 Open hill only: no trees grow, and the stand-in's woods count as heath."""
 
 import jax
@@ -32,12 +32,12 @@ class WealdPlants(Square):
             self.table = self._month(t, AIR[t % 12])
         self.k = [list(self.table["kinds"]).index(n) for n in ("grass", "dwarf_shrub", "bracken", "wet_grass")]
 
-    def _month(self, t, air):
+    def _month(self, t, air, much=1.0):
         """Month t since weald's plants began; the trees' year, empty here, closes the one before."""
         y, m = divmod(t, 12)
         if m == 0 and y > 0:
             self.state = self.plants.run(range(y - 1, y), seed=self.seed, state=self.state)[0]
-        self.state, table = self.plants.ground_month(self.state, m, y, seed=self.seed, tas_m=np.full(self.land.shape, max(air - self.p.chill, 0.0)))
+        self.state, table = self.plants.ground_month(self.state, m, y, seed=self.seed, tas_m=np.full(self.land.shape, max(air - self.p.chill, 0.0)), much=much)
         return table
 
     def _cells(self, x):
@@ -64,7 +64,7 @@ class WealdPlants(Square):
         dead[..., g], dead[..., w] = stock[..., 1] * dead[..., g] / both, stock[..., 1] * dead[..., w] / both
         self.state = self.plants.set_ground(self.state, live, dead)
         air, m = self.air(month), month % 12
-        t = self._month(12 * self.settle + month, air)
+        t = self._month(12 * self.settle + month, air, self.much(month // 12))
         self.next, self.table = month + 1, t
         grow, gone, offered = self._cells(t["growth"]), self._cells(t["to_dead"]), np.asarray(t["live"]) + np.asarray(t["to_dead"])
         dig = self._cells(t["digest_live"] * offered) / np.maximum(self._cells(offered), 1e-30)

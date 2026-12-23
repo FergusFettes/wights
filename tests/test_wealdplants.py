@@ -1,11 +1,11 @@
-"""uv run --with "weald @ git+file://weald@e583b6b" pytest tests/test_wealdplants.py"""
+"""uv run --with "weald @ git+file://weald@e6bec75" pytest tests/test_wealdplants.py"""
 
 import numpy as np
 import pytest
 
 pytest.importorskip("weald")
 from wights import Herd
-from wights.standin import AIR
+from wights.standin import AIR, Supply
 from wights.start import founders
 from wights.wealdplants import WealdPlants
 
@@ -33,3 +33,13 @@ def test_what_is_eaten_is_gone_from_wealds_plants():
             ate += h.step(sq.food(h.month, h.standing)).eaten.sum()
         left.append(sum(x.sum() for x in sq._held()))
     assert ate > 0 and 0.3 * ate < left[0] - left[1] < 1.5 * ate
+
+
+def test_a_poor_year_grows_less():
+    grown = []
+    for vary in (0.0, 0.5):
+        sq = WealdPlants(**PLACE, weather=MEAN, supply=Supply(vary_growth=vary, warmth=0.0))
+        much = sq.much(0)
+        grown.append(sq.food(5, sq.standing(5)).growth[..., 0].sum() / much)
+    assert much != 1.0
+    np.testing.assert_allclose(grown[1], grown[0], rtol=1e-6)

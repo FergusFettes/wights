@@ -656,3 +656,25 @@ Before the new runs, first breeding group: at 0.001 the middle 5 to 8 years; at 
 
 Rum's 12 counts of 1974 to 1985 lie within 1.7 times of each other. A pasture passes when, over 100 years less the first 20, half or more of all spans of 12 counts are at or under 2, no herd of three dies out, and the least count stays over a quarter of the middle. Tried: the base pasture at 25, 100 and 196 km2, one with uneven growth at 100, and the four draws of the joint fit that
 keep nearest to Rum's counts to 1985, at 100 km2. I expect size to stop the dying out but not the swing, as all ground shares its weather; uneven growth little; the Rum draws to swing least, two or three of four passing. Density is not looked at in choosing.
+
+**What happened, 39. All eight FAIL.** Three herds of 100 years each, the first 20 left out.
+
+| pasture | died out | spans of 12 counts at or under 2 | middle swing (Rum 1.7) | least count over the middle, worst herd |
+|---|---|---|---|---|
+| base, 25 km2 | 0 | 0 % | 4.2 | 0.10 |
+| base, 100 km2 | 0 | 1 % | 5.9 | 0.13 |
+| base, 196 km2 | 0 | 1 % | 5.2 | 0.14 |
+| uneven growth, 100 km2 | 0 | 1 % | 4.4 | 0.16 |
+| Rum fit, draw 6 | 0 | 20 % | 2.2 | 0.19 |
+| Rum fits, draws 36, 30, 26 | 2, 3, 2 | dead herds count as steady, so not given | | 0 |
+
+Size and uneven growth do not calm it, as I said: all ground shares its weather. The Rum fits were a surprise: I said two or three of four would pass, and the three nearest to nothing but eleven years of counts mostly die out in a hundred. Eleven years of Rum do not show that a herd lasts.
+
+## 40. What the first breeding group waits for
+
+The rare rivers again on two pastures at 25 km2, to see whether the pasture decides: 'steady', the base pasture with every year alike, a control and not a real place; and 'd6', draw 6, the nearest miss above. Chances 0.0001 and 0.00001 with 20 herds, 0.000001 with 10; up to 300 years, each run stopped once a group is over. A spell is a time with any deer on the far bank, from
+empty to empty or to a group. I expect:
+1. Fewer than one spell in three ends in a group; most end with nobody left.
+2. Most spells that end in a group began with a hind over two, often carrying; those begun by a stag alone mostly fail.
+3. From first deer to group, more of the time goes in failed spells and empty years than within the spell that works at 0.00001; at 0.0001 the other way.
+4. The two pastures agree within a factor of 2 on the middle wait at 0.0001, once put per deer on the near bank.

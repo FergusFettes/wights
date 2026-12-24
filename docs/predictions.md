@@ -973,3 +973,13 @@ Holland 2001 (Glasgow thesis, table 5.7), two years on Nardus grassland at Kirkt
 So even all but ungrazed mine stands thinner than the measured hill stands under a heavy load of sheep: a third to a half of its live grass in August, a fifth to a third of its dead in April. Against it: Nardus is tough and sheep leave much of it (up to 47 % of the live; other grasses averaged 710 kg/ha), heather shares my heath and none is in their sward, and mine has no Nardus ground at all. Greens
 grow more than the Festuca-Agrostis measured there. So what may be missing is a poor, thick grassland between greens and heath, as Kirkton has 3.5 to 4 t/ha of. How much of Rum's North Block is such ground is to be looked up in a source to 1985. Until then nothing is changed.
 Looked for, 24 December: Clutton-Brock et al. 1985 map only the Agrostis-Festuca and herb-rich heath of Rum, with no areas; Looney 1980 (Stirling thesis on Rum's plants and soils) names Nardus and Nardus with Juncus squarrosus among its communities, again with no areas. The areas are in Ferreira 1970, a vegetation map of the island, not found openly.
+
+## 59. How fast deer spread over open ground, before any run
+
+Working body (breed=1, build=0.08), 17 draws, weald's plants, 12 km square, no water, 60 years, forty deer let go along the west edge (`scripts/spread.py`). The front is where hinds of two or more reach 1 per km2; the furthest hind and the first breeding group past each km are counted apart.
+To set beside it, afterwards: red deer in New Zealand, mapped as they spread (Clarke 1971; Davidson 1973, New Zealand Journal of Forestry Science). Seen before writing, in a search summary: a greatest rate of about 11 km a year for the Nelson herds, 0.6 to 1.5 km a year for sika, 0.8 for fallow, and red deer's range in Britain growing 0.3 % a year. The papers are not yet read.
+
+1. Hinds settle 200 m from the mother (assumed) and never leave, so the front should creep: 0.05 to 0.15 km a year in the middle draw. The sum for a bell of 200 m, growth 0.16 and a generation of six years gives 0.05.
+2. Stags run ahead by 5 to 10 km and found nothing, as hinds do not follow.
+3. This is ten times too slow for any deer in a new country. The fault would be the 200 m, not the growth.
+4. If so, hinds need a chance of settling far off, small and with a long tail. It is to be taken from marked hinds and never set to give New Zealand's speed.

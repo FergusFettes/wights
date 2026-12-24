@@ -1050,3 +1050,18 @@ Nothing more is changed before the runs with seeds from 2000 are read. I expect:
 - The first km from the edge is known to empty in the 1 km form, through homes drifting inland a little too readily; taking no crowding from beyond the edge (now in, as it tells deaths there better) did not mend it. The front is therefore told a second way too: the furthest km with one hind of two or more per km2, whatever lies behind. The bar goes by this one; the first is printed beside it.
 
 I expect: deer pass, near the bar, draw 0 too many; swing pass; front pass by the second measure and fail by the first; share of hinds pass on nine of ten. If deer or front lie near the bar the error is named and the form is used as it is; no fourth round of fitting for the last per cent.
+
+**60, the third test, seeds from 4000, one look, nothing changed before it.** Against its bar (rms of the log):
+
+| | 1 km form from a fine run | one twin from the other | |
+|---|---|---|---|
+| deer per km2 | 0.075 | 0.076 | passes, only just; 5 % too many |
+| yearly swing | 0.263 | 0.254 | FAILS, only just; 18 % too small |
+| front, furthest | 0.193 | 0.066 | FAILS, by three times; 13 % too slow |
+| front, unbroken | 0.208 | 0.066 | outside, as told; 15 % too slow |
+
+Share of hinds is within 0.03 on all ten runs and passes. The bar is kind to deer: the 1 km figure is the middle of ten tries and carries little luck, while a twin's difference carries the luck of two runs. It is hard on the front: twins share their ground and first deer and so differ by 7 %, where runs on different ground differed by 14 %.
+
+By the first marks, against the mean of each pair: deer 18.0 for 16.7, 19.5 for 20.0, 20.5 for 19.1, 18.7 for 18.7, 16.7 for 15.2, four draws of five within 10 % and draw 39 just over; swing within 20 % on three; front, either way of telling, within 20 % on four. Draw 39 is the bad one, 0.18 for 0.27 km a year; it was 0.18 for 0.30 on the second test too. Without it the front would still lie outside the bar, about 0.10 for 0.08.
+
+I had said deer, swing and the furthest front would pass. Deer did; the other two did not. The front is not near its bar. No fourth round of fitting. The errors the form carries: front some 13 % slow in the middle and a third slow on draw 39; swing a fifth too small; the first km from an edge too empty.

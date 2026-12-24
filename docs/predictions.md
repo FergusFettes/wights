@@ -1982,3 +1982,33 @@ Told: 1 passes at 5 and 10 and is near its bar at 2; 2 fails, by up to a half, s
 **Share of all browse eaten**, four bodies, `twig_mix` 0.6, one day's biting: 0.02 to 0.07 at 2 deer, 0.06 to 0.15 at 5, 0.11 to 0.25 at 10.
 
 The test: real ground of the Lakes box at 100 m (wold's habitat), woods made up on it, since no grown trees are saved there. Marks as written above, and each set of numbers against the herd it was fitted to: middle against bodies 12, 21, 31 with one day's biting. Told again, now: 1 passes at all three; 2 passes, just; 3 passes.
+
+**What happened, 85: the Lakes box, one look** (`scripts/browse_test.py`; bodies 12, 21, 31, one day's biting, `twig_mix` 0.6). Share of all browse on offer eaten:
+
+| deer held | fine, mean (each body) | rule: low, **middle**, high | middle over fine | rms of log share by km2: rule, twins, bar | worst tree off |
+|---|---|---|---|---|---|
+| 2 | 0.035 (0.022, 0.055, 0.030) | 0.014, **0.029**, 0.078 | 0.80 | 1.10, 0.80, 1.00 | 0.009 |
+| 5 | 0.090 (0.050, 0.135, 0.097) | 0.034, **0.068**, 0.171 | 0.76 | 0.86, 0.44, 0.56 | 0.028 |
+| 10 | 0.168 (0.080, 0.242, 0.194) | 0.065, **0.127**, 0.284 | 0.75 | 0.77, 0.20, 0.25 | 0.046 |
+
+- **Mark 1 FAILS**: 20 to 25 % too low, 15 allowed. **Mark 2 FAILS.** Mark 3 passes, and says little where so small a share is eaten.
+- *Why, looked at after:* the four bodies the rule was fitted to, on the same box, give 0.90, 0.85 and 0.91. So it carries over to other ground within 15 %, at the edge of it at 5; the rest is which bodies were asked. They differ threefold, and by square as much as the rule is off (0.9 to 1.1). It was not fitted again.
+- **So never one number.** Low to high holds all seven bodies tried, at 2, 5 and 10. A national run carries low and high beside the middle, and says that the middle sits low.
+- Left between squares, by the rule for one body: 0.81 (sd of the log of biting, the same squares year after year, over five years) and 0.47 from year to year. A run without it bites every wood of a kind alike, which is too even: woods that escape are what it leaves out. To put it in, multiply `deer` by exp(0.81 z - 0.33), z keyed by square, and by exp(0.47 z - 0.11), z keyed by square and year. How long a square stays favoured past five years is not known.
+- What it does not know: fences, people, slope, snow, summer and winter grounds; heather and bramble as food. In particular our deer still take no heather, and Rum's hinds fed on heath more than on greens in winter.
+
+## 84, what happened: held herds with the calves' new rates
+
+On the loop's ground, 18 seeds, middle (worst):
+
+| | 2 | 5 | 10 | 20 | alone |
+|---|---|---|---|---|---|
+| calves alive over winter; 0.85 asked | 0.87 (0.85) | 0.88 (0.84) | 0.87 (0.85) | 0.86 | 0.80 |
+| prime hinds alive; 0.95 | 0.98 | 0.98 | 0.98 | 0.96 | 0.91 |
+| hinds with a calf, calving; 0.75 | **0.69** | **0.67** | **0.61** | 0.47 | 0.37 |
+| hinds without, calving; 0.75 | **0.73** | 0.75 | **0.68** | 0.59 | 0.53 |
+| fat % with a calf | 6.6 | 6.8 | 6.7 | 6.7 | 6.7 |
+| worst usual winter | 0.12 (0.16) | 0.09 (0.22) | 0.11 (0.25) | 0.27 (0.76) | 0.61 (0.89) |
+| after a poor year | 0.07 (0.14) | 0.08 (0.29) | 0.12 (0.38) | 0.29 (0.83) | 0.51 (0.93) |
+
+As told: calves pass now; hinds still calve too seldom. **Fit for use at 2 to 10, as before.** These herds bite two days' worth a day.

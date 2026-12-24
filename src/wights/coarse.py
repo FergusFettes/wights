@@ -91,6 +91,13 @@ def around(a, k):
 
 
 @njit(cache=True)
+def crowding(heads, room):
+    """This year's crowding in each cell and the eight round it. No deer press in from sea or from beyond the map, so such cells count as empty ground, five of the nine at most: more was never seen in the fine model."""
+    d, area, land = around(heads, 1), around(room, 1), around(np.where(room > 0, 1.0, 0.0), 1)
+    return np.where(area > 0, TYPICAL * d / np.maximum(area, 1e-9) * np.maximum(land, 4.0) / 9, 0.0)
+
+
+@njit(cache=True)
 def wear(past, room):
     """Crowding of late years in the country round each cell: ground long grazed feeds deer worse than ground lately filled."""
     d, area = around(past, WIDE), around(room, WIDE)
@@ -106,17 +113,11 @@ def step(who, sex, age, x, y, room, past, seed, year, live, calve, shift, pull, 
         v, u = int(y[i]), int(x[i])
         heads[v, u] += 1
         stags[v, u] |= sex[i] == 1 and age[i] >= 3
-    crowd, sire, flow = np.zeros((ny, nx)), np.zeros((ny, nx), np.bool_), pulls(past, room, reach)
+    crowd, sire, flow = np.log1p(crowding(heads, room)), np.zeros((ny, nx), np.bool_), pulls(past, room, reach)
     for v in range(ny):
         for u in range(nx):
             if heads[v, u] == 0:
                 continue
-            d = area = 0.0
-            for b in range(max(0, v - 1), min(ny, v + 2)):
-                for a in range(max(0, u - 1), min(nx, u + 2)):
-                    d += heads[b, a]
-                    area += room[b, a]
-            crowd[v, u] = np.log1p(TYPICAL * d / area)
             sire[v, u] = stags[max(0, v - mate) : v + mate + 1, max(0, u - mate) : u + mate + 1].any()
     tired = np.log1p(wear(past, room))
     # Each part writes to its own stretch, wide enough for all its deer and a calf a hind; then they are closed up in order.

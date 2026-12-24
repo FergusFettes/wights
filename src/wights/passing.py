@@ -5,7 +5,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-from .coarse import TYPICAL, around, wear
+from .coarse import crowding, wear
 from .engine import _mix, built, draw
 from .herd import day_of
 
@@ -38,7 +38,7 @@ def told(deer, past, room):
     v, u = (np.minimum(q.astype(int), k - 1) for q, k in zip((deer.y, deer.x), room.shape))
     heads = np.zeros(room.shape)
     np.add.at(heads, (v, u), 1)
-    return np.log1p(TYPICAL * around(heads, 1) / np.maximum(around(room, 1), 1e-9))[v, u], np.log1p(wear(past, room))[v, u]
+    return np.log1p(crowding(heads, room))[v, u], np.log1p(wear(past, room))[v, u]
 
 
 def mothers(deer, year):

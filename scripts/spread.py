@@ -1,5 +1,5 @@
 """How fast deer fill open ground from one edge (docs/predictions.md 59).
-scripts/spread.py NAME DRAW... [field=value ...] [side=12000] [years=60] [seed=0]     out/spread/<NAME>_<draw>.npz: every November's deer: year, ident, dam, sex, days old, home x and y
+scripts/spread.py NAME DRAW... [field=value ...] [side=12000] [years=60] [seed=0] [luck=0]     out/spread/<NAME>_<draw>.npz: every November's deer: year, ident, dam, sex, days old, home x and y
 scripts/spread.py tell NAME [side=12000]"""
 
 import sys
@@ -10,20 +10,21 @@ import numpy as np
 
 
 
-def live(species, supply, seed, side, years):
+def live(species, supply, seed, side, years, luck=0):
     from wights import Herd
     from wights.engine import built
     from wights.wealdplants import WealdPlants
 
     sq = WealdPlants(side, 100.0, seed, supply)
     h = Herd(sq.land, sq.standing(5), seed, 5, species)
+    sq.seed, h.seed = seed + luck, seed + luck  # the same ground and first deer, other weather and chances
     for _ in range(5):
         h.step(sq.food(h.month, h.standing))
     rng = np.random.default_rng([seed, 59])
     n = 40
     sex, age = (np.arange(n) % 4 == 3).astype(int), rng.integers(2, 9, n) + 0.4
     kg = np.where(sex == 1, np.interp(age, [2.4, 3.4, 5.4], [70, 95, 117]), np.interp(age, [2.4, 3.4, 5.4], [67, 72, 76]))
-    h.add(sex, np.round(age * 365).astype(int), kg * [built(species, seed, h.next_id + i) for i in range(n)], 0.08, rng.uniform(0, 500, n), rng.uniform(0, side, n))
+    h.add(sex, np.round(age * 365).astype(int), kg * [built(species, h.seed, h.next_id + i) for i in range(n)], 0.08, rng.uniform(0, 500, n), rng.uniform(0, side, n))
     h.a["conceived"][h.a["sex"] == 0] = 285
     rows = []
     for y in range(years + 1):
@@ -70,6 +71,7 @@ def tell(name, side):
 if __name__ == "__main__":
     change = {k: float(x) for k, x in (a.split("=") for a in sys.argv[2:] if "=" in a)}
     side, years = change.pop("side", 12000.0), int(change.pop("years", 60))
+    luck = int(change.pop("luck", 0))
     seed = int(change.pop("seed", 0))  # added to the draw's number
     if sys.argv[1] == "tell":
         tell(sys.argv[2], side)
@@ -79,4 +81,4 @@ if __name__ == "__main__":
         Path("out/spread").mkdir(parents=True, exist_ok=True)
         for i in (int(a) for a in sys.argv[2:] if "=" not in a):
             s, p = build(draws()[i])
-            np.savez_compressed(f"out/spread/{sys.argv[1]}_{i}.npz", rows=live(s._replace(**change), p, i + seed, side, years))
+            np.savez_compressed(f"out/spread/{sys.argv[1]}_{i}.npz", rows=live(s._replace(**change), p, i + seed, side, years, luck))

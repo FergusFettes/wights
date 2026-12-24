@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from coarse_rates import SIDE, ground, years
 
-from wights.coarse import SLOW, Rates, pulls, save, wear
+from wights.coarse import SLOW, Rates, crowding, pulls, save, wear
 
 
 def odds(d, y, off):
@@ -64,24 +64,25 @@ def moves(runs, hold):
     return pull, wander
 
 
-def tired(r, room):
-    """Wear of the ground at each row of `years`."""
+def pressed(r, room):
+    """Crowding and wear at each row of `years`, as logs."""
     r = r[np.lexsort((r[:, 0], r[:, 1]))]
     t, v, u, heads = place(r)
     worn = np.stack([wear(h, room) for h in recent(heads)])
-    return worn[t, v, u][t < t.max()]
+    crowd = np.stack([crowding(h, room) for h in heads])
+    return np.log1p(np.column_stack([crowd[t, v, u], worn[t, v, u]]))[t < t.max()]
 
 
 def fit(runs):
     """runs: rows of deer and cover of the ground, each."""
     hold = held(runs)
-    q, worn = [], []
+    q, d = [], []
     for j, (r, cover) in enumerate(runs):
         q.append(years(r, 1, cover @ hold))
         q[-1][:, 0] += 1000 * j
-        worn.append(tired(r, cover @ hold))
+        d.append(pressed(r, cover @ hold))
     q = np.concatenate(q)
-    d = np.log1p(np.column_stack([q[:, 3], np.concatenate(worn)]))
+    d = np.concatenate(d)
     ys, at = np.unique(q[:, 0], return_inverse=True)
     parts = [((q[:, 1] == s) & (q[:, 2] == k), 4) for s in (0, 1) for k in range(5)] + [((q[:, 1] == 0) & (q[:, 2] == k), 5) for k in range(5)]
     u = np.zeros((len(ys), 15))

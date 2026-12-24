@@ -2160,3 +2160,25 @@ Cost: seconds of weald's year with and without, one thread, turn about, least of
 **A second start, added after seeing only `none` and `middle` from grown woods**, where deer hardly show (the same kinds, basal area some 5 % down): a wood already closed is where browsing does least, and a Britain run begins bare. So every arm once more from bare ground at 11,000 BP, deer from the first year, 300 years, the last 100 told (`BARE=1`). Same marks; a part is left out only if it passes in both. *Told:* deer move the mix by 0.05 to 0.20 there, and the order of the parts is as told above.
 
 **First runs from grown woods withdrawn: weald told the rule wrong things.** `no_floor` came out the same as `middle` to the last digit. weald's `Model.deer` (d901cc8) took January of all ground plants where it meant grass of all months, so grass under trees was always 0 and open grass too low. Every run of weald with a ground layer and deer has this. weald told; its one line mended in a private copy, and all arms with a ground layer run again. The marks stand; what was told stands. Seen before the second run: the withdrawn numbers, in which no part moved the mix beyond luck but `high` in two boxes and Hainich in two, bramble gave the same woods as no deer, and no deer had 5 to 6 % more basal area.
+
+**What happened, 92** (weald d901cc8 with the one line mended, as weald's own b9374ee; 132 runs, six seeds). Mean change in the mix as a share of what low to high moves (0.07 to 0.10 in grown woods, 0.10 to 0.17 from bare ground), least and most of the four boxes; basal area against `middle`.
+
+| left out | grown: mix, basal area | from bare: mix, basal area | by the marks |
+|---|---|---|---|
+| grass of the 5 km round | 0.05 to 0.10, 0 to +2 % | 0.01 to 0.09, 0 to +2 % | **may be left out** |
+| grass under trees | 0.05 to 0.12, +1 to +3 % | 0.07 to 0.12, +2 to +5 % | **out of a quick run** (Rannoch's stems +7 %) |
+| low in place of middle | 0.14 to 0.17, +3 to +4 % | 0.14 to 0.19, +3 to +9 % | out of a quick run |
+| high in place of middle | 0.83 to 0.87, -16 to -22 % | 0.82 to 0.86, -16 to -32 % | stays |
+| liking among trees | 0.29 to 0.41, +1 to +2 % | 0.27 to 0.45, 0 to +7 % | stays |
+| Hainich in place of Scottish | 0.19 to 1.75, -1 to -4 % | 0.10 to 1.33, -2 to +1 % | stays |
+| the whole rule, one share everywhere | 0.27 to 0.41, +2 to +3 % | 0.25 to 0.45, +1 to +8 % | stays |
+| bramble counted in | 0.28 to 0.38, +7 to +8 % | 0.30 to 0.47, +6 to +23 % | stays, but gives the same woods as no deer |
+| the deer | 0.28 to 0.38, +7 to +8 % | 0.30 to 0.48, +6 to +25 % | stays |
+| seasons | the 1 km rule has none | | nothing to leave out |
+
+**Cost, one thread, ms a year for the 400 squares:** no deer 35; with deer 61, 1.7 times. **The rule is not what costs.** With deer weald steps every stand instead of only those that can hold trees; the same with no deer takes 67. Dropping the search in `split` saves 1, counting bramble costs nothing. So no part is worth dropping for speed: what would save is weald summing a square's stands while it steps only the full ones, at most four tenths of its year with deer. Not measured on the box's card, and wold's water is not in it.
+
+*Told and wrong:* bramble does not move the woods most; `high` does, and where oak grows the Hainich table. Weald's year with deer costs seven tenths more, not under a tenth. *Told and right:* the rule itself is cheap; the round may go; grass under trees may go from a quick run; one share everywhere fails.
+
+What it does not say: seed of every kind fell everywhere and nothing spread, on landsim's ground at 5 deer per km2, 300 years. Mark 1 is a weak one, for two seeds of `middle` differ by 0.03 to 0.09 while the same seed in two arms shows 0.002; that is why the second mark is told beside it.
+Cost: rung 1, 30 min on two laptop slots, 0 gpu-min, 1 GB, 6 seeds.

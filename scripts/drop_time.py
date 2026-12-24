@@ -7,7 +7,8 @@ import jax
 import numpy as np
 from weald.core import model as M
 
-ARMS = ("bare_none", "bare_middle", "alike", "none", "middle", "bramble")
+drop.ARMS["none_dense"] = (drop.GL | dict(compact=False), "")  # deer switch off weald's stepping of only the stands that hold trees
+ARMS = ("bare_none", "alike", "none", "none_dense", "middle", "bramble")
 R = {}
 for a in ARMS:
     r, g = drop.build(a)
@@ -16,7 +17,7 @@ for a in ARMS:
     st, _, _ = r.run(range(0, 60), seed=1)
     st, _, _ = r.run(range(60, 70), state=st, seed=1)
     R[a] = [r, st, 70, [], rule]
-for k in range(25):
+for k in range(20):
     for a in ARMS if k % 2 else ARMS[::-1]:
         r, st, y, took, M.browse = R[a]
         t = time.process_time()

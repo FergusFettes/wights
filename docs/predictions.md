@@ -2142,3 +2142,43 @@ Cost: rung 2, 2 min on the box, 0 gpu-min, 0.1 GB.
 **What happened: PASSES on Breckland.** Rule over fine without bramble 1.07 and 1.04 (2 and 5 deer); with `counted` 1.33 and 1.41 at 2, 1.17 and 1.24 at 5, so 1.13 to 1.32 times its own; without it 1.90 to 2.49. It stays a little high at 2 deer.
 
 **After the review.** By 91's own first mark, within 25 %, `counted` is still missed in 8 of 12 rows with bramble, always too high; the pass on Breckland is by a softer mark set after two boxes were seen. **What bramble does to trees is the larger claim and is not tested:** the fine runs laid it as more twigs and kept only the sum. By these functions, 5 deer, trees with 60 kg on offer lose 8 % of it alone and 1 % beside 300 kg of bramble; with 5 kg, 24 % and 1 %. Fallow as Gresham saw them would eat 250 to 480 kg a deer a year, seven to fourteen times ours, and bite trees and bramble alike some 6 %. No value of `PLENTY` closes that. So where bramble grows run two arms: low, `counted` and `split`; high, trees bitten as if no bramble stood there. Where the trees differ much between them it is not known.
+
+## 92. What each part of the browsing rule costs and earns in weald's trees (forecast)
+
+Orch's question, for a Britain run in under an hour. `scripts/drop.py`: weald d901cc8 as its strip runs it (ten size classes, ground5, entry by shade score, 5 deer per km2), on landsim's 1 km ground for the four shared boxes, 400 squares, seed of every kind everywhere, none spreading. Grown for 300 years from 6,000 BP without deer, then 300 years with; the mean of the last 100 is told. Six seeds, the same in every arm. **Seasons need no run: the 1 km rule has none**, it was fitted to a year's sum of the monthly herds.
+
+Left out, one at a time, from `middle`: the deer; low and high in its place; bramble counted in; grass under trees (floor 0); grass of the 5 km round (the square's own instead); the liking among trees (all alike, which also saves the search in `split`); the Hainich table; the whole rule (one share of what is in reach, everywhere, the middle's own mean); and the ground layer, with and without deer.
+
+**Marks, set before.** Mix: half the summed difference in shares of basal area, box by box.
+1. *May be left out*: in all four boxes the mean difference in mix is no more than the farthest two seeds of `middle`, and basal area and stems within 5 %.
+2. *May be left out of a quick run*: it fails 1, but in every box moves the mix by no more than a quarter of what low to high does.
+3. *Stays*: neither.
+Cost: seconds of weald's year with and without, one thread, turn about, least of the repeats; told as a share, and for Britain by weald's strip (1.9 hours of the box per 1,500 years, 14 h in all).
+
+*Told:* the rule itself costs under a tenth of weald's year, `split` most of it; the ground layer far more than the rule. Grass round: may be left out. Grass under trees: quick run. Liking among trees, Hainich, bramble: stay, bramble the most, near to no deer at all where it grows. One share everywhere: stays wrong by more than a quarter of low to high. Low to high moves the mix by 0.03 to 0.10; no deer by more.
+
+**A second start, added after seeing only `none` and `middle` from grown woods**, where deer hardly show (the same kinds, basal area some 5 % down): a wood already closed is where browsing does least, and a Britain run begins bare. So every arm once more from bare ground at 11,000 BP, deer from the first year, 300 years, the last 100 told (`BARE=1`). Same marks; a part is left out only if it passes in both. *Told:* deer move the mix by 0.05 to 0.20 there, and the order of the parts is as told above.
+
+**First runs from grown woods withdrawn: weald told the rule wrong things.** `no_floor` came out the same as `middle` to the last digit. weald's `Model.deer` (d901cc8) took January of all ground plants where it meant grass of all months, so grass under trees was always 0 and open grass too low. Every run of weald with a ground layer and deer has this. weald told; its one line mended in a private copy, and all arms with a ground layer run again. The marks stand; what was told stands. Seen before the second run: the withdrawn numbers, in which no part moved the mix beyond luck but `high` in two boxes and Hainich in two, bramble gave the same woods as no deer, and no deer had 5 to 6 % more basal area.
+
+**What happened, 92** (weald d901cc8 with the one line mended, as weald's own b9374ee; 132 runs, six seeds). Mean change in the mix as a share of what low to high moves (0.07 to 0.10 in grown woods, 0.10 to 0.17 from bare ground), least and most of the four boxes; basal area against `middle`.
+
+| left out | grown: mix, basal area | from bare: mix, basal area | by the marks |
+|---|---|---|---|
+| grass of the 5 km round | 0.05 to 0.10, 0 to +2 % | 0.01 to 0.09, 0 to +2 % | **may be left out** |
+| grass under trees | 0.05 to 0.12, +1 to +3 % | 0.07 to 0.12, +2 to +5 % | **out of a quick run** (Rannoch's stems +7 %) |
+| low in place of middle | 0.14 to 0.17, +3 to +4 % | 0.14 to 0.19, +3 to +9 % | out of a quick run |
+| high in place of middle | 0.83 to 0.87, -16 to -22 % | 0.82 to 0.86, -16 to -32 % | stays |
+| liking among trees | 0.29 to 0.41, +1 to +2 % | 0.27 to 0.45, 0 to +7 % | stays |
+| Hainich in place of Scottish | 0.19 to 1.75, -1 to -4 % | 0.10 to 1.33, -2 to +1 % | stays |
+| the whole rule, one share everywhere | 0.27 to 0.41, +2 to +3 % | 0.25 to 0.45, +1 to +8 % | stays |
+| bramble counted in | 0.28 to 0.38, +7 to +8 % | 0.30 to 0.47, +6 to +23 % | stays, but gives the same woods as no deer |
+| the deer | 0.28 to 0.38, +7 to +8 % | 0.30 to 0.48, +6 to +25 % | stays |
+| seasons | the 1 km rule has none | | nothing to leave out |
+
+**Cost, one thread, ms a year for the 400 squares:** no deer 35; with deer 61, 1.7 times. **The rule is not what costs.** With deer weald steps every stand instead of only those that can hold trees; the same with no deer takes 67. Dropping the search in `split` saves 1, counting bramble costs nothing. So no part is worth dropping for speed: what would save is weald summing a square's stands while it steps only the full ones, at most four tenths of its year with deer. Not measured on the box's card, and wold's water is not in it.
+
+*Told and wrong:* bramble does not move the woods most; `high` does, and where oak grows the Hainich table. Weald's year with deer costs seven tenths more, not under a tenth. *Told and right:* the rule itself is cheap; the round may go; grass under trees may go from a quick run; one share everywhere fails.
+
+What it does not say: seed of every kind fell everywhere and nothing spread, on landsim's ground at 5 deer per km2, 300 years. Mark 1 is a weak one, for two seeds of `middle` differ by 0.03 to 0.09 while the same seed in two arms shows 0.002; that is why the second mark is told beside it.
+Cost: rung 1, 30 min on two laptop slots, 0 gpu-min, 1 GB, 6 seeds.

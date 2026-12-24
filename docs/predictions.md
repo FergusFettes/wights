@@ -1523,3 +1523,18 @@ If 5 still crashes more than once in 100 years, a joined run cannot use it bare 
 | six of the 14 bodies | 0 to 4 | 0.0, 0.0, 0.5, 1.5, 3.1, 5.6 | 0.33 to 0.83 | 2 to 29, 5 to 68 |
 
 As told but for body 12 at 5.6. So the crashes are ours, on a made-up ground of our own, on today's code. They need a bad grass year: most come in the calendar year after one, as the winter lies across the two, and with growth held even there are none. The working body has a third as many. Bodies 22 and 39 do not crash because they hardly live: herds under 20 head a fifth of the time.
+
+**The mark, written before ours is measured the same way.** Oostvaardersplassen, fenced, no predators, not culled for number; the dying are shot, 80 to 98 % of the dead, so some would have lived. Red deer dead from December to April, share of those there on 1 December (Staatsbosbeheer's yearly report 2015-16, fig. 7.3, read by eye; 30, 30 and 41 % are printed): while they grew, 1997 to 2004, 0 to 6; then 24, 14, 13, 10; at the limit, 2008 to 2016, **22, 23, 20, 30, 38, 7, 30, 41**, mean 26. The winter after next, 2017-18, took some 60 % by newspapers (secondhand). Rum to 1983: hinds never fell by more than 6 % in a year, prime hinds' worst winter 8 %. Not found: unhunted elk; the Yellowstone figure for 1989 did not turn up.
+
+Marks for a herd at its limit, by our own reading:
+
+1. no winter above 0.60, and half or more no oftener than about 1 winter in 13;
+2. the usual winter takes much, not little: middle winter 0.15 to 0.30;
+3. the worst winter over the middle one: under 3 (theirs 60 over 23).
+
+**Three causes, told before the trace.** Working body, 25 km2, three seeds; the growth of chosen years is set by hand after 40 even years.
+
+- *Shared table.* The herd runs out in the same weeks: told, nine tenths of a crash's deaths fall within 8 weeks, prime hinds' fat in January differs by under 0.03 (sd), and nearly every cell is down to the floor of short grass together.
+- *Overshoot.* Two years of growth at 1.3 and then an ordinary one. Told: 0.3 to 0.5 die.
+- *The cliff.* One year at 0.7 out of the even run, no overshoot at all. Told: 0.4 to 0.7 die. If this is as deep as the one before, number running ahead is not needed for a crash.
+- *The box and the ground.* Theirs crash on 100 km2 as often as ours on 25 (ten in 138 years, 7 in 100, against 8), so the size of the box is not it.

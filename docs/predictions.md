@@ -1942,7 +1942,16 @@ Prime hinds' worst winter 0.80, 0.81 before (paired, 0.005 lower). The old rates
 
 **Read after, at the limit** (25 km2, 18 bodies, two seeds, some 1,300 winters each; `scripts/limit.py`): half or more lost in 1.4 winters of 100, before and now; worst winter 0.98 and 0.97; deer 14.5 and 15.1 per km2; calves dead in winter 0.23 and 0.15; prime hinds' fat in November 8.3 and 8.4 %, in May 4.9 % both. **The calves were not why herds crash.**
 
-**What still rests on the old rates:** the held herds of 74 (calves alive over winter 0.72 to 0.79 there; more now, not run again), the crash rates of 71 and 78, and the 1 km form, whose rates were fitted to fine runs of the old bodies.
+**What it does not do.** Calves alive at one, by year born, 1977 to 1984 (the reviewer's table, 18 bodies):
+
+| | 1977 | 78 | 79 | 80 | 81 | 82 | 83 | 84 |
+|---|---|---|---|---|---|---|---|---|
+| ours | 0.64 | 0.63 | 0.66 | 0.72 | 0.66 | 0.68 | 0.69 | 0.69 |
+| Rum | 0.74 | 0.62 | 0.68 | 0.50 | 0.48 | 0.46 | 0.59 | 0.75 |
+
+Right on average and blind to the bad years. It is the gap of the crash and of the calving, seen a third way. Mark 1 passed the old rates as well as the new, so it did not choose between them: **the source did, and that is the reason for the change.** Card 3.1's fall is not sure either: the bodies drawn again give 0.028 to 0.043 about its 0.038, and the old 0.046 was as unsure.
+
+**What still rests on the old rates, and is not to be quoted as today's deer:** the held herds of 74 (calves alive over winter 0.72 to 0.79 there; more now, not run again), the crash rates of 71 and 78, and the 1 km form, whose rates were fitted to fine runs of the old bodies.
 
 ## 83. Short grass: what our deer stand on and eat (a look, no forecast, nothing changed)
 
@@ -1961,3 +1970,69 @@ New source, as the librarian took it out: Heydon et al. 1993, hinds at Glensaugh
 So in October ours eat about what hinds did on such a sward, though the rule would let them have more: appetite holds them. From January to April the grass stands far below anything Heydon measured, and ours still eat as much as penned deer offered all they want. That is where the doubled biting works, and it is why herds starved without it.
 
 Two things follow. Heydon's one short sward does not reach the grass that decides our winter, 140 to 430 kg per ha; carried down in a line it would give 10 to 30 g, on which no hind lives, and Rum's did live. So either more stands on Rum's greens in winter than weald's plants leave there, or deer find what an average hides. **The question is now the winter sward: what stands on grazed hill greens from January to April, live and dead.** Heydon's weights count both; our figure above is live only.
+
+## 84. Held herds again, with the calves' new rates (forecast)
+
+As 74, its marks as written there, the default now and 18 seeds or bodies. Told: calves alive over winter 0.86 to 0.90 at 2, 5 and 10, over the 0.85 they missed; everything else within 0.03 of 74, so hinds with a calf still calve too seldom (0.6 to 0.7 for 0.75) and stay too thin. The herd left alone crashes as before.
+
+## 85. What a held herd takes off the trees of 1 km2 in a year (forecast)
+
+For weald's national driver: no animals in it, one step a year, a square of 1 km, a number of deer held. Wanted: kg of browse eaten per ha from the browse on offer (`browse.offer`), the crowns, the open ground and the deer per km2. What it then does to each tree is `browse.split` and `browse.effect`, as now.
+
+**The rule tried first:** share of the offer eaten = 1 - exp(-q D / (offer + c)), with q = q0 (1 + k crowns), D deer per km2 held. Little on offer: the share hangs on the deer alone. Much: each deer eats what it wants, q kg. Three numbers, fitted to our own fine herds and to nothing measured outside, so it can be no truer than they are.
+
+**Truth to fit to** (`scripts/browse_square.py`): 25 km2 of 100 m cells, made-up woods whose cover, stems in reach and patchiness differ from km2 to km2; 2, 5 and 10 deer held; bodies 0, 3, 8, 22; two seeds; three years to settle, five read; each km2 a row.
+
+**Carried by every use of it:** the choice table (two), `twig_mix` 0.6 and 2.0, low, middle and high body. And our deer bite two days' worth of grass a day (81): so each is run with `one_day` 0 and 1, and the share of the browse owed to that is told.
+
+**Marks, on ground not fitted to: the Lakes box** (10 km), bodies 12, 21, 31 and seeds not used, one look:
+
+1. browse eaten over the whole box within 15 % of the fine herd's at 2, 5 and 10;
+2. square by square, the error (rms of the log share) no more than 1.25 times that between two fine seeds;
+3. each tree's share bitten, over the box, within 0.05.
+
+Told: 1 passes at 5 and 10 and is near its bar at 2; 2 fails, by up to a half, since deer gather in some km2 and the rule gives every one the same; 3 passes. With `one_day` 1 they take more browse, not less, by 10 to 40 %, as less grass can be had. At 5 deer per km2 a young wood loses 0.05 to 0.2 of its offer, a closed one half or more. If 2 fails, the leftover spread between squares is given as a yearly draw by square, never thrown away: the quiet years are what let a wood come back.
+
+**Fitted, 85, before the Lakes box was opened.** Eight fine runs of 12 arms each, 1 minute in all. The first rule told the total within 11 % for most bodies but only half of the spread between squares: deer gather where the grass is, and bite trees near it two to four times as hard as trees far from it, the same squares year after year. So a fourth number went in: the held deer are shared out over the 5 km round by grass, (grass + 0.19) / (its mean + 0.19). That tells 0.53 to 0.74 of the spread for one body, 0.52 to 0.68 with the four bodies thrown together. It is `browse.taken`, frozen here with three sets, low, middle and high (`browse.HELD`).
+
+**The double biting:** with one day's biting they take *less* browse, 0.89, 0.88 and 0.81 of it at 2, 5 and 10 deer (0.81, 0.79, 0.74 at a mix of 2.0). I had told 10 to 40 % more: wrong way. So up to a quarter of the browse in earlier runs was owed to it, and the low and middle sets are fitted with it put right.
+
+**Share of all browse eaten**, four bodies, `twig_mix` 0.6, one day's biting: 0.02 to 0.07 at 2 deer, 0.06 to 0.15 at 5, 0.11 to 0.25 at 10.
+
+The test: real ground of the Lakes box at 100 m (wold's habitat), woods made up on it, since no grown trees are saved there. Marks as written above, and each set of numbers against the herd it was fitted to: middle against bodies 12, 21, 31 with one day's biting. Told again, now: 1 passes at all three; 2 passes, just; 3 passes.
+
+**What happened, 85: the Lakes box, one look** (`scripts/browse_test.py`; bodies 12, 21, 31, one day's biting, `twig_mix` 0.6). Share of all browse on offer eaten:
+
+| deer held | fine, mean (each body) | rule: low, **middle**, high | middle over fine | rms of log share by km2: rule, twins, bar | worst tree off |
+|---|---|---|---|---|---|
+| 2 | 0.035 (0.022, 0.055, 0.030) | 0.014, **0.029**, 0.078 | 0.80 | 1.10, 0.80, 1.00 | 0.009 |
+| 5 | 0.090 (0.050, 0.135, 0.097) | 0.034, **0.068**, 0.171 | 0.76 | 0.86, 0.44, 0.56 | 0.028 |
+| 10 | 0.168 (0.080, 0.242, 0.194) | 0.065, **0.127**, 0.284 | 0.75 | 0.77, 0.20, 0.25 | 0.046 |
+
+- **Mark 1 FAILS**: 20 to 25 % too low, 15 allowed. **Mark 2 FAILS.** Mark 3 passes, and says little where so small a share is eaten.
+- *Why, looked at after:* the four bodies the rule was fitted to, on the same box, give 0.90, 0.85 and 0.91. So it carries over to other ground within 15 %, at the edge of it at 5; the rest is which bodies were asked. They differ threefold, and by square as much as the rule is off (0.9 to 1.1). It was not fitted again.
+- **So never one number.** Low to high holds all seven bodies tried, at 2, 5 and 10. A national run carries low and high beside the middle, and says that the middle sits low.
+- Left between squares, by the rule for one body: 0.81 (sd of the log of biting, the same squares year after year, over five years) and 0.47 from year to year. A run without it bites every wood of a kind alike, which is too even: woods that escape are what it leaves out. To put it in, multiply `deer` by exp(0.81 z - 0.33), z keyed by square, and by exp(0.47 z - 0.11), z keyed by square and year. How long a square stays favoured past five years is not known.
+- What it does not know: fences, people, slope, snow, summer and winter grounds; heather and bramble as food. In particular our deer still take no heather, and Rum's hinds fed on heath more than on greens in winter.
+
+**"High" mended.** As first given it stood on body 3 biting two days' worth a day, so the bound was made of a known fault. It is now the same body and mix (3, 2.0) fitted with one day's biting, like the other two. On the Lakes box it eats 0.070, 0.155 and 0.263 of the offer at 2, 5 and 10 (0.078, 0.171, 0.284 in the table above); low to high still holds all seven bodies.
+
+**Why bodies differ** (`scripts/browse_why.py`: all 200 draws held at 5 on one made-up ground, one day's biting; 131 kept 4 deer or more; eight tenths of them within 2.3 times of each other). No one number is behind most of it: all 26 in a line tell 0.70, the best alone 0.12. Between body 22, which browses least, and body 3, giving 22 one number of 3's: **grass under trees (`wood_x`, 0.47 to 1.44) x1.95**, `bite` (116 to 96) x1.39, `gut_x` x1.29, the rest under x1.2. So the largest is not of the deer but of the ground: grass on a wood's floor keeps deer in the wood, and there they bite its trees.
+
+That one has sources in hand. Ours grows 32 to 152 g per m2 a year on a wood's floor, middle 92; measured, 11 to 80 in most woods and up to 137 in two (section 63's list). So the upper half of ours is too much, and with it the higher browsing. weald's ground layer will grow the floor itself; the rule should then take it as an input and not hold it as luck. To be done before the national run, not before the strip.
+
+## 84, what happened: held herds with the calves' new rates
+
+On the loop's ground, 18 seeds, middle (worst):
+
+| | 2 | 5 | 10 | 20 | alone |
+|---|---|---|---|---|---|
+| calves alive over winter; 0.85 asked | 0.87 (0.85) | 0.88 (0.84) | 0.87 (0.85) | 0.86 | 0.80 |
+| prime hinds alive; 0.95 | 0.98 | 0.98 | 0.98 | 0.96 | 0.91 |
+| hinds with a calf, calving; 0.75 | **0.69** | **0.67** | **0.61** | 0.47 | 0.37 |
+| hinds without, calving; 0.75 | **0.73** | 0.75 | **0.68** | 0.59 | 0.53 |
+| fat % with a calf | 6.6 | 6.8 | 6.7 | 6.7 | 6.7 |
+| worst usual winter | 0.12 (0.16) | 0.09 (0.22) | 0.11 (0.25) | 0.27 (0.76) | 0.61 (0.89) |
+| after a poor year | 0.07 (0.14) | 0.08 (0.29) | 0.12 (0.38) | 0.29 (0.83) | 0.51 (0.93) |
+
+As told: calves pass now; hinds still calve too seldom. **Fit for use at 2 to 10, as before.** These herds bite two days' worth a day.

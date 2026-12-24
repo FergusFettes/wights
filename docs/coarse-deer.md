@@ -2,6 +2,8 @@
 
 A coarse form of the fine model, for runs of thousands of years: `src/wights/coarse.py`. Every rate in it is measured on the fine model by `scripts/coarse_fit.py` and none is fitted to field data, so it can be no truer than the fine model. Its marks were set before it was built: predictions.md 60.
 
+**Older than today's deer.** Its rates were measured on the fine model with the calves' rates before 24 December 2026 (predictions.md 82). Until it is fitted again, nothing from it is to be quoted as today's deer.
+
 **Whole animals, always.** Every deer is a row: age, sex and the place of its home. Births, deaths and moves are drawn for each by a keyed chance, once a year from November to November. So one hind has the luck of one hind, a herd of 500 has hardly any, and there is no size at which a rule changes. What is given up is the day: food, weight, fat, the way walked.
 
 The first plan was counts by class in each cell. It failed: homes shift by some 100 m a year, one way, and a deer that must hop a whole kilometre or stay does too much chance wandering and too little steady going. The front came out at half speed.

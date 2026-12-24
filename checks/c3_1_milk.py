@@ -18,5 +18,7 @@ def run(level, data):
         few += b[hinds < 9, :2].sum(0)
         many += b[hinds > 12.5, :2].sum(0)
     milk, yeld = (float(np.median(v[k])) for k in (1, 3))
+    again = np.median(np.random.default_rng(1).choice(v[1], (4000, len(v[1]))), 1)
+    lo, hi = np.quantile(again, (0.05, 0.95))
     seen = [line(r["hinds"] / 12, r[k]) for k in ("milk_calving", "yeld_calving")]
-    return dict(value=milk, unit="lost a hind more", better="higher", passed=0.04 <= milk <= 0.08, n=len(v[1]), parts={"rum": seen[0], "yeld": yeld, "rum_yeld": seen[1]}, note=f"Rum {seen[0]:.3f}; without a calf {yeld:.3f}, Rum {seen[1]:.3f}; calving when few and many {few[1] / max(few[0], 1):.2f}, {many[1] / max(many[0], 1):.2f}, Rum 0.82, 0.41")
+    return dict(value=milk, unit="lost a hind more", better="higher", passed=0.04 <= milk <= 0.08, n=len(v[1]), parts={"rum": seen[0], "yeld": yeld, "rum_yeld": seen[1]}, note=f"bodies drawn again {lo:.3f} to {hi:.3f}; Rum {seen[0]:.3f}; without a calf {yeld:.3f}, Rum {seen[1]:.3f}; calving when few and many {few[1] / max(few[0], 1):.2f}, {many[1] / max(many[0], 1):.2f}, Rum 0.82, 0.41")

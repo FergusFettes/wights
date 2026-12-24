@@ -1,0 +1,60 @@
+# Deer and trees: what the loop needs
+
+wights gives the deer, a grower gives the trees, and a third holds the loop. All arrays are plain numpy, by cell (row 0 north), then by kind of tree, then by size class. A year runs from January.
+
+| | what | unit | shape | how often |
+|---|---|---|---|---|
+| takes | stems, by kind and size | per ha of cell | cell, tree, size | a year |
+| | their dbh and height, mean of the class | cm, m | the same | a year |
+| | recruits before deer: those entering at 1.3 m, over last year's `est_scale` | per ha of cell a year | cell, tree | a year |
+| | crown cover | share of cell | cell | a year |
+| | open ground: grassland, heath, wet, as if bare of trees | shares of cell | cell | once |
+| | air | C, mean by month | 12 | a year |
+| gives | `browse_lost`: growth bitten off stems within reach | share | cell, tree | a year |
+| | `browsed`: stems within reach killed | share | cell, tree | a year |
+| | `est_scale`: seedlings that still come through to 1.3 m; multiply it in | share | cell, tree | a year |
+| | deer by cell, sex and age; eaten by cell and food | head; kg dry | `herd.a`; cell, food | a month |
+
+**The year.** Trees and deer live year Y side by side, each on what the other was at the end of Y - 1:
+
+```python
+import numpy as np
+from wights import RED_DEER, Herd, browse
+from wights.herd import Land
+from wights.pasture import Pasture
+from wights.start import founders
+
+TREES = ("birch", "oak", "pine")
+choice = [browse.SCOTTISH[t] for t in TREES]  # and again with browse.HAINICH
+body = RED_DEER._replace(breed=1.0, build=0.08, womb_size=0.75, twig_mix=0.6)  # and again with 2.0
+
+
+def begin(ny, nx, cell_m, deer, seed=0):
+    land = Land(cell_m, np.zeros((ny, nx)), np.ones((ny, nx), bool))
+    pasture = Pasture(land, grassland=0.3, heath=0.4, wet=0.3, seed=seed)
+    herd = Herd(land, pasture.standing(0), seed, species=body)
+    founders(herd, deer, seed=seed)
+    return pasture, herd
+
+
+def deer_year(pasture, herd, stems, dbh, height, recruits, crowns):
+    offer = browse.offer(stems, dbh, height, seedlings=recruits * browse.SEEDLING_YEARS)
+    pasture.lay(crowns, offer.sum(-1))
+    eaten = np.zeros(crowns.shape)
+    for _ in range(12):
+        eaten += herd.step(pasture.food(herd.month, herd.standing)).eaten[..., 3] / herd.ha
+    return browse.effect(browse.split(eaten, offer, choice)), eaten, offer
+```
+
+**To hold to.** Cells of 50 to 200 m; past 500 m wights refuses. `Food.twig` must name the browse, as `Pasture` does, or deer leave trees alone. Between two calls of `lay` the herd keeps what stands. More can be eaten in a year than was offered in it, by what stood over; the share bitten is then 1. A cell that is part sea or lake: give stems, crowns and open ground as shares of the whole cell.
+
+**Run each of these, and tell what turns on it:** the choice table (Scottish, Hainich), `twig_mix` (0.6, 2.0), `heath_mix` on open hill (2, 4), and several bodies (`checks/bodies.py`). Bodies differ most.
+
+**The two meet rightly when** (`tests/test_loop.py` does the first four on a toy wood; the loop should do them on weald)
+
+1. with no deer, the trees are the same to the bit as the grower alone;
+2. nothing is bitten that was not eaten: share x offer, summed over trees, is the kg eaten in each cell, but where the share is 1;
+3. more deer let go, less growth and fewer seedlings through, for every kind of tree;
+4. stopped after any year and gone on with, the same to the bit;
+5. meeting every year against every 5, 10 and 25: stems past 2 m within a tenth. The longest that holds is what a long run may use;
+6. told, never fitted: upland birch and pine come back at under 4 to 7 deer per km2, and lowland woods now and then at 15 to 25 (Harmer & Gill 2000).

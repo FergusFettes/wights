@@ -1365,3 +1365,20 @@ So how a body meets hunger, within these rules, is not why too many grown hinds 
 Working body, all else as it was. I expect fewer deer and a worse record: hinds over ten years 0.8 to 1.1 in the middle (1.45), since the start of 430 is now over what the hill feeds; prime hinds in the worst winter 0.60 to 0.75; mothers' slope about the same. The other way is possible for the winter: slower growth gives slower swings, so a smaller overshoot. Growth when few on this ground, the mark by which the 17 were picked, is asked again for all 40 draws: I expect 8 to 14 of the 17 still to pass 0.144.
 
 **The set of bodies, chosen again before the winter was opened.** Same rule as 46, hinds that are few must grow by 0.144 a year, nothing else read, all 40 draws on weald 28d4b57. The middle draw grows 0.107 (0.141 on the old ground). 14 pass: 0 3 5 6 8 12 13 20 21 22 23 31 32 39. Out: 11 18 27 35; in: 21. 13 of the 17 still pass, inside the 8 to 14 told. The mark of card 2.2, 14 of 17, becomes 12 of 14, the same share.
+
+**What happened, 65.** Told one by one:
+
+| | old ground, 17 | mended ground, 14 | mended, the 17 before | told | mark |
+|---|---|---|---|---|---|
+| hinds over ten years, middle (middle 80 %) | 1.45 (0.84 to 1.94) | 1.06 (0.66 to 1.45) | 0.96 (0.35 to 1.32) | 0.8 to 1.1 | Rum's 2.25 inside: FAIL |
+| prime hinds alive, worst winter | 0.76 | 0.81 | 0.69 | 0.60 to 0.75 | 0.85: FAIL |
+| of them better than calves | 11 of 17 | 9 of 14 | 11 of 17 | | 12 of 14: FAIL |
+| calves alive, other winters | 0.77 | 0.72 | 0.71 | | 0.55 to 0.75: PASS |
+| lost by mothers a hind more | 0.032 | 0.037 | 0.037 | about the same | 0.04: FAIL, just |
+| most hinds per km2 in the ten years, middle | | 9.7 | 9.1 | fewer | Rum 13.8 to 1983 |
+
+Numbers and the winter fell as told on the 17 before. The four draws that no longer grow when few were the ones that lost most in winter: without them the winter stands better than on the old ground, and that is the choosing, not the ground. The hill now feeds a third fewer hinds than Rum's did.
+
+## 66. The last winter try: the unborn calf's cost by her weight
+
+`womb_size` 0.75, as Scott et al. 2011 scale it, for a cost charged alike to every hind. 3.4 MJ a day at term is right at 70 kg; mine weigh 80 to 88 in October and less by May, so most pay 5 to 15 % more, and thin ones less as they shrink. I expect next to nothing: prime hinds in the worst winter -0.01 (-0.03 to +0.01), calves and mothers' slope within 0.01. It goes in whatever it does, as the flat cost was a fault and not a choice.

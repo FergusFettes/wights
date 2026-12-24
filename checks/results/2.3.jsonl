@@ -1,1 +1,2 @@
 {"value": 0.1147058823529411, "unit": "off", "passed": false, "n": 17, "note": "ours 0.76, Rum 0.65", "state": "FAIL", "read": {"rum_rates_building.csv": "268a083d5d0e"}, "level": "full", "part": "", "seconds": 0.04, "peak_mb": 84, "date": "2026-12-24", "wights": "7321f21"}
+{"value": 0.07222222222222219, "unit": "off", "passed": true, "n": 14, "note": "ours 0.72, Rum 0.65", "state": "PASS", "read": {"rum_rates_building.csv": "268a083d5d0e"}, "level": "full", "part": "", "seconds": 0.03, "peak_mb": 82, "date": "2026-12-24", "wights": "4eaec8e"}

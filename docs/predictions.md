@@ -1711,7 +1711,7 @@ The 14 bodies with the working fields, each on its own ground, stand-in food, 25
 
 Bold misses its mark. 20 and alone are only told.
 
-What goes away below the limit: the crash, and the death of prime hinds. What does not: calves die too often in winter, hinds with a calf breed too seldom, and they are too thin in autumn, at 2 deer to the km2 as much as at 20. So those three are **not** faults of the limit, as was thought. They are of the body, or of what food is worth.
+What goes away below the limit: the crash, and the death of prime hinds. What does not: calves die too often in winter, hinds with a calf breed too seldom, and they are too thin in autumn, at 2 deer to the km2 as much as at 20. So those three are **not** faults of the limit, as was thought. They are of the body, or of what food is worth. **Corrected in 79 to 81:** the calves' deaths at these numbers are neither; nearly all are a flat rate of mine, set to a column most likely misread.
 
 For the trees they matter little: the number is set from outside, every herd has a tenth or more to give each year, and what a tree feels is how many mouths there are. They would matter to anyone who reads how many deer hunters or wolves can take: real herds can give more than ours. A poor year still takes a quarter of the middle herd at 10 on weald, more than half of the worst. **Use 2 to 10, on the stand-in's own ground or weald's; not 20, and not on the drawn stand-in grounds.**
 
@@ -1876,3 +1876,23 @@ The column of calves' winter survival is read from here on as birth to one year:
 | hinds over ten years (x1.10 now) | x1.1 to 1.3 | x0.6 to 0.9 | x0.7 to 1.0 |
 
 Then one picking of the bodies by the rule in use (hinds when few grow by 0.144 a year, all 40 draws, nothing else read): 14 pass now; told, 14 to 20, as more calves live. Then crash, calves and fat at the limit are read, and nothing is changed for them.
+
+**What happened, 81.** Rum's open years, 14 bodies, each paired with itself, middle (range) (`scripts/three.sh`):
+
+| | Rum | as it is | `frail` alone | biting alone | together |
+|---|---|---|---|---|---|
+| a year old, of those born, mean of years | 0.61 | 0.64 (0.39 to 0.87) | **0.73** (0.44 to 0.87) | 0.59 | 0.69 (0.16 to 0.85) |
+| winter alone, first three | 0.87 | 0.82 | 0.89 (0.69 to 0.99) | 0.76 | 0.86 |
+| born and alive in October | 0.81 | 0.88 | 0.88 | 0.87 | 0.87 |
+| prime hinds, worst winter | 0.92 | 0.81 | 0.81 | **0.59** (0.03 to 0.82) | **0.58** |
+| hinds over ten years | x2.22 | x1.11 | x1.15 | **x0.47** | **x0.48** |
+| deer over a year per km2, first and last year | climbs | 17, 17 | 17, 18 | 17, **7** | 17, **8** |
+
+- **`frail` alone: mark 1 FAILS** (0.12 off, 0.10 allowed), mark 2 passes, mark 3 fails as before (x1.05, not x1.5). Told x1.1 to 1.3 for hinds: held. Winter deaths now fit the plain paper; what is left is summer, where ours lose 0.12 of those born and Rum 0.19. The old rate passed because too many winter deaths made up for too few in summer. Nearly all of our summer loss is also a flat rate of mine (`newborn`).
+- **Biting, alone and together: FAILS**, and the other way from what was told: prime hinds 0.85 to 0.92 told, 0.59 got; hinds x0.6 to 0.9 told, x0.47 got. On the stand-in ground heavy losses grew rarer; on Rum's ground every body but two or three starves. Mark 3 fails.
+- **The picking**, both changes, all 40 draws: 4 pass, 3 12 22 31 (14 before; 14 to 20 told: FAILS). All four were among the 14. The middle body no longer holds.
+- **Read after, those four at their limit**, 25 km2, two seeds each, as it is, `frail`, both: half or more lost in 2.3, 1.9, 1.0 winters of 100; worst winter 0.74, 0.91, 0.73; calves dead in winter 0.25, 0.16, 0.15; prime hinds' fat in November 8.1, 8.1, 8.2 %, in May 3.9, 3.8, 3.3 %. So the crash is still there.
+
+**What it means.** Biting twice a day was a fault that held the herds up. With it gone, deer cannot live on Rum's short grass as they did. So the rule for biting on short grass, an elk's, or the grass it is given, is wrong by about what the doubling hid. Real deer graze longer hours where grass is short; ours have no hours. That is a guess, with nothing measured here. The missing source is what red deer eat in a day on short grass, by height or weight of the sward, with hours grazed.
+
+**Nothing is adopted.** `one_day` stays 0, `frail` stays 0.0015 and marked in doubt, the 14 bodies stay. Taking the good half alone was not among the written choices that passed. Held herds stand as they were.

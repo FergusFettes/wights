@@ -99,7 +99,7 @@ def up(herd, deer, table, past, room, year=None, sire=2):
     new = dict(
         ident=deer.who, dam=np.where(mum >= 0, deer.who[mum], deer.dam), mother=np.where(mum >= 0, mum + n0, -1), group=0, sex=deer.sex, born=today - (deer.age * 365 + b[:, 1].astype(int) % 365),
         lean=b[:, 5] * size, fat=b[:, 6] * size, frame=np.maximum(b[:, 7], b[:, 5]) * size, conceived=np.where(since >= 0, today - since, -1), womb=np.where(since >= 0, b[:, 9], 0),
-        calf=np.where(calf >= 0, calf + n0, -1), hx=hx, hy=hy, cell=stand(herd.land, hx, hy), alive=True,
+        calf=np.where(calf >= 0, calf + n0, -1), hx=hx, hy=hy, cell=stand(herd.land, hx, hy), alive=True, owed=0.0,
     )  # fmt: skip
     herd.a = {k: np.concatenate([v, np.broadcast_to(np.asarray(new[k]).astype(v.dtype), n)]) for k, v in herd.a.items()}
     herd.next_id = max(herd.next_id, int(child(int(deer.who.min()), herd.month))) if n else herd.next_id  # names of calves to come, clear of every other place's

@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from wights import RED_DEER, Food, Herd, Land
-from wights.engine import EATEN
+from wights.engine import EATEN, draw
 from wights.standin import Square, Supply
 from wights.edge import arrivals
 from wights.start import founders
@@ -513,3 +513,18 @@ def test_as_many_leave_for_good_as_were_marked_leaving():
         left = 1 - np.bincount(h.a["sex"][h.years > 2], minlength=2) / (n / 2)
         # some leavers find room inside the strip at once, so fewer are gone than left
         assert left[0] == pytest.approx(0.10, abs=0.02) and left[1] == pytest.approx(stags, abs=0.03)
+
+
+def test_who_leaves_on_a_months_last_day_is_gone_or_drowned_the_next():
+    """Every deer leaves on 31 July, the last day of its month."""
+    n = 400
+    for change in (dict(open=1.0, leave_m=1e7), dict(far=1.0, far_dies=1.0, far_f=1.0, far_m=50.0)):
+        sq = Square(3000.0)
+        h = Herd(sq.land, sq.standing(6) * 1e3, 1, 6, RED_DEER._replace(accident_m=0.0, trips_m=0.0, **change))
+        rng = np.random.default_rng(0)
+        h.add(np.ones(n, int), 600, 70.0, 0.15, rng.uniform(0, 3000, n), rng.uniform(0, 3000, n))
+        late = np.array([int(60 * draw(1, int(i), 0, 46)) for i in h.a["ident"]])
+        h.a["born"] = 211 - h.s.leave_day - late  # day 211 is 31 July
+        gone = [h.step(sq.food(h.month, h.standing)).deaths for _ in range(2)]
+        assert sum((d[:, 2] == 3).sum() for d in gone) == n
+        assert h.n == 0

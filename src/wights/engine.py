@@ -255,7 +255,7 @@ def banks(wet, ny, nx):
 def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, presence, book, food_book, log):
     """All days of one month, in place. A holds the animal columns in the order of herd.COLS, with room for births.
     Returns (n, next_id, number of deaths written to log), or n = -1 if the room ran out."""
-    ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive = A
+    ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive, owed = A
     ny, nx, size, shelter, walkable, path, trips, wet, swim, swims, seen = land  # path: metres of walking each trip is worth, from cell to cell, or empty
     paths, water = path.size > 0, wet.size > 0  # swim: willingness at 200 m, its fall with width, stags over hinds, the month's part, drowned a km, way round m
     growth, loss, into, digest, gutf, air, h = food
@@ -292,8 +292,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     lead[i] = by[k]
     due = np.empty(m, np.int64)
     dead = 0
-    away = np.zeros(m, np.bool_)
-    swam = np.zeros(m)  # m, since the last count of deaths
+    away = owed < 0
+    swam = np.maximum(owed, 0.0)  # m, since the last count of deaths
     spots[:n, 1] = cell[:n]  # where each was last
     for d in range(days):
         day = day0 + d
@@ -656,4 +656,5 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             sex[j] = 1 if draw(seed, ident[i], day, 58) < 0.5 else 0
             born[j], frame[j], conceived[j], womb[j], calf[j] = day, lean[j], -1, 0, -1
             hx[j], hy[j], cell[j], alive[j] = hx[i], hy[i], cell[i], True
+    owed[:] = np.where(away, -1.0, swam)
     return n, next_id, dead

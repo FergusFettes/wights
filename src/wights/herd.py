@@ -15,6 +15,7 @@ COLS = {
     "ident": np.int64, "dam": np.int64, "mother": np.int64, "group": np.int64, "sex": np.int64, "born": np.int64,
     "lean": np.int64, "fat": np.int64, "frame": np.int64, "conceived": np.int64, "womb": np.int64, "calf": np.int64,
     "hx": np.float64, "hy": np.float64, "cell": np.int64, "alive": np.bool_,
+    "owed": np.float64,  # to the next count of deaths: m swum since the last, or -1 for one that has left
 }  # fmt: skip
 MG = 1e6
 
@@ -109,7 +110,7 @@ class Herd:
         new = dict(
             ident=self.next_id + np.arange(n), dam=-1, mother=-1, group=group, sex=sex, born=today - np.asarray(age_days),
             lean=lean, fat=kg * fat_share * self.s.fat_j * 1e6, frame=lean, conceived=-1, womb=0, calf=-1, hx=x, hy=y,
-            cell=(y // self.land.size).astype(int) * nx + (x // self.land.size).astype(int), alive=True,
+            cell=(y // self.land.size).astype(int) * nx + (x // self.land.size).astype(int), alive=True, owed=0.0,
         )  # fmt: skip
         self.a = {k: np.concatenate([self.a[k], np.broadcast_to(np.asarray(new[k]).astype(t), n)]) for k, t in COLS.items()}
         self.next_id += n
@@ -203,7 +204,7 @@ class Herd:
         return {**self.a, "stock": self.stock, "book": self.book, "food_book": self.food_book, "head": head}
 
     def load(self, state):
-        self.a = {k: np.array(state[k]) for k in COLS}
+        self.a = {k: np.array(state[k]) if k in state else np.zeros(len(state["ident"]), t) for k, t in COLS.items()}
         self.stock, self.book, self.food_book = (np.array(state[k]) for k in ("stock", "book", "food_book"))
         self.month, self.next_id, self.seed = (int(v) for v in state["head"])
 

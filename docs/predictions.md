@@ -2113,9 +2113,42 @@ q (1 + **7.35** F) x deer x (grass + **0.173**) / (round + 0.173) / (offer + **1
 - **How much of the gap goes.** 85's low to high was 3 to 16 % of the browse at 5 deer on the Lakes box, a factor of 4.6, and part of it was the bodies' own wood floors. With one floor for all it is a factor of 2.5 to 2.8. That is the spread of eight bodies in ten and 85's held 16 of 18, so the two are not quite alike. What is left is the deer's own: no more of it comes from the ground.
 - On Rannoch body 27 ate next to no browse. I have not looked whether its herd lived.
 
-## 88. Live grass standing in dead: the bite of the whole stand (forecast)
+**A fault in all of 85 and 86, found by the reviewer.** `hold` only takes deer away. Where a body cannot live at 5 per km2 its herd dwindles, and its row still said 5. Of the 18 bodies 15 stood at 4.5 or more on Breckland and on the made-up ground, 11 on the Lakes and the Humber boxes, 7 on Rannoch. Body 27 does not refuse browse: its herd dies. So low was in part the browsing of dying herds, and the rule is too low for any herd that truly stands: 1.9 times too low on Rannoch, 1.4 on the Lakes, by the reviewer's count.
 
-(85 to 87, the browsing rule, are on another branch until reviewed.)
+## 87. The browsing rule fitted to the deer that truly stood (forecast)
+
+The runs of 86 again, every arm on all five grounds, each row with the deer that stood in the years read, per km2 of land. The rule is fitted and judged on that number. A body is left out on a ground where fewer than half its deer stand, and counted. The form is that of 86, no other tried, fitted to the mean of the bodies left on each arm, all five grounds, mix 0.6. Low, middle and high: the 10th, 50th and 90th place of body and mix, each body's q its mean over the real boxes where it stood. `floor` is clipped at 1,370 kg per ha in `taken`, the most measured.
+
+**Judged once on ground not used yet** (chalk downland, 410000 to 420000 E, 168000 to 178000 N, and a heathery hill if wold can cut one), marks by box:
+1. at 5 deer, floors 250 and 800: middle within 20 % of the fine middle, both told the deer that stood;
+2. low to high holds 0.65 to 0.95 of the herds;
+3. at 2 and 10: within 25 %.
+
+*Told:* q middle rises from 0.41 to 0.5 to 0.6 and low rises most, to 0.3 or more, so high over low falls from 3.0 to about 2.2. The chalk passes 1 to 3. The hill, if there is one, misses 1, too low by 10 to 30 %. Rannoch, now fitted to, is still 10 to 40 % too low.
+Cost: rung 2, 6 min on the box, 0 gpu-min, 0.1 GB, one seed.
+
+**Fitted and frozen, 87, before the new boxes were looked at** (`scripts/stood_fit.py fit`). Bodies that kept fewer than half their deer, of 18, by arm: 1 to 3 on the made-up ground, 2 to 3 Humber, 1 to 4 Lakes, 1 Breckland, 5 to 10 Rannoch. q (1 + **4.74** F) x deer x (grass + **0.191**) / (round + 0.191) / (offer + **21.0**), q low **0.547**, middle **0.853**, high **1.367**. High over low 2.5 (2.2 told). With 21.0 for 12.2 the numbers are not to be set beside 86's one by one; on 10 kg of offer one deer's middle share is up by about half. Each ground left out in turn: told over fine 0.93 to 1.00 Lakes, 1.11 to 1.22 Humber, 1.09 to 1.20 Breckland, 0.96 to 1.39 made up, **0.58 to 0.65 Rannoch**.
+
+**What happened, 87: the chalk passes the main mark, the hill FAILS.** One look, 18 bodies, those that kept half their deer:
+
+| box; deer, floor | stood | fine: middle (range) | middle over fine | held |
+|---|---|---|---|---|
+| chalk; 5, 250 | 34 of 36 | 0.069 (0.025 to 0.149) | 1.06 | 26 of 34 |
+| 5, 800 | 34 of 36 | 0.114 (0.039 to 0.189) | 1.09 | 25 of 34 |
+| 2, 400 | 17 of 18 | 0.025 | **1.46** | **10 of 17** |
+| 10, 400 | 17 of 18 | 0.127 | **1.28** | 12 of 17 |
+| Ladder hills; 5, 250 | 21 of 36 | 0.080 (0.030 to 0.178) | **0.71** | 14 of 21 |
+| 5, 800 | 25 of 36 | 0.128 (0.052 to 0.242) | **0.75** | **14 of 25** |
+| 2, 400 | 14 of 18 | 0.032 | 0.96 | **7 of 14** |
+| 10, 400 | 8 of 18 | 0.157 | **0.73** | **3 of 8** |
+
+Chalk: 1 passes, 2 passes at 5 deer, 3 fails. The hill fails 1, as told, and 2 and 3 but for one arm each. The arms at 2 and 10 were run at a mix of 0.6 only and the middle is of both mixes, which alone puts it some 14 % over there; that was mine to see before.
+
+**By how poor the ground is** (open grass, share of the country round; middle over fine at 5 deer, two floors): Ladder hills 0.15, 0.71 and 0.75; Rannoch 0.19, 0.85 and 0.75; Humber 0.25, 1.35 and 1.24; Lakes 0.37, 1.11 and 1.02; Breckland 0.59, 1.01 and 1.04; chalk 0.64, 1.06 and 1.09. So under a fifth of open grass the rule is a quarter to a third too low, and `high` is raised 1.4 times there, fading out by a quarter. Those squares are to be marked as not known: most of our bodies cannot live there at 5, and they eat too little heather. No fitting after this but for a change in the deer themselves.
+
+**Looked at after, by the reviewer:** against the middle of mix 0.6 alone (q 0.70), the arms at 2 and 10 are like for like, and the chalk is 1.21 at 2, 1.06 and 1.12 at 5 and 1.08 at 10, inside every mark. The FAIL above stays as written. On that footing the hill is worse: 0.79 at 2, 0.63 and 0.67 at 5, 0.61 at 10, so on poor ground the middle is nearer 1.5 times too low than 1.4. The 1.4 stays: such squares are not known, and `browse.known` says so beside every number. What one deer takes is capped at 750 kg a year, all that ours eat of everything.
+
+## 88. Live grass standing in dead: the bite of the whole stand (forecast)
 
 **What our deer do in January to March** (`scripts/winter_table.py`, one body, Rum's ground, 1974 to 1977, today's rule and with `one_day`): greens carry 230 to 276 kg live and 1,200 to 1,300 dead per ha (Gordon 1989, poorer greens: 270 and 1,660). They may eat dead grass and heath already, and do eat heather, 0.06 of the diet, 0.27 with `one_day`; dead grass 0.00 and 0.01. They are on greens 0.29 and 0.35 of the time, 0.28 of hinds' feeding sightings on Rum. So neither food is shut to them, and the first two guesses fall. What is wrong is the third: **live grass is bitten as if the dead were not there.** With 130 kg live among 920 dead a deer gets 0.12 of a full day's biting.
 

@@ -11,7 +11,7 @@ from wights.start import founders
 
 warnings.simplefilter("ignore")
 BODY = dict(me=(15, 16), keep_summer=(0.63, 0.80), keep_winter=(0.45, 0.57), thrift=(0.20, 0.45), full=(600, 1900), bite=(95, 125), vary=(0.04, 0.08), gut_x=(0.9, 1.1), gut_size=(-0.1, 0.15),
-            young_gut=(1.0, 1.4), womb_gut=(0, 0.35), milk_gut=(0.4, 1.0), lean_eff=(0.12, 0.30), heat_x=(0, 1.3), frail=(0, 0.003))  # fmt: skip
+            young_gut=(1.0, 1.4), womb_gut=(0, 0.35), milk_gut=(0.4, 1.0), lean_eff=(0.12, 0.30), heat_x=(0, 1.3), frail=(0, 0.00159))  # fmt: skip
 FOOD = dict(grassland=(1900, 5000), heath_x=(0.5, 1.5), wet_x=(1.0, 2.0), wood_x=(0.4, 1.9), grass_cover=(0.05, 0.25), pick=(-0.08, 0.04), dead=(-0.08, 0.11), heather=(-0.05, 0.01),
             life=(500, 1000), wind=(0, 8), vary_growth=(0.13, 0.30))  # fmt: skip
 NAMES = [*BODY, *FOOD]

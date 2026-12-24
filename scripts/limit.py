@@ -1,4 +1,4 @@
-"""A herd left alone at its limit, 25 km2, 50 years after 20: heavy losses, calves, and fat of prime hinds, before and after the two changes of docs/predictions.md 81. uv run python scripts/limit.py DRAW..."""
+"""A herd left alone at its limit, 25 km2, 50 years after 20: heavy losses, calves, and fat of prime hinds, with the calves' rates before docs/predictions.md 82 and now. That of 81 had its own arms, at 9c85ad5. uv run python scripts/limit.py DRAW..."""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -16,11 +16,11 @@ from wights.start import founders
 
 
 def one(job):
-    (frail_x, one_day), d, seed = job
+    (frail_x, newborn), d, seed = job
     s, supply = build(draws()[d])
     p = Pasture(Land(250.0, np.zeros((N, N)), np.ones((N, N), bool)), 0.34, 0.33, 0.33, seed=seed, supply=replace(supply, chill=0.0))
     p.lay(np.random.default_rng([seed, 8]).uniform(0.2, 0.8, (N, N)))
-    h = Herd(p.land, p.standing(0), seed, species=s._replace(**WORK, frail=s.frail * frail_x, one_day=one_day))
+    h = Herd(p.land, p.standing(0), seed, species=s._replace(**WORK, frail=s.frail * frail_x, newborn=newborn))
     founders(h, 100, seed=seed)
     rows = []
     for t in range(12 * 70):
@@ -36,8 +36,8 @@ def one(job):
 
 
 if __name__ == "__main__":
-    arms = {"as it is": (1.0, 0), "calf rate": (0.53, 0), "both": (0.53, 1)}
-    with ProcessPoolExecutor(2) as pool:
+    arms = {"before": (1 / 0.53, 0.004), "now": (1.0, 0.0064)}
+    with ProcessPoolExecutor(5) as pool:
         got = dict(pool.map(one, product(arms.values(), map(int, sys.argv[1:]), (1, 2))))
     for name, arm in arms.items():
         r = np.concatenate([v for (a, *_), v in got.items() if a == arm])

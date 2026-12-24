@@ -450,8 +450,8 @@ constants:
   species.hunger_w: {status: fitted, read: source, cite: [coulson2004], range: '0.003 to 0.01', how: 'as hunger'}
   species.accident_f: {status: prior, read: none, cite: [], range: '1 to 4 % a year', how: ''}
   species.accident_m: {status: prior, read: none, cite: [], range: '2 to 6 % a year', how: ''}
-  species.newborn: {status: fitted, read: source, cite: [coulson2004], range: '8 to 20 % in all', how: ''}
-  species.frail: {status: fitted, read: source, cite: [coulson2004], range: '0 to 0.003', how: 'IN DOUBT: set to Rum 1974 to 1976 by a column most likely misread; 0.0008 by Guinness et al. 1978 (docs/predictions.md 81)'}
+  species.newborn: {status: fitted, read: secondhand, cite: [guinness1978], range: '8 to 20 % in all', how: '0.18 of calves born 1971 to 1976 dead by the end of September, less 0.007 that die otherwise; 0.004 before (docs/predictions.md 82)'}
+  species.frail: {status: fitted, read: secondhand, cite: [guinness1978], range: '0 to 0.0016', how: '0.13 of those alive in autumn dead by the end of April, less 0.015 that die of hunger; 0.0015 before, by a column most likely misread (docs/predictions.md 82)'}
   species.rut_age: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}
   species.rut_from: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}
   species.rut_to: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}

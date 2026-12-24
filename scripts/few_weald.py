@@ -13,8 +13,8 @@ from wights.wealdplants import WealdPlants
 mix = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
 diet = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0
 frail_x, one_day = (float(sys.argv[5]), int(sys.argv[6])) if len(sys.argv) > 6 else (1.0, 0)
-newborn = float(sys.argv[7]) if len(sys.argv) > 7 else 0.004
-to = Path("out/few_weald_28d4b57" + (f"_heath{mix:g}" if mix else "") + ("_diet" if diet else "") + (f"_frail{frail_x:g}_day{one_day}" if len(sys.argv) > 6 else "") + (f"_newborn{newborn:g}" if newborn != 0.004 else ""))
+newborn = float(sys.argv[7]) if len(sys.argv) > 7 else 0.0064
+to = Path("out/few_weald_28d4b57" + (f"_heath{mix:g}" if mix else "") + ("_diet" if diet else "") + (f"_frail{frail_x:g}_day{one_day}" if len(sys.argv) > 6 else "") + (f"_newborn{newborn:g}" if newborn != 0.0064 else ""))
 to.mkdir(parents=True, exist_ok=True)
 D = draws()
 for i in range(int(sys.argv[1]), int(sys.argv[2])):

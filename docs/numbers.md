@@ -105,8 +105,8 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `burn` | 0.03 | fat share at which muscle gives a third of what is missing | assumed | 0.015 to 0.06 |  | range assumed too |
 | `accident_f` | 6e-05 |  | assumed | 1 to 4 % a year |  |  |
 | `accident_m` | 0.0001 |  | assumed | 2 to 6 % a year |  |  |
-| `newborn` | 0.004 | over the first 30 days | fitted, read there | 8 to 20 % in all | coulson2004 |  |
-| `frail` | 0.0015 | first winter, December to April, whatever the cause: SET TO RUM 1974 TO 1976 | fitted, read there | 0 to 0.003 | coulson2004 | IN DOUBT: set to Rum 1974 to 1976 by a column most likely misread; 0.0008 by Guinness et al. 1978 (docs/predictions.md 81) |
+| `newborn` | 0.0064 | over the first 30 days, what other summer deaths leave of Rum's 18 % of calves born 1971 to 1976 | fitted, as another quotes it | 8 to 20 % in all | guinness1978 | 0.18 of calves born 1971 to 1976 dead by the end of September, less 0.007 that die otherwise; 0.004 before (docs/predictions.md 82) |
+| `frail` | 0.0008 | first winter, December to April, what hunger leaves of Rum's 13 % of calves alive in autumn, the same years | fitted, as another quotes it | 0 to 0.0016 | guinness1978 | 0.13 of those alive in autumn dead by the end of April, less 0.015 that die of hunger; 0.0015 before, by a column most likely misread (docs/predictions.md 82) |
 | `rut_age` | 5.0 | years, holding hinds | assumed, as another quotes it |  | mitchell1977 |  |
 | `rut_from` | 268 |  | assumed, as another quotes it |  | mitchell1977 |  |
 | `rut_to` | 298 |  | assumed, as another quotes it |  | mitchell1977 |  |

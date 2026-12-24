@@ -957,3 +957,18 @@ If the mark lasts under 80 % the waiting rule's dates are of groups, and lasting
 Correction to 56: weald's heather has Milne's 0.465 in winter. The 0.42 was one of our own draws, which shift it by up to 0.05.
 
 **What happened, 56, the rule read as written.** No collapse, so the reading was the fault. But two of four told missed, narrowly: heather 0.12 of the winter diet and the worst winter's prime hinds up 0.032 draw by draw (0.012 to 0.054; I said within 0.03, and up is not down); one of 17 died out (none told) and 8 keep the growth mark (9 to 12 told; 11 without it). It stays off: sheep's share, read off a figure by eye, for nothing gained.
+
+## 58. My hill's grass against a measured hill, month by month. A look, nothing foretold
+
+Holland 2001 (Glasgow thesis, table 5.7), two years on Nardus grassland at Kirkton, three enclosures of about 40 ha, sheep all year: enclosure 1 held 37 ewes, some 90 per km2, which by weight^0.75 eat as about 60 hinds. Mine with a single deer, average years, draws 12 and 23 alike (`scripts/sward.py`), kg/ha of each ground:
+
+| | measured, grazed | greens | heath | wet |
+|---|---|---|---|---|
+| live, August | 3,700 | 2,160 | 1,220 | 1,720 |
+| live, April | 750 | 760 | 460 | 570 |
+| dead, April | 5,410 | 1,800 | 1,000 | 1,440 |
+| dead, September; mine August | 1,530 | 1,330 | 770 | 1,050 |
+| grown in a year | 4,090 and 3,480 on two Nardus swards, 1,880 on Festuca-Agrostis | 2,910 | 1,640 | 2,350 |
+
+So even all but ungrazed mine stands thinner than the measured hill stands under a heavy load of sheep: a third to a half of its live grass in August, a fifth to a third of its dead in April. Against it: Nardus is tough and sheep leave much of it (up to 47 % of the live; other grasses averaged 710 kg/ha), heather shares my heath and none is in their sward, and mine has no Nardus ground at all. Greens
+grow more than the Festuca-Agrostis measured there. So what may be missing is a poor, thick grassland between greens and heath, as Kirkton has 3.5 to 4 t/ha of. How much of Rum's North Block is such ground is to be looked up in a source to 1985. Until then nothing is changed.

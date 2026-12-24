@@ -1293,3 +1293,14 @@ What still makes the deer many is open land: weald's cover is 48 to 57 % from 8,
 | hinds just past 8.7 km | 0.74 to 0.82 | 0.73 to 0.82 |
 
 So the slack makes the far front some 9 % too fast, and the near one no faster. With more tries the far front stands at 3.3 to 4.0 by draw, for the 3.5 to 5.2 of six tries above. The slack stays off in all runs; New Zealand is told with 9 % taken from the 1 km form.
+
+**62, a fault at the strip's ends, found by an outside review, 24 December.** The five fine strips on the box lose a leaver as soon as one of its four bearings, taken in turn, runs past the west or east end; the 1 km form lets it settle if any of the four is land. The first deer stand at the west end, where 95 in 100 leavers settle in the 1 km form and 8 in the fine model (a sum from the two rules, 2 km from the end; 98 and 29 at 10 km, 99 and 93 at 50 km). So the rule was not "as in the 1 km form", as I wrote above, and the 2 to 5 km a year told for the fine strips was told for a rule they do not run. The 1 km form with the same loss at the ends, sixteen tries on each of the five draws, the strips' own ground (seed 6000), km a year:
+
+| | ends as in the 1 km form | ends as in the running fine strips |
+|---|---|---|
+| hinds as far as stags | 3.6, 4.0, 3.8, 3.5, 3.3; mean 3.65 | 1.1, 1.3, 1.2, 1.1, 1.2; mean 1.17 |
+| hinds just past 8.7 km | 0.74 to 0.82 | 0.59 to 0.71 |
+
+So the ends alone take two thirds off the far front. Told anew for the running five, before any is in: 0.8 to 1.3 km a year, the 1 km form somewhat the faster. They also lose nobody who should go on a month's last day. The rule is mended in the fine model (best of the four that is land), and no strip has been run on it.
+
+Fine against 1 km under the kept rule, the second five, and New Zealand are parked (docs/parked.md). Its two papers are unread.

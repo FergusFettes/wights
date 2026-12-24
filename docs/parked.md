@@ -1,0 +1,20 @@
+# Parked
+
+One chapter is open at a time. A new question comes here first.
+
+| Question | What it would answer | Worth opening when |
+|---|---|---|
+| Fine strips on the kept rule at the ends, against the 1 km form | how fast a front goes with leaving for good, and whether the two forms agree | dates of arrival are wanted again |
+| New Zealand's speeds, one look; the two papers stay shut | whether that front is of the right size | the strips above are in and the forecast is pushed |
+| How far hinds that leave go | the speed of the front, more than anything else does | a source gives lengths by sex |
+| Norwegian lengths and the sealed 29 | the tail of moves across water | crossings are used for a result |
+| Waiting laws for rare rivers | when a first group stands over a river seldom crossed | a river decides a date someone wants |
+| Islands and wide water | which islands have deer, and when | as above |
+| Base flow and rivers by month | fords and drinking | wold asks, or a run needs fords |
+| Small groups last too well in the 1 km form | 9 % of the far front | its successor is designed |
+| The 1 km form: one hill's climate, no cold, snow or browsing | how deer fare in Kent and the Cairngorms | after the trees; a successor that answers to food and cold |
+| A thin herd passed over loses its bad winter | first years after a change of form | the forms are joined in a run that counts |
+| Yearly runs of the nation with leaving for good; dates of the 10,000-year run are void | a picture without that fault | the successor is there |
+| Rum from 1986 on | the one exam of the body | Fergus opens it |
+| Mothers' ground, unequal ground, rank at the food | why prime hinds die together | the two short winter tries are written down |
+| Counts of deer, Carrifran, roe, shooting | deer numbers under culling; a second animal | Fergus says |

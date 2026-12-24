@@ -37,6 +37,7 @@ Without weald the second file is skipped.
 - **Numbers:** [every value and what kind it is](docs/numbers.md), [evidence and ranges](docs/evidence.md), [food of the stand-in](docs/food.md)
 - **Sources:** [docs/sources.tsv](docs/sources.tsv), with what each is used for and whether it was read. Data and licences: [data/README.md](data/README.md)
 - **Rules of testing:** [how the Rum record is split](docs/rum-split.md), [what the kept part will score](docs/kept-test.md). Rum from 1986 on is not opened.
+- **Not being worked on:** [parked questions](docs/parked.md)
 - [Design](docs/design.md); [a field study that would settle the winter diet](docs/field-study.md)
 
 Scripts say at the top how they are run. Their output goes to `out/`, which is not in git, nor are fetched papers and data in `data/raw/` (`scripts/fetch.sh`).

@@ -1341,3 +1341,25 @@ Death as fat runs out, spare energy into lean and fat, birth weight, and when mi
 I expect: `lost_lean` moves prime hinds most, by 0.05 to 0.10 across its range, since it sets how much lean a thin hind may lose; `burn` next, 0.03 to 0.08, more fat burnt first being the better; milk 0.02 to 0.05, less milk the better; birth under 0.02. None lifts the middle draw to 0.85 alone. Calves in ordinary winters move by under 0.05 for all but `least_lean` and `burn`. Mothers' slope hardly moves, under 0.005: conception goes by weight in October.
 
 The nine draws turn out to be the better ones (prime hinds 0.93 in the middle, 0.76 over all 17), seen before any arm but one was read; the other eight are added, all 17 are told.
+
+**What happened, 64.** 17 draws, weald e6bec75; mean change against the same draw, with 95 % range:
+
+| arm | prime hinds, worst winter (0.763 as is; mark 0.85) | calves, other winters (0.766) | lost by mothers a hind more (0.032; mark 0.04) | hinds over ten years (1.45) |
+|---|---|---|---|---|
+| `burn` 0.015 | -0.039 (-0.056 to -0.022) | +0.007 | +0.003 | -0.09 |
+| `burn` 0.06 | **-0.119 (-0.182 to -0.062)** | -0.052 (-0.096 to -0.011) | +0.008 (0.000 to 0.017) | -0.40 |
+| `refill` 0.4 | +0.012 (-0.002 to +0.023) | +0.001 | -0.001 | +0.01 |
+| `refill` 0.8 | -0.022 (-0.035 to -0.008) | -0.005 | -0.001 | -0.03 |
+| `milk_days` 190 | +0.005 (-0.009 to +0.019) | -0.018 (-0.036 to -0.002) | 0.000 | +0.01 |
+| `milk_days` 280 | -0.008 (-0.017 to +0.003) | +0.019 (+0.001 to +0.045) | +0.001 | +0.01 |
+| `milk_least` 0 | +0.003 (-0.003 to +0.010) | +0.001 | -0.003 | 0.00 |
+| `milk_least` 0.3; `lost_lean`; `least_lean`; `refill_day`; `birth_least`, both ends | 0.007 or less | 0.007 or less | 0.004 or less | 0.02 or less |
+
+Mostly wrong. `lost_lean`, which I said moves it most, does nothing. `burn` does, but both ways for the worse: 0.03 stands near the best, so it is no way out, and what stands hangs on it. Right: no arm lifts the middle draw to 0.85; birth weight under 0.02.
+So how a body meets hunger, within these rules, is not why too many grown hinds die. No card passes at any end. Milk with no floor is the first of the two winter tries in all but name, and gives 0.003.
+
+**Found meanwhile, by weald (28d4b57):** its ground layer grew 1.28 to 1.45 times its measured yearly potential in full light. Every run here on weald's plants, 45 to 57, 60's rates, and cards 2 and 3 among them, had that much too much growth. The 17 bodies were also picked on it (46).
+
+## 65. The same 17 bodies on weald's mended ground (28d4b57)
+
+Working body, all else as it was. I expect fewer deer and a worse record: hinds over ten years 0.8 to 1.1 in the middle (1.45), since the start of 430 is now over what the hill feeds; prime hinds in the worst winter 0.60 to 0.75; mothers' slope about the same. The other way is possible for the winter: slower growth gives slower swings, so a smaller overshoot. Growth when few on this ground, the mark by which the 17 were picked, is asked again for all 40 draws: I expect 8 to 14 of the 17 still to pass 0.144.

@@ -16,7 +16,7 @@
   checks:
     "2.1": {title: "Prime hinds alive after the worst winter, Rum to 1985", for: WT}
     "2.2": {title: "Prime hinds outlive calves in that winter", for: WT}
-    "2.3": {title: "Calves alive after the other winters, Rum to 1985", for: WT}
+    "2.3": {title: "Calves a year old, of those born, but for the worst year, Rum to 1985", for: WT}
     "2.4": {title: "Rum from 1986 to 2000, the one exam", for: W, parked: "shut until Fergus opens it; marks in docs/kept-test.md"}
 3:
   title: Calving

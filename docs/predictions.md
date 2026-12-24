@@ -1711,7 +1711,7 @@ The 14 bodies with the working fields, each on its own ground, stand-in food, 25
 
 Bold misses its mark. 20 and alone are only told.
 
-What goes away below the limit: the crash, and the death of prime hinds. What does not: calves die too often in winter, hinds with a calf breed too seldom, and they are too thin in autumn, at 2 deer to the km2 as much as at 20. So those three are **not** faults of the limit, as was thought. They are of the body, or of what food is worth.
+What goes away below the limit: the crash, and the death of prime hinds. What does not: calves die too often in winter, hinds with a calf breed too seldom, and they are too thin in autumn, at 2 deer to the km2 as much as at 20. So those three are **not** faults of the limit, as was thought. They are of the body, or of what food is worth. **Corrected in 79 to 81:** the calves' deaths at these numbers are neither; nearly all are a flat rate of mine, set to a column most likely misread.
 
 For the trees they matter little: the number is set from outside, every herd has a tenth or more to give each year, and what a tree feels is how many mouths there are. They would matter to anyone who reads how many deer hunters or wolves can take: real herds can give more than ours. A poor year still takes a quarter of the middle herd at 10 on weald, more than half of the worst. **Use 2 to 10, on the stand-in's own ground or weald's; not 20, and not on the drawn stand-in grounds.**
 

@@ -1974,3 +1974,11 @@ For weald's national driver: no animals in it, one step a year, a square of 1 km
 3. each tree's share bitten, over the box, within 0.05.
 
 Told: 1 passes at 5 and 10 and is near its bar at 2; 2 fails, by up to a half, since deer gather in some km2 and the rule gives every one the same; 3 passes. With `one_day` 1 they take more browse, not less, by 10 to 40 %, as less grass can be had. At 5 deer per km2 a young wood loses 0.05 to 0.2 of its offer, a closed one half or more. If 2 fails, the leftover spread between squares is given as a yearly draw by square, never thrown away: the quiet years are what let a wood come back.
+
+**Fitted, 85, before the Lakes box was opened.** Eight fine runs of 12 arms each, 1 minute in all. The first rule told the total within 11 % for most bodies but only half of the spread between squares: deer gather where the grass is, and bite trees near it two to four times as hard as trees far from it, the same squares year after year. So a fourth number went in: the held deer are shared out over the 5 km round by grass, (grass + 0.19) / (its mean + 0.19). That tells 0.53 to 0.74 of the spread for one body, 0.52 to 0.68 with the four bodies thrown together. It is `browse.taken`, frozen here with three sets, low, middle and high (`browse.HELD`).
+
+**The double biting:** with one day's biting they take *less* browse, 0.89, 0.88 and 0.81 of it at 2, 5 and 10 deer (0.81, 0.79, 0.74 at a mix of 2.0). I had told 10 to 40 % more: wrong way. So up to a quarter of the browse in earlier runs was owed to it, and the low and middle sets are fitted with it put right.
+
+**Share of all browse eaten**, four bodies, `twig_mix` 0.6, one day's biting: 0.02 to 0.07 at 2 deer, 0.06 to 0.15 at 5, 0.11 to 0.25 at 10.
+
+The test: real ground of the Lakes box at 100 m (wold's habitat), woods made up on it, since no grown trees are saved there. Marks as written above, and each set of numbers against the herd it was fitted to: middle against bodies 12, 21, 31 with one day's biting. Told again, now: 1 passes at all three; 2 passes, just; 3 passes.

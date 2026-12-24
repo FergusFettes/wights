@@ -1,4 +1,4 @@
-"""browse.taken against the fine herd on the Lakes box, 10 km of real ground with made-up woods (docs/predictions.md 85). uv run python scripts/browse_test.py [BODY ...]; ground: out/lakes_ground.npz, from wold's open store"""
+"""browse.taken against the fine herd on the Lakes box, 10 km of real ground with made-up woods (docs/predictions.md 85). uv run python scripts/browse_lakes.py [BODY ...]; ground: out/lakes_ground.npz, from wold's open store"""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor

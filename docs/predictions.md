@@ -1983,7 +1983,7 @@ Told: 1 passes at 5 and 10 and is near its bar at 2; 2 fails, by up to a half, s
 
 The test: real ground of the Lakes box at 100 m (wold's habitat), woods made up on it, since no grown trees are saved there. Marks as written above, and each set of numbers against the herd it was fitted to: middle against bodies 12, 21, 31 with one day's biting. Told again, now: 1 passes at all three; 2 passes, just; 3 passes.
 
-**What happened, 85: the Lakes box, one look** (`scripts/browse_test.py`; bodies 12, 21, 31, one day's biting, `twig_mix` 0.6). Share of all browse on offer eaten:
+**What happened, 85: the Lakes box, one look** (`scripts/browse_lakes.py`; bodies 12, 21, 31, one day's biting, `twig_mix` 0.6). Share of all browse on offer eaten:
 
 | deer held | fine, mean (each body) | rule: low, **middle**, high | middle over fine | rms of log share by km2: rule, twins, bar | worst tree off |
 |---|---|---|---|---|---|

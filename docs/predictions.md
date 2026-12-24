@@ -1714,3 +1714,20 @@ Bold misses its mark. 20 and alone are only told.
 What goes away below the limit: the crash, and the death of prime hinds. What does not: calves die too often in winter, hinds with a calf breed too seldom, and they are too thin in autumn, at 2 deer to the km2 as much as at 20. So those three are **not** faults of the limit, as was thought. They are of the body, or of what food is worth.
 
 For the trees they matter little: the number is set from outside, every herd has a tenth or more to give each year, and what a tree feels is how many mouths there are. They would matter to anyone who reads how many deer hunters or wolves can take: real herds can give more than ours. A poor year still takes a quarter of the middle herd at 10 on weald, more than half of the worst. **Use 2 to 10, on the stand-in's own ground or weald's; not 20, and not on the drawn stand-in grounds.**
+
+## 75. Two of three faults were partly the marks
+
+Mitchell et al. 1976 came in at its source after 74 (hinds of 5 to 10 years shot by month on Rum, tables II and III, taken out by the librarian). Nothing was run. Beside the middle of our held herds, 2 to 10 deer per km2:
+
+| | real, with a calf | ours | real, without | ours |
+|---|---|---|---|---|
+| calving the next year | 0.43 (47 hinds) | 0.61 to 0.72 | 0.93 (40) | 0.69 to 0.92 |
+| fat in October | kidney 99 g, rump 8 g | 6.6 to 8.3 % | kidney 676 g, rump 342 g | 6.8 to 10.8 % |
+
+- **Hinds with a calf breed too seldom: not shown.** These bred less often than ours. Rum's North Block in 1971 to 1973, with 0.79 to 0.96, is the other end. Ours lie between.
+- **Hinds with a calf are too thin in October: not shown, and 9 % was the wrong mark.** It is what elk need to breed every year. Real hinds with a calf here had hardly any fat to see. Grams at the kidney are not a share of the body, and no rule to turn one into the other for red deer is held, so no new mark is set.
+- **What stands is the gap.** Real hinds without a calf had seven times the kidney fat of those with one, and were 11 kg heavier without the gut (61.3 and 50.4). Ours have 1.0 to 1.3 times the fat. On the loop's ground there is hardly a gap at all.
+- **Hinds without a calf are fattest in November** (kidney 874 g), as the review had it. Ours are past their best by September.
+- **Calves die too often in winter.** This paper says nothing on it. It stands.
+
+The verdict of 74 stays failed.

@@ -522,3 +522,8 @@ wrightnafplio:
   link: https://macaulay.webarchive.hutton.ac.uk/livestocksystems/nafplio/proceedings/wright/wright1.htm
   read: full text, figure 4 not online
   used: 'rule: what grass is worth as grazers pick it, by month (diet)'
+mitchell1976annual:
+  authors: Mitchell, B.; et al.
+  year: '1976'
+  read: 'tables II and III, as taken out by the librarian (red-deer-hinds-by-month.csv)'
+  used: 'check: weight, fat and calving of hinds with and without a calf, by month'

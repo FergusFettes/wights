@@ -1445,3 +1445,20 @@ Another reader, told to give no diet value, described the three sites. Portugal 
 | | April | 0.03 | 0.00 to 0.15 | under 0.10 |
 
 Told now: the hill deer eat 97 % grass in January and no heather. Scottish hill deer eat more heather in winter (Latham 1999), so that is wrong whatever the kept diets say; it is the old heather fault, not this rule's.
+
+**What happened, 69.** Both papers opened once, their diet tables and the lines about them read, nothing changed after.
+
+| | | forecast | measured | |
+|---|---|---|---|---|
+| Białowieża, 93 rumens | autumn | 0.33 | 0.69 (stags 0.67, hinds 0.71) | FAIL |
+| | winter | 0.54 | 0.69 (0.64, 0.74) | passes, by 0.003 |
+| Cairngorms, dung | January, trees | 0.02 | 0.008 | passes |
+| | April, trees | 0.03 | 0.012 | passes |
+
+Measured is the share of what could be told apart; two fifths to half of each rumen could not. In autumn seven tenths of that was tree too, which leaves the figure where it is.
+
+So in an old mixed forest these deer eat too little browse, by half in autumn. The two Polish studies disagree on that season more than threefold (0.22 of bites in 1967 with a tame hind for the most part, 0.69 in rumens), and `twig_mix` was set on the low one. It is not set again on a kept test: every joined run carries 0.6 and, as the high case, 2.0, which gave 0.57 in winter and 0.52 in autumn on the 800 kg/ha floor. The hill passes say little, as there were few trees to eat.
+
+**Heather.** The Cairngorm deer ate 58 % heather in April, 39 % grasses and herbs. Ours eat 91 to 93 % green grass and no heather. The old fault, now with a number on it.
+
+**The high case, `twig_mix` 2.0, in the three woods** at 5, 10 and 30: young 0.14, 0.26, 0.55; mixed 0.25, 0.45, 0.71; closed 0.60, 0.72, 0.70. So the mix moves a young wood by half again or more at 5 and 10, a closed one by little: there what is in reach is soon gone either way. The body matters more: at 10 in the young wood, 0.12 to 0.46 over four bodies.

@@ -1,5 +1,6 @@
 """Share of a wood's browse that deer take, by kind of wood and deer per km2 (docs/predictions.md 67, 68). Usage: young_wood.py young|closed|mixed BODY..."""
 
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
@@ -18,6 +19,7 @@ from wights.start import founders
 
 TREES = ("birch", "rowan", "oak", "pine")
 N, KM2 = 30, 9.0
+MIX = float(os.environ.get("TWIG_MIX", 0.6))
 # share of the ground, crowns over it, stems/ha within reach of 1.5 cm and 2 m, seedlings/ha. Assumed
 WOODS = {"young": (0.3, 0.5, 3000, 3000), "closed": (0.9, 0.85, 100, 1500), "mixed": (0.6, 0.65, 800, 2500)}
 SETTLE, READ = 3, 2
@@ -37,7 +39,7 @@ def run(job):
     q = len(TREES)
     offer = wood[..., None] * browse.offer(np.full((q, 1), stems / q), np.full((q, 1), 1.5), np.full((q, 1), 2.0), np.full(q, seedlings / q))
     p.lay(crowns * wood, offer.sum(-1))
-    h = Herd(land, p.standing(0), body, species=s._replace(breed=1.0, build=0.08, womb_size=0.75))
+    h = Herd(land, p.standing(0), body, species=s._replace(breed=1.0, build=0.08, womb_size=0.75, twig_mix=MIX))
     founders(h, round(per_km2 * KM2), seed=body)
     eaten, stock = np.zeros((N, N)), 0
     for t in range(12 * (SETTLE + READ)):

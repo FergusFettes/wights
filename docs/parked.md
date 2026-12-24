@@ -18,3 +18,5 @@ One chapter is open at a time. A new question comes here first.
 | Rum from 1986 on | the one exam of the body | Fergus opens it |
 | Mothers' ground, unequal ground, rank at the food | why prime hinds die together | the two short winter tries are written down |
 | Counts of deer, Carrifran, roe, shooting | deer numbers under culling; a second animal | Fergus says |
+| Heather: Cairngorm deer ate 58 % of it in April, ours none | food and shelter on open hill, and what deer do to heather | open hill is joined to weald's ground layer; it would move the bodies and Rum's cards |
+| `twig_mix` between two Polish autumns, 0.22 and 0.69 | how hard deer press a wood in autumn | a joined result turns on it; carried as 0.6 and 2.0 till then |

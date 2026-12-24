@@ -1418,3 +1418,15 @@ On the orchestrator's word: find measured diets of red deer in woods, deal them,
 Values already seen, so never a test: the Netherlands and Denmark by season, Scottish plantations (Latham 1999), Hungary, the Czech floodplain, and the 52 % browse of the European review. That review's tables (Underhill-Day & Liley 2006, appendix 3) stay unread, as they may hold the kept studies.
 
 The kept three are scored once, when the rule is fixed. Beside them goes Rum, open hill without trees: what the change does to its deer must be told.
+
+**The rule, 68.** Browse is bitten plant by plant: half speed at 5 kg/ha in reach (assumed; oak saplings were eaten at 22 to 24 g a minute, seen in an abstract only). It is mixed into the diet by its worth beside what else is eaten, times `twig_mix`. That one number was set on Poland 1967, floor guessed at 800 kg/ha: 0.6, where 0.5 to 0.7 is nearest. Trees and shrubs at 0.5 and 0.7: winter 0.37 and 0.40 (Poland 0.53), spring 0.54 and 0.55 (0.54), summer 0.29 and 0.35 (0.38), autumn 0.22 and 0.28 (0.22). The Veluwe and Jutland pinewoods, 0.05 to 0.17, come out only with 2 to 8 kg/ha in reach, and what was in reach there is not known. The floor matters more than the mix: at 300 kg/ha browse is 0.70 of the winter's food whatever the mix. So a diet tests the ground as much as the deer.
+
+**Forecast for three fixed woods**, 9 km2 each, at 5, 10 and 30 deer let go per km2 (`scripts/young_wood.py`): young (three tenths of the ground), closed (nine tenths, few stems in reach), mixed. Not blind for the young one: at a mix of 1.0 it had given 0.04 to 0.18, 0.09 to 0.40 and 0.26 to 0.73 near 8, 15 and 28 deer. Share of the browse taken, mean of four bodies:
+
+| wood | 5 | 10 | 30 |
+|---|---|---|---|
+| young | 0.08 | 0.16 | 0.45 |
+| closed | 0.6 | 0.8 | 0.95 |
+| mixed | 0.2 | 0.35 | 0.75 |
+
+The closed wood is where they matter, having little in reach. Rum, open hill: no change at all, to the bit.

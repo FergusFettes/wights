@@ -2020,3 +2020,25 @@ On the loop's ground, 18 seeds, middle (worst):
 | after a poor year | 0.07 (0.14) | 0.08 (0.29) | 0.12 (0.38) | 0.29 (0.83) | 0.51 (0.93) |
 
 As told: calves pass now; hinds still calve too seldom. **Fit for use at 2 to 10, as before.** These herds bite two days' worth a day.
+
+## 86. Grass under trees, told to the 1 km2 rule (forecast)
+
+In 85 the largest single cause of how much a body browses was the grass our own ground grew under trees. weald grows that grass itself, so the rule should be told it.
+
+**Fine runs to fit to** (`scripts/floor.py`): 5 km of made-up ground, each km2 with its own floor, half to twice a level of 250 or 800 kg dry per ha a year (measured woods: 110 to 800, two to 1,370); held at 2, 5, 10; `twig_mix` 0.6 and 2.0; one day's biting; two seeds; eight bodies, every other one of the 18 (0, 5, 8, 13, 20, 22, 25, 31; body 22 and 0, 8 fitted before).
+
+**The form**, all per ha of land, F = floor x crowns / 1000:
+share eaten = 1 - exp(-q (1 + k crowns + m F) x deer x (grass + f F + a) / (their mean round about + a) / (offer + c)).
+One shape for all bodies; each body and mix gets its own q and nothing else. Low, middle and high are the shape with q at the 10th, 50th and 90th place of a bell curve laid on the 16 logs of q. If m or f gives less than 0.01 of the spread told, it goes.
+
+**Judged once**, on ground and bodies not fitted to: the Humber box, 10 km of real ground with made-up woods; the other ten bodies (3, 6, 12, 18, 21, 23, 27, 32, 34, 39).
+1. At 5 deer, both floors, both mixes: middle within 20 % of the middle of the 20 fine herds, by the whole box. *Told: passes at one floor of the two, 60 %.*
+2. Low to high holds 14 to 18 of the 20 at each floor. *Told: 13 to 17; bodies differ more by `bite` and gut than eight can show.*
+3. Floor 800 over floor 250, eaten: the rule's ratio within 15 % of the fine herds' middle ratio. *Told: passes; the ratio is 1.1 to 1.5.*
+4. 2 and 10 deer (floor 400, mix 0.6): middle within 25 %. *Told: passes at 10.*
+5. By km2, error no more than 1.25 times that of twin seeds. *Told: fails, as in 85.*
+
+**How much of the low-to-high gap goes:** the spread between bodies with the floor held the same for all, against 85's (sd of the log of share eaten, 5 deer). *Told: a tenth to a quarter less; most of the gap is the deer's own and stays.*
+
+Nothing in the deer changes.
+Cost: rung 2, 5 min, 0 gpu-min, 0.1 GB, seeds 2 and 2.

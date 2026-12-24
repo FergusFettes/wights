@@ -8,7 +8,7 @@ TREES = tuple(browse.SCOTTISH)
 
 
 def answers(z):
-    out = {"known": browse.known(z["grass_round"]), "offer": browse.offer(z["stems"], z["dbh"], z["height"], z["seedlings"])}
+    out = {"counted": browse.counted(z["trees"], z["bramble"]), "known": browse.known(z["grass_round"]), "offer": browse.offer(z["stems"], z["dbh"], z["height"], z["seedlings"])}
     on = out["offer"]  # stems, seedlings, crowns and grass are all told per land, not per square
     for k, rule in browse.HELD.items():
         eaten = out[f"taken_{k}"] = browse.taken(z["deer"], on.sum(-1), z["crowns"], z["floor"], z["grass"], z["grass_round"], rule)
@@ -24,6 +24,7 @@ def cases(n=60, sizes=6):
     z = dict(stems=10 ** rng.uniform(-1, 3.5, (n, len(TREES), sizes)), dbh=rng.uniform(0.5, 30, (n, len(TREES), sizes)), seedlings=10 ** rng.uniform(0, 3.7, (n, len(TREES))),
              deer=rng.choice([0, 1, 2, 5, 10], n).astype(float), crowns=rng.uniform(0, 1, n), grass=rng.uniform(0, 1, n), grass_round=rng.uniform(0.05, 0.8, n))  # fmt: skip
     z["floor"] = 10 ** rng.uniform(1, 3.5, n)  # grass under crowns, kg per ha a year
+    z["trees"], z["bramble"] = 10 ** rng.uniform(-1, 2, n), rng.choice([0.0, 5.0, 300.0, 1500.0], n)  # kg per ha of land
     z["land"] = np.where(np.arange(n) % 3, 1.0, rng.uniform(0.05, 1, n))  # share of the square; the rest is water
     z["height"] = 1.3 + 0.8 * z["dbh"]
     z["stems"][:3], z["seedlings"][:3] = 0, 0  # bare ground

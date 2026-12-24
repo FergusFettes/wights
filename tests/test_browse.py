@@ -76,3 +76,7 @@ def test_no_deer_eats_more_browse_than_it_eats_of_everything():
 
 def test_poor_ground_is_not_known():
     assert browse.known(np.array([0.1, 0.24, 0.25, 0.6])).tolist() == [False, False, True, True]
+
+
+def test_bramble_fills_up_what_trees_leave_short():
+    assert browse.counted(np.array([5.0, 5.0, 60.0, 5.0]), np.array([0.0, 4.0, 900.0, 900.0])).tolist() == [5, 9, 60, browse.PLENTY]

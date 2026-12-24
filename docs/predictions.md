@@ -2115,3 +2115,28 @@ Chalk: 1 passes, 2 passes at 5 deer, 3 fails. The hill fails 1, as told, and 2 a
 **By how poor the ground is** (open grass, share of the country round; middle over fine at 5 deer, two floors): Ladder hills 0.15, 0.71 and 0.75; Rannoch 0.19, 0.85 and 0.75; Humber 0.25, 1.35 and 1.24; Lakes 0.37, 1.11 and 1.02; Breckland 0.59, 1.01 and 1.04; chalk 0.64, 1.06 and 1.09. So under a fifth of open grass the rule is a quarter to a third too low, and `high` is raised 1.4 times there, fading out by a quarter. Those squares are to be marked as not known: most of our bodies cannot live there at 5, and they eat too little heather. No fitting after this but for a change in the deer themselves.
 
 **Looked at after, by the reviewer:** against the middle of mix 0.6 alone (q 0.70), the arms at 2 and 10 are like for like, and the chalk is 1.21 at 2, 1.06 and 1.12 at 5 and 1.08 at 10, inside every mark. The FAIL above stays as written. On that footing the hill is worse: 0.79 at 2, 0.63 and 0.67 at 5, 0.61 at 10, so on poor ground the middle is nearer 1.5 times too low than 1.4. The 1.4 stays: such squares are not known, and `browse.known` says so beside every number. What one deer takes is capped at 750 kg a year, all that ours eat of everything.
+
+## 91. Bramble as browse beside the trees (forecast)
+
+weald now grows bramble, 840 to 1,660 kg per ha a year under a closed wood; the 1 km rule was fitted at some 2 to 60 kg of browse. Does `taken` still tell the kg eaten when bramble is counted in `on_offer`? Fine herds as in 87, today's deer with one day's biting, on the Lakes and the chalk box, floor 400, mix 0.6, held at 2 and 5, 18 bodies: bramble 0, 300 and 1,000 kg per ha under crowns, laid as more of the stand-in's browse (so its worth by month is that of twigs, not bramble's own 0.46 to 0.49).
+
+**Marks**, the bodies that stand, the rule at mix 0.6 (q 0.70): (1) kg eaten told within 25 % at 300 and at 1,000, on both boxes. If it fails, bramble needs a rule of its own and `on_offer` is not to be given it.
+
+*Told:* fails at 1,000, too low by 30 to 50 %: the rule levels off by 21 kg on offer, the deer's own by what fills them. 300 fails on one box. A deer takes 60 to 100 kg of browse a year without bramble, 200 to 350 with 1,000.
+Cost: rung 2, 4 min on the box, 0 gpu-min, 0.1 GB, 18 bodies.
+
+**What happened, 91: FAILS, the other way from what was told.** The rule is not too low but twice too high (`scripts/bramble.py tell`):
+
+| | chalk, 2 deer | chalk, 5 | Lakes, 2 | Lakes, 5 |
+|---|---|---|---|---|
+| browse a deer a year, kg: no bramble, 300, 1,000 | 30, 33, 34 | 31, 38, 39 | 37, 36, 36 | 26, 29, 29 |
+| rule over fine: no bramble, 300, 1,000 | 1.21, **1.99, 2.27** | 1.13, **1.70, 1.96** | 0.99, **1.89, 2.18** | 1.36, **2.25, 2.62** |
+
+Our deer eat hardly more browse when they stand in bramble: browse is a side dish for them, some 35 kg of 550 a year, and is quickly had at a few kg per ha. What bramble does is take the biting off the trees. **That is our deer and may not be real ones:** fallow in north Wales ate bramble as 46 to 87 % of their diet by month (Gresham 2025, by weald). Ours take it for twigs.
+
+**A mend, made after seeing this:** `browse.counted`: bramble fills up what trees leave short of 20 kg per ha and adds nothing past it; what is eaten is then split over trees and bramble by all that stands. On the two boxes the rule over the fine herds is then 1.14 to 1.59, where without bramble it is 0.99 to 1.36.
+
+**One look at Breckland, written before** (same runs): with `counted`, rule over fine at 300 and at 1,000 no more than 1.35 times what it is there without bramble, and no less than 0.8 of it. *Told:* passes, 1.0 to 1.3.
+Cost: rung 2, 2 min on the box, 0 gpu-min, 0.1 GB.
+
+**What happened: PASSES on Breckland.** Rule over fine without bramble 1.07 and 1.04 (2 and 5 deer); with `counted` 1.33 and 1.41 at 2, 1.17 and 1.24 at 5, so 1.13 to 1.32 times its own; without it 1.90 to 2.49. It stays a little high at 2 deer.

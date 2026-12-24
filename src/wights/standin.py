@@ -53,32 +53,33 @@ class Supply:
 
 
 def smooth(rng, n, width):
-    f = np.fft.rfftn(rng.standard_normal((n, n)))
-    ky, kx = np.fft.fftfreq(n)[:, None], np.fft.rfftfreq(n)[None]
-    v = np.fft.irfftn(f * np.exp(-2 * (np.pi * width) ** 2 * (kx**2 + ky**2)), (n, n), axes=(0, 1))
+    n = n if np.ndim(n) else (n, n)
+    f = np.fft.rfftn(rng.standard_normal(n))
+    ky, kx = np.fft.fftfreq(n[0])[:, None], np.fft.rfftfreq(n[1])[None]
+    v = np.fft.irfftn(f * np.exp(-2 * (np.pi * width) ** 2 * (kx**2 + ky**2)), n, axes=(0, 1))
     return (v - v.mean()) / v.std()
 
 
 class Square:
-    """Holds the age of the grass, so give each herd its own. weather, if given, maps (year, month) to air temperature."""
+    """side: m, or north to south and west to east. Holds the age of the grass, so give each herd its own. weather, if given, maps (year, month) to air temperature."""
 
     def __init__(self, side=10000.0, size=100.0, seed=0, supply=Supply(), weather=None):
         self.p, self.seed, self.weather = supply, seed, weather
-        fine = int(side // 50)
+        fine = tuple(int(a // 50) for a in (side if np.ndim(side) else (side, side)))
         rng = np.random.default_rng([seed, 1])
         wet, tree = smooth(rng, fine, 500 / 50), smooth(rng, fine, 300 / 50)
         # Valley order: grassland on the lowest ground, wet ground next, heath above, woods in patches.
-        ground = np.full((fine, fine), -1)
+        ground = np.full(fine, -1)
         ground[tree >= np.quantile(tree, 1 - supply.cover[3])] = 3
         rest = ground < 0
         g, h, w = supply.cover[:3]
         q = np.quantile(wet[rest], [g / (g + h + w), (g + w) / (g + h + w)])
         ground[rest] = np.where(wet[rest] < q[0], 0, np.where(wet[rest] < q[1], 2, 1))
         f = int(size // 50)
-        n = fine // f
-        blocks = ground[: n * f, : n * f].reshape(n, f, n, f)
+        n = (fine[0] // f, fine[1] // f)
+        blocks = ground[: n[0] * f, : n[1] * f].reshape(n[0], f, n[1], f)
         self.cover = np.stack([(blocks == i).mean((1, 3)) for i in range(4)], -1)
-        self.land = Land(size, self.cover @ SHELTER, np.ones((n, n), bool))
+        self.land = Land(size, self.cover @ SHELTER, np.ones(n, bool))
         yearly = np.zeros((4, 4))
         yearly[0, 0] = supply.grassland
         yearly[1, 0], yearly[1, 2] = supply.heath

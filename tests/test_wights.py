@@ -497,3 +497,19 @@ def test_all_herbage_counts_as_grass_when_heather_is_taken_early():
         e = h.step(food).eaten.sum((0, 1))
         got.append(e[2] / e.sum())
     assert np.ptp(got) < 0.06, got
+
+
+def test_as_many_leave_for_good_as_were_marked_leaving():
+    sq = Square((3000.0, 9000.0), 100.0, 1)
+    assert sq.land.shape == (30, 90)
+    n = 6000
+    for full, stags in ((1e9, 0.82), (1e-9, 0.33)):
+        h = Herd(sq.land, sq.standing(5) * 1e3, 1, 5, RED_DEER._replace(far=1.0, far_full=full, far_dies=0.0, accident_f=0.0, accident_m=0.0, trips_f=0.0, trips_m=0.0))
+        rng = np.random.default_rng(0)
+        h.add(np.arange(n) % 2, 780, 70.0, 0.15, rng.uniform(0, 9000, n), rng.uniform(0, 3000, n))
+        for _ in range(3):
+            f = sq.food(h.month, h.standing)
+            h.step(f)
+        left = 1 - np.bincount(h.a["sex"][h.years > 2], minlength=2) / (n / 2)
+        # some leavers find room inside the strip at once, so fewer are gone than left
+        assert left[0] == pytest.approx(0.10, abs=0.02) and left[1] == pytest.approx(stags, abs=0.03)

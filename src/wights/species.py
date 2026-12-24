@@ -110,6 +110,16 @@ class Species(NamedTuple):
     settle: float = 200.0  # m, young home from the mother's
     leave_day: int = 790  # age of males at leaving
     leave_m: float = 3000.0  # mean distance
+    # leaving for good, both sexes, at leave_day and in place of leave_m: 468 marked deer of Snillfjord, Norway (Loe and others 2009; docs/predictions.md 62)
+    far: float = 0.0  # 0 off; 1: whoever goes past the edge is gone; 2: comes in over the far side, as if all land round were like this land; 3: so north and south only. Dry land only
+    far_f: float = 0.10  # share of hinds
+    far_m: float = 1.80  # log odds for stags at density 0 of theirs
+    far_fall: float = -2.80  # and for each unit of it: 0.1 stands for empty ground, 0.9 for full
+    far_full: float = 20.0  # deer of a year and over per km2 that count as full; set by the ground
+    far_near: float = 8700.0  # m, the least that counts as leaving
+    far_empty: float = 17_300.0  # m past that on the mean, from empty ground; no longest
+    far_crowded: float = 28_300.0  # from full ground
+    far_dies: float = 0.05  # of leaving, a guess
 
 
 RED_DEER = Species()

@@ -553,7 +553,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
         side = max(1, int(s.crowd_m / size))
         across = (nx + side - 1) // side
         crowd = np.zeros(1)
-        if s.breed > 0 and abs(doy - s.rut_day) < 5 * s.rut_sd + 1:
+        if (s.breed > 0 and abs(doy - s.rut_day) < 5 * s.rut_sd + 1) or s.far > 0:
             crowd = np.zeros(((ny + side - 1) // side) * across)
             for i in range(n):
                 if alive[i] and day - born[i] >= 365:
@@ -580,7 +580,33 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 elif conceived[i] >= 0 and day - conceived[i] >= s.gestation:
                     due[nd] = i
                     nd += 1
-            elif age == s.leave_day + int(60 * draw(seed, ident[i], 0, 46)):
+            if s.far > 0:
+                if age != s.leave_day + int(60 * draw(seed, ident[i], 0, 46)):
+                    continue
+                full = min(crowd[cell[i] // nx // side * across + cell[i] % nx // side] / s.far_full, 1.0)
+                if draw(seed, ident[i], 0, 64) >= (s.far_f if sex[i] == 0 else 1 / (1 + np.exp(-(s.far_m + s.far_fall * (0.1 + 0.8 * full))))):
+                    continue
+                if draw(seed, ident[i], 0, 65) < s.far_dies:
+                    away[i] = True  # dies on the way, told among those gone
+                    continue
+                far = s.far_near - (s.far_empty + (s.far_crowded - s.far_empty) * full) * np.log(draw(seed, ident[i], 0, 66))
+                best, bx, by = -1.0, hx[i], hy[i]
+                for q in range(4):
+                    turn = 2 * np.pi * draw(seed, ident[i], 0, 67 + q)
+                    x, y = hx[i] + far * np.cos(turn), hy[i] + far * np.sin(turn)
+                    if not (0 <= x < nx * size and 0 <= y < ny * size):
+                        if s.far < 2 or (s.far > 2 and not 0 <= x < nx * size):
+                            away[i], best = True, -1.0
+                            break
+                        x, y = x % (nx * size), y % (ny * size)
+                    c = min(int(y // size), ny - 1) * nx + min(int(x // size), nx - 1)
+                    if walkable[c]:
+                        good = _feed(c, c, K, order, share, worth, fill, 1 / gut)
+                        if good > best:
+                            best, bx, by, at = good, x, y, c
+                if best >= 0:
+                    hx[i], hy[i], cell[i], spots[i, 1] = bx, by, at, at
+            elif sex[i] == 1 and age == s.leave_day + int(60 * draw(seed, ident[i], 0, 46)):
                 best = -1.0
                 bx, by = hx[i], hy[i]
                 for q in range(4):

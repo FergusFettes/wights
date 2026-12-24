@@ -1,0 +1,51 @@
+"""What passes between deer and small trees. From stems by tree and size, the browse a deer can reach; from what was eaten, the share bitten of each tree and what that does to it.
+Plain arrays in and out; knows no grower of trees. Stems (..., tree, size), trees in the caller's order. Sources: docs/deer-and-trees.md."""
+
+import numpy as np
+
+REACH = 2.0  # m, how high a red deer bites
+CROWN = 0.7  # share of a small tree's height that carries leaves
+DRY = 0.35  # dry share of a broadleaf's leaves; a needle's is 0.45
+LEAF = 0.1084  # kg fresh on a stem of 1 cm in full light
+LEAF_SIZE = 1.7  # power of the diameter
+TWIG = 0.3  # the year's new wood, kg per kg of leaf
+BITE = 0.5  # share of the year's shoots by weight that a mouth can get at
+KILL = 0.05  # a year, stems that die when all their new shoots are bitten
+SEEDLING_LEAF = 0.01  # kg dry on a seedling of half a metre, new wood with it
+SEEDLING_YEARS = 6.0  # from seed to 1.3 m where nothing bites
+SEEDLING_DEATH = 0.1  # a year, over that time
+# Bites for the same plants on offer, birch 1: two studies that disagree, both to be run
+SCOTTISH = {"birch": 1.0, "rowan": 1.9, "aspen": 1.7, "willow": 1.0, "oak": 0.8, "ash": 1.0, "elm": 1.0, "lime": 1.0, "hornbeam": 1.0, "hazel": 1.0, "beech": 1.0, "alder": 0.5, "pine": 0.5, "holly": 0.5, "yew": 0.5, "juniper": 0.5}  # fmt: skip
+HAINICH = SCOTTISH | {"oak": 5.2, "ash": 2.8, "elm": 4.1, "hornbeam": 1.5, "lime": 1.2, "beech": 0.4}
+
+
+def within(height, reach=REACH):
+    """Share of a tree's leaves under the reach, its crown even from base to top: falls smoothly with height."""
+    h = np.maximum(height, 1e-6)
+    base = (1 - CROWN) * h
+    return np.clip((reach - base) / (h - base), 0.0, 1.0)
+
+
+def offer(stems, dbh, height, seedlings=0.0, reach=REACH, light=1.0):
+    """kg dry a year within reach and mouth, per tree (..., tree), leaf and new wood, for stems and seedlings under 1.3 m per ha."""
+    leaf = (stems * within(height, reach) * DRY * LEAF * light * np.maximum(dbh, 0.0) ** LEAF_SIZE).sum(-1) * (1 + TWIG)
+    return BITE * (leaf + SEEDLING_LEAF * np.asarray(seedlings, float))
+
+
+def split(eaten, on_offer, choice):
+    """Share bitten of what each tree offers, (..., tree), when `eaten` in all was taken: 1 - exp(-choice x), x such that it adds up. Told for trees that offer nothing too: what one would lose if it stood there."""
+    on_offer, choice = np.asarray(on_offer, float), np.asarray(choice, float)
+    want = np.asarray(eaten, float)[..., None]
+    lo, hi = np.zeros(want.shape), np.full(want.shape, 60.0 / choice.min())
+    for _ in range(60):
+        x = 0.5 * (lo + hi)
+        short = (on_offer * -np.expm1(-choice * x)).sum(-1, keepdims=True) < want
+        lo, hi = np.where(short, x, lo), np.where(short, hi, x)
+    return -np.expm1(-choice * hi) * (want > 0)
+
+
+def effect(bitten):
+    """What a year's biting does to each tree: share of growth lost by stems within reach, share of them killed, and share of seedlings that still come through to 1.3 m, each held back longer among its dangers."""
+    b = np.clip(bitten, 0.0, 1.0)
+    years = SEEDLING_YEARS / (1 - np.minimum(b, 0.98))
+    return dict(browse_lost=b, browsed=KILL * b, est_scale=np.exp(-SEEDLING_DEATH * (years - SEEDLING_YEARS)) * (1 - KILL * b) ** years)

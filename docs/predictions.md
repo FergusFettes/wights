@@ -1382,3 +1382,7 @@ Numbers and the winter fell as told on the 17 before. The four draws that no lon
 ## 66. The last winter try: the unborn calf's cost by her weight
 
 `womb_size` 0.75, as Scott et al. 2011 scale it, for a cost charged alike to every hind. 3.4 MJ a day at term is right at 70 kg; mine weigh 80 to 88 in October and less by May, so most pay 5 to 15 % more, and thin ones less as they shrink. I expect next to nothing: prime hinds in the worst winter -0.01 (-0.03 to +0.01), calves and mothers' slope within 0.01. It goes in whatever it does, as the flat cost was a fault and not a choice.
+
+**What happened, 66.** Next to nothing, as told: prime hinds in the worst winter +0.002 (-0.008 to +0.015), calves -0.005 (-0.035 to +0.019), mothers' slope +0.004 (-0.002 to +0.010), hinds over ten years +0.02 (-0.01 to +0.06). It goes into the working body (`breed=1, build=0.08, womb_size=0.75`).
+
+**The winter is closed here.** Two tries, neither moves it: milk that ends with her fat, +0.003; the unborn calf by weight, +0.002. No number of the body mends it (64). In its worst winter the middle draw keeps 0.81 of its prime hinds for Rum's 0.92, and the hill holds fewer deer than Rum did. What is left is how the hill is shared, and its food. Both are parked. Rum is a check on the body, not the goal.

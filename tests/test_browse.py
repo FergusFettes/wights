@@ -1,0 +1,32 @@
+import numpy as np
+
+from wights import browse
+
+
+def test_reach_falls_smoothly_with_height():
+    h = np.linspace(0.5, 12, 200)
+    s = browse.within(h)
+    assert s[0] == 1 and (np.diff(s) <= 0).all() and np.abs(np.diff(s)).max() < 0.06 and s[-1] == 0
+
+
+def test_bites_add_up_and_follow_choice():
+    offer, choice = np.array([[100.0, 40.0, 10.0], [0.0, 5.0, 5.0]]), np.array([1.0, 1.9, 0.4])
+    b = browse.split([30.0, 4.0], offer, choice)
+    assert np.allclose((b * offer).sum(-1), [30, 4], atol=1e-6)
+    assert (b[:, 1] > b[:, 0]).all() and (b[:, 0] > b[:, 2]).all()
+    x = -np.log1p(-b) / choice
+    assert np.allclose(x, x[:, :1])
+
+
+def test_nothing_eaten_nothing_bitten_and_all_eaten_all_bitten():
+    offer, choice = np.array([100.0, 40.0]), np.array([1.0, 2.0])
+    assert (browse.split(0.0, offer, choice) == 0).all()
+    assert (browse.split(500.0, offer, choice) > 0.999).all()
+    e = browse.effect(np.array([0.0, 0.5, 1.0]))
+    assert e["est_scale"][0] == 1 and (np.diff(e["est_scale"]) < 0).all() and e["browsed"][2] == browse.KILL
+
+
+def test_a_thicket_offers_more_than_a_tall_wood():
+    thick = browse.offer(np.array([[8000.0]]), np.array([[1.3]]), np.array([[1.8]]))
+    tall = browse.offer(np.array([[800.0]]), np.array([[20.0]]), np.array([[18.0]]))
+    assert 150 < thick[0] < 500 and tall[0] == 0

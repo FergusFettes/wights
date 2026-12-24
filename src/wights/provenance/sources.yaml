@@ -453,3 +453,10 @@ tanentzap2013:
   link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3728932/
   read: part
   used: 'docs/deer-and-trees.md: growth and survival lost by young birch'
+huber2019:
+  authors: Huber, N.
+  year: '2019'
+  title: 'Projections of forest dynamics (thesis), ch. 1 table 1: ForClim defaults'
+  link: ''
+  read: secondhand
+  used: 'constants: leaves on a stem by its diameter, as given in weald british15.yaml'

@@ -8,9 +8,9 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
-| rules | 6 | 3 | 10 | 14 | 4 | 37 |
+| rules | 6 | 3 | 12 | 15 | 4 | 40 |
 | constants | 12 | 33 | 26 | 60 | 20 | 151 |
-| tables | 4 | 1 | 5 | 9 | 8 | 27 |
+| tables | 4 | 5 | 8 | 15 | 8 | 40 |
 
 ## Red deer, `species.py`
 
@@ -214,6 +214,19 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `standin.SHELTER` | share of cold kept off by ground | in the code | assumed |  |
 | `wealdplants.HEATHER` | measured mass; the loss follows from it; not credited | in the code | adapted, read there | macarthur2011 |
 | `wealdplants.PLACES` | wetness and base status of the three grounds | in the code | assumed |  |
+| `browse.REACH` | m, how high a red deer bites; range 1.6 to 2.0; leaders safe at about 2 m; seldom over 1.6 m by Renaud 2003 | 2.0 | published, as another quotes it | harmergill2000 |
+| `browse.CROWN` | share of a small trees height that carries leaves; range 0.5 to 0.9 | 0.7 | assumed |  |
+| `browse.DRY` | dry share of a broadleafs leaves; a needles is 0.45; range 0.35, needles 0.45; ForClim | 0.35 | published, as another quotes it | huber2019 |
+| `browse.LEAF` | kg fresh on a stem of 1 cm in full light; range 0.025 in deep shade to 0.108; ForClim, broadleaves | 0.1084 | published, as another quotes it | huber2019 |
+| `browse.LEAF_SIZE` | power of the diameter; range 1.4 pine, 1.7 broadleaves; ForClim | 1.7 | published, as another quotes it | huber2019 |
+| `browse.TWIG` | the years new wood, kg per kg of leaf; range 0.15 to 0.6 | 0.3 | assumed |  |
+| `browse.BITE` | share of the years shoots by weight that a mouth can get at; range 0.3 to 0.8 | 0.5 | assumed |  |
+| `browse.KILL` | a year, stems that die when all their new shoots are bitten; range 0.03 to 0.15; oak, beech, ash; five years, in shade, by eye off fig. 1 | 0.05 | adapted, read there | harmergill2000 |
+| `browse.SEEDLING_LEAF` | kg dry on a seedling of half a metre, new wood with it; range 0.003 to 0.03 | 0.01 | assumed |  |
+| `browse.SEEDLING_YEARS` | from seed to 1.3 m where nothing bites; range 4 to 15 | 6.0 | assumed |  |
+| `browse.SEEDLING_DEATH` | a year, over that time; range 0.02 to 0.25; the clipping trial lost 0.01 to 0.05 a year uncut; Creag Meagaidh 0 to 0.25 | 0.1 | assumed |  |
+| `browse.SCOTTISH` | bites for the same plants on offer, birch 1. Birch, rowan, aspen, willow and oak from 15 birchwoods; ash and beech as birch by Harmer and Gill; elm, lime, hornbeam and hazel as birch, alder and the evergreens half, assumed | in the code | adapted, read there | kirkland2026, harmergill2000 |
+| `browse.HAINICH` | the same, by a beech wood with roe for the most part, tied at aspen; what it lacks is taken from the other | in the code | adapted, read there | ohse2017 |
 
 ## Rules, and the numbers written inside them
 
@@ -256,3 +269,6 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | stand-in's weather | growth x exp(vary z); with real weather, warmth over 4 degrees gives its part | 9 September | adapted, as another quotes it | tiree, tiley1986, holland2008 | 4 degrees is the usual base for grass, no source noted | `standin.Square.year`, `standin.Square.air`, `standin.Square.much` |
 | stand-in's food | digestible less with age of leaf; gut room 1, 1, 0.75 and 0.9 of grass, dead, heather and browse | 0.95 most lost in a month; 0.15 least digestible; 0.85 most digestible; 0.75 gut room of heather; 0.9 gut room of browse | assumed, read there | milne1978 | only the table of digestibility has sources; gut room and bounds were written without one | `standin.Square.food`, `standin.Square.standing` |
 | weald's plants as food | weald's ground layer by month; digestible as weald says | 30 years weald's plants grow first; 2000.0 mm of rain; 1e-30 guard; 0.95 most lost in a month; 0.45 digestible where weald has none standing; 0.3 digestible dead where none stands; 0.15 least digestible; 0.85 most digestible; 0.75 gut room of heather | adapted, read there | weald | weald e6bec75; the stand-in's woods count as heath | `wealdplants.WealdPlants.__init__`, `wealdplants.WealdPlants.standing`, `wealdplants.WealdPlants.food` |
+| food on small trees | BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each |  | adapted, as another quotes it | huber2019 | the leaves are ForClim's, as weald holds them, made on trees and not on saplings; the even crown, the mouth's share and the seedlings are assumed. No kg under 2 m was found for British trees | `browse.within`, `browse.offer` |
+| who is bitten | share bitten = 1 - exp(-choice x pressure), pressure such that it adds up to what was eaten | 60.0 bisections, and the pressure past which nothing is left | assumed |  | the usual form of bites falling at random; what is eaten of browse in all comes from the herd | `browse.split` |
+| what bites do | growth lost = share bitten; killed = KILL x share; seedlings through = exp(-SEEDLING_DEATH x years more) x (1 - KILL x share)^years, years = SEEDLING_YEARS / (1 - share) | 0.98 most by which a seedling is held back in a year | adapted, read there | harmergill2000, kirkland2026, tanentzap2013 | seedlings with every new shoot cut hardly thickened and died 0.03 to 0.05 a year faster; straight lines between none and all are assumed, and so is the wait of a seedling held back | `browse.effect` |

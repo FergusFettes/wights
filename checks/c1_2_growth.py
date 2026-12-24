@@ -11,7 +11,7 @@ CHECK = dict(id="1.2", mark="between Rum's 0.144 and the 0.38 of the fastest stu
 
 def grows(seed):
     sq = Square(5000.0, 100.0, seed)
-    h = Herd(sq.land, sq.standing(5), seed, 5, RED_DEER._replace(breed=1.0, build=0.08))
+    h = Herd(sq.land, sq.standing(5), seed, 5, RED_DEER._replace(breed=1.0, build=0.08, womb_size=0.75))
     founders(h, 60, seed)
     n = []
     for _ in range(11):

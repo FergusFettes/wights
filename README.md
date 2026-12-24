@@ -20,7 +20,7 @@ A grower of real plants takes the place of `Square`: it gives a `Food` each mont
 uv run --with "weald @ git+ssh://git@github.com/FergusFettes/weald@e6bec75" python scripts/rum_weald.py 0 1
 ```
 
-Numbers of the animal are fields of `Species`, changed by name: `RED_DEER._replace(breed=1.0, build=0.08)`. What is unproven is off by default.
+Numbers of the animal are fields of `Species`, changed by name: `RED_DEER._replace(breed=1.0, build=0.08, womb_size=0.75)`. What is unproven is off by default.
 
 ## Tests
 

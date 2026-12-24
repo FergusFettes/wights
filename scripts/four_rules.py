@@ -1,4 +1,4 @@
-"""The sweep of the four assumed rules, told: each arm against the body as it is, draw by draw (docs/predictions.md 64). uv run python scripts/four_rules.py"""
+"""The sweep of the four assumed rules, told: each arm against the body as it is, draw by draw (docs/predictions.md 64: the bodies before, weald e6bec75; 66). uv run python scripts/four_rules.py"""
 
 import sys
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "checks"))
-from bodies import BEFORE as DRAWS  # noqa: E402
+from bodies import DRAWS  # noqa: E402
 from rum import path  # noqa: E402
 
 ARMS = ["lost_lean=0.2", "lost_lean=0.6", "least_lean=0.5", "least_lean=0.65", "refill=0.4", "refill=0.8", "refill_day=0.005", "refill_day=0.02", "burn=0.015", "burn=0.06", "birth_least=0.5", "birth_least=0.9",

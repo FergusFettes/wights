@@ -13,7 +13,7 @@ from bodies import DRAWS
 
 ROOT = Path(__file__).parents[1]
 WEALD = "28d4b57"  # to go on it is to run every body again
-BODY = {"default": {}, "working": {"breed": 1.0, "build": 0.08}}  # another is told as working,field=value
+BODY = {"default": {}, "working": {"breed": 1.0, "build": 0.08, "womb_size": 0.75}}  # another is told as working,field=value
 CODE = [ROOT / "src/wights" / f"{m}.py" for m in ("engine", "herd", "species", "start", "standin", "wealdplants")] + [ROOT / "scripts/joint.py", Path(__file__)]
 
 

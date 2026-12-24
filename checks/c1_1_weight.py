@@ -15,7 +15,7 @@ WHEN = (5, 8, 9, 10, 1, 2, 3)  # the month at whose end each sample falls
 def weights(side, start, years, skip):
     kg, hits = np.zeros((4, 12)), np.zeros((4, 12))
     sq = Square(side, seed=0)
-    h = Herd(sq.land, sq.standing(5), 0, 5, RED_DEER._replace(breed=1.0, build=0.08))
+    h = Herd(sq.land, sq.standing(5), 0, 5, RED_DEER._replace(breed=1.0, build=0.08, womb_size=0.75))
     founders(h, start, 0)
     for t in range(years * 12):
         m = h.step(sq.food(h.month, h.standing)).month % 12

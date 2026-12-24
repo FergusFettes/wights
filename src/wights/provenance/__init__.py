@@ -13,7 +13,7 @@ from ..standin import Supply
 from .walk import STATUSES, Book
 
 HERE = Path(__file__).parent
-MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants")
+MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants", "browse")
 # Names, indices, and copies of recorded numbers.
 NOT_RULES = {
     "engine": {"ACCIDENT", "NEWBORN", "HUNGER", "LEFT", "DROWNED", "CAUSES", "EATEN", "KEEP", "COLD", "WALK", "WOMB_HEAT", "MILK_HEAT", "LAID_HEAT", "DEAD", "BOOK"},
@@ -46,7 +46,7 @@ def sources() -> dict:
 
 
 def missing() -> dict[str, list]:
-    """What wold's walk finds, and three things of ours: a default without a record, a class with numbers for defaults that is not in FIELDS, a source cited and not listed."""
+    """What wold's walk finds, and what it cannot see."""
     rec, known = BOOK.records(), sources()
     bare = [f"{m}.{c.name}" for m in MODULES for c in BOOK.text(m) if isinstance(c, ast.ClassDef)
             for n in c.body if isinstance(n, ast.AnnAssign) and n.value is not None and any(isinstance(x, ast.Constant) and type(x.value) in (int, float) for x in ast.walk(n.value))]  # fmt: skip
@@ -54,6 +54,7 @@ def missing() -> dict[str, list]:
         "defaults with no record": sorted(f"{short}.{k}" for short, values in FIELDS.values() for k in values if f"{short}.{k}" not in rec["constants"]),
         "classes with numbers, not in FIELDS": sorted(set(bare) - set(FIELDS) - {"herd.Food", "herd.Land"}),
         "cited and not listed": sorted({k for part in ("rules", "constants", "tables") for name, r in rec[part].items() if name != "default_read" for k in r["cite"]} - set(known)),
+        "texts broken by a comma, to be quoted": sorted(f"{name}: {n}" for name, r in rec["rules"].items() for n in r.get("numbers", {}) if isinstance(n, str)),
         "read, and no source to read": sorted(name for part in ("rules", "constants", "tables") for name, r in rec[part].items() if name != "default_read" and r["read"] != "none" and not r["cite"]),
     }  # fmt: skip
 

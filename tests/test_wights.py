@@ -500,18 +500,16 @@ def test_all_herbage_counts_as_grass_when_heather_is_taken_early():
 
 
 def test_as_many_leave_for_good_as_were_marked_leaving():
-    sq = Square((3000.0, 9000.0), 100.0, 1)
-    assert sq.land.shape == (30, 90)
-    n = 6000
+    assert Square((3000.0, 9000.0), 100.0, 1).land.shape == (30, 90)
+    sq, n = Square(3000.0, 100.0, 1), 6000
     for full, stags in ((1e9, 0.82), (1e-9, 0.33)):
         h = Herd(sq.land, sq.standing(5) * 1e3, 1, 5, RED_DEER._replace(far=1.0, far_full=full, far_dies=0.0, accident_f=0.0, accident_m=0.0, trips_f=0.0, trips_m=0.0))
         rng = np.random.default_rng(0)
-        h.add(np.arange(n) % 2, 780, 70.0, 0.15, rng.uniform(0, 9000, n), rng.uniform(0, 3000, n))
+        h.add(np.arange(n) % 2, 780, 70.0, 0.15, rng.uniform(0, 3000, n), rng.uniform(0, 3000, n))
         for _ in range(3):
             f = sq.food(h.month, h.standing)
             h.step(f)
         left = 1 - np.bincount(h.a["sex"][h.years > 2], minlength=2) / (n / 2)
-        # some leavers find room inside the strip at once, so fewer are gone than left
         assert left[0] == pytest.approx(0.10, abs=0.02) and left[1] == pytest.approx(stags, abs=0.03)
 
 
@@ -528,3 +526,26 @@ def test_who_leaves_on_a_months_last_day_is_gone_or_drowned_the_next():
         gone = [h.step(sq.food(h.month, h.standing)).deaths for _ in range(2)]
         assert sum((d[:, 2] == 3).sum() for d in gone) == n
         assert h.n == 0
+
+
+@pytest.mark.parametrize("willing", [None, 1.0, 1e-9])
+def test_leavers_take_the_best_of_four_bearings_that_is_land_and_judge_water(willing):
+    """As the 1 km form does: 2 km from the end of a strip 95 in 100 find room; a river 200 m wide 3 km out turns back all but the willing."""
+    from wights.reluctance import WATER
+
+    n, sq = 600, Square((2000.0, 60_000.0), 200.0, 1)
+    if willing is not None:
+        sq.land.wet = np.zeros(sq.land.shape)
+        sq.land.wet[:, 25] = 200.0
+        sq.land.walkable[:, 25] = False
+        sq.land.water = WATER._replace(months=(1.0,) * 12, at_200=willing, drowned=0.0)
+    h = Herd(sq.land, sq.standing(6) * 1e3, 1, 6, RED_DEER._replace(far=3.0, far_dies=0.0, far_f=1.0, far_m=50.0, accident_f=0.0, accident_m=0.0, trips_f=0.0, trips_m=0.0, range_f=100.0, range_m=100.0))
+    h.add(np.arange(n) % 2, 600, 70.0, 0.15, 2100.0, 1100.0)
+    h.a["born"] = 200 - h.s.leave_day - np.array([int(60 * draw(1, int(i), 0, 46)) for i in h.a["ident"]])
+    for _ in range(2):
+        h.step(sq.food(h.month, h.standing))
+    assert h.n == n
+    if willing != 1e-9:
+        assert (h.a["hx"] != 2100).mean() == pytest.approx(0.95, abs=0.03)
+    over = (h.a["hx"] > 5200).sum()
+    assert over == 0 if willing == 1e-9 else over > 0.6 * n

@@ -1854,3 +1854,25 @@ By the line written before the run (still 0.6 or more) biting twice did not caus
 **80 B withdrawn, and with it the claim in 79 that winter upkeep is too high.** The librarian corrected the first reading: 34.9 g of pellets is a floor, since by the paper's chart those stags lost weight, and how digestible the pellets were is not given. New Zealand hinds of 5 to 17 months, indoors on concentrates, needed 0.52 MJ of usable energy per kg^0.75 a day to hold weight (abstract only, by the librarian). Ours have 0.50. So the stags' trial cannot set upkeep, the hinds' figure agrees with ours, and `keep_winter` stays. That ours lose more on that ration than the stags did still stands, but with the food's worth unknown it does not say why.
 
 **80 C, the calves' column.** The librarian will not open Coulson et al. 2004, which holds the kept test, so its words are not to be had. What can be had without it: the same project's count for calves born 1971 to 1976 (Guinness, Clutton-Brock & Albon 1978, as the librarian took it out) has 0.71 of those born alive after a year, and 0.87 of those alive in autumn alive after the winter. Our column for 1974 to 1976 has a mean of 0.64. It is also below the summer column in all 24 pairs, and nearer to the calving paper read as birth to one year (79). Three signs one way, no proof.
+
+## 81. The calves' flat rate from another paper, and the three together (forecast)
+
+The column of calves' winter survival is read from here on as birth to one year: **read so, not confirmed** (80 C; the go-ahead is orch's). It no longer sets anything; it judges.
+
+**What sets `frail`.** Guinness et al. 1978, Rum, calves born 1971 to 1976: 0.87 of those alive in autumn alive after the winter. Such a rate may only hold what is left after thin calves have died of thinness. With it at 0 ours lose 0.01 to 0.02 at 5 to 15 deer per km2 (79). So 0.87 / 0.985 = 0.883 over 151 days, **0.0008 a day**, not 0.0015. The draws' range, 0 to 0.003, had the old figure in its middle; it is shrunk alike, 0 to 0.0016 (`frail_x=0.53`).
+
+**Not an independent test:** the paper and the column are the same island, their years overlap (1974 to 1976), and I have seen both. Years 1977 to 1985 are the better part of it.
+
+**Marks**, Rum's open years on weald's plants, 14 bodies, each paired with itself:
+
+1. a year old, of those born, mean of the years: within 0.10 of Rum's (0.60 over 1974 to 1984);
+2. winter alone, first three winters: within 0.05 of 0.87;
+3. deer per km2: Rum's 1974 density at the start and x1.5 in all deer by 1985; not under the start by the end.
+
+| | told: `frail` alone | biting alone | together |
+|---|---|---|---|
+| a year old | up by 0.07 to 0.10 | up by 0 to 0.05 | up by 0.08 to 0.13 |
+| prime hinds, worst winter (0.81 now) | the same or a little worse, more mouths | 0.85 to 0.92 | 0.83 to 0.90 |
+| hinds over ten years (x1.10 now) | x1.1 to 1.3 | x0.6 to 0.9 | x0.7 to 1.0 |
+
+Then one picking of the bodies by the rule in use (hinds when few grow by 0.144 a year, all 40 draws, nothing else read): 14 pass now; told, 14 to 20, as more calves live. Then crash, calves and fat at the limit are read, and nothing is changed for them.

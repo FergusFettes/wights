@@ -1386,3 +1386,11 @@ Numbers and the winter fell as told on the 17 before. The four draws that no lon
 **What happened, 66.** Next to nothing, as told: prime hinds in the worst winter +0.002 (-0.008 to +0.015), calves -0.005 (-0.035 to +0.019), mothers' slope +0.004 (-0.002 to +0.010), hinds over ten years +0.02 (-0.01 to +0.06). It goes into the working body (`breed=1, build=0.08, womb_size=0.75`).
 
 **The winter is closed here.** Two tries, neither moves it: milk that ends with her fat, +0.003; the unborn calf by weight, +0.002. No number of the body mends it (64). In its worst winter the middle draw keeps 0.81 of its prime hinds for Rum's 0.92, and the hill holds fewer deer than Rum did. What is left is how the hill is shared, and its food. Both are parked. Rum is a check on the body, not the goal.
+
+## 67. How much of a young wood do deer eat? (forecast)
+
+Before trees and deer are joined: are the sizes sane? A fixed place of 9 km2, 100 m cells, three tenths of it young wood in patches: 3,000 stems/ha of 1.5 cm and 2 m, 3,000 seedlings/ha, a quarter each birch, rowan, oak and pine, crowns over half. It offers some 160 kg/ha of wood a year. The wood does not change. Red deer let go at 2, 5, 10 and 20 per km2, four bodies (0, 3, 8, 22), three years to settle, two read. Nothing is fitted.
+
+The mark is from outside: upland birch and pine come back at under 4 to 7 deer per km2 (docs/deer-and-trees.md).
+
+Forecast: at 5 deer per km2 they take 0.2 of what the wood offers (0.1 to 0.5), at 20 they take 0.6 (0.35 to 0.9). Rowan loses about 1.7 times birch's share at 5; oak is under birch by the Scottish choice and most bitten of all by Hainich. Taken as wrong if they take more than half at 5, or less than a third at 20.

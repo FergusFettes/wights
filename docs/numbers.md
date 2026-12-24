@@ -8,7 +8,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
-| rules | 6 | 3 | 12 | 15 | 4 | 40 |
+| rules | 6 | 3 | 12 | 16 | 4 | 41 |
 | constants | 12 | 33 | 26 | 60 | 20 | 151 |
 | tables | 4 | 5 | 8 | 15 | 8 | 40 |
 
@@ -268,6 +268,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | stand-in's grass | growth x light caught (1 - exp(-0.6 leaf)) over that of ungrazed grass; age in degree-days | 0.6 light caught by a layer of leaf; 72 months until ungrazed grass is steady | adapted, as another quotes it | jouven2006 | from the public code of another's version | `standin.Square._loss`, `standin.Square._ungrazed`, `standin.Square._growth`, `standin.Square._older` |
 | stand-in's weather | growth x exp(vary z); with real weather, warmth over 4 degrees gives its part | 9 September | adapted, as another quotes it | tiree, tiley1986, holland2008 | 4 degrees is the usual base for grass, no source noted | `standin.Square.year`, `standin.Square.air`, `standin.Square.much` |
 | stand-in's food | digestible less with age of leaf; gut room 1, 1, 0.75 and 0.9 of grass, dead, heather and browse | 0.95 most lost in a month; 0.15 least digestible; 0.85 most digestible; 0.75 gut room of heather; 0.9 gut room of browse | assumed, read there | milne1978 | only the table of digestibility has sources; gut room and bounds were written without one | `standin.Square.food`, `standin.Square.standing` |
+| stand-in food on other ground | open ground x (1 - crowns) and woodland floor x crowns, each with the growth of its kind; browse as given | 72 months until ungrazed grass is steady | assumed |  | the stand-in's own food, moved to a place given from outside; open grass under light crowns is taken as a wood's | `pasture.Pasture.__init__`, `pasture.Pasture.lay`, `pasture.Pasture._ungrazed`, `pasture.Pasture.air` |
 | weald's plants as food | weald's ground layer by month; digestible as weald says | 30 years weald's plants grow first; 2000.0 mm of rain; 1e-30 guard; 0.95 most lost in a month; 0.45 digestible where weald has none standing; 0.3 digestible dead where none stands; 0.15 least digestible; 0.85 most digestible; 0.75 gut room of heather | adapted, read there | weald | weald e6bec75; the stand-in's woods count as heath | `wealdplants.WealdPlants.__init__`, `wealdplants.WealdPlants.standing`, `wealdplants.WealdPlants.food` |
 | food on small trees | BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each |  | adapted, as another quotes it | huber2019 | the leaves are ForClim's, as weald holds them, made on trees and not on saplings; the even crown, the mouth's share and the seedlings are assumed. No kg under 2 m was found for British trees | `browse.within`, `browse.offer` |
 | who is bitten | share bitten = 1 - exp(-choice x pressure), pressure such that it adds up to what was eaten | 60.0 bisections, and the pressure past which nothing is left | assumed |  | the usual form of bites falling at random; what is eaten of browse in all comes from the herd | `browse.split` |

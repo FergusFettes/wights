@@ -288,6 +288,14 @@ rules:
     read: source
     how: only the table of digestibility has sources; gut room and bounds were written without one
     numbers: {0.95: most lost in a month, 0.15: least digestible, 0.85: most digestible, 0.75: gut room of heather, 0.9: gut room of browse}
+  stand-in food on other ground:
+    code: [pasture.Pasture.__init__, pasture.Pasture.lay, pasture.Pasture._ungrazed, pasture.Pasture.air]
+    equation: 'open ground x (1 - crowns) and woodland floor x crowns, each with the growth of its kind; browse as given'
+    status: prior
+    cite: []
+    read: none
+    how: the stand-in's own food, moved to a place given from outside; open grass under light crowns is taken as a wood's
+    numbers: {72: months until ungrazed grass is steady}
   weald's plants as food:
     code: [wealdplants.WealdPlants.__init__, wealdplants.WealdPlants.standing, wealdplants.WealdPlants.food]
     equation: 'weald''s ground layer by month; digestible as weald says'

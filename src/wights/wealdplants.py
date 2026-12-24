@@ -32,6 +32,7 @@ class WealdPlants(Square):
         model = self.plants.model
         for (kind, trait), v in (traits or {}).items():  # weald's plant numbers changed by name, for a trial
             model.gl[trait] = model.gl[trait].at[list(model.gl_names).index(kind)].set(jnp.asarray(v))
+        self.place = self.rich() if supply.patch else 1.0
         self.start, self.settle, self.next = start, settle, None  # next: the month the deer ask for next, once they have begun
         self.state = self.plants.init_state()
         for t in range(12 * settle + start):
@@ -43,7 +44,7 @@ class WealdPlants(Square):
         y, m = divmod(t, 12)
         if m == 0 and y > 0:
             self.state = self.plants.run(range(y - 1, y), seed=self.seed, state=self.state)[0]
-        self.state, table = self.plants.ground_month(self.state, m, y, seed=self.seed, tas_m=np.full(self.land.shape, max(air - self.p.chill, 0.0)), much=much)
+        self.state, table = self.plants.ground_month(self.state, m, y, seed=self.seed, tas_m=np.full(self.land.shape, max(air - self.p.chill, 0.0)), much=much * self.place)
         return table
 
     def _cells(self, x):

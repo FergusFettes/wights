@@ -27,6 +27,8 @@ class Pasture(Square):
         yearly[0, 0], yearly[1, [0, 2]], yearly[2, [0, 2]], yearly[3, [0, 3]] = p.grassland, p.heath, p.wet, p.wood
         self.yearly = self.cover @ yearly
         self.wet = self.cover[..., 2] * yearly[2, 0] / np.maximum(self.yearly[..., 0], 1e-9) * p.mire
+        if p.patch:
+            self.yearly *= self.rich()[..., None]
         if browse is not None:
             self.yearly[..., 3] = browse
         self._ungrazed()

@@ -1566,3 +1566,22 @@ Marks for a herd at its limit, by our own reading:
 | worst over middle | under 3 | 10, FAIL | 12, FAIL |
 
 So the wrong is in the shape more than in the number of crashes. A real herd at its limit loses a quarter most winters: the weak go first, year by year. Ours loses a twelfth until a poor year and then all go at once. The marks lean on one herd in a Dutch marsh, with shooting of the dying; Rum's hinds lost far less in their usual winters than either.
+
+## 72. One try at the crashes: animals that differ, places that differ, and how much years do
+
+**Do our years differ too much? No.** Set to 0.21 (spread of the logarithm). Hay without manure on Park Grass, 1903 to 2024, against the middle of the fifteen years about each (`scripts/hay_years.py`): both cuts 0.31 to 0.49 over 18 plots, the first cut 0.24 to 0.54; a year under 0.7 of the usual 16 to 24 times in 100, where ours has 4.5. That is dry lowland, cut and not grazed. St Kilda, grazed and wet, 2001 to 2017 (Crawley et al. 2021, fig. 8, read by eye, a straight trend taken off): 0.27 in Holcus and Agrostis, 0.12 without the first three years; 0.25 in Nardus, 2004 on. So poor years do not come too often, and 0.21 stays.
+
+**Do our animals differ too little? No, and this part has nothing to stand on.** Elk of the Black Hills, hinds of two and more in winter (Lehman et al. 2019, table 1; spread is the printed standard error times the root of the number): mean fat 6.1, 7.1, 5.5 % with 2.3, 1.3, 2.3 points between animals, error of the scan in it. Ours, a herd kept at 4 per km2, February: 5.9 % and 2.8 points at `vary` 0.06 (`scripts/fat_spread.py`). They differ rather more than elk do. They are alike only when all of them stand on bare ground, as at 1 to 3 % in the crash. So `vary` is not raised past its source; it is run at the top of that, 0.08, to be told.
+
+**Do places differ?** Seven upland sites, 6.59 t/ha a year with a standard error of 0.53, 4.81 to 8.68: a spread of 0.21 (a study of English and Welsh upland named in Armstrong et al. 1997, part I, seen only as a search result quotes it: secondhand). Those are sites far apart, so for places a kilometre across within a herd's reach it is the most, not the middle. `patch` 0.21.
+
+Forecast, 25 km2, eight seeds, winters with 100 deer or more; the working body as it is: middle 0.08, above 0.6 in 1 of 100, worst over middle 10.
+
+| | middle winter | above 0.6, in 100 | Rum's prime hinds, worst winter (0.81 now, 0.92 there) |
+|---|---|---|---|
+| `vary` 0.08 | 0.08 to 0.09 | 0.5 to 1 | +0.00 to +0.01 |
+| `patch` 0.21 | 0.08 to 0.10 | 0.5 to 1 | -0.01 to +0.01 |
+| both | 0.08 to 0.10 | 0.3 to 1 | 0.00 to +0.02 |
+| each cell one kind of ground (a control, not a mend) | 0.08 to 0.11 | 0.3 to 1.5 | |
+
+I expect the try to fail: neither marks for the usual winter nor for the worst will pass.

@@ -1,5 +1,5 @@
 """One crash month by month, and herds given one bad year or two good ones (docs/predictions.md 71).
-scripts/crash_trace.py trace SEED | set [old] | winters [old]     old: the default body, else the working one"""
+scripts/crash_trace.py trace SEED | set [old] | winters [old] [mosaic] [vary=0.08] [patch=0.21]     old: the default body, else the working one. mosaic: each cell one kind of ground"""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -12,14 +12,19 @@ from crash_rate import KM2, WORK, N
 from wights import RED_DEER, Herd
 from wights.herd import Land
 from wights.pasture import Pasture
-from wights.standin import Supply
+from wights.standin import Supply, smooth
 from wights.start import founders
 
 SETS = {"even": {}, "one at 0.8": {40: 0.8}, "one at 0.7": {40: 0.7}, "one at 0.6": {40: 0.6}, "two at 1.3": {40: 1.3, 41: 1.3}, "two at 1.3, one at 0.7": {40: 1.3, 41: 1.3, 42: 0.7}}
 
 
-def start(seed, supply, body=WORK, years=None):
-    p = Pasture(Land(250.0, np.zeros((N, N)), np.ones((N, N), bool)), 0.34, 0.33, 0.33, seed=seed, supply=supply)
+def start(seed, supply, body=WORK, years=None, mosaic=False):
+    share = (0.34, 0.33, 0.33)
+    if mosaic:
+        z = smooth(np.random.default_rng([seed, 10]), (N, N), 2)
+        kind = np.digitize(z, np.quantile(z, (0.34, 0.67)))
+        share = [(kind == k).astype(float) for k in range(3)]
+    p = Pasture(Land(250.0, np.zeros((N, N)), np.ones((N, N), bool)), *share, seed=seed, supply=supply)
     if years is not None:
         p.year = lambda y, spread=None: years.get(y, 1.0)
     p.lay(np.random.default_rng([seed, 8]).uniform(0.2, 0.8, (N, N)))
@@ -28,10 +33,10 @@ def start(seed, supply, body=WORK, years=None):
     return p, h
 
 
-def given(job, months=12 * 45):
+def given(job, months=12 * 45, patch=0.0, mosaic=False, **more):
     """Deer per km2 on 1 December and the share of them dead by the end of April, winters from the 39th on."""
     name, seed, old = job
-    p, h = start(seed, Supply(chill=0.0), {} if old else WORK, SETS.get(name))
+    p, h = start(seed, Supply(chill=0.0, patch=patch), ({} if old else WORK) | more, SETS.get(name), mosaic)
     out = []
     for t in range(months):
         if h.n == 0:
@@ -82,7 +87,7 @@ if __name__ == "__main__":
         trace(seed=int(sys.argv[2]))
     elif sys.argv[1] == "winters":  # growth as dealt, against Oostvaardersplassen
         with ProcessPoolExecutor(4) as pool:
-            got = np.concatenate([r[(r[:, 0] >= 10) & (r[:, 1] * KM2 >= 100)] for _, r in pool.map(partial(given, months=12 * 70), product(["dealt"], (1, 2, 3, 4), ["old" in sys.argv]))])
+            got = np.concatenate([r[(r[:, 0] >= 10) & (r[:, 1] * KM2 >= 100)] for _, r in pool.map(partial(given, months=12 * 70, mosaic="mosaic" in sys.argv, **{k: float(v) for k, v in (a.split("=") for a in sys.argv if "=" in a)}), product(["dealt"], range(1, 9), ["old" in sys.argv]))])
         d = got[:, 2]
         print(f"{len(d)} winters: middle {np.median(d):.2f}, mean {d.mean():.2f}, worst {d.max():.2f}, half or more {(d >= 0.5).mean():.3f}, over 0.6 {(d > 0.6).mean():.3f}; eight tenths of them {np.quantile(d, 0.1):.2f} to {np.quantile(d, 0.9):.2f}")
     else:

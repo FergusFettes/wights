@@ -87,10 +87,14 @@ class Square:
         yearly[3, 0], yearly[3, 3] = supply.wood
         self.yearly = self.cover @ yearly
         if supply.patch:
-            z = smooth(np.random.default_rng([seed, 4]), n, 500 / size)
-            self.yearly *= np.exp(supply.patch * z - supply.patch**2 / 2)[..., None]
+            self.yearly *= self.rich()[..., None]
         self.wet = self.cover[..., 2] * yearly[2, 0] / np.maximum((self.cover @ yearly)[..., 0], 1e-9) * supply.mire
         self._ungrazed()
+
+    def rich(self):
+        """Growth of each place against the usual, for good."""
+        z = smooth(np.random.default_rng([self.seed, 4]), self.land.shape, 500 / self.land.size)
+        return np.exp(self.p.patch * z - self.p.patch**2 / 2)
 
     def _loss(self, m):
         loss = np.empty(self.yearly.shape)

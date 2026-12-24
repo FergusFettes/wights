@@ -5,6 +5,7 @@ uv run --with "weald @ git+file://weald@28d4b57" python checks/rum.py BODY[,fiel
 import hashlib
 import json
 import sys
+from dataclasses import replace
 from importlib.metadata import distribution
 from pathlib import Path
 
@@ -42,8 +43,10 @@ def live(body, draw):
 
     weather = tiree() | {(1986, m): AIR[m] for m in range(12)}
     s, p = build(draws()[draw])
+    f = fields(body)
+    p = replace(p, **{k: f.pop(k) for k in list(f) if k in vars(p)})  # a field of the supply, patch say, may be named too
     sq = WealdPlants(5000.0, 100.0, draw % 5, p, weather)
-    h = Herd(sq.land, sq.standing(5), draw % 5, 12 * 1974 + 5, s._replace(**fields(body)))
+    h = Herd(sq.land, sq.standing(5), draw % 5, 12 * 1974 + 5, s._replace(**f))
     founders(h, 430, draw % 5, 88 / 206)
     n, lost, hinds, bred = np.zeros((11, 2, 4)), np.zeros((11, 2, 4)), np.zeros(12), np.zeros((11, 4))
     for y in range(11):

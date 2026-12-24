@@ -87,15 +87,15 @@ def fit(runs):
     u = np.zeros((len(ys), 15))
     w = np.zeros((15, 3))
     w[10] = -9, 0, 0
-    for _ in range(20):
-        for j, (m, col) in enumerate(parts):
-            if j == 10:
-                continue
-            w[j] = odds(d[m], q[m, col], u[at[m], j])
-            for _ in range(3):
-                p = 1 / (1 + np.exp(-(w[j, 0] + d[m] @ w[j, 1:] + u[at[m], j])))
-                g = np.bincount(at[m], q[m, col] - p, len(ys)) - u[:, j] / 0.5
-                u[:, j] += np.clip(g / (np.bincount(at[m], p * (1 - p), len(ys)) + 1 / 0.5), -0.5, 0.5)  # small steps: where nearly all live, a full one runs away
+    # Crowding and wear first, then the year's luck from what they leave: fitted together, luck takes up the slow worsening that is wear's.
+    for j, (m, col) in enumerate(parts):
+        if j == 10:
+            continue
+        w[j] = odds(d[m], q[m, col], 0.0)
+        for _ in range(40):
+            p = 1 / (1 + np.exp(-(w[j, 0] + d[m] @ w[j, 1:] + u[at[m], j])))
+            g = np.bincount(at[m], q[m, col] - p, len(ys)) - u[:, j] / 0.5
+            u[:, j] += np.clip(g / (np.bincount(at[m], p * (1 - p), len(ys)) + 1 / 0.5), -0.5, 0.5)  # small steps: where nearly all live, a full one runs away
     heads = np.bincount(at)
     u = u[(ys % 1000 >= 10) & (heads > 150)]
     pull, wander = moves(runs, hold)

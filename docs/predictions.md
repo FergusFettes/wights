@@ -1280,6 +1280,8 @@ No hind leaving: 0.21 to 0.24. So how many leave matters little, how far hinds g
 
 **62, which end is my main forecast, chosen before any fine strip is in: hinds that leave go as far as stags.** The paper gives no length, but it gives the furthest hind: 151 km, among 180, beside 147 for the furthest of 288 stags. Seasonal homes there lie up to 70 km apart, so that hind had left. If one hind in ten leaves, 18 did; with the stags' lengths the chance that one of them passes 151 is some 3 in 100, with half of them 1 in 10,000, with only just past 8.7 km nil. So the near end is contradicted by the paper itself and stands only as the floor; if anything the hinds' curve has a longer tail than mine. Against it: one hind is one hind, and a mark may be misread.
 
+**62, the five fine strips with leaving for good, hinds as far as stags: in, and there it stops.** Sixty years, draws 0, 3, 8, 22, 39: 2.07, 2.61, 1.67, 1.38 and 1.40 km a year, where 0.8 to 1.3 was told. The forecast failed, all five too fast. **Void as speeds, not to be quoted:** they ran on the ends as they were before the mend, and the furthest hinds stood at 93 to 100 km of a 100 km strip by the end, so the far end shaped them too. What they do say: parties go ahead and the gap fills after, the front standing for ten years and then jumping by 20 to 40 km. Parked.
+
 ## 63. Deer on weald's Britain, one way: how trees cut the food
 
 Trees take light, so grass; deer do not yet eat trees. The rule (`scripts/nation_wood.py`): a km2's room is its treeless room on the open part, and on the part under crowns what grows there, by kind of tree, in a straight line between. t dry matter/ha a year under a closed canopy, low / working / high:

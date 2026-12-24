@@ -52,9 +52,10 @@ def tell(name, side):
         r = np.load(f)["rows"]
         far = lambda s, old: [q[:, 5].max() / 1000 if len(q := r[(r[:, 0] == y) & (r[:, 3] == s) & (r[:, 4] >= old * 365)]) else np.nan for y in (10, 30, 60)]  # noqa: E731, B023
         f1 = front(r, side, 0, 2, 1.0)
-        y1 = len(f1) - 1
-        y0 = min(20, y1 // 3)
-        v = (f1[y1] - f1[y0]) / (y1 - y0)
+        f1 = np.maximum.accumulate(f1)
+        a, b = min(2, f1.max()), min(int(side // 1000) - 3, f1.max())  # clear of both edges
+        y0, y1 = np.argmax(f1 >= a), np.argmax(f1 >= b)
+        v = (b - a) / (y1 - y0) if y1 > y0 else np.nan
         speeds.append(v)
         born = {int(i): (x, z) for i, x, z in r[(r[:, 0] >= 0) & (r[:, 3] == 0)][:, [1, 5, 6]]}
         first = {}
@@ -62,8 +63,8 @@ def tell(name, side):
             first.setdefault(int(i), (int(d), x, z))
         off = [np.hypot(x - born[d][0], z - born[d][1]) for d, x, z in first.values() if d in born]
         n = [(r[:, 0] == y).sum() for y in (10, 30, 60)]
-        print(f"{f.stem}: deer {n}; hinds at 1 per km2 to km {f1[::10]}, {v:.3f} km a year from year {y0}; furthest hind {np.round(far(0, 2), 1)}, stag {np.round(far(1, 3), 1)}; daughters of three from the mother's last home, middle and nine in ten {np.round(np.percentile(off, [50, 90])) if off else None} m")
-    print("km a year, low, middle, high:", np.round(np.percentile(speeds, [10, 50, 90]), 3))
+        print(f"{f.stem}: deer {n}; hinds at 1 per km2 to km {f1[::10]}, {v:.3f} km a year from km {a} to {b}; furthest hind {np.round(far(0, 2), 1)}, stag {np.round(far(1, 3), 1)}; daughters of three from the mother's last home, middle and nine in ten {np.round(np.percentile(off, [50, 90])) if off else None} m")
+    print("km a year, low, middle, high:", np.round(np.nanpercentile(speeds, [10, 50, 90]), 3))
 
 
 if __name__ == "__main__":

@@ -999,6 +999,13 @@ To set beside it, afterwards: red deer in New Zealand, mapped as they spread (Cl
 4. If so, hinds need a chance of settling far off, small and with a long tail. It is to be taken from marked hinds and never set to give New Zealand's speed.
 Read after the forecast, before the run: Mitchell, Staines and Welch 1977 (3.2.5): on Rhum and in Ross-shire "most deer move very little from their place of birth" (Lowe 1966, Staines 1974, Red Deer Commission 1975); in New Zealand few tagged animals were found more than 8 km away, all young males (Gibb and Flux 1973); stags come first and hinds later. That bears the 200 m out in full country; it says nothing of the rare hind that goes far. The two New Zealand papers refuse automated fetching and are not read.
 
+**What happened, 59. Faster than told, and for a reason I had passed over.** 17 draws. The front of hinds goes 0.27 km a year in the middle, 0.20 low and 0.35 high, against 0.05 to 0.15 told; it neither gains nor loses speed between km 2 and 9. My first sum gave 0.15, as it counted years after the front had met the far wall at 12 km; it is now taken from km 2 to 9 only, a change made after seeing the runs.
+
+1. Miss. Hinds do not stay put: the middle of a hind's range moves toward where the day was spent (`drift`, 0.002 a visit, assumed), 90 m in the middle year, 360 m in one of ten, and at the front 60 to 270 m a year toward empty ground. Daughters of three live 280 to 660 m from the mother's last home, not 200. So the speed rests on an assumed number more than on the 200 m.
+2. Right: stags were 6 to 11 km out after ten years, the furthest hind 3 to 5.
+3. Not settled. Even so it is far below the 0.6 to 1.5 km a year of sika and the 11 at most of red deer in New Zealand (secondhand). The papers are still to be read.
+4. Stands, and `drift` joins it: both want hinds followed for years. The Norwegian build hinds, watched for a year or so, can bound the shift of a home.
+
 ## 60. The 1 km form of the deer, and passing between it and the fine model: marks, before it is built
 
 Rates are taken from runs of the 17 draws; tests use other seeds, never used for the rates. The fine model is the truth here, whatever it lacks.

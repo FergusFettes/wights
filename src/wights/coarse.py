@@ -1,6 +1,7 @@
 """Deer by the year on 1 km ground: every deer a row with its age, sex and home, crowding told by the square kilometre (docs/coarse-deer.md).
 Rates come from the fine model through scripts/coarse_fit.py. The year runs from November to November."""
 
+from math import erf
 from typing import NamedTuple
 
 import numpy as np
@@ -105,7 +106,7 @@ def wear(past, room):
 
 
 @njit(cache=True, parallel=True)
-def step(who, sex, age, x, y, room, past, seed, year, live, calve, shift, pull, wander, leave, looks, mate, drift, reach):
+def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, more, pull, wander, leave, looks, mate, drift, reach):
     ny, nx = room.shape
     n = len(who)
     heads, stags = np.zeros((ny, nx)), np.zeros((ny, nx), np.bool_)
@@ -131,10 +132,11 @@ def step(who, sex, age, x, y, room, past, seed, year, live, calve, shift, pull, 
         out = first[part]
         for i in range(cut[part], cut[part + 1]):
             v, u, me = int(y[i]), int(x[i]), who[i]
+            shift, blur = years[row[v, u]], more[v, u]
             k = min(age[i], 3) if age[i] < 9 else 4
             c = sex[i] * 5 + k
-            lives = draw(seed, me, year, LIVE) < 1 / (1 + np.exp(-(live[c, 0] + live[c, 1] * crowd[v, u] + live[c, 2] * tired[v, u] + shift[c])))
-            calf = sex[i] == 0 and k > 0 and sire[v, u] and draw(seed, me, year, CALVE) < 1 / (1 + np.exp(-(calve[k, 0] + calve[k, 1] * crowd[v, u] + calve[k, 2] * tired[v, u] + shift[10 + k])))
+            lives = draw(seed, me, year, LIVE) < 1 / (1 + np.exp(-(live[c, 0] + live[c, 1] * crowd[v, u] + live[c, 2] * tired[v, u] + shift[c] + blur)))
+            calf = sex[i] == 0 and k > 0 and sire[v, u] and draw(seed, me, year, CALVE) < 1 / (1 + np.exp(-(calve[k, 0] + calve[k, 1] * crowd[v, u] + calve[k, 2] * tired[v, u] + shift[10 + k] + blur)))
             if not (lives or calf):
                 continue
             tx, ty = x[i], y[i]
@@ -172,32 +174,74 @@ def step(who, sex, age, x, y, room, past, seed, year, live, calve, shift, pull, 
     return who2[:end], sex2[:end], age2[:end], x2[:end], y2[:end]
 
 
+@njit(cache=True)
+def rank(z, n):
+    """Place among n, from 0, of a normal chance."""
+    out = np.empty(z.shape, np.int64)
+    for i, v in np.ndenumerate(z):
+        out[i] = min(int(0.5 * (1 + erf(v / 2**0.5)) * n), n - 1)
+    return out
+
+
+def spread(a, shape):
+    """A map of blocks drawn out to `shape` cells, straight lines between the blocks' middles."""
+    for ax, n in enumerate(shape):
+        at = np.clip((np.arange(n) + 0.5) * a.shape[ax] / n - 0.5, 0, a.shape[ax] - 1)
+        k = np.minimum(at.astype(int), max(a.shape[ax] - 2, 0))
+        w = np.expand_dims(at - k, 1 - ax)
+        a = np.take(a, k, ax) * (1 - w) + np.take(a, np.minimum(k + 1, a.shape[ax] - 1), ax) * w
+    return a
+
+
+class Sharing:
+    """How places share a year's luck. seen: recorded years x blocks north to south x blocks west to east, each place's years about 0.
+    A made year is a chance mix of the recorded ones, so that any two places go together as they did in the record."""
+
+    def __init__(self, seen, shape):
+        self.seen, self.shape = np.asarray(seen, float), shape
+        self.sd = np.sqrt(sum(spread(a, shape) ** 2 for a in self.seen))
+
+    def year(self, seed, year, use):
+        """Normal chances over the map, spread 1 at every place."""
+        n, me = len(self.seen), 0x3FFFFFFFFFFFFFFE - use
+        g = np.array([np.sqrt(-2 * np.log(draw(seed, me, year, 2 * t))) * np.cos(2 * np.pi * draw(seed, me, year, 2 * t + 1)) for t in range(n)])
+        return spread(np.tensordot(g, self.seen, 1), self.shape) / self.sd
+
+
 class Coarse:
     """x, y: homes in km from the map's first corner. room: deer each cell has room for, its ground times `Rates.room`, 0 on water.
+    sharing: how places share a year's luck, a Sharing; none: one year for the whole map.
     drift: how readily homes shift, 1 as in the fine model. mate: cells within which a stag is found. reach: cells within which a trip counts."""
 
-    def __init__(self, sex, age, x, y, room, rates, seed=0, year=0, mate=2, drift=1.0, reach=11, who=None, past=None):
+    def __init__(self, sex, age, x, y, room, rates, seed=0, year=0, mate=2, drift=1.0, reach=11, who=None, past=None, sharing=None):
         n = len(sex)
         self.deer = (np.arange(n) if who is None else np.asarray(who, np.int64), np.asarray(sex, np.int8), np.asarray(age, np.int16), np.asarray(x, float), np.asarray(y, float))
         self.room, self.r, self.seed, self.year, self.mate, self.drift, self.reach = np.asarray(room, float), rates, seed, year, mate, drift, reach
         self.past = np.zeros(self.room.shape) if past is None else np.array(past, float)  # deer in each cell of late years; none: ground no deer has grazed
+        self.sharing = sharing
+        c = rates.years - rates.years.mean(0)
+        v = np.linalg.svd(c, full_matrices=False)[2][0]
+        self.worst_first = np.argsort(c @ (v * np.sign(v.sum())), kind="stable")  # years by how all classes fare together
 
     @property
     def n(self):
         return len(self.deer[0])
 
-    def shift(self):
-        """How this year shifts the chances, the same all over the map."""
-        t, me = self.r.years, 0x3FFFFFFFFFFFFFFF
-        k = int(draw(self.seed, me, self.year, 0) * len(t))
-        return t[k] + self.r.blur * np.sqrt(-2 * np.log(draw(self.seed, me, self.year, 1))) * np.cos(2 * np.pi * draw(self.seed, me, self.year, 2))
+    def luck(self):
+        """Which of the fine model's years each cell has, and what is added to its chances. Where years are shared by place, a cell's chance picks its year from the worst up."""
+        t, me, ny, nx = self.r.years, 0x3FFFFFFFFFFFFFFF, *self.room.shape
+        if self.sharing is None:
+            k = int(draw(self.seed, me, self.year, 0) * len(t))
+            blur = self.r.blur * np.sqrt(-2 * np.log(draw(self.seed, me, self.year, 1))) * np.cos(2 * np.pi * draw(self.seed, me, self.year, 2))
+            return np.full((ny, nx), k), np.full((ny, nx), blur)
+        return self.worst_first[rank(self.sharing.year(self.seed, self.year, 0), len(t))], self.r.blur * self.sharing.year(self.seed, self.year, 1)
 
     def step(self):
         r, (ny, nx) = self.r, self.room.shape
         heads = np.bincount(self.deer[4].astype(np.int64) * nx + self.deer[3].astype(np.int64), minlength=ny * nx).reshape(ny, nx)
         self.past += (heads - self.past) / SLOW
         if self.n:
-            self.deer = step(*self.deer, self.room, self.past, self.seed, self.year, r.live, r.calve, self.shift(), r.pull, r.wander, r.leave, r.looks, self.mate, self.drift, self.reach)
+            self.deer = step(*self.deer, self.room, self.past, self.seed, self.year, r.live, r.calve, r.years, *self.luck(), r.pull, r.wander, r.leave, r.looks, self.mate, self.drift, self.reach)
         self.year += 1
 
 

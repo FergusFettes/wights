@@ -1107,3 +1107,14 @@ Faults of the size of the nation, not to be seen on 12 km squares:
 - **Water is stepped over.** Homes move by leaps, and a leap that ends on land is taken whatever lies between: some small islands emptied and were filled again so. Crossings need the fine model's swim before any date on an island or beyond an estuary is given.
 - Coasts are thin, as feared: the first km holds 1.17 of its room for 1.26 further in (draw 3), 1.16 for 1.45 (draw 39).
 - Of stocked islands under 10 km2, 4 of 22 and 8 of 24 stood empty at the end; none larger did.
+
+**61, years that differ by place, before the run.** What makes a year good for deer in the fine model is the grass of the summer before: one sd of growth moves the years' luck by 0.71 to 0.81 of its sd on five draws; the air of any season moves it by under 0.1 (`scripts/luck_cause.py`). So it is growing seasons, not winters, whose sharing is wanted. From the Met Office's record of 142 years, April to September, each year against its neighbours (`scripts/luck_sharing.py`):
+
+| km apart | 1-20 | 20-60 | 60-120 | 120-240 | 240-400 | 400-600 | 600-1100 |
+|---|---|---|---|---|---|---|---|
+| rain | 0.96 | 0.87 | 0.75 | 0.62 | 0.51 | 0.35 | 0.18 |
+| warmth over 4 degrees | 1.00 | 0.98 | 0.97 | 0.94 | 0.90 | 0.84 | 0.75 |
+
+Warmth makes 0.055 of the 0.21 by which growth differs between years, 7 % of the variance. What makes the rest is not measured; rain is taken for it, an assumption, and warmth is run beside it as the far case. A made year is a chance mix of the recorded ones, so the sharing is the record's at every pair of places, with no length assumed. A third to a half of the fitted luck is not explained by growth and may be the chance of one small herd: shared too, so too much is shared. That real deer's winters matter so little is the fine model's word and is not tested here.
+
+I expect: the nation's deer swing by 0.7 of what they did, 0.12 to 0.16 (sd of the log, last fifty years) by rain, 0.16 to 0.21 by warmth; no slower by more than a tenth; the mean number of deer within 5 % of before.

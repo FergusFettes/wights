@@ -1,5 +1,6 @@
-"""The 1 km deer over all Britain, alone, on open ground (docs/predictions.md 61). scripts/nation.py full|found DRAW [years=100] [drift=1] [seed=0]
-full: every cell stocked to nine tenths of its room. found: 18 hinds and 6 stags put down in Kent. Reads out/nation/ground.npz, writes out/nation/<mode>_<draw>_<drift>.npz"""
+"""The 1 km deer over all Britain, alone, on open ground (docs/predictions.md 61). scripts/nation.py full|found DRAW [years=100] [drift=1] [seed=0] [share=rainfall|tas|one]
+full: every cell stocked to nine tenths of its room. found: 18 hinds and 6 stags put down in Kent. share: places share a year's luck as they share the rain, or the warmth, of a growing season (scripts/luck_sharing.py), or all alike.
+Reads out/nation/ground.npz and seasons.npz, writes out/nation/<mode>_<draw>_<drift>_<share>.npz"""
 
 import resource
 import sys
@@ -8,9 +9,21 @@ import time
 import numba
 import numpy as np
 
-from wights.coarse import Coarse, load
+from wights.coarse import Coarse, Sharing, load
 
 KENT = (608.5, 1230 - 150.5)  # km east, km south of the map's top
+
+
+def seasons(name, shape, block=10):
+    """The record of growing seasons in blocks of km, sea blocks as the nearest land."""
+    z = np.load("out/nation/seasons.npz")
+    ny, nx = (n // block for n in shape)
+    at = np.clip(z["y"] // block, 0, ny - 1).astype(int) * nx + np.clip(z["x"] // block, 0, nx - 1).astype(int)
+    held, a = np.unique(at), z[name]
+    mean = np.stack([np.bincount(at, v, ny * nx)[held] for v in a]) / np.bincount(at)[held]
+    v, u = np.divmod(np.arange(ny * nx), nx)
+    near = np.hypot(np.subtract.outer(v, held // nx), np.subtract.outer(u, held % nx)).argmin(1)
+    return mean[:, near].reshape(len(a), ny, nx)
 
 
 def hinds(c):
@@ -21,7 +34,9 @@ def hinds(c):
 
 if __name__ == "__main__":
     mode, i = sys.argv[1], int(sys.argv[2])
-    o = {k: float(v) for k, v in (a.split("=") for a in sys.argv[3:])}
+    o = dict(a.split("=") for a in sys.argv[3:])
+    share = o.pop("share", "rainfall")
+    o = {k: float(v) for k, v in o.items()}
     years, drift, seed = int(o.get("years", 100)), o.get("drift", 1.0), int(o.get("seed", 0))
     rates = load(f"data/coarse/{i}.npz")
     room = np.load("out/nation/ground.npz")["cover"].astype(float) @ rates.room[:3]
@@ -35,7 +50,7 @@ if __name__ == "__main__":
         n = 24
         sex, age = (np.arange(n) % 4 == 3).astype(int), rng.integers(2, 9, n)
         x, y = KENT[0] + rng.uniform(-1, 1, n), KENT[1] + rng.uniform(-1, 1, n)
-    c = Coarse(sex, age, x, y, room, rates, seed=seed, drift=drift, past=room * 0.9 if mode == "full" else None)
+    c = Coarse(sex, age, x, y, room, rates, seed=seed, drift=drift, past=room * 0.9 if mode == "full" else None, sharing=None if share == "one" else Sharing(seasons(share, room.shape), room.shape))
     v, u = np.mgrid[:ny, :nx] + 0.5
     away = np.hypot(u - KENT[0], v - KENT[1])
     log, maps, spent = [], [], []
@@ -52,7 +67,7 @@ if __name__ == "__main__":
     if (room[c.deer[4].astype(int), c.deer[3].astype(int)] <= 0).any() or len(np.unique(c.deer[0])) != c.n:
         raise ArithmeticError("a deer in the sea, or two of one name")
     log = np.array(log)
-    np.savez_compressed(f"out/nation/{mode}_{i}_{drift:g}.npz", log=log, maps=np.array(maps), room=room, spent=spent)
+    np.savez_compressed(f"out/nation/{mode}_{i}_{drift:g}_{share}.npz", log=log, maps=np.array(maps), room=room, spent=spent)
     s = np.median(spent[-20:])
-    print(f"{mode} draw {i}, drift {drift:g}: {years} years; deer {log[0, 0]:,.0f} to {log[-1, 0]:,.0f}, room {room.sum():,.0f}; cells with 2 hinds {log[-1, 1]:,.0f}, furthest {log[-1, 2]:.0f} km"
+    print(f"{mode} draw {i}, drift {drift:g}, years shared by {share}: {years} years; deer {log[0, 0]:,.0f} to {log[-1, 0]:,.0f}, room {room.sum():,.0f}; cells with 2 hinds {log[-1, 1]:,.0f}, furthest {log[-1, 2]:.0f} km"
           f"; {sum(spent):.0f} s in steps, {s:.2f} s a year at the end on {numba.get_num_threads()} cores, so {s * 10000 / 3600:.1f} h for 10,000; peak {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**30:.1f} GB")  # fmt: skip

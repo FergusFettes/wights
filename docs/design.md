@@ -112,3 +112,5 @@ Take gb-01851de. Its floodplains carry 2.2 flood days a year, where gb-d2f7cd1 c
 ## Counts and culls of today's deer: what is kept aside
 
 Decided 24 December 2026, before any count by group was seen. Of every deer management group counted twice or more, the latest count is a test: a script takes it out of the table before anyone reads it, and it is asked once. Earlier counts may start a run. National totals of deer shot, by year, sex and calves, are for building. Shooting in groups goes with the counts: seasons after a group's last open count are kept aside with it.
+
+Done the same day, by place, as the layer has no group names: `scripts/deer_counts_split.py 2018` keeps aside every count from the season 2018-2019 on, and in each 5 km square counted in two seasons or more its latest season before that too. The year was chosen from the number of counts a season, no number of deer seen. So a building count can miss some squares of its area: read it per square, never as a total for a glen. The kept part and the packages as fetched lie in `data/raw/deercount-kept-do-not-open`.

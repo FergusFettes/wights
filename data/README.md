@@ -20,7 +20,7 @@ In git:
 | `basins_scotland.csv` | HadUK-Grid © Met Office; British Geological Survey 1:625,000 © UKRI; gauge places from the National River Flow Archive | Open Government Licence; for gauge places look at before a release |
 | the same, column `loch` | HydroLAKES v1.0, Messager et al. 2016 | CC BY 4.0 |
 
-Only in `raw/`, never in git: `norway` (Zenodo 4993117, CC0); `n250` (N250 Kartdata © Kartverket, CC BY 4.0); `sepa` (Open Government Licence); every paper and thesis in `sources.tsv`, read here and not passed on.
+Only in `raw/`, never in git: `norway` (Zenodo 4993117, CC0); `n250` (N250 Kartdata © Kartverket, CC BY 4.0); `sepa` (Open Government Licence); `deercount` (Deer Count, Deer Groups; contains NatureScot information licensed under the Open Government Licence v3.0; the test part in `deercount-kept-do-not-open` stays shut); `deergroup2020` (Scottish Government, Open Government Licence); every paper and thesis in `sources.tsv`, read here and not passed on.
 National River Flow Archive flows are held only in wold's `data/raw/nrfa`: not to be passed on, and deleted or fetched anew by 17 January 2027.
 
 `../docs/sources.tsv` lists every source by author, title and what it is used for.

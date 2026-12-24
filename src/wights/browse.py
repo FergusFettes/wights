@@ -22,6 +22,7 @@ HAINICH = SCOTTISH | {"oak": 5.2, "ash": 2.8, "elm": 4.1, "hornbeam": 1.5, "lime
 HELD = {"low": (0.547, 4.74, 21.0, 0.191, 1.0), "middle": (0.853, 4.74, 21.0, 0.191, 1.0), "high": (1.367, 4.74, 21.0, 0.191, 1.4)}
 POOR = (0.20, 0.25)  # share of open grass round about: poor ground up to the first, none past the second; on poor ground most of our bodies cannot keep 5 per km2, and what deer do there is not known
 MOST = 7.5  # kg per ha a year for each deer per km2: 750 kg a deer, all that the largest eaters among ours eat of everything
+PLENTY = 20.0  # kg per ha of browse past which more bramble does not make our deer eat more browse (docs/predictions.md 91)
 FLOOR = 1370.0  # kg per ha a year: the most grass measured under trees; past it the straight line above is not to be trusted
 
 
@@ -46,6 +47,12 @@ def taken(deer, on_offer, crowns, floor, grass, grass_round, rule=HELD["middle"]
     here = deer * (grass + pull) / (grass_round + pull)
     eaten = on_offer * -xp.expm1(-q * (1 + more * xp.minimum(floor, FLOOR) * crowns / 1000) * here / (on_offer + c))
     return xp.minimum(eaten, MOST * here)
+
+
+def counted(trees, bramble, xp=np):
+    """on_offer for taken() where bramble stands beside the trees, both kg per ha of land: bramble fills up what the trees leave short of PLENTY and adds nothing past it. What is eaten is then split() over trees and bramble by all that is there.
+    For our deer, which take bramble for twigs and like both alike unless split() is told otherwise; fallow eat seven to fourteen times as much of it. So this is the low end of what trees lose. The high end is the trees bitten as if no bramble stood there."""
+    return xp.maximum(trees, xp.minimum(trees + bramble, PLENTY))
 
 
 def known(grass_round):

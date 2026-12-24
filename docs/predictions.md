@@ -1212,3 +1212,18 @@ So the "fault" told in 61, too many stags in the water, is likely the wrong way 
 **62, more on the sealed 29.** The eight with letters for a place, judged by build animals of the same letters: all 29 of sf stayed 223 km or more from Snillfjord, all 8 of hm 99 km or more. So the sealed eight very likely live as far off; likely, not known. No sealed or test track was read.
 
 *Leaving costs.* A seventh part of the rule, asked before the paper is read: deer that leave die more on the way. If the paper or a source it cites gives survival of leavers against stayers, that is used. Else a named guess, once, in the year of leaving: one more in twenty dies (low none, high one in five), and drowning on top as now.
+
+**62, the paper read** (Loe, Mysterud, Veiberg & Langvatn 2009, whole, but for sentences naming Rum or its authors, cut out unread by a filter; one half-sentence on ages at dispersal, from Fan and others 2003, slipped through and may be Rum's later years: it is not used). As printed:
+
+- Marked as calves (83 %) or yearlings in late winter, 1977 to 1997, at eight places; 180 hinds and 288 stags found dead, 95.3 % shot, 10 September to 15 November. Stags at 2.3 years on the mean, hinds at 5.0. Of the dead 1.5 % by nature, "in particular, drowning".
+- Leaving is being found 8.7 km or more from the mark, the middle width of a year's range of migrating hinds. 292 of 468 were, but that holds the seasonal movers: most hinds there winter and summer up to 70 km apart.
+- With season taken out (1 November, their figure 1b, read off by eye): stags 0.82 (0.63 to 1.0) at the fewest deer, 0.60 at the middle, 0.33 (0.06 to 0.59) at the most; the text says 80 to 40 %. Hinds 0.20 (0.04 to 0.35), 0.10 (0 to 0.19), 0.05 (0 to 0.13); no fall with number shown to be real. The authors warn these may be too high.
+- Found at 21 km in the middle for stags (0 to 147) and 6 for hinds (0 to 151): of all, seasonal movers among them, not of leavers.
+- Stags that left went 26 km (1977) and 37 (1997), to ground with fewer deer than chance. For hinds that left no length is given.
+- Density is deer shot per km2 of habitat, 0.1 to 0.9: a hunted herd, half its grown stags shot each year, never full.
+
+What I had wrong beforehand: 8 km for the leavers. The middles of all are not theirs. With 10 % of hinds leaving and the stags' length for hinds too (assumed), the sum for a wave (`scripts/front_sum.py`) gives 3.5 km a year, and 1 to 6 over the range of shares and lengths. It is the far leaves that carry it and not the share: from 5 to 20 % of hinds moves it from 3.2 to 4.0, a mean length from 13 to 37 km from 1.1 to 5.6.
+
+**The rule as built in the 1 km form,** each deer once, in its third summer: hinds 0.10 (low 0.02, high 0.20); stags by log odds from 0.82 on empty ground to 0.33 on full, no further; 8.7 km and beyond that an even falling-away with no end, 17 km on the mean on empty ground and 28 on full (low: half of these); of four bearings the roomiest; one in twenty dies of it; water by its width. The curve is a choice: the longest found, 147 km among some 200 stags, is what such a curve would give (130). Stags that do not leave keep their short looks round home.
+
+**Expected of the 1 km form, 24 deer in Kent, before it is run:** 1 to 2.5 km a year at the working values, slower than the sum since a hind alone needs a stag within 2 km; 0.4 to 1 at the low; patches ahead of the front and not a line; Skye, Mull and Arran bred on within a hundred years of their near shore. That is within what New Zealand is said to have seen, and by the mark written in section 59 it must not be set by it.

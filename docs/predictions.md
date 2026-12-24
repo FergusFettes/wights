@@ -1511,3 +1511,15 @@ Tried on 25 km2 of the same sort of ground (a third each of grassland, heath and
 5. six of the 14 bodies, working. Told: 0 to 4 in 100 years, unlike from body to body.
 
 If 5 still crashes more than once in 100 years, a joined run cannot use it bare and shooting or wolves must hold the herd, or the fault must be found.
+
+**What happened, 71, first part.** Crashes, a year in which half or more die, in 100 years:
+
+| arm | told | got | worst year | deer per km2, middle and most |
+|---|---|---|---|---|
+| as theirs | 3 to 10 | 8.2 | 0.99 | 12, 75 |
+| growth the same every year | half or fewer | 0.0 | 0.48 | 32, 41 |
+| browse in the diet | about as many | 7.7 | 0.93 | 22, 91 |
+| working body | half | 2.6 | 0.86 | 22, 43 |
+| six of the 14 bodies | 0 to 4 | 0.0, 0.0, 0.5, 1.5, 3.1, 5.6 | 0.33 to 0.83 | 2 to 29, 5 to 68 |
+
+As told but for body 12 at 5.6. So the crashes are ours, on a made-up ground of our own, on today's code. They need a bad grass year: most come in the calendar year after one, as the winter lies across the two, and with growth held even there are none. The working body has a third as many. Bodies 22 and 39 do not crash because they hardly live: herds under 20 head a fifth of the time.

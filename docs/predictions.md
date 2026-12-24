@@ -1006,6 +1006,8 @@ Read after the forecast, before the run: Mitchell, Staines and Welch 1977 (3.2.5
 3. Not settled. Even so it is far below the 0.6 to 1.5 km a year of sika and the 11 at most of red deer in New Zealand (secondhand). The papers are still to be read.
 4. Stands, and `drift` joins it: both want hinds followed for years. The Norwegian build hinds, watched for a year or so, can bound the shift of a home.
 
+**What sets the speed, found while building the 1 km form.** Not crowding next door, nor habit (a hind's shift this year tells next year's with r 0.09). It is trips: a hind on a trip who finds fresh ground 2 km or more off lingers, since staying costs no walk while going home does, and every day there draws her home that way. Better ground within trip reach explains 0.11 to 0.13 of the 0.13 to 0.15 km a year that homes shift near the front. Of 40 Norwegian deer watched long enough, 34 came back, so the rule may let them linger too readily; how long hinds stay on empty ground is not measured.
+
 **What New Zealand's speed would say, written 24 December before either paper is seen** (known so far, secondhand: 11 km a year at the most for red deer round Nelson, 0.6 to 1.5 for sika). To be set beside it: the mean yearly advance of red deer's breeding range over ten years or more, over land not cut by wide water, not the greatest year and not lone stags; the middle of such figures if there are several. Our hinds grow by 0.144 to 0.18 a year when few, a herd in a new country by perhaps 0.3, and a front goes as the root of growth: so ours is first raised by 1.4, from 0.27 to 0.38 km a year.
 
 - **Right:** theirs lies within half and double of ours so raised, 0.19 to 0.76 km a year.
@@ -1025,3 +1027,5 @@ Rates are taken from runs of the 17 draws; tests use other seeds, never used for
 5. **Speed.** 230,000 cells for 10,000 years in under an hour on one core.
 
 I expect 1, 3 and 5 to pass; 2 to pass for groups with a stag; 4 to fail at first for herds in a bad winter, where fat is what decides and classes do not carry it. If so a cell needs one more number, the herd's state in autumn.
+
+**60, on the way, before the test runs are seen.** Built as rows of deer with a home each, not counts by cell: hops of whole kilometres gave half the front's speed. On the five runs it was fitted to, middle of ten tries against the fine model: deer per km2 19.7 for 18.4, 19.6 for 19.8, 21.5 for 21.9, 17.5 for 19.7, 15.2 for 16.9; front 0.24 for 0.24, 0.25 for 0.28, 0.23 for 0.25, 0.21 for 0.27, 0.21 for 0.28 km a year. The pull of trips was chosen on these runs, by what moves homes and not by the front's speed. This is no test: that is the runs with other seeds. Speed misses its mark: 5.2 million deer on 230,400 cells take 0.82 s a year on one core, 2.3 hours for 10,000 years against one.

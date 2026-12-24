@@ -1,20 +1,24 @@
 # Deer at 1 km
 
-A coarse form of the fine model, for runs of thousands of years. Every rate in it is measured on the fine model and none is fitted to field data, so it can be no truer than the fine model. The tests are in predictions.md 60.
+A coarse form of the fine model, for runs of thousands of years: `src/wights/coarse.py`. Every rate in it is measured on the fine model by `scripts/coarse_fit.py` and none is fitted to field data, so it can be no truer than the fine model. Its marks were set before it was built: predictions.md 60.
 
-**Whole animals, always.** A cell holds whole numbers of deer in classes: calf, yearling, grown and old hinds; calf, yearling, two-year and grown stags. Each year births, deaths and moves are drawn animal by animal from those numbers (binomial draws). So one hind has the luck of one hind and a herd of 500 hardly any, and there is no size at which a rule changes. What the coarse form gives up is not the single animal but its weight, its fat and its place within the kilometre.
+**Whole animals, always.** Every deer is a row: age, sex and the place of its home. Births, deaths and moves are drawn for each by a keyed chance, once a year from November to November. So one hind has the luck of one hind, a herd of 500 has hardly any, and there is no size at which a rule changes. What is given up is the day: food, weight, fat, the way walked.
 
-**A year in a cell**
+The first plan was counts by class in each cell. It failed: homes shift by some 100 m a year, one way, and a deer that must hop a whole kilometre or stay does too much chance wandering and too little steady going. The front came out at half speed.
 
-1. Conception, by crowding, only if a grown stag is within reach.
-2. Deaths, by class, crowding and the year's growth and winter, which neighbours share.
-3. Daughters settle, mostly in the mother's cell. Sons leave at two.
-4. The rare long move, both sexes, with its long tail. Water is judged on the way, by the chance rule of the fine model.
+**A year**
 
-**Passing over.** Fine to coarse is a count of heads by class and cell: exact. Coarse to fine must make up what was given up: ages within a class, weights and fat usual for that crowding and season, calves given to mothers, places in the cell by the food there. A herd must keep its number, sexes and classes to the animal; whether it keeps its future is what the test asks. Fine ground is used where place within the kilometre decides: a crossing, a wood edge, a small group on ground worth watching.
+1. Room. A cell has room for so many deer, by its ground: some 50 to 60 per km2 on grassland, 10 on heath, 7 to 20 on wet ground, 11 to 18 in wood, as the fine model's herds came to be spread. Crowding is deer over room in the cell and the eight round it.
+2. A grown stag within two cells, or no calves.
+3. Deaths and calves by class and crowding, shifted by the year. The year is drawn whole from those of the fine model, so all classes suffer together, with some spread added so that a year may be worse than any seen. No year remembers the last: in the fine model none does.
+4. Homes shift toward better ground next door, and toward better ground within reach of a trip of 2 km or more, plus what was left over in the fine model, long shifts among it. Young stags look at four places some 3 km off and take the emptiest.
 
-**Chance** is keyed by seed, year, national cell and process, so a tile gives what the whole map gives.
+**Why deer spread in the fine model.** Mostly by trips. A hind on a trip who finds fresh ground lingers, since staying costs no walk, and each day there draws her home that way by `drift`. That gives nine tenths of the front's steady going. Real hinds mostly come back from such trips (34 of 40 in Norway), and how long they linger on empty ground is not measured. So the speed of the front rests on this rule and on `drift` together.
 
-**Knobs:** cell size; years a step; classes; reach for a mate; whether crowding is counted in the cell or over 5 km.
+**Passing over.** Fine to coarse keeps every animal, its age, sex, name and home: exact. Coarse to fine must make up weight and fat, usual for that age, season and crowding, and tie calves to mothers.
+
+**Knobs:** cell size; reach of trips; `drift`, 1 as in the fine model; cells within which a stag is found; the spread added to years.
 
 **What it tells the map.** Rows for palimpsest's national file, each written as it happens in the run and never worked out from the picture afterwards: a herd founded (first November with 20 deer in reach of each other where there were none, and the year its first hind came), a herd lost (once past 20, now none), a long move with its path, the first deer and the first herd on an island or beyond a named river. Fields: year before 1950, east, north, kind, text, path, km2. Small tries that fail are counted by century, not listed.
+
+**Not in it yet:** water to cross, events for the map, a start from the fine model and back.

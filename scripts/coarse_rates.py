@@ -15,22 +15,32 @@ def klass(days):
     return np.select([y < 1, y < 2, y < 3, y < 9], [0, 1, 2, 3], 4)
 
 
-def crowd(r, reach):
-    """Deer per km2 round each row's home in its year, edges allowed for."""
+def ground(i, seed=0):
+    """Share of each ground by km2 on the made-up square of a draw, rows by columns by ground, and its supply's draw."""
+    from joint import build, draws
+
+    from wights.standin import Square
+
+    c = Square(1000.0 * SIDE, 100.0, i + seed, build(draws()[i])[1]).cover
+    return c.reshape(SIDE, 10, SIDE, 10, -1).mean((1, 3))
+
+
+def crowd(r, reach, room=None):
+    """Crowding round each row's home in its year, edges allowed for: deer per km2, or per TYPICAL deer of room."""
     c = np.zeros((int(r[:, 0].max()) + 1, SIDE, SIDE))
     x, y = (np.clip((r[:, k] // 1000).astype(int), 0, SIDE - 1) for k in (5, 6))
     t = r[:, 0].astype(int)
     np.add.at(c, (t, y, x), 1)
     pad = np.pad(c, ((0, 0), (reach, reach), (reach, reach)))
-    one = np.pad(np.ones((SIDE, SIDE)), reach)
+    one = np.pad(np.ones((SIDE, SIDE)) if room is None else room / 20.0, reach)
     win = lambda a: sum(a[..., i : i + SIDE, j : j + SIDE] for i in range(2 * reach + 1) for j in range(2 * reach + 1))  # noqa: E731
     return (win(pad) / win(one))[t, y, x]
 
 
-def years(r, reach=1):
+def years(r, reach=1, room=None):
     """One row a deer-year: year, sex, class, crowding, lived, calf alive next November, shift of home x and y."""
     r = r[np.lexsort((r[:, 0], r[:, 1]))]
-    d = crowd(r, reach)
+    d = crowd(r, reach, room)
     nxt = np.append((r[1:, 1] == r[:-1, 1]) & (r[1:, 0] == r[:-1, 0] + 1), False)
     last = r[:, 0].max()
     young = r[r[:, 4] < 365]

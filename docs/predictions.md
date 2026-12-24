@@ -2240,3 +2240,5 @@ Our deer eat hardly more browse when they stand in bramble: browse is a side dis
 
 **One look at Breckland, written before** (same runs): with `counted`, rule over fine at 300 and at 1,000 no more than 1.35 times what it is there without bramble, and no less than 0.8 of it. *Told:* passes, 1.0 to 1.3.
 Cost: rung 2, 2 min on the box, 0 gpu-min, 0.1 GB.
+
+**What happened: PASSES on Breckland.** Rule over fine without bramble 1.07 and 1.04 (2 and 5 deer); with `counted` 1.33 and 1.41 at 2, 1.17 and 1.24 at 5, so 1.13 to 1.32 times its own; without it 1.90 to 2.49. It stays a little high at 2 deer.

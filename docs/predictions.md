@@ -2080,3 +2080,17 @@ q (1 + **7.35** F) x deer x (grass + **0.173**) / (round + 0.173) / (offer + **1
 - **On poor hill ground the rule is a third too low**, at every number and both floors. Little there is grassland (0.18), and the rule knows only how grass is shared out, not how much there is: where there is little, deer turn to trees. "Fed", the form that could have told this, found nothing on the first three grounds, none so poor. No third fitting; the error goes with the rule.
 - **How much of the gap goes.** 85's low to high was 3 to 16 % of the browse at 5 deer on the Lakes box, a factor of 4.6, and part of it was the bodies' own wood floors. With one floor for all it is a factor of 2.5 to 2.8. That is the spread of eight bodies in ten and 85's held 16 of 18, so the two are not quite alike. What is left is the deer's own: no more of it comes from the ground.
 - On Rannoch body 27 ate next to no browse. I have not looked whether its herd lived.
+
+**A fault in all of 85 and 86, found by the reviewer.** `hold` only takes deer away. Where a body cannot live at 5 per km2 its herd dwindles, and its row still said 5. Of the 18 bodies 15 stood at 4.5 or more on Breckland and on the made-up ground, 11 on the Lakes and the Humber boxes, 7 on Rannoch. Body 27 does not refuse browse: its herd dies. So low was in part the browsing of dying herds, and the rule is too low for any herd that truly stands: 1.9 times too low on Rannoch, 1.4 on the Lakes, by the reviewer's count.
+
+## 87. The browsing rule fitted to the deer that truly stood (forecast)
+
+The runs of 86 again, every arm on all five grounds, each row with the deer that stood in the years read, per km2 of land. The rule is fitted and judged on that number. A body is left out on a ground where fewer than half its deer stand, and counted. The form is that of 86, no other tried, fitted to the mean of the bodies left on each arm, all five grounds, mix 0.6. Low, middle and high: the 10th, 50th and 90th place of body and mix, each body's q its mean over the real boxes where it stood. `floor` is clipped at 1,370 kg per ha in `taken`, the most measured.
+
+**Judged once on ground not used yet** (chalk downland, 410000 to 420000 E, 168000 to 178000 N, and a heathery hill if wold can cut one), marks by box:
+1. at 5 deer, floors 250 and 800: middle within 20 % of the fine middle, both told the deer that stood;
+2. low to high holds 0.65 to 0.95 of the herds;
+3. at 2 and 10: within 25 %.
+
+*Told:* q middle rises from 0.41 to 0.5 to 0.6 and low rises most, to 0.3 or more, so high over low falls from 3.0 to about 2.2. The chalk passes 1 to 3. The hill, if there is one, misses 1, too low by 10 to 30 %. Rannoch, now fitted to, is still 10 to 40 % too low.
+Cost: rung 2, 6 min on the box, 0 gpu-min, 0.1 GB, one seed.

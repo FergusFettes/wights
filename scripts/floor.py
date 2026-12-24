@@ -1,5 +1,6 @@
 """Grass under trees as an input to the 1 km2 browsing rule (docs/predictions.md 86). python scripts/floor.py fit BODY SEED | BOX BODY ... -> out/floor/*.npz"""
 
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
@@ -19,10 +20,10 @@ from wights.pasture import Pasture
 from wights.standin import smooth
 from wights.start import founders
 
-COLS = ("body", "mix", "deer", "level", "seed", "land", "offer", "crowns", "grass", "floor", "round", "round_floor", "eaten")
-OUT = Path("out/floor")
+COLS = ("body", "mix", "deer", "level", "seed", "land", "offer", "crowns", "grass", "floor", "round", "round_floor", "eaten", "stood")
+OUT = Path("out/stood")
 SETTLE, READ = 3, 5
-WOODS = dict(humber=99, lakes=98, breckland=97, rannoch=96)
+WOODS = dict(humber=99, lakes=98, breckland=97, rannoch=96, chalk=95, hill=94)
 
 
 def by_km2(x):
@@ -38,7 +39,7 @@ def round_about(x, land):
 
 
 def held(body, mix, deer, seed, kinds, crowns, on, floor):
-    """kg of browse eaten per ha of cell a year. floor: kg per ha a year of grass where crowns are, by cell."""
+    """kg of browse eaten per ha of cell a year, and the deer that stood, per km2 of land, for hold() only takes deer away. floor: kg per ha a year of grass where crowns are, by cell."""
     N = len(crowns)
     s, supply = build(draws()[body])
     land = Land(100.0, np.zeros((N, N)), kinds.sum(-1) > 0.5)
@@ -51,24 +52,26 @@ def held(body, mix, deer, seed, kinds, crowns, on, floor):
     p.age, p.last = kept
     h = Herd(land, p.standing(0), seed, species=s._replace(**WORK, twig_mix=mix, one_day=1))
     founders(h, max(int(deer * land.walkable.sum() / 100), 60), seed=seed)
-    eaten = np.zeros((N, N))
+    eaten, stood = np.zeros((N, N)), 0.0
     for t in range(12 * (SETTLE + READ)):
         if t % 12 == 10:
             hold(h, deer)
         o = h.step(p.food(h.month, h.standing))
         if t >= 12 * SETTLE:
             eaten += o.eaten[..., 3] / h.ha / READ
-    return eaten
+            stood += h.n / land.walkable.sum() * 100 / 12 / READ
+    return eaten, stood
 
 
-def rows(body, mix, deer, level, seed, kinds, crowns, on, floor, eaten):
+def rows(body, mix, deer, level, seed, kinds, crowns, on, floor, out):
     """One row to a km2, all per ha of land."""
+    eaten, stood = out
     land = by_km2(kinds.sum(-1))
     per = lambda x: by_km2(x) / np.maximum(land, 1e-9)  # noqa: E731
     w, g = per(crowns * kinds.sum(-1)), per(kinds[..., 0] * (1 - crowns))
     under = per(crowns * kinds.sum(-1) * floor)
     v = (land, per(on.sum(-1)), w, g, under / np.maximum(w, 1e-9), round_about(g, land), round_about(under, land), per(eaten))
-    return [(body, mix, deer, level, seed, *(x.ravel()[k] for x in v)) for k in range(land.size) if land.ravel()[k] > 0.05]
+    return [(body, mix, deer, level, seed, *(x.ravel()[k] for x in v), stood) for k in range(land.size) if land.ravel()[k] > 0.05]
 
 
 def made_up(seed, level):
@@ -115,6 +118,6 @@ if __name__ == "__main__":
         bodies = [int(b) for b in sys.argv[2:]]
         jobs = [(b, m, 5, v, 7) for b in bodies for m in (0.6, 2.0) for v in (250, 800)] + [(b, 0.6, d, 400, 7) for b in bodies for d in (2, 10)]
         jobs += [(b, 0.6, 5, 250, 8) for b in bodies]
-        with ProcessPoolExecutor(4) as pool:
+        with ProcessPoolExecutor(int(os.environ.get("NUMBA_NUM_THREADS", 4))) as pool:
             got = [r for x in pool.map(partial(on_box, sys.argv[1]), jobs) for r in x]
         np.savez(OUT / f"{sys.argv[1]}_{'_'.join(map(str, bodies))}.npz", rows=np.array(got))

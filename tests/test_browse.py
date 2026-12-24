@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from wights import browse
 
@@ -30,3 +31,28 @@ def test_a_thicket_offers_more_than_a_tall_wood():
     thick = browse.offer(np.array([[8000.0]]), np.array([[1.3]]), np.array([[1.8]]))
     tall = browse.offer(np.array([[800.0]]), np.array([[20.0]]), np.array([[18.0]]))
     assert 150 < thick[0] < 500 and tall[0] == 0
+
+
+def test_the_cases_given_out_still_hold():
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).parents[1]
+    sys.path.insert(0, str(root / "scripts"))
+    from browse_cases import answers
+
+    z = np.load(root / "tests/browse_cases.npz")
+    got = answers({k[3:]: z[k] for k in z if k.startswith("in_")})
+    for k, v in got.items():
+        np.testing.assert_allclose(v, z[f"out_{k}"], rtol=1e-9, err_msg=k)
+    assert (z["out_taken_low"][z["in_deer"] == 0] == 0).all()
+    assert (z["out_taken_middle"] <= z["out_offer"].sum(-1)).all()
+
+
+def test_water_in_a_square_changes_nothing_on_its_land():
+    """Told per ha of square instead, a half-water square is bitten a quarter too little."""
+    land, on, crowns, grass, round_ = 0.5, 10.0, 0.4, 0.3, 0.3
+    right = browse.taken(5, on, crowns, grass, round_)
+    wrong = browse.taken(5, on * land, crowns * land, grass * land, round_) / land
+    assert right == pytest.approx(1.29 / land, rel=0.01)
+    assert wrong < 0.8 * right

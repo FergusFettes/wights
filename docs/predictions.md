@@ -1807,3 +1807,31 @@ So "calves die too often at any number of deer" (74, 77) is not hunger, nor the 
 The pellets held 0.53 MJ in all per kg^0.75 a day. A deer that digests 0.7 of that and turns 0.82 of it to use has 0.30; ours spend 0.50 in midwinter, and save only once fat is under 6 %. They stood indoors in still air, and ours are given the upkeep of a hill winter, so part of the gap is right; no such part was measured here. They were young stags, not hinds.
 
 This is the answer 73 lacked: real deer lose less in winter than ours, whatever they find to eat. What it should be instead is not settled here.
+
+## 80. Three faults put right: the plan and the marks (forecast)
+
+Ordered after 79. One change at a time, then together, five paired seeds; the bodies picked once at the end by the rule already in use; crash, calves and fat at the limit read after, and nothing tuned to them. Rum from 1986 stays shut.
+
+**A. One day's biting** (`one_day`, new, 0 is off). With two feeding places each gives half a day's biting; with one, the whole. No new number.
+
+**B. Winter upkeep.** *Sets it:* the stags held to 0.7 (Suttie et al. 1983), second winter, 6 November to 14 May, 88.9 kg, 34.9 g dry a kg^0.75 a day, 0.01 kg a day gained. *Judges it, and is not used to set it:* the calves (Suttie & Hamilton 1983), 37.4 kg in December, 43.1 on hay and a little barley, 59.7 on much. Marks for the calves by mid May: within 4 kg on the poor ration and 6 kg on the rich, and none or one in ten dead of hunger. The hay's worth is not given; 0.50 to 0.60 digestible is taken, assumed, before the run, and if the mark is met only at one end of that it is told so. The other three rows of the stags' table are looked at but judge nothing, being the same trial.
+
+What is added to an indoor stag:
+- *hinds:* the same for each kg^0.75. Assumed; the summer figure was measured on hinds, the winter one on stags.
+- *a calf in the womb:* as now, `womb_end`, `womb_rate`, `womb_size`, charged apart.
+- *the hill:* walking, charged apart as now; and cold. Today grown deer are not charged for ordinary cold because upkeep was taken to hold it already. An indoor figure does not, so the allowance (`hardy`) must go when it is used, and cold be charged when a body loses more than it makes. The heat lost is from four young deer (Semiadi et al. 1996).
+
+If the pellets' digestibility is not found, upkeep can only be given as a range and is run at both ends.
+
+**C. Calves' flat death rate.** Waits for the paper's words on the column; until then neither `frail` nor card 2.3 is touched.
+
+**What I expect of A alone**, working body, 25 km2, ground as in 71:
+
+| | now | told |
+|---|---|---|
+| deer per km2 left alone, mean of fifty years | 24 | 10 to 40 % fewer |
+| share dead after one year of growth at 0.6, out of 40 even years | 0.64 to 0.70 | 0.45 to 0.60 |
+| the usual winter's dead, even growth | 0.07 to 0.11 | higher, 0.10 to 0.18 |
+| yearly change, sd of the log | 0.25 | 0.15 to 0.22 |
+
+If the poor year still kills 0.6 or more, biting twice was not a cause of the crash.

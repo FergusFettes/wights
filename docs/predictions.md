@@ -1481,3 +1481,5 @@ One pass, on the orchestrator's word. The Cairngorm diet (58 % heather in April,
 | June to September | 0.30 | 0.22 | 0.00 | 0.24 | passes |
 
 Winter over summer, as told. The jump from 0.06 in July to 0.47 in August is not in the rule at all: ours is flat through the summer. 4 was set beforehand and it is 4 that failed; that 2 would have passed is said and not used. Both are carried, 2 and 4, for every herd on heather. No heather at all, as before, is further off than either.
+
+**Forecast, the bodies and Rum with heather mixed in.** Written rule as before: hinds when few grow by 0.144 a year or more, `heath_mix` the one thing changed, all 40 draws. Heather is poorer food than green grass, so herds grow slower: 8 to 12 pass at 4 (14 now), 11 to 14 at 2. Rum's cards on the set that passes at 4: prime hinds in the worst winter 0.76 (0.70 to 0.84), still short of 0.85; calves in other winters 0.70. If prime hinds gain, it is because more grass is left standing for the winter. One pass, and it stops whatever they say.

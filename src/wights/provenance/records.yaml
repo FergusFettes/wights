@@ -502,6 +502,7 @@ constants:
   supply.stubble: {status: prior, read: none, cite: [], range: '', how: ''}
   supply.mire: {status: published, read: source, cite: [holland2001], range: '0 or 1', how: 'fig. 5.13'}
   supply.patch: {status: prior, read: none, cite: [], range: '0 to 0.4', how: 'off: at 0.21, the spread between far-off sites, it changed crashes little (docs/predictions.md 72)'}
+  supply.diet: {status: adapted, read: secondhand, cite: [wrightnafplio], range: '0 or 1', how: 'grass worth what hill sheep picked, month by month (standin.DIET)'}
   supply.chill: {status: prior, read: none, cite: [], range: '', how: 'for height'}
   supply.wind: {status: adapted, read: unread, cite: [semiadi1996], range: '0 to 8', how: '11 km/h at a deer''s height, assumed, at the paper''s 2.2 degrees for 6 km/h'}
   supply.vary_growth: {status: adapted, read: secondhand, cite: [tiley1986, holland2008, parkgrass2025, crawley2021], range: '0.13 to 0.30', how: 'few years, and error of cages in it; hay without manure in the dry lowland 0.31 to 0.49, St Kilda by eye 0.12 to 0.27'}
@@ -530,6 +531,7 @@ tables:
   standin.GROW: {status: adapted, read: source, cite: [holland2001], what: 'share of the year''s growth by month; the shape from the source, the numbers assumed'}
   standin.LOSS: {status: adapted, read: source, cite: [holland2001], what: 'set to live and dead mass by month, table 5.7'}
   standin.MIRE: {status: adapted, read: source, cite: [holland2001], what: 'fig. 5.13'}
+  standin.DIET: {status: adapted, read: secondhand, cite: [wrightnafplio], what: 'worth of grass as hill sheep picked it: February, March and May to July from the text, straight lines between assumed'}
   standin.DIGEST: {status: published, read: secondhand, cite: [eadie1968, milne1978, milne1974, holland2001], what: 'grass live and dead, and heather; browse is assumed'}
   standin.AIR: {status: measured, read: source, cite: [tiree], what: 'monthly means 1960 to 1985'}
   standin.AIR_SD: {status: measured, read: source, cite: [tiree], what: 'their spread'}

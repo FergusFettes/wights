@@ -12,7 +12,7 @@ from weald.ground.contract import Grid, SiteClass  # noqa: E402
 from weald.ground.synthetic import SyntheticGround  # noqa: E402
 
 from .herd import Food  # noqa: E402
-from .standin import AIR, Square, Supply  # noqa: E402
+from .standin import AIR, DIET, DIGEST, Square, Supply  # noqa: E402
 
 KINDS = ("grass", "dead", "heather", "wet grass")  # dead is that of both grasses; bracken and dead heather are not eaten
 # Heather at the green mass measured on hills, 4.3 t/ha and more (Mac Arthur 2011); growth from a blanket bog's net yearly 1.77 t/ha (1966, abstract only, may count wood); the loss is what follows from the two, not measured.
@@ -81,7 +81,8 @@ class WealdPlants(Square):
         rotted, had = self._cells(t["decayed"]), dead + gone
         n = (*self.land.shape, len(KINDS))
         growth, loss, digest = np.zeros(n), np.zeros(n), np.zeros(n)
-        for i, k, more in ((0, g, self.p.pick), (2, h, self.p.heather), (3, w, self.p.pick)):
+        pick = self.p.pick + self.p.diet * (DIET - DIGEST[0])[m]
+        for i, k, more in ((0, g, pick), (2, h, self.p.heather), (3, w, pick)):
             growth[..., i] = grow[..., k]
             loss[..., i] = np.minimum(gone[..., k] / np.maximum(live[..., k] + grow[..., k], 1e-30), 0.95)
             digest[..., i] = np.where(dig[..., k] > 0, dig[..., k] + more, 0.45)

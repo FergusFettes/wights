@@ -502,3 +502,23 @@ ovp2016:
   link: https://www.staatsbosbeheer.nl/-/media/oostvaardersplassen/oostvaardersplassen-beheer/2015-2016-jaarrapportage-monitoring-oostvaardersplassen.pdf
   read: part, figure 7.3 by eye
   used: 'test: share of red deer dead each winter, herd not culled for number'
+cook2004:
+  authors: Cook, J. G.; Johnson, B. K.; Cook, R. C.; Riggs, R. A.; Delcurto, T.; Bryant, L. D.; Irwin, L. L.
+  year: '2004'
+  title: Effects of summer-autumn nutrition and parturition date on reproduction and survival of elk
+  link: https://www.dfw.state.or.us/wildlife/research/docs/ELKEffectsofsummerautumnnutritionandpartuiritiondateonreproductionandsurvivalofelk.pdf
+  read: part
+  used: 'check: autumn fat of elk hinds in milk on three diets in a pen (scripts/pen.py)'
+cook2013:
+  authors: Cook, R. C.; Cook, J. G.; Vales, D. J.; Johnson, B. K.; McCorquodale, S. M.; Shipley, L. A.; et al.
+  year: '2013'
+  title: Regional and seasonal patterns of nutritional condition and reproduction in elk
+  link: https://www.dfw.state.or.us/wildlife/research/docs/Regional%20and%20Seasonal%20Patterns%20of%20Nutritional%20Condition%20and%20Reproduction%20in%20Elk.pdf
+  read: part
+  used: 'mark: autumn fat of wild hinds with and without a calf'
+wrightnafplio:
+  authors: Wright, I. A.
+  title: Identifying biological constraints acting on livestock systems in marginal areas
+  link: https://macaulay.webarchive.hutton.ac.uk/livestocksystems/nafplio/proceedings/wright/wright1.htm
+  read: full text, figure 4 not online
+  used: 'rule: what grass is worth as grazers pick it, by month (diet)'

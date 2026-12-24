@@ -9,8 +9,8 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
 | rules | 6 | 3 | 12 | 17 | 5 | 43 |
-| constants | 12 | 33 | 26 | 61 | 22 | 154 |
-| tables | 4 | 5 | 8 | 15 | 8 | 40 |
+| constants | 12 | 33 | 27 | 61 | 22 | 155 |
+| tables | 4 | 5 | 9 | 15 | 8 | 41 |
 
 ## Red deer, `species.py`
 
@@ -173,6 +173,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `cover` | (0.15, 0.45, 0.3, 0.1) |  | assumed | grassland 0.05 to 0.25 |  | a made-up place |
 | `pick` | 0.0 | added to the digestibility of green | assumed | -0.08 to 0.04 |  |  |
 | `dead` | 0.0 | and of dead | assumed | -0.05 to 0.09 |  |  |
+| `diet` | 0.0 | 1: grass is worth what hill sheep's diet was, month by month, not its live blades alone | adapted, as another quotes it | 0 or 1 | wrightnafplio | grass worth what hill sheep picked, month by month (standin.DIET) |
 | `heather` | 0.0 | and of heather | assumed |  |  |  |
 | `life` | 800.0 | degree-days a leaf lives | adapted, as another quotes it | 500 to 1000 | jouven2006 |  |
 | `fresh` | 0.15 | digestibility lost over that life | adapted, as another quotes it |  | jouven2006 |  |
@@ -211,6 +212,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `standin.GROW` | share of the year's growth by month; the shape from the source, the numbers assumed | in the code | adapted, read there | holland2001 |
 | `standin.LOSS` | set to live and dead mass by month, table 5.7 | in the code | adapted, read there | holland2001 |
 | `standin.MIRE` | fig. 5.13 | in the code | adapted, read there | holland2001 |
+| `standin.DIET` | worth of grass as hill sheep picked it: February, March and May to July from the text, straight lines between assumed | in the code | adapted, as another quotes it | wrightnafplio |
 | `standin.DIGEST` | grass live and dead, and heather; browse is assumed | in the code | published, as another quotes it | eadie1968, milne1978, milne1974, holland2001 |
 | `standin.AIR` | monthly means 1960 to 1985 | in the code | measured, read there | tiree |
 | `standin.AIR_SD` | their spread | in the code | measured, read there | tiree |

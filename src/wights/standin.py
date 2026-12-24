@@ -24,6 +24,7 @@ DIGEST = np.array([
     [0.465, 0.465, 0.465, 0.465, 0.56, 0.56, 0.56, 0.48, 0.465, 0.465, 0.465, 0.465],
     [0.45, 0.45, 0.45, 0.50, 0.60, 0.60, 0.58, 0.55, 0.52, 0.48, 0.45, 0.45],
 ])  # fmt: skip
+DIET = np.array([0.52, 0.49, 0.49, 0.60, 0.71, 0.72, 0.70, 0.67, 0.64, 0.61, 0.58, 0.55])  # grass as hill sheep picked it
 AIR = np.array([5.0, 4.8, 5.8, 7.4, 9.7, 12.0, 13.3, 13.5, 12.2, 10.4, 7.1, 5.9])  # Tiree 1960 to 1985, C
 AIR_SD = np.array([1.2, 1.2, 0.9, 0.8, 0.8, 0.8, 0.7, 0.7, 0.6, 0.9, 0.9, 1.0])
 SHELTER = np.array([0.2, 0.1, 0.0, 0.7])
@@ -38,6 +39,7 @@ class Supply:
     cover: tuple = (0.15, 0.45, 0.30, 0.10)
     pick: float = 0.0  # added to the digestibility of green
     dead: float = 0.0  # and of dead
+    diet: float = 0.0  # 1: grass is worth what hill sheep's diet was, month by month, not its live blades alone
     heather: float = 0.0  # and of heather
     life: float = 800.0  # degree-days a leaf lives
     fresh: float = 0.15  # digestibility lost over that life
@@ -159,7 +161,7 @@ class Square:
         self.last = (grow[..., 0], m, air)
         stage = lambda a: np.clip(3 * a / self.p.life, 1, 3)
         loss, digest = self._loss(m), np.empty(stock.shape)
-        digest[:] = DIGEST[:, m] + np.array([self.p.pick, self.p.dead, self.p.heather, 0])
+        digest[:] = DIGEST[:, m] + np.array([self.p.pick + self.p.diet * (DIET - DIGEST[0])[m], self.p.dead, self.p.heather, 0])
         loss[..., 0] *= stage(self.age) / stage(self.old[m])
         digest[..., 0] += self.p.fresh * (np.minimum(self.old[m], self.p.life) - np.minimum(self.age, self.p.life)) / self.p.life
         return Food(KINDS, grow, np.minimum(loss, 0.95), np.array([1, -1, -1, -1]), np.clip(digest, 0.15, 0.85),

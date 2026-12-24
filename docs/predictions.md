@@ -1602,3 +1602,49 @@ I expect the try to fail: neither marks for the usual winter nor for the worst w
 - `vary` 0.08 does nothing for the winter. It takes a third or more off what a hind more costs mothers (0.046 to 0.025, Rum 0.058), so it would fail that card.
 - **The first mark, the usual winter, asks for the wrong thing.** A level herd can lose only what it bears. The Dutch herd bore 32 calves to 100 deer (2011, printed); ours, level, bears 14, the old body 26 (`born and dead a year`, one seed). So 0.15 to 0.30 cannot be met by a herd as barren as ours, whatever the winters do. It stays FAILED; what it shows is few calves at the limit, not mild winters.
 - What is left is how a short table is shared. Well-fed hinds lie 2.8 points of fat apart, in the crash 0.6 to 0.9: scarcity makes them alike, for every deer comes to the same floor of short grass and none gets more than another.
+
+## 73. What food is worth to a deer, month by month
+
+**What was assumed or came from another animal**, before anything is run:
+
+| number | used | whose it is |
+|---|---|---|
+| energy in digested food | 15.7 MJ per kg | sheep and cattle tables (AFRC 1993), secondhand |
+| live grass digestible | 0.63, 0.69 May to July | hill sheep country, in a glass, of dry matter (Eadie and Black 1968), live part only |
+| dead grass | 0.25 to 0.32 | the same |
+| heather, winter | 0.465 | **red deer**, whole animals (Milne et al. 1978) |
+| heather, summer | 0.56 | Milne 1974, sheep or in a glass, secondhand |
+| browse | 0.45 to 0.60 | assumed |
+| gut room of heather 0.75, browse 0.9; 0.93 organic in dry | | assumed |
+| fat laid down from spare energy 0.5 | | assumed from other ruminants |
+| intake of a mother 1.8 times | | adapted; nobody has measured red deer |
+
+What whole deer digest of real winter hill grass, live and dead as cut, is 0.405 to 0.460 (Milne 1978, table 5: 0.405 December, 0.433 January, 0.460 April). Ours in January eat live grass alone at 0.63, from a sward with three times as much dead.
+
+**A level herd's year** (`scripts/food_year.py`, working body, even growth, 30 deer per km2). Food in the gut is worth 0.57 to 0.60 digestible from August right through March. Grown hinds are fattest at the end of July, 9.3 % with a calf and 7.0 % without, and thin from then on: 6.1 and 6.1 at the end of October.
+
+**Marks, written before anything is changed:**
+
+1. *Autumn fat.* Wild elk with a calf, late autumn, 21 herds: herd means 5.5 to 12.4 %, most 5 to 9; those without a calf fatter in every herd (Cook et al. 2013). For a herd at its limit: **with a calf 5 to 9 % at the end of October, and without a calf at least 1.2 times that.**
+2. *When.* Scottish hinds' kidney fat: without a calf 1.7 in July, 4.0, 3.7, 4.7 late September to November; with a calf 1.2, 1.6, 1.4, 1.7 (Mitchell et al. 1976, in 1977, table 9). **Fattest in October or November, and hinds without a calf the fatter.**
+3. *Calves at the limit.* 32 born to 100 deer standing in April (Oostvaardersplassen 2011); Rum at 21 to 25 deer over a year old per km2, 1979 to 1983, 0.62 to 0.75 of hinds over three calve. **24 to 40 born to 100 deer of all ages in June, a level herd.**
+4. *The body alone, in a pen.* Elk with a calf on three diets as much as they would eat, late June to early November (Cook et al. 2004, fig. 3 and 10): 3.0 kcal digestible in a g throughout, 14 to 15 % fat; falling to 2.66, 10 %; falling to 2.34, 6 to 8 %. In our terms, 0.70, 0.62 and 0.55 digestible. Elk are not red deer, but no such trial was found of red deer hinds in milk. **Each within 2 points.**
+
+Elk's fat is of the body without what is in the gut; ours is of live weight, so ours read about an eighth higher on elk's scale.
+
+Now 1: 6.1 with a calf passes, 6.1 without FAILS. 2 FAILS. 3: 14, FAILS.
+
+The pen comes first, for it parts the body from the food. Told: ours 10, 7 and 5 %, too thin on the good food. The crash and Rum's hinds are only watched.
+
+**The pen, already run** (its forecast was written before the run but committed after it, and the first run gave no calves, by a slip in the date of conception). With a calf, end of October, live weight and on elk's scale: 13.6 (15), 10.0 (11) and 5.6 % (6). Elk 14 to 15, 10, 6 to 8. PASS; the told 10, 7 and 5 were wrong. The body turns food into fat as elk do. What is wrong is the food of the herd.
+
+**One change, in what grass is worth.** Hill sheep on Scottish grassland, by what they had picked: below 0.50 digestible in late winter, for the dead grass in every mouthful, above 0.70 in May, June and part of July, falling in autumn (Wright, Macaulay Institute, his fig. 4; the text only, the figure is not kept online). Our deer pick the live blades clean out of the dead at any season: all their food together is 0.55 in March, 0.66 in May to July, and level at 0.60 from August to January. So grass is given the worth of the diet as measured:
+
+| | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| now | 0.63 | 0.64 | 0.63 | 0.63 | 0.69 | 0.69 | 0.69 | 0.63 | 0.63 | 0.63 | 0.63 | 0.63 |
+| `diet=1` | 0.52 | 0.49 | 0.49 | 0.60 | 0.71 | 0.72 | 0.70 | 0.67 | 0.64 | 0.61 | 0.58 | 0.55 |
+
+February, March and May to July stand on that text; the rest are straight lines between, assumed. It is sheep's diet, and sheep pick finer than deer and digest poor grass better by 0.06 to 0.09 (Milne 1978, table 5), so for deer the winter is if anything too kind. Heather and browse stay. weald holds the same table, so the same shift is laid on its grass on Rum.
+
+At a herd's limit richer food makes more deer, not fatter ones; only the shape of the year can part summer from winter. **Told:** fewer deer, 20 to 25 per km2 for 29. Hinds with a calf 7 to 8 % at the end of October, fattest in September: mark 1 half, mark 2 FAILS still, for thin hinds go without a calf and stay thin. Calves 18 to 22 to 100: mark 3 FAILS, nearer. Watched: a poor year's winter kills as many or more; Rum's hinds die more, and too fast.

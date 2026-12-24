@@ -1953,6 +1953,24 @@ Right on average and blind to the bad years. It is the gap of the crash and of t
 
 **What still rests on the old rates, and is not to be quoted as today's deer:** the held herds of 74 (calves alive over winter 0.72 to 0.79 there; more now, not run again), the crash rates of 71 and 78, and the 1 km form, whose rates were fitted to fine runs of the old bodies.
 
+## 83. Short grass: what our deer stand on and eat (a look, no forecast, nothing changed)
+
+New source, as the librarian took it out: Heydon et al. 1993, hinds at Glensaugh in October on ryegrass and clover. 51 g dry per kg^0.75 a day at 701 kg dry per ha (3.3 cm), 90 g at 1,393 (5 cm). Our rule alone allows 1.8 times the first, and that in each of two places.
+
+*My guess:* biting is judged by grass per ha of the whole cell, so a green that fills a tenth of its cell looks bare. **Wrong:** on Rum's ground a cell is all green or none. Nothing is thinned.
+
+`scripts/sward_seen.py`, two bodies (0 and 39), Rum 1974 to 1976, one run each:
+
+| | October | December, January | March, April |
+|---|---|---|---|
+| green grass where deer stand, kg per ha | 745, 688 | 274 to 433 | 143 to 202 |
+| ours eat, g dry per kg^0.75 a day | 58, 58 | 55 to 58 | 60 to 73 |
+| measured | 51 at 701 kg per ha (Heydon) | some 42 to 51 on cut hill grass, as much as they wanted (Milne et al. 1978, a tenth taken as ash) | 78 in April, the same food |
+
+So in October ours eat about what hinds did on such a sward, though the rule would let them have more: appetite holds them. From January to April the grass stands far below anything Heydon measured, and ours still eat as much as penned deer offered all they want. That is where the doubled biting works, and it is why herds starved without it.
+
+Two things follow. Heydon's one short sward does not reach the grass that decides our winter, 140 to 430 kg per ha; carried down in a line it would give 10 to 30 g, on which no hind lives, and Rum's did live. So either more stands on Rum's greens in winter than weald's plants leave there, or deer find what an average hides. **The question is now the winter sward: what stands on grazed hill greens from January to April, live and dead.** Heydon's weights count both; our figure above is live only.
+
 ## 84. Held herds again, with the calves' new rates (forecast)
 
 As 74, its marks as written there, the default now and 18 seeds or bodies. Told: calves alive over winter 0.86 to 0.90 at 2, 5 and 10, over the 0.85 they missed; everything else within 0.03 of 74, so hinds with a calf still calve too seldom (0.6 to 0.7 for 0.75) and stay too thin. The herd left alone crashes as before.

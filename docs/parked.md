@@ -20,3 +20,4 @@ One chapter is open at a time. A new question comes here first.
 | Counts of deer, Carrifran, roe, shooting | deer numbers under culling; a second animal | Fergus says |
 | Heather: Cairngorm deer ate 58 % of it in April, ours none | food and shelter on open hill, and what deer do to heather | open hill is joined to weald's ground layer; it would move the bodies and Rum's cards |
 | `twig_mix` between two Polish autumns, 0.22 and 0.69 | how hard deer press a wood in autumn | a joined result turns on it; carried as 0.6 and 2.0 till then |
+| Cold and snow: on palimpsest's Lakes, 1963 killed 19.9 % of the deer against 19.5 % in a mean year; no snow in it | whether a hard winter kills | deer and trees have met; snow cover comes from wold |

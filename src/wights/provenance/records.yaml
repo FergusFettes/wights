@@ -1,0 +1,476 @@
+# Every rule, number and table that shapes a result, joined to the live code. A test fails on any without a record here.
+# status: measured (from data worked up here), published (as the source has it), adapted (changed from the source), fitted (moved until herds came out like a record, or taken from the fine model's
+#         runs for the 1 km form), prior (assumed: nobody has given it, or no source was written down).
+# read:   source (read there), secondhand (as quoted by another), unread (abstract or search result only), none (nothing to read).
+# cite:   keys of sources.yaml. numbers: literals inside the function that are part of the rule. range: what was tried, or could be so.
+rules:
+  chance keyed by animal and day:
+    code: [engine._mix, engine.draw, engine._pair, passing.child, herd.Herd.digest]
+    equation: 'u = hash(seed, animal, day, use); normal chances by Box and Muller'
+    status: published
+    cite: []
+    read: none
+    how: SplitMix64's finisher and the golden-ratio step, public domain; no result hangs on which hash is used
+    numbers: {30: shift, 27: shift, 31: shift, 11: shift, 10723151780598845931: multiplier, 13787848793156543929: multiplier, 11400714819323198485: golden-ratio step, 15111065706836454659: step by day,
+              64: uses a day, 9007199254740992.0: 2 to the 53}
+  uses of chance in a month:
+    code: [engine.month, engine.built, engine._trip]
+    equation: 'use k of draw(seed, animal, day, k)'
+    status: prior
+    cite: []
+    read: none
+    how: names of draws, no more than labels
+    numbers: {32: second place over water, 40: death, 41: young home, 42: young home, 43: rut day, 44: rut day, 45: conceives, 46: day of leaving, 47: how far, 48: which way, 51: far leaver at water, 56: birth weight,
+              57: birth weight, 58: sex, 60: size and upkeep, 61: size and upkeep, 62: drowns, 64: leaves, 65: dies on the way, 66: how far, 67: which way, 7919: apart for water, 104729: apart for trips}
+  calendar:
+    code: [engine.month, engine._trip, herd.day_of, herd.Herd.years, start.founders, edge.arrivals, passing.up]
+    equation: 'sun = cos(2 pi (day - 172) / 365)'
+    status: published
+    cite: []
+    read: none
+    how: years of 365 days; midsummer on 21 June
+    numbers: {365: days in a year, 172: 21 June, 30: days in a month, 30.4: days in a month, 1.0e-15: guard against rounding up, 1.0e+300: no place yet}
+  size of an animal for life:
+    code: [engine.built]
+    equation: 'lean top x exp(build z)'
+    status: measured
+    cite: [albon1983]
+    read: source
+    how: spread inferred from milk hinds' weights on four hills; not inherited, which is assumed. Off by default
+  water on the way:
+    code: [engine.over, engine.nearest, engine.width]
+    equation: 'widest water on the straight way; none if a way round on land is no longer than round_m'
+    status: measured
+    cite: [norwaygps, n250]
+    read: source
+    how: the way the tracks' crossings were counted, so the willingness holds for it
+    numbers: {15: place in the store of answers, 16: place in the store, 256: place in the store}
+  willingness to cross:
+    code: [engine._willing]
+    equation: 'min(1, at_200 (w / 200)^-fall x stags x season)'
+    status: measured
+    cite: [norwaygps, n250]
+    read: source
+    how: 131 build animals on lakes and fjords (docs/predictions.md 27, 28); the power beyond 1 km is the line drawn on; says nothing of fast water
+    numbers: {200.0: m at which willingness is told}
+  trips:
+    code: [engine._trip]
+    equation: 'a trip starts at trips a year, of length trip_m u^(-1/trip_fall), and ends each day with chance 1/trip_days'
+    status: measured
+    cite: [norwaygps]
+    read: source
+    how: 133 build animals; the shapes of the two curves are choices. Taken whatever the food
+  milk through the season:
+    code: [engine._milk, engine.month]
+    equation: 'peak x (0.6 to 1 over 25 days, then exp(-(age - 25)/milk_fall)), nothing past milk_days; x fat / milk_fat, never under 0.1 of it; x weight / 70, at most 1.2'
+    status: adapted
+    cite: [arman1974]
+    read: unread
+    how: peak and length from the abstract; the shape, the floor of a tenth, the scaling with weight and its cap are assumed. The floor keeps a starved hind in milk
+    numbers: {0.6: share of the peak at birth, 0.4: the rest, 25: day of the peak, 0.1: least share of milk however thin she is, 70: kg at which milk is at the table's value, 1.2: most a heavy hind gives over that, 8.0: MJ a day a calf takes beyond upkeep}
+  choice of food:
+    code: [engine._feed]
+    equation: 'gut filled with the food of most energy a gut share first, each up to what can be bitten'
+    status: prior
+    cite: [armstrong1997]
+    read: source
+    how: best food first; sheep models share feeding among plants by yield and area, on purpose
+  heather before grass runs short:
+    code: [engine._early]
+    equation: 'share of heather by herbage: 0.60 at 250 kg/ha, 0.30 at 500, 0.10 at 800, 0.04 at 1000'
+    status: adapted
+    cite: [milne1991, milnegrant1987]
+    read: secondhand
+    how: measured in sheep, read off a figure by eye; off by default
+    numbers: {250.0: kg/ha, 500: kg/ha, 800: kg/ha, 0.6: share, 0.3: share, 0.1: share, 0.04: share}
+  growth and fat:
+    code: [engine._lay]
+    equation: 'spare energy to lean up to grow (top - lean), the rest to fat; missing energy from fat, and from lean by exp(-fat share / 0.03)'
+    status: prior
+    cite: []
+    read: none
+    how: every literal here was written with the first engine and no source was noted. lean_* and grow are fitted (constants)
+    numbers: {0.6: share of spare energy to lean while below its best lean, 0.01: of its best lean regained a day at most, 0.03: fat share at which muscle gives a third of what is missing, 0.65: growth at the equinox, 0.35: more at midsummer and less at midwinter, 0.7: years at which a calf stops giving growth its full share}
+  shared banks:
+    code: [engine.banks]
+    equation: 'cells joined by dry land are one ground'
+    status: prior
+    cite: []
+    read: none
+    how: a hind needs a stag on her own ground
+  what fills the gut:
+    code: [engine.month]
+    equation: 'g a gut share = gut worth x (digestible / 0.45)^gut_quality; g organic = 0.93 g dry'
+    status: adapted
+    cite: [milne1978]
+    read: source
+    how: 0.45 is the food at which `gut` is told. 0.93, organic in dry matter, was written without a source
+    numbers: {0.45: digestible share at which gut is told, 0.93: organic matter in a g of dry matter}
+  scaling by weight:
+    code: [engine.month]
+    equation: 'upkeep, gut and bite by weight^0.75; cold by weight^0.5'
+    status: published
+    cite: [semiadi1996]
+    read: unread
+    how: the usual power of metabolic weight; the square root for cold is surface over depth of coat, assumed
+    numbers: {0.75: power, 0.25: 1 less the power, 74.0: kg at which gut_size is nothing}
+  gut of the young, the old and the pregnant:
+    code: [engine.month]
+    equation: 'calf grazes from day 20, in full from day 150; pregnancy from day 130 to 210; worn teeth never under 0.2'
+    status: adapted
+    cite: [webster2000, asher2000, mulley2003]
+    read: secondhand
+    how: hinds' intake rises between weeks 18 and 30; the calf's days and the floor for old teeth are assumed
+    numbers: {150: day a calf grazes in full, 20: day a calf begins, 130: days between, and the day pregnancy begins to tell, 80: days it takes to tell in full, 0.2: least share of intake with worn teeth}
+  places to feed:
+    code: [engine.month]
+    equation: 'of `looks` places round home, normal with 95 in 100 within the range, the best for energy less cold and walk, with an error; then a second if it pays'
+    status: prior
+    cite: [lowe1966, mitchell1977]
+    read: secondhand
+    how: only the range has a source. All hinds choose from one table of ground, none ranks above another
+    numbers: {2.4477: standard deviations that hold 95 in 100 of a round normal, 730: days a yearling keeps to its mother at water}
+  death:
+    code: [engine.month]
+    equation: 'hunger / (1 + exp((fat share - 0.4 max(0, spare_lean - lean/best) - hunger_at) / hunger_w)); 1 below 0.55 of its best lean'
+    status: prior
+    cite: []
+    read: none
+    how: the shape and its two literals were written with the first engine and no source was noted; hunger_* are fitted (constants)
+    numbers: {0.4: weight of lost lean against fat, 0.55: share of its best lean below which none lives, 50.0: guard against overflow, 30: days of newborn loss, 334: 1 December, 120: 30 April}
+  conception:
+    code: [engine.month]
+    equation: 'on her own day of the rut, 1 / (1 + exp(-x)), by weight and fat, or by weight and crowding (breed)'
+    status: adapted
+    cite: [albon1983, mitchell1977]
+    read: source
+    how: the default is fitted by eye, the other is measured; a hind must be 430 days old, assumed, so she can first calve at two
+    numbers: {430: days old at least}
+  birth:
+    code: [engine.month]
+    equation: 'birth_kg x (0.75 + 0.25 min(1, fat/0.04)) x (1 + 0.08 z), 0.97 lean and 0.03 fat, cut to what the womb holds'
+    status: prior
+    cite: []
+    read: none
+    how: written with the first engine; no source was noted
+    numbers: {0.75: share of the weight a hind with no fat still gives, 0.25: the rest, 0.04: fat share at which it is whole, 0.08: spread between calves, 2.5: limit of that spread, 0.97: lean, 0.03: fat}
+  leaving home:
+    code: [engine.month, coarse.step, coarse.Leaving.flat]
+    equation: 'once at some 26 months; stags log odds far_m + far_fall x index, index 0.1 on empty ground and 0.9 on full; length far_near + falling-away; best of four bearings that is land'
+    status: adapted
+    cite: [loe2009]
+    read: source
+    how: shares and stags' lengths from the paper, a hunted herd that never filled; the falling-away, the four bearings and the hinds' length are choices (docs/predictions.md 62)
+    numbers: {0.1: index on empty ground, 0.8: more on full ground}
+  what pulls homes, 1 km:
+    code: [coarse.pulls]
+    equation: 'next door by distance^-5 x w/(w + here + COST); by trips by distance^-3.6 x (w - here)/(w + here + COST)'
+    status: fitted
+    cite: []
+    read: none
+    how: 3.6 follows from the trips' 1.6 (r^-1.6 beyond r, over a ring, and a pull by the distance); 5 and the form were chosen for the fine model's shifts
+    numbers: {5.0: fall next door, 3.6: fall of trips}
+  crowding and wear, 1 km:
+    code: [coarse.around, coarse.crowding, coarse.wear]
+    equation: 'TYPICAL x deer / room in the nine cells, land counted as at least 4 of 9; wear the same over SLOW years and WIDE cells'
+    status: fitted
+    cite: []
+    read: none
+    how: chosen on the fine model's building runs
+    numbers: {9: cells}
+  water on the way, 1 km:
+    code: [coarse.water]
+    equation: 'as in the fine model, on the 100 m shore map'
+    status: measured
+    cite: [norwaygps, n250]
+    read: source
+    how: at most 1,582 of its 7,688 queue places were used in a million coastal moves
+    numbers: {8: length of the queue over the window's cells}
+  a year of a deer, 1 km:
+    code: [coarse.step, passing.up]
+    equation: 'log odds of living and calving by class, log(1 + crowding), log(1 + wear) and the year; death, calf, shift, water, in that order'
+    status: fitted
+    cite: []
+    read: none
+    how: rates by scripts/coarse_fit.py from five draws of the fine model on one hill's weather (Tiree 1960 to 1985). No cold, snow or browsing of its own
+    numbers: {6: place in a table, 7: place in a table, 8: place in a table, 9: years at which a deer is old, 11: place in a table, 11400714819323198485: as engine.draw, 1.0e+30: no place yet}
+  shared years:
+    code: [coarse.rank, coarse.spread, coarse.Sharing.__init__, coarse.Sharing.year, coarse.Coarse.luck]
+    equation: 'a year is a chance mix of recorded years, so places go together as in the record; it picks a year of the fine model from the worst up'
+    status: measured
+    cite: [hadukgrid]
+    read: source
+    how: growing-season rain stands for a deer's year, assumed (docs/predictions.md 60, 61)
+    numbers: {4611686018427387902: a name no deer has, 4611686018427387903: a name no deer has}
+  one year, 1 km:
+    code: [coarse.Coarse.__init__, coarse.Coarse.step]
+    equation: 'deer in a cell of late years move 1/SLOW of the way to this year''s'
+    status: fitted
+    cite: []
+    read: none
+    how: defaults mate 2 cells and reach 11 km are choices
+    numbers: {11: cells within which a trip counts, 12: places in a table}
+  passing up and down:
+    code: [passing.down, passing.told, passing.mothers, passing.bodies, passing.stand, passing.up]
+    equation: 'body of one of the thirty nearest in crowding, wear and 0.2 x age'
+    status: prior
+    cite: []
+    read: none
+    how: tested on herds passed and left alone (docs/predictions.md 60). A thin herd comes back in usual condition
+    numbers: {0.2: weight of a year of age against a unit of log crowding}
+  largest cell:
+    code: [herd.Land.__post_init__]
+    equation: 'cells of 500 m at most'
+    status: prior
+    cite: []
+    read: none
+    how: a hind's range is about 1,100 m in radius
+    numbers: {500: m}
+  founders:
+    code: [start.founders]
+    equation: 'ages by a falling chance of 0.16 a year, 14 at most; weights by age'
+    status: adapted
+    cite: [mitchell1977]
+    read: source
+    how: weights from table 8, carcase over 0.7; ages, share of hinds and fat are assumed. The start is gone after some decades
+    numbers: {0.16: share leaving each age, 14: oldest, 0.55: hinds, 0.08: fat share, 51: kg, 67: kg, 72: kg, 76: kg, 54: kg, 70: kg, 95: kg, 105: kg, 117: kg, 6: years at which stags are full weight}
+  stags from beyond an open edge:
+    code: [edge.arrivals]
+    equation: 'as many come in as go out from land like this'
+    status: prior
+    cite: []
+    read: none
+    how: used by one round of crash tests only
+    numbers: {0.06: two-year stags in a herd, 61: half the spread of leaving days and more, 67.0: kg, 0.08: fat share}
+  tolerances by name:
+    code: [reluctance.Reluctance.at, reluctance.Limit.allows, reluctance.Water.month]
+    equation: 'low, working or high value of a table'
+    status: prior
+    cite: []
+    read: none
+    how: the tables carry their own tags
+  fast water:
+    code: [reluctance.Fast.chance, reluctance.Fast.drowned]
+    equation: '1 / (1 + (push / half)^tail); drowning by push squared'
+    status: prior
+    cite: []
+    read: none
+    how: no track or paper found says how red deer meet fast rivers
+  stand-in's ground:
+    code: [standin.smooth, standin.Square.__init__]
+    equation: 'smoothed chance cut into grassland, wet ground, heath and wood'
+    status: prior
+    cite: []
+    read: none
+    how: a made-up place
+    numbers: {50: m of its finest map, 500: m over which ground is alike, 300: m over which woods are alike}
+  stand-in's grass:
+    code: [standin.Square._loss, standin.Square._ungrazed, standin.Square._growth, standin.Square._older]
+    equation: 'growth x light caught (1 - exp(-0.6 leaf)) over that of ungrazed grass; age in degree-days'
+    status: adapted
+    cite: [jouven2006]
+    read: secondhand
+    how: from the public code of another's version
+    numbers: {0.6: light caught by a layer of leaf, 72: months until ungrazed grass is steady}
+  stand-in's weather:
+    code: [standin.Square.year, standin.Square.air, standin.Square.much]
+    equation: 'growth x exp(vary z); with real weather, warmth over 4 degrees gives its part'
+    status: adapted
+    cite: [tiree, tiley1986, holland2008]
+    read: secondhand
+    how: 4 degrees is the usual base for grass, no source noted
+    numbers: {9: September}
+  stand-in's food:
+    code: [standin.Square.food, standin.Square.standing]
+    equation: 'digestible less with age of leaf; gut room 1, 1, 0.75 and 0.9 of grass, dead, heather and browse'
+    status: prior
+    cite: [milne1978]
+    read: source
+    how: only the table of digestibility has sources; gut room and bounds were written without one
+    numbers: {0.95: most lost in a month, 0.15: least digestible, 0.85: most digestible, 0.75: gut room of heather, 0.9: gut room of browse}
+  weald's plants as food:
+    code: [wealdplants.WealdPlants.__init__, wealdplants.WealdPlants.standing, wealdplants.WealdPlants.food]
+    equation: 'weald''s ground layer by month; digestible as weald says'
+    status: adapted
+    cite: [weald]
+    read: source
+    how: weald e6bec75; the stand-in's woods count as heath
+    numbers: {30: years weald's plants grow first, 2000.0: mm of rain, 1.0e-30: guard, 0.95: most lost in a month, 0.45: digestible where weald has none standing, 0.3: digestible dead where none stands, 0.15: least digestible, 0.85: most digestible, 0.75: gut room of heather}
+
+plumbing: [coarse.Coarse.n, coarse.save, coarse.load, herd.Land.seen, herd.Land.shape, herd.Herd.__init__, herd.Herd.n, herd.Herd.add, herd.Herd.reorder, herd.Herd.kg, herd.Herd.fat_share, herd.Herd.ha, herd.Herd.put_stock,
+           herd.Herd.standing, herd.Herd.step, herd.Herd.body_joules, herd.Herd.books, herd.Herd.state, herd.Herd.load, standin.Square.state, standin.Square.load, wealdplants.WealdPlants._month,
+           wealdplants.WealdPlants._cells, wealdplants.WealdPlants._held]
+
+constants:
+  species.keep_summer: {status: published, read: source, cite: [haggarty1998, fennessy1981], range: '0.63 to 0.80', how: 'five free hinds, doubly labelled water; low end stags fed outdoors'}
+  species.keep_winter: {status: adapted, read: secondhand, cite: [simpson1978, fennessy1981, arnold2004], range: '0.45 to 0.57', how: '0.45 to 0.55 in chambers, 0.57 in pens; moved from 0.45 to 0.50 after seeing herds'}
+  species.thrift: {status: adapted, read: secondhand, cite: [coughenour], range: '0.20 to 0.45', how: 'elk in poor condition; added after seeing herds crash'}
+  species.thrift_fat: {status: prior, read: none, cite: [], range: '', how: 'half the fat of a good autumn'}
+  species.gut: {status: published, read: source, cite: [milne1978], range: 'x 0.9 to 1.1', how: '38 to 46 in midwinter on hill grass, 82 in July on pellets'}
+  species.gut_swing: {status: published, read: source, cite: [milne1978], range: 'x 0.9 to 1.1', how: 'same tables'}
+  species.gut_quality: {status: published, read: source, cite: [milne1978], range: '', how: 'same tables'}
+  species.gut_size: {status: published, read: unread, cite: [webster2000], range: '-0.1 to 0.15', how: 'calves ate no less for their size than adults'}
+  species.young_gut: {status: adapted, read: unread, cite: [webster2000, milne1978], range: '1.0 to 1.4', how: 'two papers'' intakes set against each other; added after the first herd lost every calf; the fade to two years is assumed'}
+  species.bite: {status: published, read: secondhand, cite: [watkins1991, coughenour], range: '95 to 125', how: 'elk, 2.7 to 3.1 % of weight a day; made a cap of its own after seeing herds'}
+  species.full: {status: published, read: secondhand, cite: [wickstrom1984, hudson1986, coughenour], range: '600 to 1900', how: 'elk; farm deer are said to need more'}
+  species.leave: {status: prior, read: none, cite: [], range: '', how: 'stubble that cannot be bitten'}
+  species.me: {status: published, read: secondhand, cite: [afrc1993, lwin2022], range: '15 to 16', how: '0.0157 x digestible organic matter'}
+  species.heat: {status: adapted, read: unread, cite: [semiadi1996], range: 'x 0 to 1.3', how: 'four young deer; 60 kg taken for their weight'}
+  species.warm: {status: adapted, read: unread, cite: [semiadi1996], range: '', how: 'from the same comfort limit and heat'}
+  species.hardy: {status: prior, read: none, cite: [arnold2004, parker1984], range: '', how: 'that grown deer feel no ordinary cold has sources, the weight has none; changed after seeing herds'}
+  species.early: {status: adapted, read: secondhand, cite: [milne1991, milnegrant1987], range: '0 or 1', how: 'switch, off'}
+  species.vary: {status: published, read: source, cite: [vanes1961], range: '0.04 to 0.08', how: 'in cattle'}
+  species.build: {status: measured, read: source, cite: [albon1983], range: '0.08 to 0.11 when on', how: 'switch, off'}
+  species.open: {status: prior, read: none, cite: [], range: '0, 1 or 2', how: 'switch, off'}
+  species.leave_fat: {status: prior, read: none, cite: [], range: '', how: 'used only with open=2'}
+  species.walk: {status: prior, read: none, cite: [], range: '4 to 7 J/kg/m', how: ''}
+  species.lean_j: {status: prior, read: none, cite: [], range: '4 to 6', how: 'with water and gut fill'}
+  species.fat_j: {status: prior, read: none, cite: [], range: '', how: 'the usual textbook figure, none noted'}
+  species.lean_eff: {status: published, read: source, cite: [fennessy1981, webster2000], range: '0.12 to 0.30', how: 'a kg gained costs 37 MJ in stags, 53 in calves'}
+  species.fat_eff: {status: prior, read: none, cite: [], range: '0.4 to 0.6', how: ''}
+  species.body_worth: {status: published, read: secondhand, cite: [simpson1978, mitchell1977], range: '', how: 'fasting 0.40 against upkeep 0.539'}
+  species.adult_lean_f: {status: prior, read: secondhand, cite: [mitchell1977], range: '75 to 90', how: 'the best-fed hill deer plus some'}
+  species.adult_lean_m: {status: prior, read: secondhand, cite: [mitchell1977], range: '115 to 150', how: 'the best-fed hill deer plus some'}
+  species.grow: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'until thin herds had weights by season as in table 9'}
+  species.lean_first: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
+  species.fat_first: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
+  species.lean_taper: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
+  species.lean_swing: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
+  species.grown_f: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
+  species.grown_m: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
+  species.fat_max: {status: prior, read: none, cite: [], range: '0.18 to 0.28', how: ''}
+  species.teeth_age: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'worn teeth in it; the age and the rate until survival by class was Rum''s to 1985'}
+  species.teeth: {status: fitted, read: source, cite: [mitchell1977, coulson2004], range: '0.01 to 0.04', how: 'as teeth_age'}
+  species.rut_day: {status: prior, read: none, cite: [], range: '', how: 'gives births round 1 June, as on Rum'}
+  species.rut_sd: {status: prior, read: none, cite: [], range: '', how: ''}
+  species.conceive_kg: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'fertility by age, table 10; used while breed is 0'}
+  species.conceive_kg_w: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as conceive_kg'}
+  species.conceive_fat: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as conceive_kg'}
+  species.conceive_fat_w: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as conceive_kg'}
+  species.breed: {status: published, read: source, cite: [albon1983], range: '0 or 1', how: 'switch, off'}
+  species.yeld_at: {status: published, read: source, cite: [albon1983], range: '', how: ''}
+  species.yeld_crowd: {status: published, read: source, cite: [albon1983], range: '', how: ''}
+  species.yeld_w: {status: published, read: source, cite: [albon1983], range: '', how: ''}
+  species.yeld_top: {status: published, read: source, cite: [albon1983], range: '', how: ''}
+  species.milk_at: {status: published, read: source, cite: [albon1983], range: '', how: 'read off figures by eye'}
+  species.milk_crowd: {status: published, read: source, cite: [albon1983], range: '', how: 'read off figures by eye'}
+  species.milk_w: {status: published, read: source, cite: [albon1983], range: '', how: 'read off figures by eye'}
+  species.milk_top: {status: published, read: source, cite: [albon1983], range: '', how: 'read off figures by eye'}
+  species.crowd_m: {status: prior, read: none, cite: [], range: '', how: 'the hills were 15 to 230 km2'}
+  species.sire_age: {status: prior, read: none, cite: [], range: '2 to 5', how: ''}
+  species.gestation: {status: published, read: source, cite: [scott2011], range: '', how: ''}
+  species.womb_end: {status: adapted, read: source, cite: [scott2011], range: '', how: '5.0 MJ in 117 kg hinds scaled to one weight; charged alike to every hind whatever hers, a known fault'}
+  species.womb_rate: {status: adapted, read: source, cite: [scott2011], range: '', how: '1.7 to 5.0 MJ over the last third'}
+  species.womb_kept: {status: prior, read: none, cite: [], range: '0.13 to 0.25', how: ''}
+  species.birth_kg: {status: prior, read: none, cite: [], range: '6 to 7', how: ''}
+  species.milk_peak: {status: published, read: unread, cite: [arman1974], range: '1.4 to 2.0', how: ''}
+  species.milk_j: {status: prior, read: none, cite: [], range: '', how: 'noted as secondhand, from whom was not written down'}
+  species.milk_fat: {status: fitted, read: none, cite: [], range: '0.05 to 0.10', how: 'by eye'}
+  species.milk_eff: {status: prior, read: none, cite: [], range: '0.55 to 0.70', how: ''}
+  species.milk_days: {status: published, read: unread, cite: [arman1974], range: '190 to 280', how: ''}
+  species.milk_fall: {status: adapted, read: unread, cite: [arman1974], range: '', how: 'a curve through the peak and the length'}
+  species.womb_gut: {status: adapted, read: secondhand, cite: [asher2000, mulley2003], range: '0 to 0.35', how: '23 to 31 MJ a day between weeks 18 and 30; added after seeing herds'}
+  species.milk_gut: {status: adapted, read: secondhand, cite: [drew1996, mulley2003], range: '0.4 to 1.0', how: '49 MJ in summer against 27 in autumn; no intake in milk measured'}
+  species.party: {status: prior, read: none, cite: [], range: '0, 1 or 2', how: 'switch, off'}
+  species.follow_days: {status: prior, read: none, cite: [], range: '300 to 365', how: ''}
+  species.hunger: {status: fitted, read: source, cite: [coulson2004], range: '0.02 to 0.08', how: 'by eye, survival by class on Rum to 1985'}
+  species.hunger_at: {status: fitted, read: source, cite: [coulson2004], range: '', how: 'as hunger'}
+  species.spare_lean: {status: fitted, read: source, cite: [coulson2004], range: '0.75 to 0.85', how: 'as hunger'}
+  species.hunger_w: {status: fitted, read: source, cite: [coulson2004], range: '0.003 to 0.01', how: 'as hunger'}
+  species.accident_f: {status: prior, read: none, cite: [], range: '1 to 4 % a year', how: ''}
+  species.accident_m: {status: prior, read: none, cite: [], range: '2 to 6 % a year', how: ''}
+  species.newborn: {status: fitted, read: source, cite: [coulson2004], range: '8 to 20 % in all', how: ''}
+  species.frail: {status: fitted, read: source, cite: [coulson2004], range: '0 to 0.003', how: 'set to Rum 1974 to 1976'}
+  species.rut_age: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}
+  species.rut_from: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}
+  species.rut_to: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}
+  species.rut_eat: {status: adapted, read: secondhand, cite: [mitchell1977], range: '', how: 'stags lose 11 to 15 % in the rut'}
+  species.rut_keep: {status: prior, read: none, cite: [], range: '', how: ''}
+  species.range_f: {status: published, read: secondhand, cite: [lowe1966, mitchell1977], range: '', how: '400 ha; fits tracked Norwegian hinds (docs/predictions.md 53)'}
+  species.range_m: {status: published, read: secondhand, cite: [lowe1966, mitchell1977], range: '', how: '800 ha'}
+  species.looks: {status: prior, read: none, cite: [], range: '3 to 12', how: ''}
+  species.fickle: {status: prior, read: none, cite: [], range: '0.2 to 1', how: ''}
+  species.trips_f: {status: measured, read: source, cite: [norwaygps], range: '1.3 to 15', how: '133 build animals'}
+  species.trips_m: {status: measured, read: source, cite: [norwaygps], range: '3.9 to 18.7', how: '133 build animals'}
+  species.trip_m: {status: measured, read: source, cite: [norwaygps], range: '', how: 'what was counted as a trip'}
+  species.trip_fall: {status: measured, read: source, cite: [norwaygps], range: '', how: 'middle trip 3.1 km'}
+  species.trip_most: {status: prior, read: none, cite: [], range: '', how: 'a wall, 20 km'}
+  species.trip_days: {status: measured, read: source, cite: [norwaygps], range: '', how: 'measured middle 2, nine in ten 5'}
+  species.drift: {status: prior, read: none, cite: [], range: '0 to 0.01', how: ''}
+  species.settle: {status: prior, read: none, cite: [], range: '0 to 500', how: ''}
+  species.leave_day: {status: prior, read: none, cite: [], range: '', how: ''}
+  species.leave_m: {status: prior, read: none, cite: [], range: '1000 to 10000', how: ''}
+  species.far: {status: published, read: source, cite: [loe2009], range: '0 to 3', how: 'switch, off'}
+  species.far_f: {status: published, read: source, cite: [loe2009], range: '0.02 to 0.20', how: 'figure 1b, by eye'}
+  species.far_m: {status: adapted, read: source, cite: [loe2009], range: '', how: 'a line through figure 1b, by eye'}
+  species.far_fall: {status: adapted, read: source, cite: [loe2009], range: '', how: 'as far_m'}
+  species.far_full: {status: prior, read: none, cite: [], range: '', how: 'deer that count as full; set by the ground where used'}
+  species.far_near: {status: published, read: source, cite: [loe2009], range: '', how: 'the least that counted as leaving'}
+  species.far_empty: {status: adapted, read: source, cite: [loe2009], range: 'half to whole', how: '26 km on the mean, less far_near'}
+  species.far_crowded: {status: adapted, read: source, cite: [loe2009], range: 'half to whole', how: '37 km on the mean, less far_near'}
+  species.far_hinds: {status: prior, read: none, cite: [loe2009], range: '0.06 to 1', how: 'no length of hinds is printed; the furthest went 151 km'}
+  species.far_dies: {status: prior, read: none, cite: [], range: '0 to 0.2', how: 'a guess'}
+  leaving.hinds: {status: published, read: source, cite: [loe2009], range: '0.02 to 0.20', how: 'as species.far_f'}
+  leaving.stags: {status: adapted, read: source, cite: [loe2009], range: '', how: 'as species.far_m'}
+  leaving.fall: {status: adapted, read: source, cite: [loe2009], range: '', how: 'as species.far_fall'}
+  leaving.near: {status: published, read: source, cite: [loe2009], range: '', how: 'as species.far_near'}
+  leaving.beyond: {status: adapted, read: source, cite: [loe2009], range: 'half to whole', how: 'as species.far_empty and far_crowded'}
+  leaving.hinds_far: {status: prior, read: none, cite: [loe2009], range: '0.06 to 1', how: 'as species.far_hinds'}
+  leaving.full: {status: prior, read: none, cite: [], range: '', how: ''}
+  leaving.dies: {status: prior, read: none, cite: [], range: '0 to 0.2', how: 'a guess'}
+  leaving.bearings: {status: prior, read: none, cite: [loe2009], range: '1 to 4', how: 'marked deer settled where there were a fifth fewer than chance gives'}
+  leaving.round: {status: prior, read: none, cite: [], range: '', how: 'switch for strips, off'}
+  water.at_200: {status: measured, read: source, cite: [norwaygps, n250], range: '0.29 to 0.55', how: '131 build animals'}
+  water.fall: {status: measured, read: source, cite: [norwaygps, n250], range: '-0.02 to 0.48', how: 'the same'}
+  water.stags: {status: measured, read: source, cite: [norwaygps, n250], range: '', how: 'the same'}
+  water.months: {status: measured, read: source, cite: [norwaygps, n250], range: '', how: 'the same, by season'}
+  water.drowned: {status: prior, read: none, cite: [], range: '0.001 to 0.03', how: 'a track does not say who drowned'}
+  water.round_m: {status: prior, read: none, cite: [], range: '', how: 'the rule the tracks were counted by'}
+  supply.grassland: {status: published, read: secondhand, cite: [holland2001, toolbox], range: '1900 to 5000', how: '1.9 to 4.1 t measured at Kirkton'}
+  supply.heath: {status: adapted, read: unread, cite: [toolbox], range: '1000 to 3000', how: 'the split is assumed'}
+  supply.wet: {status: adapted, read: unread, cite: [toolbox], range: '2000 to 4000', how: 'the split is assumed'}
+  supply.wood: {status: prior, read: none, cite: [toolbox], range: '300 to 1500', how: 'dry pinewood is told at 0.1 to 0.3 t'}
+  supply.cover: {status: prior, read: none, cite: [], range: 'grassland 0.05 to 0.25', how: 'a made-up place'}
+  supply.pick: {status: prior, read: none, cite: [], range: '-0.08 to 0.04', how: ''}
+  supply.dead: {status: prior, read: none, cite: [], range: '-0.05 to 0.09', how: ''}
+  supply.heather: {status: prior, read: none, cite: [], range: '', how: ''}
+  supply.life: {status: adapted, read: secondhand, cite: [jouven2006], range: '500 to 1000', how: ''}
+  supply.fresh: {status: adapted, read: secondhand, cite: [jouven2006], range: '', how: ''}
+  supply.leaf: {status: adapted, read: secondhand, cite: [jouven2006], range: '', how: '330 cm2 a g, 68 % leaf'}
+  supply.stubble: {status: prior, read: none, cite: [], range: '', how: ''}
+  supply.mire: {status: published, read: source, cite: [holland2001], range: '0 or 1', how: 'fig. 5.13'}
+  supply.patch: {status: prior, read: none, cite: [], range: '0 to 0.4', how: 'off'}
+  supply.chill: {status: prior, read: none, cite: [], range: '', how: 'for height'}
+  supply.wind: {status: adapted, read: unread, cite: [semiadi1996], range: '0 to 8', how: '11 km/h at a deer''s height, assumed, at the paper''s 2.2 degrees for 6 km/h'}
+  supply.vary_growth: {status: adapted, read: secondhand, cite: [tiley1986, holland2008], range: '0.13 to 0.30', how: 'few years, and error of cages in it'}
+  supply.warmth: {status: measured, read: source, cite: [tiree], range: '', how: 'by the model''s own rule'}
+  supply.vary_air: {status: measured, read: source, cite: [tiree], range: '', how: ''}
+
+tables:
+  engine.TRIP_MAX: {status: prior, read: none, cite: [norwaygps], what: 'days a trip lasts at most; the tracks'' trips were counted so'}
+  coarse.TYPICAL: {status: prior, read: none, cite: [], what: 'a unit: full is 20'}
+  coarse.FILL: {status: fitted, read: none, cite: [], what: 'share of room at which a cell is worth half as much'}
+  coarse.SLOW: {status: fitted, read: none, cite: [], what: 'years that ground remembers its deer'}
+  coarse.WIDE: {status: fitted, read: none, cite: [], what: 'cells whose past crowding tells'}
+  coarse.COST: {status: fitted, read: none, cite: [], what: 'room that must be found before staying pays for the walk'}
+  coarse.FROM: {status: prior, read: none, cite: [], what: 'km from which shifts fall away evenly'}
+  coarse.BEYOND: {status: fitted, read: none, cite: [], what: 'km, 3.1 million deer-years of the fine model'}
+  coarse.AGEING: {status: fitted, read: none, cite: [], what: 'log odds lost a year past nine, 440,000 deer-years of the fine model'}
+  coarse.AT: {status: fitted, read: none, cite: [], what: 'mean age of those deer'}
+  coarse.TOP: {status: fitted, read: none, cite: [], what: 'most calves a hind by class, thin herds of the fine model'}
+  coarse.LEAVING: {status: adapted, read: source, cite: [loe2009], what: 'low, working and high'}
+  species.TRIPS: {status: measured, read: source, cite: [norwaygps], what: 'trips by name; high was set after the test look'}
+  passing.ALIKE: {status: prior, read: none, cite: [], what: 'like deer a body is drawn from'}
+  reluctance.RED_DEER: {status: prior, read: none, cite: [], what: 'metres of walking a ford or a swim is worth'}
+  reluctance.RED_DEER_LIMITS: {status: prior, read: none, cite: [], what: 'depth, push, speed and cold'}
+  reluctance.WATER: {status: measured, read: source, cite: [norwaygps, n250], what: 'the defaults of Water'}
+  reluctance.FAST: {status: prior, read: none, cite: [], what: 'what fast water does to willingness'}
+  standin.GROW: {status: adapted, read: source, cite: [holland2001], what: 'share of the year''s growth by month; the shape from the source, the numbers assumed'}
+  standin.LOSS: {status: adapted, read: source, cite: [holland2001], what: 'set to live and dead mass by month, table 5.7'}
+  standin.MIRE: {status: adapted, read: source, cite: [holland2001], what: 'fig. 5.13'}
+  standin.DIGEST: {status: published, read: secondhand, cite: [eadie1968, milne1978, milne1974, holland2001], what: 'grass live and dead, and heather; browse is assumed'}
+  standin.AIR: {status: measured, read: source, cite: [tiree], what: 'monthly means 1960 to 1985'}
+  standin.AIR_SD: {status: measured, read: source, cite: [tiree], what: 'their spread'}
+  standin.SHELTER: {status: prior, read: none, cite: [], what: 'share of cold kept off by ground'}
+  wealdplants.HEATHER: {status: adapted, read: source, cite: [macarthur2011], what: 'measured mass; the loss follows from it; not credited'}
+  wealdplants.PLACES: {status: prior, read: none, cite: [], what: 'wetness and base status of the three grounds'}

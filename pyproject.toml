@@ -5,7 +5,11 @@ description = "Animals as individuals, living on a landscape someone else grows"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
-dependencies = ["numba>=0.61", "numpy>=2"]
+dependencies = [
+    "numba>=0.61",
+    "numpy>=2",
+    "pyyaml>=6.0.5",
+]
 
 [build-system]
 requires = ["uv_build>=0.9.28,<0.10.0"]

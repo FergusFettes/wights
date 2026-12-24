@@ -108,3 +108,7 @@ Take gb-01851de. Its floodplains carry 2.2 flood days a year, where gb-d2f7cd1 c
 - The library takes fields and gives fields, and imports none of the others; palimpsest owns the loop and the clock. `wealdground.py` and `wealdplants.py` import weald: they move to palimpsest or to `scripts/` when next changed.
 - Chance in the fine model is keyed by seed, animal, day and use (`engine.draw`). A coarse form keys it by seed, year, national cell and process, by the rule and test numbers weald writes, so that a tile or another order of work gives the same arrivals.
 - Cells are on the national grid, in metres, row 0 north. The made-up squares here have no place on it.
+
+## Counts and culls of today's deer: what is kept aside
+
+Decided 24 December 2026, before any count by group was seen. Of every deer management group counted twice or more, the latest count is a test: a script takes it out of the table before anyone reads it, and it is asked once. Earlier counts may start a run. National totals of deer shot, by year, sex and calves, are for building. Shooting in groups goes with the counts: seasons after a group's last open count are kept aside with it.

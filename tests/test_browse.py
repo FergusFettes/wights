@@ -54,5 +54,11 @@ def test_water_in_a_square_changes_nothing_on_its_land():
     land, on, crowns, grass, round_ = 0.5, 10.0, 0.4, 0.3, 0.3
     right = browse.taken(5, on, crowns, 400, grass, round_)
     wrong = browse.taken(5, on * land, crowns * land, 400, grass * land, round_) / land
-    assert right == pytest.approx(10 * -np.expm1(-0.407 * (1 + 7.35 * 0.16) * 5 / 22.2))
+    assert right == pytest.approx(10 * -np.expm1(-0.853 * (1 + 4.74 * 0.16) * 5 / 31.0))
     assert wrong < 0.9 * right
+
+
+def test_grass_under_trees_past_what_was_measured_does_not_count():
+    at = lambda floor: browse.taken(1, 1e6, 0.8, floor, 0.3, 0.3)  # noqa: E731
+    assert at(6000) == at(browse.FLOOR) > at(1000)
+    assert at(browse.FLOOR) * 100 < 750  # kg a deer a year: all that ours eat

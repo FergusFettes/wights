@@ -1896,3 +1896,19 @@ Then one picking of the bodies by the rule in use (hinds when few grow by 0.144 
 **What it means.** Biting twice a day was a fault that held the herds up. With it gone, deer cannot live on Rum's short grass as they did. So the rule for biting on short grass, an elk's, or the grass it is given, is wrong by about what the doubling hid. Real deer graze longer hours where grass is short; ours have no hours. That is a guess, with nothing measured here. The missing source is what red deer eat in a day on short grass, by height or weight of the sward, with hours grazed.
 
 **Nothing is adopted.** `one_day` stays 0, `frail` stays 0.0015 and marked in doubt, the 14 bodies stay. Taking the good half alone was not among the written choices that passed. Held herds stand as they were.
+
+## 82. Both of the calves' flat rates from one paper (forecast)
+
+Guinness et al. 1978, Rum, calves born 1971 to 1976: 0.18 of those born dead by the end of September, and 0.13 of the rest by the end of April. Each flat rate holds only what other causes leave: in summer ours lose 0.007 beside `newborn`, so 0.82 / 0.993 = 0.826 over its 30 days, **`newborn` 0.0064 a day** (0.004 now); **`frail` 0.0008**, as in 81. No other number is touched, and there is one pass.
+
+**Judge:** calves a year old, of those born 1977 to 1984, Rum's column read as birth to one year, not confirmed. (Our runs stop in May 1985, so calves born that year are not scored.) Rum's mean is 0.60. Same island as the source, other years; I have seen both.
+
+| mark | told |
+|---|---|
+| 1. a year old, born 1977 to 1984, within 0.10 of Rum's 0.60 | 0.67, passes, by little |
+| 2. winter alone, first three winters, within 0.05 of 0.87 | 0.89, as 81 |
+| 3. alive in October, of those born, within 0.03 of 0.82 | 0.82 |
+| 4. hinds over ten years no lower than now by more than 0.05 (x1.11) | x1.05 to 1.12 |
+| card 2.3, as now mended | 0.69 for 0.62, passes |
+
+2 and 3 are the source given back, so they show only that the sum was done right; 1 is the judge. If 1 to 4 pass, the bodies are picked once by the rule in use and the change goes to the reviewer. If 1 fails, both rates stay as they are, in doubt. Whatever is left over in 1 should be deaths in crowded years, which a flat rate must not be raised to cover.

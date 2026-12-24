@@ -1,5 +1,5 @@
 """Fronts on a long strip with leaving for good: the fine model's runs (scripts/spread.py long=, far=3) and the 1 km form on the same ground and first deer (docs/predictions.md 62).
-scripts/strip.py fine NAME | coarse DRAW... [leave=working] [seed=0] [tries=10] [side=4] [long=100] [years=60]"""
+scripts/strip.py fine NAME | coarse DRAW... [leave=working] [seed=0] [tries=10] [bearings= hinds= stags= dies=] [side=4] [long=100] [years=60]"""
 
 import sys
 from pathlib import Path
@@ -12,10 +12,12 @@ from wights.coarse import LEAVING, Coarse, load
 def tell(rows):
     """rows a year: sex, age in years, km east. Speed: of the furthest km with a hind of two or more per km2, whatever lies behind, between a fifth and four fifths of the strip."""
     front = np.maximum.accumulate([f for f, *_ in rows])
-    a, b = 0.2 * LONG, min(0.8 * LONG, front.max())
+    a, b = 0.2 * LONG, 0.8 * LONG
+    if front.max() < b:
+        a, b = 0.0, front.max()
     y0, y1 = np.argmax(front >= a), np.argmax(front >= b)
     v = (b - a) / (y1 - y0) if y1 > y0 else front.max() / len(front)
-    return v, front[::10].astype(int), [r[1] for r in rows[::10]], rows[-1][2], rows[-1][3]
+    return v, front[::10].astype(int).tolist(), [r[1] for r in rows[::10]], rows[-1][2], rows[-1][3]
 
 
 def year(sex, age, x):
@@ -27,7 +29,7 @@ def year(sex, age, x):
 
 def say(name, out):
     v, front, far, per, fem = out
-    print(f"{name}: {v:.2f} km a year; front by ten years, km {list(front)}, furthest hind {far}; at the end {per:.1f} deer per km2 behind, {fem:.2f} hinds")
+    print(f"{name}: {v:.2f} km a year; front by ten years, km {front}, furthest hind {far}; at the end {per:.1f} deer per km2 behind, {fem:.2f} hinds")
 
 
 if __name__ == "__main__":
@@ -43,12 +45,12 @@ if __name__ == "__main__":
 
         from wights.standin import Square
 
-        speeds = []
+        speeds, dial = [], {k: float(o[k]) for k in ("bearings", "hinds", "stags", "dies") if k in o}
         for i in (int(a) for a in sys.argv[2:] if "=" not in a):
             rates, seed = load(f"data/coarse/{i}.npz"), int(o.get("seed", 0))
             cover = Square((SIDE * 1000.0, LONG * 1000.0), 100.0, i + seed, build(draws()[i])[1]).cover
             room = cover.reshape(SIDE, 10, LONG, 10, -1).mean((1, 3)) @ rates.room
-            leave = LEAVING[o.get("leave", "working")]._replace(round=1.0) if o.get("leave") != "none" else None
+            leave = LEAVING[o.get("leave", "working")]._replace(round=1.0, **dial) if o.get("leave") != "none" else None
             tries = []
             for t in range(int(o.get("tries", 10))):
                 rng, n = np.random.default_rng([i + seed, 59]), 40

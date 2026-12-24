@@ -45,10 +45,11 @@ class Leaving(NamedTuple):
     beyond: tuple = (17.3, 28.3)  # km past that, on the mean, from empty and from full ground; it falls away evenly and has no end
     full: float = 20.0  # crowding that counts as full
     dies: float = 0.05  # of leaving
+    bearings: float = 4.0  # ways thought of, the roomiest taken; 1 is chance. Marked deer settled where there were a fifth fewer than chance gives
     round: float = 0.0  # 1: who leaves past the north or south edge comes in at the other, as on the fine model's strip
 
     def flat(self):
-        return (self.hinds, self.stags, self.fall, self.near, *self.beyond, self.full, self.dies, self.round)
+        return (self.hinds, self.stags, self.fall, self.near, *self.beyond, self.full, self.dies, self.round, self.bearings)
 
 
 LEAVING = {"low": Leaving(hinds=0.02, beyond=(8.7, 14.2), dies=0.2), "working": Leaving(), "high": Leaving(hinds=0.20, dies=0.0)}
@@ -213,7 +214,7 @@ def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, m
                 gone = draw(seed, me, year, GO) < (go[0] if sex[i] == 0 else 1 / (1 + np.exp(-(go[1] + go[2] * (0.1 + 0.8 * full)))))
             if gone:
                 far, best = go[3] - (go[4] + (go[5] - go[4]) * full) * np.log(draw(seed, me, year, HOW_FAR)), 1e30
-                for q in range(looks):
+                for q in range(int(go[9])):
                     turn = 2 * np.pi * draw(seed, me, year, RING + q)
                     a, b = x[i] + far * np.cos(turn), y[i] + far * np.sin(turn)
                     if go[8] > 0:
@@ -322,7 +323,7 @@ class Coarse:
             ny, nx = self.room.shape
             self.inland = around(1.0 - self.dry.reshape(ny, FINE, nx, FINE).mean((1, 3)), 1) < 1e-9
         self.swim = (*WATER.month(5)[:3], 1.0, *WATER.month(5)[4:]) if swim is None else swim
-        self.leaving = (0.0,) * 9 if leaving is None else leaving.flat()
+        self.leaving = (0.0,) * 10 if leaving is None else leaving.flat()
         self.swam = np.zeros(4, np.int64)  # over the last year: hinds and stags that crossed water, and of them the drowned
         c = rates.years - rates.years.mean(0)
         v = np.linalg.svd(c, full_matrices=False)[2][0]

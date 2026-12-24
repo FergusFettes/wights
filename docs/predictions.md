@@ -2204,6 +2204,20 @@ Cost: rung 3, 5 min on the box, 0 gpu-min, 0.1 GB, 18 bodies by 2 seeds.
 Nothing is changed for a pass. Short start: body 3.
 Cost: rung 3, 15 min on the box in 6 jobs, 0 gpu-min, 0.1 GB, 18 paired bodies.
 
+**What happened, 90: FAILS, worse than told.** Body 3 went from 430 deer to 8 in eight years at w = 3. So only the six bodies that did best in 88 were run (3, 6, 12, 21, 31, 34); if they fail the rest do. Middle (range):
+
+| | Rum | today's deer | one day's biting | w = 3 | w = 10 |
+|---|---|---|---|---|---|
+| hinds over ten years | x2.22 | x1.41 | x0.78 | **x0.00** (0 to 1.15) | x0.94 (0.03 to 2.29) |
+| prime hinds' worst winter | 0.92 | 0.80 | 0.71 | **0.14** | 0.89 |
+| a year old, of those born | 0.61 | 0.67 | 0.66 | **0.27** | 0.67 |
+
+Body 3's winter food at w = 3: 0.60 of the grass eaten was dead, inside mark 5; all food 0.45 digestible, 51 g dry per kg^0.75 a day; no heather, for a gut of it was worth less still. w was held all year, and in summer 3 is too low (deer 4.4 and more). That does not save it: w = 10 all year, more than any deer measured, still fails to hold the number.
+
+**What real hinds must have eaten** (`scripts/winter_budget.py`, a look, no forecast): hinds of 5 to 10 shot by month on Rum (Mitchell 1976) lost, mid November to the end of April, 2.5 kg of carcase with a calf and 11 kg without. Their bodies gave 0.01 to 0.06 MJ per kg^0.75 a day, so **their food gave 0.44 to 0.49**, nearly the whole of our upkeep of 0.50. Our deer at w = 3 got 0.33. At 55 g a day that food was 0.54 to 0.62 digestible; at 65 g, 0.46 to 0.52. Assumed: upkeep and what a body's MJ is worth (ours), fat within at three times the kidney's, and how much of the carcase lost was fat, 0.1 to 0.6. Those shot in spring are those that lived, so the true loss is somewhat more; the calf within is left out, which asks for more food still.
+
+**So Rum's hinds did not live on a mouthful 0.30 live at 0.45.** Either they picked live better than a sheep in November, or ate something better than our heath and greens hold, or ate more. The easier rule of 88 (0.57 digestible, 0.46 MJ) gives them about the right food for a reason not shown. **Nothing is adopted**; `one_day` and `sward` stay 0. What decides it is a measured number: how digestible the winter diet of hinds on such a hill was, and how much of it they ate.
+
 ## 91. Bramble as browse beside the trees (forecast)
 
 weald now grows bramble, 840 to 1,660 kg per ha a year under a closed wood; the 1 km rule was fitted at some 2 to 60 kg of browse. Does `taken` still tell the kg eaten when bramble is counted in `on_offer`? Fine herds as in 87, today's deer with one day's biting, on the Lakes and the chalk box, floor 400, mix 0.6, held at 2 and 5, 18 bodies: bramble 0, 300 and 1,000 kg per ha under crowns, laid as more of the stand-in's browse (so its worth by month is that of twigs, not bramble's own 0.46 to 0.49).

@@ -18,8 +18,8 @@ SEEDLING_DEATH = 0.1  # a year, over that time
 SCOTTISH = {"birch": 1.0, "rowan": 1.9, "aspen": 1.7, "willow": 1.0, "oak": 0.8, "ash": 1.0, "elm": 1.0, "lime": 1.0, "hornbeam": 1.0, "hazel": 1.0, "beech": 1.0, "alder": 0.5, "pine": 0.5, "holly": 0.5, "yew": 0.5, "juniper": 0.5}  # fmt: skip
 HAINICH = SCOTTISH | {"oak": 5.2, "ash": 2.8, "elm": 4.1, "hornbeam": 1.5, "lime": 1.2, "beech": 0.4}
 
-# What one deer per km2 takes in a year from the trees of a square of 1 km, fitted to our own fine herds held at 2, 5 and 10 (docs/predictions.md 85): kg per ha wanted where trees are bare of crowns, how much more under them, kg per ha on offer at which finding it is half the trouble, and grass's pull (small, strong)
-HELD = {"low": (0.45, 0.68, 10.6, 0.21), "middle": (0.64, 1.97, 9.1, 0.19), "high": (0.89, 4.31, 3.8, 0.22)}
+# What one deer per km2 takes in a year from the trees of a square of 1 km, fitted to our own fine herds held at 2, 5 and 10 (docs/predictions.md 86): kg per ha wanted where nothing grows under trees, how many times more for each 1,000 kg per ha a year of grass that does, kg per ha on offer at which finding it is half the trouble, and grass's pull (small, strong)
+HELD = {"low": (0.243, 7.35, 12.2, 0.173), "middle": (0.407, 7.35, 12.2, 0.173), "high": (0.729, 7.35, 12.2, 0.173)}
 
 
 def within(height, reach=REACH, xp=np):
@@ -35,12 +35,12 @@ def offer(stems, dbh, height, seedlings=0.0, reach=REACH, light=1.0, xp=np):
     return BITE * (leaf + SEEDLING_LEAF * xp.asarray(seedlings))
 
 
-def taken(deer, on_offer, crowns, grass, grass_round, rule=HELD["middle"], xp=np):
+def taken(deer, on_offer, crowns, floor, grass, grass_round, rule=HELD["middle"], xp=np):
     """kg dry per ha of LAND of browse a held herd eats in a year from a square of 1 km. Water is left out of every input and of the answer: times the square's land share for kg per ha of the square.
-    deer: held, per km2 of land, the same over the country round. on_offer: offer() summed over trees, kg per ha of land. crowns, grass: shares of the land under trees, and of open grassland. grass_round: mean of grass over the land of the 5 km round about, sea and lakes not counted, for deer gather where the grass is."""
-    q0, under, c, pull = rule
+    deer: held, per km2 of land, the same over the country round. on_offer: offer() summed over trees, kg per ha of land. crowns, grass: shares of the land under trees, and of open grassland. floor: grass grown in a year on the ground under crowns, kg dry per ha of that ground. grass_round: mean of grass over the land of the 5 km round about, sea and lakes not counted, for deer gather where the grass is."""
+    q, more, c, pull = rule
     here = deer * (grass + pull) / (grass_round + pull)
-    return on_offer * -xp.expm1(-q0 * (1 + under * crowns) * here / (on_offer + c))
+    return on_offer * -xp.expm1(-q * (1 + more * floor * crowns / 1000) * here / (on_offer + c))
 
 
 def split(eaten, on_offer, choice, xp=np):

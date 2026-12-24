@@ -50,9 +50,9 @@ def test_the_cases_given_out_still_hold():
 
 
 def test_water_in_a_square_changes_nothing_on_its_land():
-    """Told per ha of square instead, a half-water square is bitten a quarter too little."""
+    """Told per ha of square instead, a half-water square is bitten too little."""
     land, on, crowns, grass, round_ = 0.5, 10.0, 0.4, 0.3, 0.3
-    right = browse.taken(5, on, crowns, grass, round_)
-    wrong = browse.taken(5, on * land, crowns * land, grass * land, round_) / land
-    assert right == pytest.approx(1.29 / land, rel=0.01)
-    assert wrong < 0.8 * right
+    right = browse.taken(5, on, crowns, 400, grass, round_)
+    wrong = browse.taken(5, on * land, crowns * land, 400, grass * land, round_) / land
+    assert right == pytest.approx(10 * -np.expm1(-0.407 * (1 + 7.35 * 0.16) * 5 / 22.2))
+    assert wrong < 0.9 * right

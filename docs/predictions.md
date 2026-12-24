@@ -1983,7 +1983,7 @@ Told: 1 passes at 5 and 10 and is near its bar at 2; 2 fails, by up to a half, s
 
 The test: real ground of the Lakes box at 100 m (wold's habitat), woods made up on it, since no grown trees are saved there. Marks as written above, and each set of numbers against the herd it was fitted to: middle against bodies 12, 21, 31 with one day's biting. Told again, now: 1 passes at all three; 2 passes, just; 3 passes.
 
-**What happened, 85: the Lakes box, one look** (`scripts/browse_lakes.py`; bodies 12, 21, 31, one day's biting, `twig_mix` 0.6). Share of all browse on offer eaten:
+**What happened, 85: the Lakes box, one look** (`scripts/browse_lakes.py`, kept at 1da671a; bodies 12, 21, 31, one day's biting, `twig_mix` 0.6). Share of all browse on offer eaten:
 
 | deer held | fine, mean (each body) | rule: low, **middle**, high | middle over fine | rms of log share by km2: rule, twins, bar | worst tree off |
 |---|---|---|---|---|---|
@@ -2062,3 +2062,21 @@ Mark 1 passes at one floor of two and so fails; 2 fails; 3 fails, 1.47 for 1.81;
 q (1 + **7.35** F) x deer x (grass + **0.173**) / (round + 0.173) / (offer + **12.2**); q low **0.243**, middle **0.407**, high **0.729**, the 10th, 50th and 90th place of the 36 of body and mix on the two real boxes.
 
 **A second judging, written before it is run** (forecast): the Breckland and Rannoch boxes, 5 km of each, wold's ground, woods made up anew, all 18 bodies. The marks again, on each box by itself: (1) middle within 20 % of the fine middle at 5 deer, both floors; (2) low to high holds 24 to 34 of 36 at each floor; (3) the ratio of the floors within 15 %; (4) within 25 % at 2 and 10; (5) by km2 as before. *Told: Breckland passes 1, 2 and 4, Rannoch, nearly all steep-less upper slope with little grass, misses 1 at one floor; 3 passes on both; 5 fails on both.* No third fitting: if 1 fails on a box, that error is given with the rule.
+
+**What happened, 86, the second judging: Breckland passes, Rannoch FAILS.** All 18 bodies, both mixes; share of the offer eaten:
+
+| box; deer, floor | fine: middle (range) | rule: low, middle, high | middle over fine | held |
+|---|---|---|---|---|
+| Breckland; 5, 250 | 0.125 (0.044 to 0.266) | 0.062, 0.101, 0.172 | 0.80 | 26 of 36 |
+| 5, 800 | 0.209 (0.050 to 0.342) | 0.114, 0.181, 0.295 | 0.87 | 30 of 36 |
+| 2, 400 | 0.052 | 0.031, 0.052, 0.091 | 0.99 | 14 of 18 |
+| 10, 400 | 0.213 | 0.146, 0.229, 0.366 | 1.07 | 15 of 18 |
+| Rannoch; 5, 250 | 0.091 (0 to 0.245) | 0.038, 0.062, 0.108 | **0.68** | **13 of 36** |
+| 5, 800 | 0.177 (0 to 0.430) | 0.074, 0.120, 0.202 | **0.68** | **18 of 36** |
+| 2, 400 | 0.043 | 0.019, 0.032, 0.057 | 0.75 | 9 of 18 |
+| 10, 400 | 0.204 | 0.093, 0.149, 0.249 | **0.73** | 8 of 18 |
+
+- Breckland: marks 1, 2 and 4 pass, 1 with nothing to spare (0.804). 3 fails, 1.79 for 1.52. Rannoch: 1 and 2 fail, 4 fails at 10, 3 passes, 1.92 for 1.90. 5 fails on both, 1.10 and 1.19 for bars of 0.56 and 0.72.
+- **On poor hill ground the rule is a third too low**, at every number and both floors. Little there is grassland (0.18), and the rule knows only how grass is shared out, not how much there is: where there is little, deer turn to trees. "Fed", the form that could have told this, found nothing on the first three grounds, none so poor. No third fitting; the error goes with the rule.
+- **How much of the gap goes.** 85's low to high was 3 to 16 % of the browse at 5 deer on the Lakes box, a factor of 4.6, and part of it was the bodies' own wood floors. With one floor for all it is a factor of 2.5 to 2.8. That is the spread of eight bodies in ten and 85's held 16 of 18, so the two are not quite alike. What is left is the deer's own: no more of it comes from the ground.
+- On Rannoch body 27 ate next to no browse. I have not looked whether its herd lived.

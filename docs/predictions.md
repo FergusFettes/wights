@@ -2203,3 +2203,12 @@ Cost: rung 3, 5 min on the box, 0 gpu-min, 0.1 GB, 18 bodies by 2 seeds.
 *Told:* w = 3 FAILS: hinds over ten years x0.2 to 0.7, prime hinds' worst winter 0.55 to 0.75, calves' winter 0.75 to 0.85, since a winter diet of 0.45 to 0.50 digestible does not keep a hind on 55 g a day. Heather rises to 0.3 or more of the diet, hinds on greens fall to 0.15 to 0.25. w = 10: x0.6 to 1.1. If so, what is short is not the bite but the worth or the amount of winter food, or what a hind needs, and today's double biting stands in for it.
 Nothing is changed for a pass. Short start: body 3.
 Cost: rung 3, 15 min on the box in 6 jobs, 0 gpu-min, 0.1 GB, 18 paired bodies.
+
+## 91. Bramble as browse beside the trees (forecast)
+
+weald now grows bramble, 840 to 1,660 kg per ha a year under a closed wood; the 1 km rule was fitted at some 2 to 60 kg of browse. Does `taken` still tell the kg eaten when bramble is counted in `on_offer`? Fine herds as in 87, today's deer with one day's biting, on the Lakes and the chalk box, floor 400, mix 0.6, held at 2 and 5, 18 bodies: bramble 0, 300 and 1,000 kg per ha under crowns, laid as more of the stand-in's browse (so its worth by month is that of twigs, not bramble's own 0.46 to 0.49).
+
+**Marks**, the bodies that stand, the rule at mix 0.6 (q 0.70): (1) kg eaten told within 25 % at 300 and at 1,000, on both boxes. If it fails, bramble needs a rule of its own and `on_offer` is not to be given it.
+
+*Told:* fails at 1,000, too low by 30 to 50 %: the rule levels off by 21 kg on offer, the deer's own by what fills them. 300 fails on one box. A deer takes 60 to 100 kg of browse a year without bramble, 200 to 350 with 1,000.
+Cost: rung 2, 4 min on the box, 0 gpu-min, 0.1 GB, 18 bodies.

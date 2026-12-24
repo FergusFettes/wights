@@ -19,7 +19,7 @@ wights gives the deer, a grower gives the trees, and a third holds the loop. All
 
 ```python
 import numpy as np
-from wights import RED_DEER, Herd, browse
+from wights import RED_DEER, Herd, browse, hold
 from wights.herd import Land
 from wights.pasture import Pasture
 from wights.start import founders
@@ -37,11 +37,13 @@ def begin(ny, nx, cell_m, deer, seed=0):
     return pasture, herd
 
 
-def deer_year(pasture, herd, stems, dbh, height, recruits, crowns):
+def deer_year(pasture, herd, stems, dbh, height, recruits, crowns, held=None):
     offer = browse.offer(stems, dbh, height, seedlings=recruits * browse.SEEDLING_YEARS)
     pasture.lay(crowns, offer.sum(-1))
     eaten = np.zeros(crowns.shape)
-    for _ in range(12):
+    for m in range(12):
+        if held is not None and m == 10:  # the end of October
+            hold(herd, held)
         eaten += herd.step(pasture.food(herd.month, herd.standing)).eaten[..., 3] / herd.ha
     return browse.effect(browse.split(eaten, offer, choice)), eaten, offer
 ```
@@ -58,5 +60,7 @@ def deer_year(pasture, herd, stems, dbh, height, recruits, crowns):
 4. stopped after any year and gone on with, the same to the bit;
 5. meeting every year against every 5, 10 and 25: stems past 2 m within a tenth. The longest that holds is what a long run may use;
 6. told, never fitted: upland birch and pine come back at under 4 to 7 deer per km2, and lowland woods now and then at 15 to 25 (Harmer & Gill 2000).
+
+**Held herds.** `held` is deer per km2. Each autumn animals are taken at random, all ages and both sexes alike, until that number stands: a stand-in for wolves and hunters. It takes and never adds, and counts over the whole land given, not cell by cell. Begin here, at 0, 2, 5 and 10, starting from at least the number held. Above 10 the faults of a herd at its limit come back. Even so a poor grass year can take a tenth to a quarter of the herd, and calves are too few: say nothing of how many deer could be shot (docs/predictions.md 74).
 
 **Crashes.** One poor grass year can take most of a herd at its limit: growth at 0.6 of the usual kills 0.64 to 0.70 with the working body (`breed=1, build=0.08, womb_size=0.75`) and 0.90 to 0.92 with the default one (docs/predictions.md 71). Use the working body, and do not read what trees do in the years after a crash as an effect of deer.

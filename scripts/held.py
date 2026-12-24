@@ -1,4 +1,5 @@
-"""A herd held at 2, 5, 10 or 20 deer per km2, or left alone, for each of the 14 bodies (docs/predictions.md 74). uv run python scripts/held.py"""
+"""A herd held at 2, 5, 10 or 20 deer per km2, or left alone, for each of the 14 bodies (docs/predictions.md 74). uv run python scripts/held.py [loop | weald [NUMBER ...]]
+loop: the working body on the stand-in's own ground, as docs/loop.md has it, 14 seeds. weald: on weald's plants, where the bodies were picked; 25 years, with uv run --with "weald @ git+file://weald@28d4b57"."""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -13,27 +14,36 @@ from bodies import DRAWS
 from crash_rate import KM2, WORK, N
 from joint import build, draws
 
-from wights import Herd, hold
+from wights import RED_DEER, Herd, hold
 from wights.herd import Land
 from wights.pasture import Pasture
+from wights.standin import Supply
 from wights.start import founders
 
-AT, FIRST, POOR = (2, 5, 10, 20, None), 20, 40
+ON = next((w for w in ("loop", "weald") if w in sys.argv), "stand-in")
+AT = tuple(float(v) for v in sys.argv[2:]) or (2, 5, 10, 20, None)
+FIRST, POOR = (8, 24) if ON == "weald" else (20, 40)
 WHAT = ("holds", "prime hinds alive", "calves alive", "milk hinds calving", "yeld hinds calving", "fat % with a calf", "fat % without", "worst usual winter", "winter after the poor year", "taken a year", "deer per km2 in October")
 
 
 def one(job):
     """Counts by autumn from FIRST to POOR; hinds in milk and yeld are told before any are taken, deaths are of those left."""
     d, at = job
-    s, supply = build(draws()[d])
-    p = Pasture(Land(250.0, np.zeros((N, N)), np.ones((N, N), bool)), 0.34, 0.33, 0.33, seed=d, supply=replace(supply, chill=0.0))
+    s, supply = (RED_DEER, Supply()) if ON == "loop" else build(draws()[d])
+    if ON == "weald":
+        from wights.wealdplants import WealdPlants
+
+        p, t0 = WealdPlants(5000.0, 100.0, d % 5, supply), 5
+    else:
+        p, t0 = Pasture(Land(250.0, np.zeros((N, N)), np.ones((N, N), bool)), 0.34, 0.33, 0.33, seed=d, supply=replace(supply, chill=0.0) if ON == "stand-in" else supply), 0
     dealt = p.year
     p.year = lambda y, spread=None: 0.6 if y == POOR else dealt(y, spread)
-    p.lay(np.random.default_rng([d, 8]).uniform(0.2, 0.8, (N, N)))
-    h = Herd(p.land, p.standing(0), d, species=s._replace(**WORK))
+    if t0 == 0:
+        p.lay(np.random.default_rng([d, 8]).uniform(0.2, 0.8, (N, N)))
+    h = Herd(p.land, p.standing(t0), d, t0, species=s._replace(**WORK))
     founders(h, 100, seed=d)
     rows = []
-    for t in range(12 * (POOR + 1) + 5):
+    for t in range(t0, 12 * (POOR + 1) + 6):
         y, m = divmod(t, 12)
         if m == 5 and y > FIRST:  # the first of June
             a = h.a
@@ -62,10 +72,10 @@ def one(job):
 
 
 if __name__ == "__main__":
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor(3 if ON == "weald" else 4) as pool:
         got = dict(pool.map(one, product(DRAWS, AT)))
     all_ = np.array([[got[d, at] for d in DRAWS] for at in AT])
-    np.save("out/held.npy", all_)
+    np.save(f"out/held_{ON}.npy", all_)
     print("| middle body (worst body) | " + " | ".join("alone" if a is None else str(a) for a in AT) + " |\n|" + "---|" * (len(AT) + 1))
     for k, w in enumerate(WHAT):
         bad = np.nanmax if k in (7, 8, 9) else np.nanmin

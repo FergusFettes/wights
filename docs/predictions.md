@@ -1693,3 +1693,24 @@ The 14 bodies with the working fields, each on its own ground, stand-in food, 25
 | the winter after the poor year | takes under a tenth | left alone, 0.27 to 0.70 (71) |
 
 **Told:** 2 and 5 pass on all; 10 passes for the middle body, with two or three poor bodies that fail; at 20 half of them are at their limit and the faults are back. About a fifth of the herd is taken a year.
+
+**What happened, 74: FAILS as written, and does what it is for.** The forecast looked at the bodies on their own drawn stand-in ground. There some hardly grow even at 2 to the km2, since they were picked on weald's plants and not there: at 10 the middle body holds its number in half the autumns. So a second look was taken, after seeing the first, on the two grounds that count: the stand-in's own ground with the working body, as `docs/loop.md` has it (14 seeds), and weald's plants (14 bodies, 24 years). Middle; the worst body or seed in brackets.
+
+| | loop's ground: 2 | 5 | 10 | 20 | alone | weald: 2 | 5 | 10 |
+|---|---|---|---|---|---|---|---|---|
+| autumns it holds | 1.00 | 1.00 | 1.00 | 0.88 | | 1.00 | 1.00 | 1.00 |
+| prime hinds alive | 0.98 | 0.98 | 0.98 | 0.96 | 0.92 | 0.98 | 0.98 | 0.98 |
+| calves alive over winter | **0.77** | **0.79** | **0.79** | 0.77 | 0.74 | **0.74** | **0.76** | **0.72** |
+| calving, with a calf | **0.72** | **0.67** | **0.61** | 0.48 | 0.38 | **0.71** | **0.70** | **0.63** |
+| calving, without | 0.75 | **0.74** | **0.69** | 0.59 | 0.52 | 0.92 | 0.88 | 0.86 |
+| fat %, with a calf | **6.6** | **6.6** | **6.6** | 6.6 | 6.7 | **8.3** | **7.7** | **7.8** |
+| fat %, without | 6.9 | 6.9 | 6.8 | 6.8 | 6.9 | 10.8 | 10.2 | 9.9 |
+| worst usual winter | 0.16 (0.22) | 0.12 (0.21) | 0.13 (**0.28**) | 0.29 (0.75) | 0.65 (0.85) | 0.14 (0.20) | 0.11 (0.18) | 0.14 (**0.26**) |
+| after the poor year | **0.12** (0.32) | **0.12** (0.28) | **0.16** (0.43) | 0.32 (0.81) | 0.54 (0.91) | 0.08 (0.18) | **0.13** (0.23) | **0.27** (0.59) |
+| taken a year | 0.13 | 0.13 | 0.11 | 0.07 | | 0.15 | 0.13 | 0.10 |
+
+Bold misses its mark. 20 and alone are only told.
+
+What goes away below the limit: the crash, and the death of prime hinds. What does not: calves die too often in winter, hinds with a calf breed too seldom, and they are too thin in autumn, at 2 deer to the km2 as much as at 20. So those three are **not** faults of the limit, as was thought. They are of the body, or of what food is worth.
+
+For the trees they matter little: the number is set from outside, every herd has a tenth or more to give each year, and what a tree feels is how many mouths there are. They would matter to anyone who reads how many deer hunters or wolves can take: real herds can give more than ours. A poor year still takes a quarter of the middle herd at 10 on weald, more than half of the worst. **Use 2 to 10, on the stand-in's own ground or weald's; not 20, and not on the drawn stand-in grounds.**

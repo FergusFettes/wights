@@ -23,6 +23,6 @@ The first plan was counts by class in each cell. It failed: homes shift by some 
 
 **What it tells the map.** Rows for palimpsest's national file, each written as it happens in the run and never worked out from the picture afterwards: a herd founded (first November with 20 deer in reach of each other where there were none, and the year its first hind came), a herd lost (once past 20, now none), a long move with its path, the first deer and the first herd on an island or beyond a named river. Fields: year before 1950, east, north, kind, text, path, km2. Small tries that fail are counted by century, not listed.
 
-**Not in it yet:** water to cross, events for the map.
+**Not in it yet:** events for the map; deer eating the trees (docs/deer-and-trees.md).
 
 **Since 24 December** (predictions 61 to 63): places share years by the record of growing-season rain; water is crossed at a rate that falls with width; deer past nine age, and calving on fresh ground is capped; deer may leave home for good (`leaving=LEAVING["working"]`), off unless asked for; room may follow weald's trees (`scripts/nation_wood.py`). Small groups still last too well, a pair 92 % of the time for 68.

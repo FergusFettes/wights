@@ -24,7 +24,7 @@ def test_it_is_the_made_up_square_on_the_same_ground():
     s._ungrazed()
     for m in range(14):
         a, b = s.food(m, s.standing(m)), p.food(m, p.standing(m))
-        for x, y in zip(vars(a).values(), vars(b).values(), strict=True):
+        for x, y in ((v, vars(b)[k]) for k, v in vars(a).items() if k != "twig"):
             assert np.allclose(x, y) if not isinstance(x, tuple) else x == y
 
 

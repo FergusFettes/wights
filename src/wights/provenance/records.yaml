@@ -83,6 +83,14 @@ rules:
     read: secondhand
     how: measured in sheep, read off a figure by eye; off by default
     numbers: {250.0: kg/ha, 500: kg/ha, 800: kg/ha, 0.6: share, 0.3: share, 0.1: share, 0.04: share}
+  browse in a mixed diet:
+    code: [engine._browse]
+    equation: 'ease = browse / (browse + twig_half); part of the diet at least mix x ease / (mix x ease + the rest, each by its worth beside browse)'
+    status: fitted
+    cite: [dzieciolowski1967]
+    read: source
+    how: one number to four seasons of one Polish study, on a guessed floor of 800 kg/ha; only where the ground names a browse food, so not on open Rum
+    numbers: {}
   growth and fat:
     code: [engine._lay]
     equation: 'spare energy to lean up to grow (top - lean), the rest to fat; missing energy from fat, and from lean by exp(-fat share / burn)'
@@ -348,6 +356,8 @@ constants:
   species.young_gut: {status: adapted, read: unread, cite: [webster2000, milne1978], range: '1.0 to 1.4', how: 'two papers'' intakes set against each other; added after the first herd lost every calf; the fade to two years is assumed'}
   species.bite: {status: published, read: secondhand, cite: [watkins1991, coughenour], range: '95 to 125', how: 'elk, 2.7 to 3.1 % of weight a day; made a cap of its own after seeing herds'}
   species.full: {status: published, read: secondhand, cite: [wickstrom1984, hudson1986, coughenour], range: '600 to 1900', how: 'elk; farm deer are said to need more'}
+  species.twig_half: {status: prior, read: none, cite: [], range: '1 to 20', how: 'a deer walks straight from plant to plant, so twigs run short only at a few kg/ha'}
+  species.twig_mix: {status: fitted, read: source, cite: [dzieciolowski1967], range: '0.35 to 1.0', how: '0.5 to 0.7 is nearest to trees and shrubs in the diet by season'}
   species.leave: {status: prior, read: none, cite: [], range: '', how: 'stubble that cannot be bitten'}
   species.me: {status: published, read: secondhand, cite: [afrc1993, lwin2022], range: '15 to 16', how: '0.0157 x digestible organic matter'}
   species.heat: {status: adapted, read: unread, cite: [semiadi1996], range: 'x 0 to 1.3', how: 'four young deer; 60 kg taken for their weight'}

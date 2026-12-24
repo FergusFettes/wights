@@ -192,6 +192,30 @@ def _early(a, b, K, order, share, per_gut, fill, able, grass, h):
 
 
 @njit(cache=True)
+def _browse(a, b, K, share, worth, fill, able, mix, t):
+    """Give kind t, food on shrubs and trees, at least its part of a mixed diet: mix x ease against what else is eaten, each by its worth beside browse. share of t is its ease x bite over gut."""
+    z = 0 if share[a, t] >= (share[b, t] if a != b else 0.0) else 1
+    best = a if z == 0 else b
+    most = min(1.0, share[best, t] * able)
+    if most <= 0:
+        return
+    had, rest, g = fill[0, t] + fill[1, t], 0.0, 0.0
+    for q in range(2):
+        for k in range(K):
+            if k != t:
+                rest += fill[q, k]
+                g += fill[q, k] * worth[a if q == 0 else b, k] / worth[best, t]
+    part = min(most, mix * most / (mix * most + g))
+    if part <= had:
+        return
+    left = min(1.0, (1 - part) / rest) if rest > 0 else 0.0
+    for q in range(2):
+        for k in range(K):
+            fill[q, k] = 0.0 if k == t else fill[q, k] * left
+    fill[z, t] = part
+
+
+@njit(cache=True)
 def built(s, seed, who):
     """How large this animal grows, against the mean of its sex: one draw for life."""
     return np.exp(s.build * _pair(draw(seed, who, 0, 60), draw(seed, who, 0, 61))[1]) if s.build > 0 else 1.0
@@ -258,7 +282,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive, owed = A
     ny, nx, size, shelter, walkable, path, trips, wet, swim, swims, seen = land  # path: metres of walking each trip is worth, from cell to cell, or empty
     paths, water = path.size > 0, wet.size > 0  # swim: willingness at 200 m, its fall with width, stags over hinds, the month's part, drowned a km, way round m
-    growth, loss, into, digest, gutf, air, h = food
+    growth, loss, into, digest, gutf, air, h, twig = food
     C, K = stock.shape
     ha = size * size / 1e4
     J = 1e6
@@ -316,6 +340,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     food_book[0, into[k]] += gone
             for k in range(K):
                 share[c, k] = s.bite / per_gut[c, k] * max(0.0, min(1.0, (stock[c, k] * 1e-6 / ha - s.leave) / (s.full - s.leave)))
+                if k == twig:
+                    share[c, k] = s.bite / per_gut[c, k] * stock[c, k] * 1e-6 / (stock[c, k] * 1e-6 + s.twig_half * ha)
                 asked[c, k] = 0
         # bodies as they stand this morning
         sires[:] = 0
@@ -467,6 +493,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     if k != h and (k == 0 or into[k] >= 0 or (into == k).any()):
                         all_a, all_b = all_a + stock[a, k], all_b + stock[b, k]
                 _early(a, b, K, order, share, per_gut, fill, able, max(all_a, all_b) * 1e-6 / ha, h)
+            if twig >= 0:
+                _browse(a, b, K, share, worth, fill, able, s.twig_mix, twig)
             for q in range(2):
                 for k in range(K):
                     c = spots[i, q]

@@ -17,6 +17,8 @@ class Species(NamedTuple):
     bite: float = 107.0  # g organic matter that can be bitten off in a day where there is plenty
     full: float = 920.0  # kg/ha of a food from which there is plenty
     leave: float = 20.0  # kg/ha that cannot be bitten off
+    twig_half: float = 5.0  # kg/ha of browse within reach at which half as much is bitten as where there is plenty
+    twig_mix: float = 0.6  # weight of browse in a mixed diet, beside food of equal worth
     me: float = 15.7  # MJ per kg digested organic matter
     heat: float = 0.0576  # MJ a day per degree per kg^0.5 through the coat
     warm: float = 33.3  # degrees at which that loss is nothing

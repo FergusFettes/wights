@@ -1,8 +1,10 @@
 """The stand-in food laid on somebody else's ground: open land in three kinds, trees by their cover, and the browse small trees offer. All of it may change from year to year; what stands is the herd's to keep."""
 
+from dataclasses import replace
+
 import numpy as np
 
-from .standin import AIR, AIR_SD, GROW, SHELTER, Square, Supply
+from .standin import AIR, AIR_SD, GROW, KINDS, SHELTER, Square, Supply
 
 
 class Pasture(Square):
@@ -40,6 +42,9 @@ class Pasture(Square):
             gone = (s + g) * self._loss(m)
             s = s + g - gone
             s[..., 1] += gone[..., 0]
+
+    def food(self, month, stock):
+        return replace(super().food(month, stock), twig=KINDS.index("browse"))
 
     def air(self, month):
         return self.mean_air[month % 12] + self.p.vary_air * AIR_SD[month % 12] * np.random.default_rng([self.seed, 3, month]).standard_normal()

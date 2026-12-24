@@ -41,6 +41,10 @@ Without weald the second file is skipped.
 
 Scripts say at the top how they are run. Their output goes to `out/`, which is not in git, nor are fetched papers and data in `data/raw/` (`scripts/fetch.sh`).
 
+## Logging an experiment
+
+The log is the git log. A commit that states, settles or withdraws an experiment ends with a block: `Experiment:` a name kept for good, `Verdict:` forecast, adopted, off, failed, open or withdrawn, `Finding:` one line with the number and what it is held against, and `Relies-on:` and `Replaces:` where there are any. Forecast and result are two commits. A pushed commit is never edited: a correction is a new block, in an empty commit if need be.
+
 ## What it does not do well
 
 On weald's plants a crowded herd still loses too many grown hinds in its worst winters: on Rum, 1974 to 1985, the worst year took 6% of hinds, here 20% or more. No wolves, people, disease or harm from inbreeding.

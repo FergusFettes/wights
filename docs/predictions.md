@@ -1006,6 +1006,14 @@ Read after the forecast, before the run: Mitchell, Staines and Welch 1977 (3.2.5
 3. Not settled. Even so it is far below the 0.6 to 1.5 km a year of sika and the 11 at most of red deer in New Zealand (secondhand). The papers are still to be read.
 4. Stands, and `drift` joins it: both want hinds followed for years. The Norwegian build hinds, watched for a year or so, can bound the shift of a home.
 
+**What New Zealand's speed would say, written 24 December before either paper is seen** (known so far, secondhand: 11 km a year at the most for red deer round Nelson, 0.6 to 1.5 for sika). To be set beside it: the mean yearly advance of red deer's breeding range over ten years or more, over land not cut by wide water, not the greatest year and not lone stags; the middle of such figures if there are several. Our hinds grow by 0.144 to 0.18 a year when few, a herd in a new country by perhaps 0.3, and a front goes as the root of growth: so ours is first raised by 1.4, from 0.27 to 0.38 km a year.
+
+- **Right:** theirs lies within half and double of ours so raised, 0.19 to 0.76 km a year.
+- **Too slow, in need of the rare far settler:** theirs is over 0.76. Over 1.5, no shift of homes can mend it alone.
+- **Too fast:** under 0.19.
+- If only the advance of any deer is given, it is set beside our furthest hind, not the front, and the answer is called weak.
+- Whatever comes out, `drift` and the far settlers are not to be set to match it. They are to come from hinds followed by marks or collars. Drift stays a dial, shown at half and at double.
+
 ## 60. The 1 km form of the deer, and passing between it and the fine model: marks, before it is built
 
 Rates are taken from runs of the 17 draws; tests use other seeds, never used for the rates. The fine model is the truth here, whatever it lacks.

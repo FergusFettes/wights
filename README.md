@@ -34,7 +34,7 @@ Without weald the second file is skipped.
 ## Where things are
 
 - **Results:** [predictions, written before each run, and what happened](docs/predictions.md), the failures with the rest. [The waiting rule](docs/waiting-rule.md): when a first breeding group stands over a river seldom crossed.
-- **Numbers:** [every value and what kind it is](docs/numbers.md), [evidence and ranges](docs/evidence.md), [food of the stand-in](docs/food.md)
+- **Numbers:** [every value and rule, and what kind it is](docs/numbers.md), made by `uv run wights provenance` and held to the code by a test, [evidence and ranges](docs/evidence.md), [food of the stand-in](docs/food.md)
 - **Sources:** [docs/sources.tsv](docs/sources.tsv), with what each is used for and whether it was read. Data and licences: [data/README.md](data/README.md)
 - **Rules of testing:** [how the Rum record is split](docs/rum-split.md), [what the kept part will score](docs/kept-test.md). Rum from 1986 on is not opened.
 - **Not being worked on:** [parked questions](docs/parked.md)

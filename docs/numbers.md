@@ -1,50 +1,250 @@
-# Red deer in numbers
+# Every number and rule
 
-Values in `src/wights/species.py`. **Measured**: read at the paper. **Secondhand**: read in a paper that quotes it. **Fitted**: moved by eye until thin herds matched weights by season (Mitchell et al. 1977, table 9)
-and survival by class matched the Rum building part. **Assumed**: my guess, with a range. **Upkeep, gut, biting, energy in food, cold, milk and pregnancy appetite, growth cost and calf loss are in [evidence.md](evidence.md)**, which replaced this list's first values. Food amounts are in [food.md](food.md).
+Made by `wights provenance` from `src/wights/provenance/records.yaml` and the code. Not to be edited: a test holds it to both.
 
-| Name | Value | Kind | Where from, or range |
-|---|---|---|---|
-| `gut`, `gut_swing`, `gut_quality` | 59, 13 g/kg^0.75, 0.58 | measured | Milne et al. 1978, tables 2 and 5: 38 to 46 in midwinter on hill grass, 82 in July on pellets |
-| `walk` | 5.4 J/kg/m | assumed | 4 to 7, there and about |
-| `lean_j`, `fat_j` | 5.0, 39.3 MJ/kg | assumed | lean 4 to 6 with water and gut fill; fat is the usual textbook figure |
-| `lean_eff`, `fat_eff` | 0.2, 0.5 | sourced, assumed | evidence.md; 0.4 to 0.6 |
-| `body_worth` | 0.74 | secondhand | fasting 0.40 against upkeep 0.539 (Simpson, in Mitchell 1977) |
-| `adult_lean_f`, `adult_lean_m` | 85, 135 kg | assumed | 75 to 90, 115 to 150. The best-fed hill deer in Mitchell 1977, plus some |
-| `grow`, `lean_first`, `lean_taper`, `lean_swing`, `fat_first`, `grown_f`, `grown_m` | 0.0045, 0.95, 2, 0.4, 0.08, 7, 8 | fitted | how spare energy is split between growing and fattening |
-| `fat_max` | 0.22 | assumed | 0.18 to 0.28 |
-| `teeth_age`, `teeth` | 8 years, 0.02 a year | fitted | 0.01 to 0.04. Worn teeth: Mitchell 1977 |
-| `rut_day`, `rut_sd` | 12 October, 9 days | assumed | gives births round 1 June, as on Rum |
-| `conceive_kg`, `_kg_w`, `conceive_fat`, `_fat_w` | 63, 4 kg; 0.07, 0.02 | fitted | direction and fertility by age: Mitchell 1977, table 10. Used while `breed` is 0, the default |
-| `sire_age` | 3 years | assumed | 2 to 5 |
-| `gestation` | 233 days | measured | Scott et al. 2011 |
-| `womb_end`, `womb_rate` | 3.4 MJ a day, 0.0138 | measured, scaled | 1.7 to 5.0 MJ over the last third in 117 kg hinds (Scott et al. 2011), scaled by weight^0.75 |
-| `womb_kept` | 0.18 | assumed | 0.13 to 0.25 |
-| `birth_kg` | 6.5 kg | assumed | 6 to 7 |
-| `milk_peak`, `milk_days`, `milk_fall` | 1.7 kg a day, 210, 110 days | measured, rounded | 1.4 to 2.0 at the peak for 190 to 280 days (Arman et al. 1974, abstract) |
-| `milk_j`, `milk_eff` | 6.0 MJ/kg, 0.62 | secondhand, assumed | 0.55 to 0.70 |
-| `milk_fat` | 0.09 | fitted | 0.05 to 0.10 |
-| `follow_days` | 330 | assumed | 300 to 365 |
-| `hunger`, `hunger_at`, `hunger_w`, `spare_lean` | 0.04 a day, 0, 0.005, 0.8 | fitted | 0.02 to 0.08; width 0.003 to 0.01; 0.75 to 0.85 |
-| `accident_f`, `accident_m` | 2.2%, 3.6% a year | assumed | 1 to 4%, 2 to 6% |
-| `newborn` | 11% in the first 30 days | fitted | 8 to 20% |
-| `rut_age`, `rut_from`, `rut_to`, `rut_eat`, `rut_keep` | 5 years, 30 days, half the food, 1.1 | secondhand; the last assumed | stags lose 11 to 15% in the rut (Mitchell 1977) |
-| `range_f`, `range_m` | 400, 800 ha | secondhand; hinds checked | Lowe 1966, in Mitchell 1977. Half of a hind's days fall within 361 to 500 m of her month's middle, those of tracked Norwegian hinds within 359 to 447 (predictions.md 53) |
-| `looks`, `fickle`, `drift`, `settle` | 6, 0.5 MJ, 0.002, 200 m | assumed | 3 to 12, 0.2 to 1, 0 to 0.01, 0 to 500 m |
-| `leave_day`, `leave_m` | 2.2 years, 3 km | assumed | 1 to 10 km |
-| `vary` | 0.06 | measured, in cattle | 0.04 to 0.08 (van Es 1961) |
-| `trips_f`, `trips_m` | 6.4, 11.0 trips of 2 km or more a year | measured | 133 tracked Norwegian deer set aside for building. `TRIPS` has off, low, middle and high; middle is the default and gives 1.7 to 1.8 times too many wide crossings on the test animals |
-| `trip_fall`, `trip_days` | 1.6, 2.5 days | measured | the same deer: middle trip 3.1 km |
+**Measured**: from data worked up here. **Published**: as the source has it. **Adapted**: changed from the source. **Fitted**: moved until herds came out like a record, or taken from the fine model's runs for the 1 km form. **Assumed**: nobody has given it, or no source was written down. Sources by key are in [sources.tsv](sources.tsv); how the food and body numbers were come by is in [evidence.md](evidence.md).
 
-## Off by default
+Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a function are not looked for, so a rule may hold such a number unlisted. Nor is a number told twice: one already listed for a function may be used in it again for something else, and `engine.month` is long.
 
-| Name | Value when on | Kind | What it did |
-|---|---|---|---|
-| `breed` = 1: `yeld_*`, `milk_*` | half of hinds without a calf conceive at 62.9 + 0.476 x deer per km2 kg live, of hinds with one at 62.6 + 0.94 x; at most 0.98 and 0.80 | measured; milk hinds read off figures by eye | Albon, Mitchell & Staines 1983. Hinds left after the worst winter 0.79, not 0.55; Rum 0.94. Milk hinds breed at about half the rate of Rum's North Block. 12 of 17 draws keep the growth mark, 17 without it (predictions.md 50) |
-| `crowd_m` | 5 km | assumed | the side of the square in which deer are counted for it |
-| `build` | 0.08 | inferred from the weights in the same paper | each animal its own full size for life. Milk hinds then differ in weight by 0.092, on four hills by 0.08 to 0.11. Prime hinds in the worst winter gain 0.012 (54) |
-| `early` = 1 | share of heather by all herbage on the pasture | measured in sheep, read by eye | Milne & Grant 1987. Two runs with it are void, for the rule was given too little of the grass (56) |
-| `HEATHER` in `wealdplants.py` | growth 1770 kg/ha a year, loss 0.034 a month | measured mass; the loss follows from the two | not credited: heather shades out grass on ground where it hardly grows, and deer fall from 17.7 to 3.5 per km2 (47) |
-| `party` | 1, 2 | assumed | who crosses water only with the mother (43) |
+|  | measured | published | adapted | assumed | fitted | all |
+|---|---|---|---|---|---|---|
+| rules | 6 | 3 | 10 | 14 | 4 | 37 |
+| constants | 12 | 32 | 26 | 53 | 20 | 143 |
+| tables | 4 | 1 | 5 | 9 | 8 | 27 |
 
-Used together, `breed=1` and `build=0.08` are the working body for tests; the defaults wait until the crash in crowded winters is understood.
+## Red deer, `species.py`
+
+| Name | Value | What, and in what | Kind | Range | From | Note |
+|---|---|---|---|---|---|---|
+| `keep_summer` | 0.757 | MJ | published, read there | 0.63 to 0.80 | haggarty1998, fennessy1981 | five free hinds, doubly labelled water; low end stags fed outdoors |
+| `keep_winter` | 0.5 |  | adapted, as another quotes it | 0.45 to 0.57 | simpson1978, fennessy1981, arnold2004 | 0.45 to 0.55 in chambers, 0.57 in pens; moved from 0.45 to 0.50 after seeing herds |
+| `thrift` | 0.375 | share of upkeep a deer with no fat does without | adapted, as another quotes it | 0.20 to 0.45 | coughenour | elk in poor condition; added after seeing herds crash |
+| `thrift_fat` | 0.06 | fat share from which it spends in full | assumed |  |  | half the fat of a good autumn |
+| `gut` | 59.0 | g organic matter of food with 0.45 digestible, mean over the year | published, read there | x 0.9 to 1.1 | milne1978 | 38 to 46 in midwinter on hill grass, 82 in July on pellets |
+| `gut_swing` | 13.0 |  | published, read there | x 0.9 to 1.1 | milne1978 | same tables |
+| `gut_quality` | 0.58 | how much faster better food passes | published, read there |  | milne1978 | same tables |
+| `gut_size` | 0.0 | power of weight, over 0.75 | published, abstract only | -0.1 to 0.15 | webster2000 | calves ate no less for their size than adults |
+| `young_gut` | 1.36 | times that in the first year, back to one at two years | adapted, abstract only | 1.0 to 1.4 | webster2000, milne1978 | two papers' intakes set against each other; added after the first herd lost every calf; the fade to two years is assumed |
+| `bite` | 107.0 | g organic matter that can be bitten off in a day where there is plenty | published, as another quotes it | 95 to 125 | watkins1991, coughenour | elk, 2.7 to 3.1 % of weight a day; made a cap of its own after seeing herds |
+| `full` | 920.0 | kg/ha of a food from which there is plenty | published, as another quotes it | 600 to 1900 | wickstrom1984, hudson1986, coughenour | elk; farm deer are said to need more |
+| `leave` | 20.0 | kg/ha that cannot be bitten off | assumed |  |  | stubble that cannot be bitten |
+| `me` | 15.7 | MJ per kg digested organic matter | published, as another quotes it | 15 to 16 | afrc1993, lwin2022 | 0.0157 x digestible organic matter |
+| `heat` | 0.0576 | MJ a day per degree per kg^0.5 through the coat | adapted, abstract only | x 0 to 1.3 | semiadi1996 | four young deer; 60 kg taken for their weight |
+| `warm` | 33.3 | degrees at which that loss is nothing | adapted, abstract only |  | semiadi1996 | from the same comfort limit and heat |
+| `hardy` | 74.0 | kg; upkeep at this weight has the cold of a hill winter in it | assumed |  | arnold2004, parker1984 | that grown deer feel no ordinary cold has sources, the weight has none; changed after seeing herds |
+| `early` | 0.0 | 1: takes heather before grass runs short, as sheep on a mosaic did (Milne & Grant 1987) | adapted, as another quotes it | 0 or 1 | milne1991, milnegrant1987 | switch, off |
+| `vary` | 0.06 | spread of upkeep between animals, for life: 0.04 to 0.08 in cattle | published, read there | 0.04 to 0.08 | vanes1961 | in cattle |
+| `build` | 0.0 | spread of full grown lean weight between animals, for life, not inherited; 0.08 makes milk hinds differ as those shot on four hills (docs/predictions.md 54) | measured, read there | 0.08 to 0.11 when on | albon1983 | switch, off |
+| `open` | 0.0 | 1: young stags may move off the land; 2: so may any hungry deer | assumed | 0, 1 or 2 |  | switch, off |
+| `leave_fat` | 0.04 | hungry, for that | assumed |  |  | used only with open=2 |
+| `walk` | 5.4e-06 | MJ per kg per m of distance from last place, there and about | assumed | 4 to 7 J/kg/m |  |  |
+| `lean_j` | 5.0 | MJ per kg lean, water and gut fill included | assumed | 4 to 6 |  | with water and gut fill |
+| `fat_j` | 39.3 |  | assumed |  |  | the usual textbook figure, none noted |
+| `lean_eff` | 0.2 | share of spare energy kept when laid down | published, read there | 0.12 to 0.30 | fennessy1981, webster2000 | a kg gained costs 37 MJ in stags, 53 in calves |
+| `fat_eff` | 0.5 |  | assumed | 0.4 to 0.6 |  |  |
+| `body_worth` | 0.74 | MJ out of the body that spare a MJ of food | published, as another quotes it |  | simpson1978, mitchell1977 | fasting 0.40 against upkeep 0.539 |
+| `adult_lean_f` | 85.0 | kg, never short of food | assumed, as another quotes it | 75 to 90 | mitchell1977 | the best-fed hill deer plus some |
+| `adult_lean_m` | 135.0 |  | assumed, as another quotes it | 115 to 150 | mitchell1977 | the best-fed hill deer plus some |
+| `grow` | 0.0045 | share of what is missing, a day | fitted, read there |  | mitchell1977 | until thin herds had weights by season as in table 9 |
+| `lean_first` | 0.95 | share of a calf's spare energy that goes to growth; less with age, and less towards winter from one year on | fitted, read there |  | mitchell1977 | as grow |
+| `fat_first` | 0.08 | fat share below which an animal past its first year holds back growth | fitted, read there |  | mitchell1977 | as grow |
+| `lean_taper` | 2.0 |  | fitted, read there |  | mitchell1977 | as grow |
+| `lean_swing` | 0.4 | at midwinter it is lower by twice this | fitted, read there |  | mitchell1977 | as grow |
+| `grown_f` | 7.0 | years | fitted, read there |  | mitchell1977 | as grow |
+| `grown_m` | 8.0 |  | fitted, read there |  | mitchell1977 | as grow |
+| `fat_max` | 0.22 | share of live weight at which appetite is gone | assumed | 0.18 to 0.28 |  |  |
+| `teeth_age` | 8.0 |  | fitted, read there |  | mitchell1977 | worn teeth in it; the age and the rate until survival by class was Rum's to 1985 |
+| `teeth` | 0.02 | share of intake lost a year after that | fitted, read there | 0.01 to 0.04 | mitchell1977, coulson2004 | as teeth_age |
+| `rut_day` | 285.0 |  | assumed |  |  | gives births round 1 June, as on Rum |
+| `rut_sd` | 9.0 |  | assumed |  |  |  |
+| `conceive_kg` | 63.0 | live weight at even odds at the next line's fat | fitted, read there |  | mitchell1977 | fertility by age, table 10; used while breed is 0 |
+| `conceive_kg_w` | 4.0 |  | fitted, read there |  | mitchell1977 | as conceive_kg |
+| `conceive_fat` | 0.07 |  | fitted, read there |  | mitchell1977 | as conceive_kg |
+| `conceive_fat_w` | 0.02 |  | fitted, read there |  | mitchell1977 | as conceive_kg |
+| `breed` | 0.0 |  | published, read there | 0 or 1 | albon1983 | switch, off |
+| `yeld_at` | 62.9 |  | published, read there |  | albon1983 |  |
+| `yeld_crowd` | 0.476 |  | published, read there |  | albon1983 |  |
+| `yeld_w` | 3.8 |  | published, read there |  | albon1983 |  |
+| `yeld_top` | 0.98 |  | published, read there |  | albon1983 |  |
+| `milk_at` | 62.6 |  | published, read there |  | albon1983 | read off figures by eye |
+| `milk_crowd` | 0.94 |  | published, read there |  | albon1983 | read off figures by eye |
+| `milk_w` | 6.7 |  | published, read there |  | albon1983 | read off figures by eye |
+| `milk_top` | 0.8 |  | published, read there |  | albon1983 | read off figures by eye |
+| `crowd_m` | 5000.0 | deer of a year and over are counted in squares of this side; the hills were 15 to 230 km2: assumed | assumed |  |  | the hills were 15 to 230 km2 |
+| `sire_age` | 3.0 |  | assumed | 2 to 5 |  |  |
+| `gestation` | 233 |  | published, read there |  | scott2011 |  |
+| `womb_end` | 3.4 | MJ a day at term, 5.0 in 117 kg hinds, by weight^0.75 | adapted, read there |  | scott2011 | 5.0 MJ in 117 kg hinds scaled to one weight; charged alike to every hind whatever hers, a known fault |
+| `womb_rate` | 0.0138 | so that it is a third of that at two thirds | adapted, read there |  | scott2011 | 1.7 to 5.0 MJ over the last third |
+| `womb_kept` | 0.18 |  | assumed | 0.13 to 0.25 |  |  |
+| `birth_kg` | 6.5 |  | assumed | 6 to 7 |  |  |
+| `milk_peak` | 1.7 | kg a day | published, abstract only | 1.4 to 2.0 | arman1974 |  |
+| `milk_j` | 6.0 | MJ per kg | assumed |  |  | noted as secondhand, from whom was not written down |
+| `milk_fat` | 0.09 | fat share below which a hind cuts her milk | fitted | 0.05 to 0.10 |  | by eye |
+| `milk_eff` | 0.62 |  | assumed | 0.55 to 0.70 |  |  |
+| `milk_days` | 210 |  | published, abstract only | 190 to 280 | arman1974 |  |
+| `milk_fall` | 110.0 | days | adapted, abstract only |  | arman1974 | a curve through the peak and the length |
+| `womb_gut` | 0.35 | extra gut from day 210, growing from day 130 | adapted, as another quotes it | 0 to 0.35 | asher2000, mulley2003 | 23 to 31 MJ a day between weeks 18 and 30; added after seeing herds |
+| `milk_gut` | 0.8 | extra gut at the peak | adapted, as another quotes it | 0.4 to 1.0 | drew1996, mulley2003 | 49 MJ in summer against 27 in autumn; no intake in milk measured |
+| `party` | 0 | who crosses water only with a living mother: 0 none, 1 yearlings, 2 daughters of any age too; assumed | assumed | 0, 1 or 2 |  | switch, off |
+| `follow_days` | 330 |  | assumed | 300 to 365 |  |  |
+| `hunger` | 0.04 |  | fitted, read there | 0.02 to 0.08 | coulson2004 | by eye, survival by class on Rum to 1985 |
+| `hunger_at` | 0.0 | condition (fat share, less 0.4 of lean lost past the spare) at half that | fitted, read there |  | coulson2004 | as hunger |
+| `spare_lean` | 0.8 | share of its best lean an animal can fall to unharmed | fitted, read there | 0.75 to 0.85 | coulson2004 | as hunger |
+| `hunger_w` | 0.005 |  | fitted, read there | 0.003 to 0.01 | coulson2004 | as hunger |
+| `accident_f` | 6e-05 |  | assumed | 1 to 4 % a year |  |  |
+| `accident_m` | 0.0001 |  | assumed | 2 to 6 % a year |  |  |
+| `newborn` | 0.004 | over the first 30 days | fitted, read there | 8 to 20 % in all | coulson2004 |  |
+| `frail` | 0.0015 | first winter, December to April, whatever the cause: SET TO RUM 1974 TO 1976 | fitted, read there | 0 to 0.003 | coulson2004 | set to Rum 1974 to 1976 |
+| `rut_age` | 5.0 | years, holding hinds | assumed, as another quotes it |  | mitchell1977 |  |
+| `rut_from` | 268 |  | assumed, as another quotes it |  | mitchell1977 |  |
+| `rut_to` | 298 |  | assumed, as another quotes it |  | mitchell1977 |  |
+| `rut_eat` | 0.5 |  | adapted, as another quotes it |  | mitchell1977 | stags lose 11 to 15 % in the rut |
+| `rut_keep` | 1.1 |  | assumed |  |  |  |
+| `range_f` | 1128.0 | m, radius of 400 ha | published, as another quotes it |  | lowe1966, mitchell1977 | 400 ha; fits tracked Norwegian hinds (docs/predictions.md 53) |
+| `range_m` | 1596.0 | 800 ha | published, as another quotes it |  | lowe1966, mitchell1977 | 800 ha |
+| `looks` | 6 | places thought of each day | assumed | 3 to 12 |  |  |
+| `fickle` | 0.5 | MJ, spread of the error in judging a place | assumed | 0.2 to 1 |  |  |
+| `trips_f` | 6.4 | trips of 2 km or more a year, hinds, taken whatever the food: Norwegian build deer (docs/predictions.md 31); see TRIPS | measured, read there | 1.3 to 15 | norwaygps | 133 build animals |
+| `trips_m` | 11.0 | stags | measured, read there | 3.9 to 18.7 | norwaygps | 133 build animals |
+| `trip_m` | 2000.0 | m from home, the least | measured, read there |  | norwaygps | what was counted as a trip |
+| `trip_fall` | 1.6 | chance of a trip beyond r falls as r to the power of minus this: middle 3.1 km, nine in ten within 8.4; measured 3.1 and 10.1 (hinds), 3.3 and 7.3 (stags) | measured, read there |  | norwaygps | middle trip 3.1 km |
+| `trip_most` | 20000.0 | m | assumed |  |  | a wall, 20 km |
+| `trip_days` | 2.5 | mean length; measured middle 2, nine in ten 5 | measured, read there |  | norwaygps | measured middle 2, nine in ten 5 |
+| `drift` | 0.002 | share of the way the centre moves to today's place | assumed | 0 to 0.01 |  |  |
+| `settle` | 200.0 | m, young home from the mother's | assumed | 0 to 500 |  |  |
+| `leave_day` | 790 | age of males at leaving | assumed |  |  |  |
+| `leave_m` | 3000.0 | mean distance | assumed | 1000 to 10000 |  |  |
+| `far` | 0.0 | 0 off; past the edge 1: land not seen, gone if none of the four ways ends on the map; 2: comes in over the far side, as if all land round were like this land; 3: so north and south only, west and east a coast. As in the 1 km form, stays home if no way ends on land | published, read there | 0 to 3 | loe2009 | switch, off |
+| `far_f` | 0.1 | share of hinds | published, read there | 0.02 to 0.20 | loe2009 | figure 1b, by eye |
+| `far_m` | 1.8 | log odds for stags at density 0 of theirs | adapted, read there |  | loe2009 | a line through figure 1b, by eye |
+| `far_fall` | -2.8 | and for each unit of it: 0.1 stands for empty ground, 0.9 for full | adapted, read there |  | loe2009 | as far_m |
+| `far_full` | 20.0 | deer of a year and over per km2 that count as full; set by the ground | assumed |  |  | deer that count as full; set by the ground where used |
+| `far_near` | 8700.0 | m, the least that counts as leaving | published, read there |  | loe2009 | the least that counted as leaving |
+| `far_empty` | 17300.0 | m past that on the mean, from empty ground; no longest | adapted, read there | half to whole | loe2009 | 26 km on the mean, less far_near |
+| `far_crowded` | 28300.0 | from full ground | adapted, read there | half to whole | loe2009 | 37 km on the mean, less far_near |
+| `far_hinds` | 1.0 | a hind's length past far_near over a stag's: none is printed; 0.06 is only just past | assumed | 0.06 to 1 | loe2009 | no length of hinds is printed; the furthest went 151 km |
+| `far_dies` | 0.05 | of leaving, a guess | assumed | 0 to 0.2 |  | a guess |
+
+## Leaving home, 1 km form, `coarse.py`
+
+| Name | Value | What, and in what | Kind | Range | From | Note |
+|---|---|---|---|---|---|---|
+| `hinds` | 0.1 | share that leave | published, read there | 0.02 to 0.20 | loe2009 | as species.far_f |
+| `stags` | 1.8 | log odds that a stag leaves, at density 0 of theirs | adapted, read there |  | loe2009 | as species.far_m |
+| `fall` | -2.8 | and for each unit of it: 0.1 stands for empty ground, 0.9 for full | adapted, read there |  | loe2009 | as species.far_fall |
+| `near` | 8.7 | km, the least that counts as leaving | published, read there |  | loe2009 | as species.far_near |
+| `beyond` | (17.3, 28.3) | km past that, on the mean, from empty and from full ground; it falls away evenly and has no end | adapted, read there | half to whole | loe2009 | as species.far_empty and far_crowded |
+| `hinds_far` | 1.0 | a hind's length past `near` over a stag's: none is printed; 0.06 is only just past | assumed | 0.06 to 1 | loe2009 | as species.far_hinds |
+| `full` | 20.0 | crowding that counts as full | assumed |  |  |  |
+| `dies` | 0.05 | of leaving | assumed | 0 to 0.2 |  | a guess |
+| `bearings` | 4.0 | ways thought of, the roomiest taken; 1 is chance. Marked deer settled where there were a fifth fewer than chance gives | assumed | 1 to 4 | loe2009 | marked deer settled where there were a fifth fewer than chance gives |
+| `round` | 0.0 | 1: who leaves past the north or south edge comes in at the other, as on the fine model's strip | assumed |  |  | switch for strips, off |
+
+## Crossing water, `reluctance.py`
+
+| Name | Value | What, and in what | Kind | Range | From | Note |
+|---|---|---|---|---|---|---|
+| `at_200` | 0.38 | hinds, water 200 m wide; both sexes 0.41 (0.29 to 0.55) | measured, read there | 0.29 to 0.55 | norwaygps, n250 | 131 build animals |
+| `fall` | 0.21 | as width to the power of minus this (-0.02 to 0.48) | measured, read there | -0.02 to 0.48 | norwaygps, n250 | the same |
+| `stags` | 1.3 | stags over hinds | measured, read there |  | norwaygps, n250 | the same |
+| `months` | (0.49, 0.49, 0.49, 1.2, 1.2, 1.2, 1.2, 1.2, 1.0, 1.0, 0.65, 0.49) | hinds, each season over the year | measured, read there |  | norwaygps, n250 | the same, by season |
+| `drowned` | 0.005 | a km swum. ASSUMED, 0.001 to 0.03: a track does not say who drowned | assumed | 0.001 to 0.03 |  | a track does not say who drowned |
+| `round_m` | 3000.0 | a way on land no longer than this is taken instead; the rule the tracks were counted by | assumed |  |  | the rule the tracks were counted by |
+
+## The stand-in's food, `standin.py`
+
+| Name | Value | What, and in what | Kind | Range | From | Note |
+|---|---|---|---|---|---|---|
+| `grassland` | 3500.0 | kg/ha a year | published, as another quotes it | 1900 to 5000 | holland2001, toolbox | 1.9 to 4.1 t measured at Kirkton |
+| `heath` | (700.0, 1300.0) | grass, heather | adapted, abstract only | 1000 to 3000 | toolbox | the split is assumed |
+| `wet` | (1800.0, 200.0) |  | adapted, abstract only | 2000 to 4000 | toolbox | the split is assumed |
+| `wood` | (800.0, 150.0) | grass, browse | assumed | 300 to 1500 | toolbox | dry pinewood is told at 0.1 to 0.3 t |
+| `cover` | (0.15, 0.45, 0.3, 0.1) |  | assumed | grassland 0.05 to 0.25 |  | a made-up place |
+| `pick` | 0.0 | added to the digestibility of green | assumed | -0.08 to 0.04 |  |  |
+| `dead` | 0.0 | and of dead | assumed | -0.05 to 0.09 |  |  |
+| `heather` | 0.0 | and of heather | assumed |  |  |  |
+| `life` | 800.0 | degree-days a leaf lives | adapted, as another quotes it | 500 to 1000 | jouven2006 |  |
+| `fresh` | 0.15 | digestibility lost over that life | adapted, as another quotes it |  | jouven2006 |  |
+| `leaf` | 0.02244 | m2 of leaf in a g of green | adapted, as another quotes it |  | jouven2006 | 330 cm2 a g, 68 % leaf |
+| `stubble` | 0.2 | layers of leaf that always remain, assumed | assumed |  |  |  |
+| `mire` | True | grass of wet ground dies back in November, as on Holland's rush mire (fig. 5.13) | published, read there | 0 or 1 | holland2001 | fig. 5.13 |
+| `patch` | 0.0 | spread of growth between places about 1 km across | assumed | 0 to 0.4 |  | off |
+| `chill` | 1.0 | degrees taken off for height | assumed |  |  | for height |
+| `wind` | 4.0 | and for wind at a deer's height | adapted, abstract only | 0 to 8 | semiadi1996 | 11 km/h at a deer's height, assumed, at the paper's 2.2 degrees for 6 km/h |
+| `vary_growth` | 0.21 | spread between years: 0.22 and about 0.21 near Kirkton | adapted, as another quotes it | 0.13 to 0.30 | tiley1986, holland2008 | few years, and error of cages in it |
+| `warmth` | 0.055 | the part of it that warmth over 4 degrees makes at Tiree | measured, read there |  | tiree | by the model's own rule |
+| `vary_air` | 1.0 | times Tiree's | measured, read there |  | tiree |  |
+
+## Tables
+
+| Name | What | Value | Kind | From |
+|---|---|---|---|---|
+| `engine.TRIP_MAX` | days a trip lasts at most; the tracks' trips were counted so | 15 | assumed | norwaygps |
+| `coarse.TYPICAL` | a unit: full is 20 | 20.0 | assumed |  |
+| `coarse.FILL` | share of room at which a cell is worth half as much | 0.1 | fitted |  |
+| `coarse.SLOW` | years that ground remembers its deer | 10.0 | fitted |  |
+| `coarse.WIDE` | cells whose past crowding tells | 3 | fitted |  |
+| `coarse.COST` | room that must be found before staying pays for the walk | 10.0 | fitted |  |
+| `coarse.FROM` | km from which shifts fall away evenly | 2.0 | assumed |  |
+| `coarse.BEYOND` | km, 3.1 million deer-years of the fine model | in the code | fitted |  |
+| `coarse.AGEING` | log odds lost a year past nine, 440,000 deer-years of the fine model | 0.24 | fitted |  |
+| `coarse.AT` | mean age of those deer | in the code | fitted |  |
+| `coarse.TOP` | most calves a hind by class, thin herds of the fine model | in the code | fitted |  |
+| `coarse.LEAVING` | low, working and high | in the code | adapted, read there | loe2009 |
+| `species.TRIPS` | trips by name; high was set after the test look | in the code | measured, read there | norwaygps |
+| `passing.ALIKE` | like deer a body is drawn from | 30 | assumed |  |
+| `reluctance.RED_DEER` | metres of walking a ford or a swim is worth | in the code | assumed |  |
+| `reluctance.RED_DEER_LIMITS` | depth, push, speed and cold | in the code | assumed |  |
+| `reluctance.WATER` | the defaults of Water | in the code | measured, read there | norwaygps, n250 |
+| `reluctance.FAST` | what fast water does to willingness | in the code | assumed |  |
+| `standin.GROW` | share of the year's growth by month; the shape from the source, the numbers assumed | in the code | adapted, read there | holland2001 |
+| `standin.LOSS` | set to live and dead mass by month, table 5.7 | in the code | adapted, read there | holland2001 |
+| `standin.MIRE` | fig. 5.13 | in the code | adapted, read there | holland2001 |
+| `standin.DIGEST` | grass live and dead, and heather; browse is assumed | in the code | published, as another quotes it | eadie1968, milne1978, milne1974, holland2001 |
+| `standin.AIR` | monthly means 1960 to 1985 | in the code | measured, read there | tiree |
+| `standin.AIR_SD` | their spread | in the code | measured, read there | tiree |
+| `standin.SHELTER` | share of cold kept off by ground | in the code | assumed |  |
+| `wealdplants.HEATHER` | measured mass; the loss follows from it; not credited | in the code | adapted, read there | macarthur2011 |
+| `wealdplants.PLACES` | wetness and base status of the three grounds | in the code | assumed |  |
+
+## Rules, and the numbers written inside them
+
+| Rule | As | Numbers | Kind | From | Note | Where |
+|---|---|---|---|---|---|---|
+| chance keyed by animal and day | u = hash(seed, animal, day, use); normal chances by Box and Muller | 30 shift; 27 shift; 31 shift; 11 shift; 10723151780598845931 multiplier; 13787848793156543929 multiplier; 11400714819323198485 golden-ratio step; 15111065706836454659 step by day; 64 uses a day; 9.0072e+15 2 to the 53 | published |  | SplitMix64's finisher and the golden-ratio step, public domain; no result hangs on which hash is used | `engine._mix`, `engine.draw`, `engine._pair`, `passing.child`, `herd.Herd.digest` |
+| uses of chance in a month | use k of draw(seed, animal, day, k) | 32 second place over water; 40 death; 41 young home; 42 young home; 43 rut day; 44 rut day; 45 conceives; 46 day of leaving; 47 how far; 48 which way; 51 far leaver at water; 56 birth weight; 57 birth weight; 58 sex; 60 size and upkeep; 61 size and upkeep; 62 drowns; 64 leaves; 65 dies on the way; 66 how far; 67 which way; 7919 apart for water; 104729 apart for trips | assumed |  | names of draws, no more than labels | `engine.month`, `engine.built`, `engine._trip` |
+| calendar | sun = cos(2 pi (day - 172) / 365) | 365 days in a year; 172 21 June; 30 days in a month; 30.4 days in a month; 1e-15 guard against rounding up; 1e+300 no place yet | published |  | years of 365 days; midsummer on 21 June | `engine.month`, `engine._trip`, `herd.day_of`, `herd.Herd.years`, `start.founders`, `edge.arrivals`, `passing.up` |
+| size of an animal for life | lean top x exp(build z) |  | measured, read there | albon1983 | spread inferred from milk hinds' weights on four hills; not inherited, which is assumed. Off by default | `engine.built` |
+| water on the way | widest water on the straight way; none if a way round on land is no longer than round_m | 15 place in the store of answers; 16 place in the store; 256 place in the store | measured, read there | norwaygps, n250 | the way the tracks' crossings were counted, so the willingness holds for it | `engine.over`, `engine.nearest`, `engine.width` |
+| willingness to cross | min(1, at_200 (w / 200)^-fall x stags x season) | 200.0 m at which willingness is told | measured, read there | norwaygps, n250 | 131 build animals on lakes and fjords (docs/predictions.md 27, 28); the power beyond 1 km is the line drawn on; says nothing of fast water | `engine._willing` |
+| trips | a trip starts at trips a year, of length trip_m u^(-1/trip_fall), and ends each day with chance 1/trip_days |  | measured, read there | norwaygps | 133 build animals; the shapes of the two curves are choices. Taken whatever the food | `engine._trip` |
+| milk through the season | peak x (0.6 to 1 over 25 days, then exp(-(age - 25)/milk_fall)), nothing past milk_days; x fat / milk_fat, never under 0.1 of it; x weight / 70, at most 1.2 | 0.6 share of the peak at birth; 0.4 the rest; 25 day of the peak; 0.1 least share of milk however thin she is; 70 kg at which milk is at the table's value; 1.2 most a heavy hind gives over that; 8.0 MJ a day a calf takes beyond upkeep | adapted, abstract only | arman1974 | peak and length from the abstract; the shape, the floor of a tenth, the scaling with weight and its cap are assumed. The floor keeps a starved hind in milk | `engine._milk`, `engine.month` |
+| choice of food | gut filled with the food of most energy a gut share first, each up to what can be bitten |  | assumed, read there | armstrong1997 | best food first; sheep models share feeding among plants by yield and area, on purpose | `engine._feed` |
+| heather before grass runs short | share of heather by herbage: 0.60 at 250 kg/ha, 0.30 at 500, 0.10 at 800, 0.04 at 1000 | 250.0 kg/ha; 500 kg/ha; 800 kg/ha; 0.6 share; 0.3 share; 0.1 share; 0.04 share | adapted, as another quotes it | milne1991, milnegrant1987 | measured in sheep, read off a figure by eye; off by default | `engine._early` |
+| growth and fat | spare energy to lean up to grow (top - lean), the rest to fat; missing energy from fat, and from lean by exp(-fat share / 0.03) | 0.6 share of spare energy to lean while below its best lean; 0.01 of its best lean regained a day at most; 0.03 fat share at which muscle gives a third of what is missing; 0.65 growth at the equinox; 0.35 more at midsummer and less at midwinter; 0.7 years at which a calf stops giving growth its full share | assumed |  | every literal here was written with the first engine and no source was noted. lean_* and grow are fitted (constants) | `engine._lay` |
+| shared banks | cells joined by dry land are one ground |  | assumed |  | a hind needs a stag on her own ground | `engine.banks` |
+| what fills the gut | g a gut share = gut worth x (digestible / 0.45)^gut_quality; g organic = 0.93 g dry | 0.45 digestible share at which gut is told; 0.93 organic matter in a g of dry matter | adapted, read there | milne1978 | 0.45 is the food at which `gut` is told. 0.93, organic in dry matter, was written without a source | `engine.month` |
+| scaling by weight | upkeep, gut and bite by weight^0.75; cold by weight^0.5 | 0.75 power; 0.25 1 less the power; 74.0 kg at which gut_size is nothing | published, abstract only | semiadi1996 | the usual power of metabolic weight; the square root for cold is surface over depth of coat, assumed | `engine.month` |
+| gut of the young, the old and the pregnant | calf grazes from day 20, in full from day 150; pregnancy from day 130 to 210; worn teeth never under 0.2 | 150 day a calf grazes in full; 20 day a calf begins; 130 days between, and the day pregnancy begins to tell; 80 days it takes to tell in full; 0.2 least share of intake with worn teeth | adapted, as another quotes it | webster2000, asher2000, mulley2003 | hinds' intake rises between weeks 18 and 30; the calf's days and the floor for old teeth are assumed | `engine.month` |
+| places to feed | of `looks` places round home, normal with 95 in 100 within the range, the best for energy less cold and walk, with an error; then a second if it pays | 2.4477 standard deviations that hold 95 in 100 of a round normal; 730 days a yearling keeps to its mother at water | assumed, as another quotes it | lowe1966, mitchell1977 | only the range has a source. All hinds choose from one table of ground, none ranks above another | `engine.month` |
+| death | hunger / (1 + exp((fat share - 0.4 max(0, spare_lean - lean/best) - hunger_at) / hunger_w)); 1 below 0.55 of its best lean | 0.4 weight of lost lean against fat; 0.55 share of its best lean below which none lives; 50.0 guard against overflow; 30 days of newborn loss; 334 1 December; 120 30 April | assumed |  | the shape and its two literals were written with the first engine and no source was noted; hunger_* are fitted (constants) | `engine.month` |
+| conception | on her own day of the rut, 1 / (1 + exp(-x)), by weight and fat, or by weight and crowding (breed) | 430 days old at least | adapted, read there | albon1983, mitchell1977 | the default is fitted by eye, the other is measured; a hind must be 430 days old, assumed, so she can first calve at two | `engine.month` |
+| birth | birth_kg x (0.75 + 0.25 min(1, fat/0.04)) x (1 + 0.08 z), 0.97 lean and 0.03 fat, cut to what the womb holds | 0.75 share of the weight a hind with no fat still gives; 0.25 the rest; 0.04 fat share at which it is whole; 0.08 spread between calves; 2.5 limit of that spread; 0.97 lean; 0.03 fat | assumed |  | written with the first engine; no source was noted | `engine.month` |
+| leaving home | once at some 26 months; stags log odds far_m + far_fall x index, index 0.1 on empty ground and 0.9 on full; length far_near + falling-away; best of four bearings that is land | 0.1 index on empty ground; 0.8 more on full ground | adapted, read there | loe2009 | shares and stags' lengths from the paper, a hunted herd that never filled; the falling-away, the four bearings and the hinds' length are choices (docs/predictions.md 62) | `engine.month`, `coarse.step`, `coarse.Leaving.flat` |
+| what pulls homes, 1 km | next door by distance^-5 x w/(w + here + COST); by trips by distance^-3.6 x (w - here)/(w + here + COST) | 5.0 fall next door; 3.6 fall of trips | fitted |  | 3.6 follows from the trips' 1.6 (r^-1.6 beyond r, over a ring, and a pull by the distance); 5 and the form were chosen for the fine model's shifts | `coarse.pulls` |
+| crowding and wear, 1 km | TYPICAL x deer / room in the nine cells, land counted as at least 4 of 9; wear the same over SLOW years and WIDE cells | 9 cells | fitted |  | chosen on the fine model's building runs | `coarse.around`, `coarse.crowding`, `coarse.wear` |
+| water on the way, 1 km | as in the fine model, on the 100 m shore map | 8 length of the queue over the window's cells | measured, read there | norwaygps, n250 | at most 1,582 of its 7,688 queue places were used in a million coastal moves | `coarse.water` |
+| a year of a deer, 1 km | log odds of living and calving by class, log(1 + crowding), log(1 + wear) and the year; death, calf, shift, water, in that order | 6 place in a table; 7 place in a table; 8 place in a table; 9 years at which a deer is old; 11 place in a table; 11400714819323198485 as engine.draw; 1e+30 no place yet | fitted |  | rates by scripts/coarse_fit.py from five draws of the fine model on one hill's weather (Tiree 1960 to 1985). No cold, snow or browsing of its own | `coarse.step`, `passing.up` |
+| shared years | a year is a chance mix of recorded years, so places go together as in the record; it picks a year of the fine model from the worst up | 4611686018427387902 a name no deer has; 4611686018427387903 a name no deer has | measured, read there | hadukgrid | growing-season rain stands for a deer's year, assumed (docs/predictions.md 60, 61) | `coarse.rank`, `coarse.spread`, `coarse.Sharing.__init__`, `coarse.Sharing.year`, `coarse.Coarse.luck` |
+| one year, 1 km | deer in a cell of late years move 1/SLOW of the way to this year's | 11 cells within which a trip counts; 12 places in a table | fitted |  | defaults mate 2 cells and reach 11 km are choices | `coarse.Coarse.__init__`, `coarse.Coarse.step` |
+| passing up and down | body of one of the thirty nearest in crowding, wear and 0.2 x age | 0.2 weight of a year of age against a unit of log crowding | assumed |  | tested on herds passed and left alone (docs/predictions.md 60). A thin herd comes back in usual condition | `passing.down`, `passing.told`, `passing.mothers`, `passing.bodies`, `passing.stand`, `passing.up` |
+| largest cell | cells of 500 m at most | 500 m | assumed |  | a hind's range is about 1,100 m in radius | `herd.Land.__post_init__` |
+| founders | ages by a falling chance of 0.16 a year, 14 at most; weights by age | 0.16 share leaving each age; 14 oldest; 0.55 hinds; 0.08 fat share; 51 kg; 67 kg; 72 kg; 76 kg; 54 kg; 70 kg; 95 kg; 105 kg; 117 kg; 6 years at which stags are full weight | adapted, read there | mitchell1977 | weights from table 8, carcase over 0.7; ages, share of hinds and fat are assumed. The start is gone after some decades | `start.founders` |
+| stags from beyond an open edge | as many come in as go out from land like this | 0.06 two-year stags in a herd; 61 half the spread of leaving days and more; 67.0 kg; 0.08 fat share | assumed |  | used by one round of crash tests only | `edge.arrivals` |
+| tolerances by name | low, working or high value of a table |  | assumed |  | the tables carry their own tags | `reluctance.Reluctance.at`, `reluctance.Limit.allows`, `reluctance.Water.month` |
+| fast water | 1 / (1 + (push / half)^tail); drowning by push squared |  | assumed |  | no track or paper found says how red deer meet fast rivers | `reluctance.Fast.chance`, `reluctance.Fast.drowned` |
+| stand-in's ground | smoothed chance cut into grassland, wet ground, heath and wood | 50 m of its finest map; 500 m over which ground is alike; 300 m over which woods are alike | assumed |  | a made-up place | `standin.smooth`, `standin.Square.__init__` |
+| stand-in's grass | growth x light caught (1 - exp(-0.6 leaf)) over that of ungrazed grass; age in degree-days | 0.6 light caught by a layer of leaf; 72 months until ungrazed grass is steady | adapted, as another quotes it | jouven2006 | from the public code of another's version | `standin.Square._loss`, `standin.Square._ungrazed`, `standin.Square._growth`, `standin.Square._older` |
+| stand-in's weather | growth x exp(vary z); with real weather, warmth over 4 degrees gives its part | 9 September | adapted, as another quotes it | tiree, tiley1986, holland2008 | 4 degrees is the usual base for grass, no source noted | `standin.Square.year`, `standin.Square.air`, `standin.Square.much` |
+| stand-in's food | digestible less with age of leaf; gut room 1, 1, 0.75 and 0.9 of grass, dead, heather and browse | 0.95 most lost in a month; 0.15 least digestible; 0.85 most digestible; 0.75 gut room of heather; 0.9 gut room of browse | assumed, read there | milne1978 | only the table of digestibility has sources; gut room and bounds were written without one | `standin.Square.food`, `standin.Square.standing` |
+| weald's plants as food | weald's ground layer by month; digestible as weald says | 30 years weald's plants grow first; 2000.0 mm of rain; 1e-30 guard; 0.95 most lost in a month; 0.45 digestible where weald has none standing; 0.3 digestible dead where none stands; 0.15 least digestible; 0.85 most digestible; 0.75 gut room of heather | adapted, read there | weald | weald e6bec75; the stand-in's woods count as heath | `wealdplants.WealdPlants.__init__`, `wealdplants.WealdPlants.standing`, `wealdplants.WealdPlants.food` |

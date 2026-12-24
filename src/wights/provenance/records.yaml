@@ -62,12 +62,12 @@ rules:
     how: 133 build animals; the shapes of the two curves are choices. Taken whatever the food
   milk through the season:
     code: [engine._milk, engine.month]
-    equation: 'peak x (0.6 to 1 over 25 days, then exp(-(age - 25)/milk_fall)), nothing past milk_days; x fat / milk_fat, never under 0.1 of it; x weight / 70, at most 1.2'
+    equation: 'peak x (0.6 to 1 over 25 days, then exp(-(age - 25)/milk_fall)), nothing past milk_days; x fat / milk_fat, never under milk_least of it; x weight / 70, at most 1.2'
     status: adapted
     cite: [arman1974]
     read: unread
-    how: peak and length from the abstract; the shape, the floor of a tenth, the scaling with weight and its cap are assumed. The floor keeps a starved hind in milk
-    numbers: {0.6: share of the peak at birth, 0.4: the rest, 25: day of the peak, 0.1: least share of milk however thin she is, 70: kg at which milk is at the table's value, 1.2: most a heavy hind gives over that, 8.0: MJ a day a calf takes beyond upkeep}
+    how: peak and length from the abstract; the shape, the scaling with weight and its cap are assumed. The floor keeps a starved hind in milk
+    numbers: {0.6: share of the peak at birth, 0.4: the rest, 25: day of the peak, 70: kg at which milk is at the table's value, 1.2: most a heavy hind gives over that, 8.0: MJ a day a calf takes beyond upkeep}
   choice of food:
     code: [engine._feed]
     equation: 'gut filled with the food of most energy a gut share first, each up to what can be bitten'
@@ -85,12 +85,12 @@ rules:
     numbers: {250.0: kg/ha, 500: kg/ha, 800: kg/ha, 0.6: share, 0.3: share, 0.1: share, 0.04: share}
   growth and fat:
     code: [engine._lay]
-    equation: 'spare energy to lean up to grow (top - lean), the rest to fat; missing energy from fat, and from lean by exp(-fat share / 0.03)'
+    equation: 'spare energy to lean up to grow (top - lean), the rest to fat; missing energy from fat, and from lean by exp(-fat share / burn)'
     status: prior
     cite: []
     read: none
     how: every literal here was written with the first engine and no source was noted. lean_* and grow are fitted (constants)
-    numbers: {0.6: share of spare energy to lean while below its best lean, 0.01: of its best lean regained a day at most, 0.03: fat share at which muscle gives a third of what is missing, 0.65: growth at the equinox, 0.35: more at midsummer and less at midwinter, 0.7: years at which a calf stops giving growth its full share}
+    numbers: {0.65: growth at the equinox, 0.35: more at midsummer and less at midwinter, 0.7: years at which a calf stops giving growth its full share}
   shared banks:
     code: [engine.banks]
     equation: 'cells joined by dry land are one ground'
@@ -132,12 +132,12 @@ rules:
     numbers: {2.4477: standard deviations that hold 95 in 100 of a round normal, 730: days a yearling keeps to its mother at water}
   death:
     code: [engine.month]
-    equation: 'hunger / (1 + exp((fat share - 0.4 max(0, spare_lean - lean/best) - hunger_at) / hunger_w)); 1 below 0.55 of its best lean'
+    equation: 'hunger / (1 + exp((fat share - lost_lean max(0, spare_lean - lean/best) - hunger_at) / hunger_w)); 1 below least_lean of its best lean'
     status: prior
     cite: []
     read: none
-    how: the shape and its two literals were written with the first engine and no source was noted; hunger_* are fitted (constants)
-    numbers: {0.4: weight of lost lean against fat, 0.55: share of its best lean below which none lives, 50.0: guard against overflow, 30: days of newborn loss, 334: 1 December, 120: 30 April}
+    how: the shape, lost_lean and least_lean were written with the first engine and no source was noted; hunger_* are fitted (constants)
+    numbers: {50.0: guard against overflow, 30: days of newborn loss, 334: 1 December, 120: 30 April}
   conception:
     code: [engine.month]
     equation: 'on her own day of the rut, 1 / (1 + exp(-x)), by weight and fat, or by weight and crowding (breed)'
@@ -148,12 +148,12 @@ rules:
     numbers: {430: days old at least}
   birth:
     code: [engine.month]
-    equation: 'birth_kg x (0.75 + 0.25 min(1, fat/0.04)) x (1 + 0.08 z), 0.97 lean and 0.03 fat, cut to what the womb holds'
+    equation: 'birth_kg x (birth_least + (1 - birth_least) min(1, fat/0.04)) x (1 + 0.08 z), 0.97 lean and 0.03 fat, cut to what the womb holds'
     status: prior
     cite: []
     read: none
     how: written with the first engine; no source was noted
-    numbers: {0.75: share of the weight a hind with no fat still gives, 0.25: the rest, 0.04: fat share at which it is whole, 0.08: spread between calves, 2.5: limit of that spread, 0.97: lean, 0.03: fat}
+    numbers: {0.04: fat share at which it is whole, 0.08: spread between calves, 2.5: limit of that spread, 0.97: lean, 0.03: fat}
   leaving home:
     code: [engine.month, coarse.step, coarse.Leaving.flat]
     equation: 'once at some 26 months; stags log odds far_m + far_fall x index, index 0.1 on empty ground and 0.9 on full; length far_near + falling-away; best of four bearings that is land'
@@ -363,6 +363,14 @@ constants:
   species.sire_age: {status: prior, read: none, cite: [], range: '2 to 5', how: ''}
   species.gestation: {status: published, read: source, cite: [scott2011], range: '', how: ''}
   species.womb_end: {status: adapted, read: source, cite: [scott2011], range: '', how: '5.0 MJ in 117 kg hinds scaled to one weight; charged alike to every hind whatever hers, a known fault'}
+  species.womb_size: {status: published, read: source, cite: [scott2011], range: '0 or 0.75', how: 'switch, off'}
+  species.birth_least: {status: prior, read: none, cite: [], range: '0.5 to 0.9', how: 'range assumed too'}
+  species.milk_least: {status: prior, read: none, cite: [], range: '0 to 0.3', how: 'range assumed too; keeps a starved hind in milk'}
+  species.lost_lean: {status: prior, read: none, cite: [], range: '0.2 to 0.6', how: 'range assumed too'}
+  species.least_lean: {status: prior, read: none, cite: [], range: '0.50 to 0.65', how: 'range assumed too'}
+  species.refill: {status: prior, read: none, cite: [], range: '0.4 to 0.8', how: 'range assumed too'}
+  species.refill_day: {status: prior, read: none, cite: [], range: '0.005 to 0.02', how: 'range assumed too'}
+  species.burn: {status: prior, read: none, cite: [], range: '0.015 to 0.06', how: 'range assumed too'}
   species.womb_rate: {status: adapted, read: source, cite: [scott2011], range: '', how: '1.7 to 5.0 MJ over the last third'}
   species.womb_kept: {status: prior, read: none, cite: [], range: '0.13 to 0.25', how: ''}
   species.birth_kg: {status: prior, read: none, cite: [], range: '6 to 7', how: ''}

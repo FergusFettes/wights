@@ -67,12 +67,15 @@ class Species(NamedTuple):
     sire_age: float = 3.0
     gestation: int = 233
     womb_end: float = 3.4  # MJ a day at term, 5.0 in 117 kg hinds, by weight^0.75
+    womb_size: float = 0.0  # power of her weight over 70 kg by which that rises: 0.75 is the source's, 0 charges every hind alike
     womb_rate: float = 0.0138  # so that it is a third of that at two thirds
     womb_kept: float = 0.18
     birth_kg: float = 6.5
+    birth_least: float = 0.75  # share of that a hind with no fat gives
     milk_peak: float = 1.7  # kg a day
     milk_j: float = 6.0  # MJ per kg
     milk_fat: float = 0.09  # fat share below which a hind cuts her milk
+    milk_least: float = 0.1  # share of the milk she gives however thin; 0: none when her fat is gone
     milk_eff: float = 0.62
     milk_days: int = 210
     milk_fall: float = 110.0  # days
@@ -85,6 +88,11 @@ class Species(NamedTuple):
     hunger_at: float = 0.0  # condition (fat share, less 0.4 of lean lost past the spare) at half that
     spare_lean: float = 0.8  # share of its best lean an animal can fall to unharmed
     hunger_w: float = 0.005
+    lost_lean: float = 0.4  # weight of lean lost past the spare against fat
+    least_lean: float = 0.55  # share of its best lean below which none lives
+    refill: float = 0.6  # share of spare energy to lean while below its best lean
+    refill_day: float = 0.01  # of its best lean regained in a day at most
+    burn: float = 0.03  # fat share at which muscle gives a third of what is missing
     accident_f: float = 0.00006
     accident_m: float = 0.0001
     newborn: float = 0.004  # over the first 30 days

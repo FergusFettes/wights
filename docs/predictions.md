@@ -1322,3 +1322,20 @@ So the ends alone take two thirds off the far front. Told anew for the running f
 Fine against 1 km under the kept rule, the second five, and New Zealand are parked (docs/parked.md). Its two papers are unread.
 
 **Every speed of a front measured on a strip hangs on what the strip does at its ends. None of those above (59, 62) is to be quoted until spread is opened again.**
+
+## 64. The four assumed rules that bear on the winter, nudged
+
+Death as fat runs out, spare energy into lean and fat, birth weight, and when milk stops were written with the first engine and never swept. Their literals are now fields, defaults the same to the bit. Each is moved to both ends of a range that is itself assumed, working body, nine of the 17 draws (0 5 8 12 18 22 27 32 39), Rum's open years; each draw against itself. Read off: prime hinds alive in the worst winter (card 2.1), calves in the others (2.3), what mothers lose for each hind more (3.1).
+
+| rule | field | low | as is | high |
+|---|---|---|---|---|
+| death | `lost_lean` | 0.2 | 0.4 | 0.6 |
+| | `least_lean` | 0.50 | 0.55 | 0.65 |
+| laying down | `refill` | 0.4 | 0.6 | 0.8 |
+| | `refill_day` | 0.005 | 0.01 | 0.02 |
+| | `burn` | 0.015 | 0.03 | 0.06 |
+| birth | `birth_least` | 0.5 | 0.75 | 0.9 |
+| milk | `milk_least` | 0 | 0.1 | 0.3 |
+| | `milk_days` | 190 | 210 | 280 |
+
+I expect: `lost_lean` moves prime hinds most, by 0.05 to 0.10 across its range, since it sets how much lean a thin hind may lose; `burn` next, 0.03 to 0.08, more fat burnt first being the better; milk 0.02 to 0.05, less milk the better; birth under 0.02. None lifts the middle draw to 0.85 alone. Calves in ordinary winters move by under 0.05 for all but `least_lean` and `burn`. Mothers' slope hardly moves, under 0.005: conception goes by weight in October.

@@ -205,7 +205,7 @@ def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book, big):
         top, grown = (s.adult_lean_m, s.grown_m) if sex[i] == 1 else (s.adult_lean_f, s.grown_f)
         top *= big
         if lean[i] < frame[i]:
-            part, gain = 0.6, 0.01 * frame[i] / (s.lean_j * 1e6)
+            part, gain = s.refill, s.refill_day * frame[i] / (s.lean_j * 1e6)
         else:
             swing = s.lean_swing * min(1.0, years)
             part = s.lean_first * min(1.0, max(0.0, (grown - years) / (grown - 0.7))) ** s.lean_taper * (1 - swing + swing * sun)
@@ -221,7 +221,7 @@ def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book, big):
     else:
         need = np.int64(-net * s.body_worth)
         book[KEEP] -= -net - need
-        muscle = np.int64(need * np.exp(-fs / 0.03))
+        muscle = np.int64(need * np.exp(-fs / s.burn))
         grease = need - muscle
         if grease > fat[i]:
             muscle += grease - fat[i]
@@ -354,7 +354,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
         for i in range(n):
             if alive[i] and calf[i] >= 0:
                 j = calf[i]
-                can = s.milk_peak * s.milk_j * _milk(day - born[j], s) * max(0.1, min(1.0, FS[i] / s.milk_fat)) * min(1.2, W[i] / 70)
+                can = s.milk_peak * s.milk_j * _milk(day - born[j], s) * max(s.milk_least, min(1.0, FS[i] / s.milk_fat)) * min(1.2, W[i] / 70)
                 want = max(0.0, base[j] * W[j] ** 0.75 + 8.0)
                 milk[j] = np.int64(min(can, want) * J)
         # a party goes over whole: the bound follow the morning after
@@ -493,7 +493,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             book[COLD] += k2
             net = gain - k1 - k2 + milk[i]
             if conceived[i] >= 0:
-                cost = np.int64(s.womb_end * np.exp(s.womb_rate * (day - conceived[i] - s.gestation)) * J)
+                bulk = (W[i] / 70) ** s.womb_size if s.womb_size > 0 else 1.0
+                cost = np.int64(s.womb_end * bulk * np.exp(s.womb_rate * (day - conceived[i] - s.gestation)) * J)
                 kept = np.int64(cost * s.womb_kept)
                 womb[i] += kept
                 book[WOMB_HEAT] += cost - kept
@@ -519,8 +520,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             kg_fat = fat[i] / (s.fat_j * J)
             fs = kg_fat / (kg_fat + lean[i] / (s.lean_j * J))
             low = lean[i] / frame[i]
-            x = (fs - 0.4 * max(0.0, s.spare_lean - low) - s.hunger_at) / s.hunger_w
-            p = 1.0 if low < 0.55 else s.hunger / (1 + np.exp(min(x, 50.0)))
+            x = (fs - s.lost_lean * max(0.0, s.spare_lean - low) - s.hunger_at) / s.hunger_w
+            p = 1.0 if low < s.least_lean else s.hunger / (1 + np.exp(min(x, 50.0)))
             a = s.accident_m if sex[i] == 1 else s.accident_f
             b = s.newborn if age < 30 else (s.frail if age < 365 and (doy >= 334 or doy < 120) else 0.0)
             u = draw(seed, ident[i], day, 40)
@@ -652,7 +653,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             j = n
             n += 1
             a, b = _pair(draw(seed, ident[i], day, 56), draw(seed, ident[i], day, 57))
-            kg = s.birth_kg * (0.75 + 0.25 * min(1.0, FS[i] / 0.04)) * (1 + 0.08 * max(-2.5, min(2.5, a)))
+            kg = s.birth_kg * (s.birth_least + (1 - s.birth_least) * min(1.0, FS[i] / 0.04)) * (1 + 0.08 * max(-2.5, min(2.5, a)))
             whole = kg * (0.97 * s.lean_j + 0.03 * s.fat_j) * J
             fit = min(1.0, womb[i] / whole)
             lean[j] = np.int64(fit * kg * 0.97 * s.lean_j * J)

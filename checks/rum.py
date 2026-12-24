@@ -1,6 +1,6 @@
 """Rum's open years, 1974 to 1985, on weald's plants with Tiree's weather: what cards 2 and 3 score. The 17 draws that grow when few (docs/predictions.md 46).
 Bodies: `working` (breed=1, build=0.08) and `default`. Each run is kept under the mark of the code that made it, so a card never tells of older code.
-uv run --with "weald @ git+file://weald@e6bec75" python checks/rum.py working|default DRAW..."""
+uv run --with "weald @ git+file://weald@e6bec75" python checks/rum.py BODY[,field=value] DRAW..."""
 
 import hashlib
 import sys
@@ -10,12 +10,17 @@ import numpy as np
 
 ROOT = Path(__file__).parents[1]
 DRAWS = (0, 3, 5, 6, 8, 11, 12, 13, 18, 20, 22, 23, 27, 31, 32, 35, 39)
-BODY = {"default": {}, "working": {"breed": 1.0, "build": 0.08}}
+BODY = {"default": {}, "working": {"breed": 1.0, "build": 0.08}}  # another is told as working,field=value
 CODE = [ROOT / "src/wights" / f"{m}.py" for m in ("engine", "herd", "species", "start", "standin", "wealdplants")] + [ROOT / "scripts/joint.py", Path(__file__)]
 
 
 def mark():
     return hashlib.sha256(b"".join(p.read_bytes() for p in CODE)).hexdigest()[:10]
+
+
+def fields(body):
+    first, *rest = body.split(",")
+    return BODY[first] | {k: float(v) for k, v in (a.split("=") for a in rest)}
 
 
 def path(body, draw):
@@ -35,7 +40,7 @@ def live(body, draw):
     weather = tiree() | {(1986, m): AIR[m] for m in range(12)}
     s, p = build(draws()[draw])
     sq = WealdPlants(5000.0, 100.0, draw % 5, p, weather)
-    h = Herd(sq.land, sq.standing(5), draw % 5, 12 * 1974 + 5, s._replace(**BODY[body]))
+    h = Herd(sq.land, sq.standing(5), draw % 5, 12 * 1974 + 5, s._replace(**fields(body)))
     founders(h, 430, draw % 5, 88 / 206)
     n, lost, hinds, bred = np.zeros((11, 2, 4)), np.zeros((11, 2, 4)), np.zeros(12), np.zeros((11, 4))
     for y in range(11):

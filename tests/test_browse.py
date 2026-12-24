@@ -50,9 +50,29 @@ def test_the_cases_given_out_still_hold():
 
 
 def test_water_in_a_square_changes_nothing_on_its_land():
-    """Told per ha of square instead, a half-water square is bitten a quarter too little."""
+    """Told per ha of square instead, a half-water square is bitten too little."""
     land, on, crowns, grass, round_ = 0.5, 10.0, 0.4, 0.3, 0.3
-    right = browse.taken(5, on, crowns, grass, round_)
-    wrong = browse.taken(5, on * land, crowns * land, grass * land, round_) / land
-    assert right == pytest.approx(1.29 / land, rel=0.01)
-    assert wrong < 0.8 * right
+    right = browse.taken(5, on, crowns, 400, grass, round_)
+    wrong = browse.taken(5, on * land, crowns * land, 400, grass * land, round_) / land
+    assert right == pytest.approx(10 * -np.expm1(-0.853 * (1 + 4.74 * 0.16) * 5 / 31.0))
+    assert wrong < 0.9 * right
+
+
+def test_grass_under_trees_past_what_was_measured_does_not_count():
+    at = lambda floor: browse.taken(1, 1e6, 0.8, floor, 0.3, 0.3)  # noqa: E731
+    assert at(6000) == at(browse.FLOOR) > at(1000)
+
+
+def test_only_high_takes_more_on_poor_ground():
+    at = lambda k, r: float(browse.taken(1e-6, 10.0, 0.4, 400, r, r, browse.HELD[k]))  # noqa: E731
+    assert at("high", 0.15) == pytest.approx(1.4 * at("high", 0.4))
+    assert at("middle", 0.15) == pytest.approx(at("middle", 0.4))
+
+
+def test_no_deer_eats_more_browse_than_it_eats_of_everything():
+    for rule in browse.HELD.values():
+        assert browse.taken(1, 1e6, 0.8, 1370, 0.15, 0.15, rule) * 100 <= 750
+
+
+def test_poor_ground_is_not_known():
+    assert browse.known(np.array([0.1, 0.24, 0.25, 0.6])).tolist() == [False, False, True, True]

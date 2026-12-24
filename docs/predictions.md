@@ -1983,7 +1983,7 @@ Told: 1 passes at 5 and 10 and is near its bar at 2; 2 fails, by up to a half, s
 
 The test: real ground of the Lakes box at 100 m (wold's habitat), woods made up on it, since no grown trees are saved there. Marks as written above, and each set of numbers against the herd it was fitted to: middle against bodies 12, 21, 31 with one day's biting. Told again, now: 1 passes at all three; 2 passes, just; 3 passes.
 
-**What happened, 85: the Lakes box, one look** (`scripts/browse_lakes.py`; bodies 12, 21, 31, one day's biting, `twig_mix` 0.6). Share of all browse on offer eaten:
+**What happened, 85: the Lakes box, one look** (`scripts/browse_lakes.py`, kept at 1da671a; bodies 12, 21, 31, one day's biting, `twig_mix` 0.6). Share of all browse on offer eaten:
 
 | deer held | fine, mean (each body) | rule: low, **middle**, high | middle over fine | rms of log share by km2: rule, twins, bar | worst tree off |
 |---|---|---|---|---|---|
@@ -2020,3 +2020,98 @@ On the loop's ground, 18 seeds, middle (worst):
 | after a poor year | 0.07 (0.14) | 0.08 (0.29) | 0.12 (0.38) | 0.29 (0.83) | 0.51 (0.93) |
 
 As told: calves pass now; hinds still calve too seldom. **Fit for use at 2 to 10, as before.** These herds bite two days' worth a day.
+
+## 86. Grass under trees, told to the 1 km2 rule (forecast)
+
+In 85 the largest single cause of how much a body browses was the grass our own ground grew under trees. weald grows that grass itself, so the rule should be told it.
+
+**Fine runs to fit to** (`scripts/floor.py`): 5 km of made-up ground, each km2 with its own floor, half to twice a level of 250 or 800 kg dry per ha a year (measured woods: 110 to 800, two to 1,370); held at 2, 5, 10; `twig_mix` 0.6 and 2.0; one day's biting; two seeds; eight bodies, every other one of the 18 (0, 5, 8, 13, 20, 22, 25, 31; body 22 and 0, 8 fitted before).
+
+**The form**, all per ha of land, F = floor x crowns / 1000:
+share eaten = 1 - exp(-q (1 + k crowns + m F) x deer x (grass + f F + a) / (their mean round about + a) / (offer + c)).
+One shape for all bodies; each body and mix gets its own q and nothing else. Low, middle and high are the shape with q at the 10th, 50th and 90th place of a bell curve laid on the 16 logs of q. If m or f gives less than 0.01 of the spread told, it goes.
+
+**Judged once**, on ground and bodies not fitted to: the Humber box, 10 km of real ground with made-up woods; the other ten bodies (3, 6, 12, 18, 21, 23, 27, 32, 34, 39).
+1. At 5 deer, both floors, both mixes: middle within 20 % of the middle of the 20 fine herds, by the whole box. *Told: passes at one floor of the two, 60 %.*
+2. Low to high holds 14 to 18 of the 20 at each floor. *Told: 13 to 17; bodies differ more by `bite` and gut than eight can show.*
+3. Floor 800 over floor 250, eaten: the rule's ratio within 15 % of the fine herds' middle ratio. *Told: passes; the ratio is 1.1 to 1.5.*
+4. 2 and 10 deer (floor 400, mix 0.6): middle within 25 %. *Told: passes at 10.*
+5. By km2, error no more than 1.25 times that of twin seeds. *Told: fails, as in 85.*
+
+**How much of the low-to-high gap goes:** the spread between bodies with the floor held the same for all, against 85's (sd of the log of share eaten, 5 deer). *Told: a tenth to a quarter less; most of the gap is the deer's own and stays.*
+
+Nothing in the deer changes.
+Cost: rung 2, 5 min, 0 gpu-min, 0.1 GB, seeds 2 and 2.
+
+**Fitted, 86, before the Humber box was run** (`scripts/floor_fit.py`). All five numbers tell 0.606 of the spread between squares in the share eaten; without f 0.606, and k went to nothing by itself; without m 0.549, blind to the floor 0.533. So by the rule above f goes, and k is nothing: how much a wood is bitten rests on the grass under it, not on its crowns. What is left has three numbers and is shorter than 85's:
+share eaten = 1 - exp(-q (1 + 3.20 F) x deer x (grass + 0.177) / (its mean round about + 0.177) / (offer + 13.8)), F = floor x crowns / 1000.
+q by body and mix: middle 0.754, sd of its log 0.32, so low 0.50 and high 1.135. Body 22, the least of all in 85, is still the least, and 5 is no longer the high end: its q is 0.60 and 0.75.
+
+**What happened, 86, on the Humber box: FAILED** (`scripts/floor_judge.py` as first committed). Ten bodies not fitted to, both mixes:
+
+| deer, floor | fine: middle (range) | rule: low, middle, high | middle over fine | held |
+|---|---|---|---|---|
+| 5, 250 | 0.048 (0.005 to 0.114) | 0.050, 0.074, 0.107 | **1.55** | 7 of 20 |
+| 5, 800 | 0.092 (0.006 to 0.149) | 0.074, 0.108, 0.156 | 1.18 | 14 of 20 |
+| 2, 400 | 0.020 | 0.023, 0.035, 0.052 | **1.74** | 2 of 10 |
+| 10, 400 | 0.098 | 0.108, 0.155, 0.218 | **1.58** | 4 of 10 |
+
+Mark 1 passes at one floor of two and so fails; 2 fails; 3 fails, 1.47 for 1.81; 4 fails; 5 fails, 1.43 for a bar of 0.68. **Why:** by chance the eight bodies fitted to browse more than the other ten, and on made-up ground they stood closer together than on real ground. On the same box the eight themselves give 1.16 and 0.99 at 5 deer. Body 27 eats next to no browse anywhere.
+
+**So every body goes in, and only the ground is left to be judged.** All 18 were run on the made-up ground, the Humber box and the Lakes box, all now spent, and their mean fitted (`scripts/floor_forms.py`). Five richer forms (floor in the pull, a power on the pull, two ways for much grass to spare the trees, a power on the floor) were each fitted to two grounds and tried on the third: none told the third better, so the form stays. With one real box left out the rule tells it within 21 %, 9 to 18 % over on the Humber box and 13 to 21 % under on the Lakes. Frozen, all three in:
+q (1 + **7.35** F) x deer x (grass + **0.173**) / (round + 0.173) / (offer + **12.2**); q low **0.243**, middle **0.407**, high **0.729**, the 10th, 50th and 90th place of the 36 of body and mix on the two real boxes.
+
+**A second judging, written before it is run** (forecast): the Breckland and Rannoch boxes, 5 km of each, wold's ground, woods made up anew, all 18 bodies. The marks again, on each box by itself: (1) middle within 20 % of the fine middle at 5 deer, both floors; (2) low to high holds 24 to 34 of 36 at each floor; (3) the ratio of the floors within 15 %; (4) within 25 % at 2 and 10; (5) by km2 as before. *Told: Breckland passes 1, 2 and 4, Rannoch, nearly all steep-less upper slope with little grass, misses 1 at one floor; 3 passes on both; 5 fails on both.* No third fitting: if 1 fails on a box, that error is given with the rule.
+
+**What happened, 86, the second judging: Breckland passes, Rannoch FAILS.** All 18 bodies, both mixes; share of the offer eaten:
+
+| box; deer, floor | fine: middle (range) | rule: low, middle, high | middle over fine | held |
+|---|---|---|---|---|
+| Breckland; 5, 250 | 0.125 (0.044 to 0.266) | 0.062, 0.101, 0.172 | 0.80 | 26 of 36 |
+| 5, 800 | 0.209 (0.050 to 0.342) | 0.114, 0.181, 0.295 | 0.87 | 30 of 36 |
+| 2, 400 | 0.052 | 0.031, 0.052, 0.091 | 0.99 | 14 of 18 |
+| 10, 400 | 0.213 | 0.146, 0.229, 0.366 | 1.07 | 15 of 18 |
+| Rannoch; 5, 250 | 0.091 (0 to 0.245) | 0.038, 0.062, 0.108 | **0.68** | **13 of 36** |
+| 5, 800 | 0.177 (0 to 0.430) | 0.074, 0.120, 0.202 | **0.68** | **18 of 36** |
+| 2, 400 | 0.043 | 0.019, 0.032, 0.057 | 0.75 | 9 of 18 |
+| 10, 400 | 0.204 | 0.093, 0.149, 0.249 | **0.73** | 8 of 18 |
+
+- Breckland: marks 1, 2 and 4 pass, 1 with nothing to spare (0.804). 3 fails, 1.79 for 1.52. Rannoch: 1 and 2 fail, 4 fails at 10, 3 passes, 1.92 for 1.90. 5 fails on both, 1.10 and 1.19 for bars of 0.56 and 0.72.
+- **On poor hill ground the rule is a third too low**, at every number and both floors. Little there is grassland (0.18), and the rule knows only how grass is shared out, not how much there is: where there is little, deer turn to trees. "Fed", the form that could have told this, found nothing on the first three grounds, none so poor. No third fitting; the error goes with the rule.
+- **How much of the gap goes.** 85's low to high was 3 to 16 % of the browse at 5 deer on the Lakes box, a factor of 4.6, and part of it was the bodies' own wood floors. With one floor for all it is a factor of 2.5 to 2.8. That is the spread of eight bodies in ten and 85's held 16 of 18, so the two are not quite alike. What is left is the deer's own: no more of it comes from the ground.
+- On Rannoch body 27 ate next to no browse. I have not looked whether its herd lived.
+
+**A fault in all of 85 and 86, found by the reviewer.** `hold` only takes deer away. Where a body cannot live at 5 per km2 its herd dwindles, and its row still said 5. Of the 18 bodies 15 stood at 4.5 or more on Breckland and on the made-up ground, 11 on the Lakes and the Humber boxes, 7 on Rannoch. Body 27 does not refuse browse: its herd dies. So low was in part the browsing of dying herds, and the rule is too low for any herd that truly stands: 1.9 times too low on Rannoch, 1.4 on the Lakes, by the reviewer's count.
+
+## 87. The browsing rule fitted to the deer that truly stood (forecast)
+
+The runs of 86 again, every arm on all five grounds, each row with the deer that stood in the years read, per km2 of land. The rule is fitted and judged on that number. A body is left out on a ground where fewer than half its deer stand, and counted. The form is that of 86, no other tried, fitted to the mean of the bodies left on each arm, all five grounds, mix 0.6. Low, middle and high: the 10th, 50th and 90th place of body and mix, each body's q its mean over the real boxes where it stood. `floor` is clipped at 1,370 kg per ha in `taken`, the most measured.
+
+**Judged once on ground not used yet** (chalk downland, 410000 to 420000 E, 168000 to 178000 N, and a heathery hill if wold can cut one), marks by box:
+1. at 5 deer, floors 250 and 800: middle within 20 % of the fine middle, both told the deer that stood;
+2. low to high holds 0.65 to 0.95 of the herds;
+3. at 2 and 10: within 25 %.
+
+*Told:* q middle rises from 0.41 to 0.5 to 0.6 and low rises most, to 0.3 or more, so high over low falls from 3.0 to about 2.2. The chalk passes 1 to 3. The hill, if there is one, misses 1, too low by 10 to 30 %. Rannoch, now fitted to, is still 10 to 40 % too low.
+Cost: rung 2, 6 min on the box, 0 gpu-min, 0.1 GB, one seed.
+
+**Fitted and frozen, 87, before the new boxes were looked at** (`scripts/stood_fit.py fit`). Bodies that kept fewer than half their deer, of 18, by arm: 1 to 3 on the made-up ground, 2 to 3 Humber, 1 to 4 Lakes, 1 Breckland, 5 to 10 Rannoch. q (1 + **4.74** F) x deer x (grass + **0.191**) / (round + 0.191) / (offer + **21.0**), q low **0.547**, middle **0.853**, high **1.367**. High over low 2.5 (2.2 told). With 21.0 for 12.2 the numbers are not to be set beside 86's one by one; on 10 kg of offer one deer's middle share is up by about half. Each ground left out in turn: told over fine 0.93 to 1.00 Lakes, 1.11 to 1.22 Humber, 1.09 to 1.20 Breckland, 0.96 to 1.39 made up, **0.58 to 0.65 Rannoch**.
+
+**What happened, 87: the chalk passes the main mark, the hill FAILS.** One look, 18 bodies, those that kept half their deer:
+
+| box; deer, floor | stood | fine: middle (range) | middle over fine | held |
+|---|---|---|---|---|
+| chalk; 5, 250 | 34 of 36 | 0.069 (0.025 to 0.149) | 1.06 | 26 of 34 |
+| 5, 800 | 34 of 36 | 0.114 (0.039 to 0.189) | 1.09 | 25 of 34 |
+| 2, 400 | 17 of 18 | 0.025 | **1.46** | **10 of 17** |
+| 10, 400 | 17 of 18 | 0.127 | **1.28** | 12 of 17 |
+| Ladder hills; 5, 250 | 21 of 36 | 0.080 (0.030 to 0.178) | **0.71** | 14 of 21 |
+| 5, 800 | 25 of 36 | 0.128 (0.052 to 0.242) | **0.75** | **14 of 25** |
+| 2, 400 | 14 of 18 | 0.032 | 0.96 | **7 of 14** |
+| 10, 400 | 8 of 18 | 0.157 | **0.73** | **3 of 8** |
+
+Chalk: 1 passes, 2 passes at 5 deer, 3 fails. The hill fails 1, as told, and 2 and 3 but for one arm each. The arms at 2 and 10 were run at a mix of 0.6 only and the middle is of both mixes, which alone puts it some 14 % over there; that was mine to see before.
+
+**By how poor the ground is** (open grass, share of the country round; middle over fine at 5 deer, two floors): Ladder hills 0.15, 0.71 and 0.75; Rannoch 0.19, 0.85 and 0.75; Humber 0.25, 1.35 and 1.24; Lakes 0.37, 1.11 and 1.02; Breckland 0.59, 1.01 and 1.04; chalk 0.64, 1.06 and 1.09. So under a fifth of open grass the rule is a quarter to a third too low, and `high` is raised 1.4 times there, fading out by a quarter. Those squares are to be marked as not known: most of our bodies cannot live there at 5, and they eat too little heather. No fitting after this but for a change in the deer themselves.
+
+**Looked at after, by the reviewer:** against the middle of mix 0.6 alone (q 0.70), the arms at 2 and 10 are like for like, and the chalk is 1.21 at 2, 1.06 and 1.12 at 5 and 1.08 at 10, inside every mark. The FAIL above stays as written. On that footing the hill is worse: 0.79 at 2, 0.63 and 0.67 at 5, 0.61 at 10, so on poor ground the middle is nearer 1.5 times too low than 1.4. The 1.4 stays: such squares are not known, and `browse.known` says so beside every number. What one deer takes is capped at 750 kg a year, all that ours eat of everything.

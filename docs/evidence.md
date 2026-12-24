@@ -27,7 +27,7 @@ spread of deer is not a blind test. The order is in predictions.md, steps 8 to 1
 | Grazed grass | younger grass dies back up to three times slower and digests better, by up to 0.15 over a leaf's life of 800 degree-days | life 500 to 1,000 | none | rule of Jouven et al. 2006, read in the public code of Y. Chemin's version. Losses of ungrazed grass stay as in Holland |
 | Growth against standing leaf | measured growth, times light caught over light caught by ungrazed grass in that month; 330 cm2 a g, 68% leaf | none to full | none | same. **Corrected after a fault:** it was first set against three layers of leaf, which cut heath grass to a seventh of its measured growth even ungrazed |
 
-**Calf loss, fitted and labelled.** `frail`, 0.0015 a day from December to April of the first winter (20%), stands for deaths that hunger does not explain here. Set to Rum 1974 to 1976, when deer were few. Range 0 to 0.003.
+**Calf loss, fitted and labelled.** `newborn`, 0.0064 a day over the first 30 days (17 %), and `frail`, 0.0008 a day from December to April of the first winter (11 %), stand for deaths that hunger does not explain here. Both set to Rum's calves born 1971 to 1976 (Guinness et al. 1978, as the librarian took it out), when deer were few (predictions.md 82).
 
 ## Fourth round
 

@@ -19,7 +19,7 @@ coulson2004:
   title: The demographic consequences of releasing a population of red deer from culling
   link: 10.1890/03-0009
   read: figures to 1985 only; later years kept shut
-  used: 'test: Rum counts, births and survival to 1985; constant: first-winter calf loss (frail)'
+  used: 'test: Rum counts, births and survival to 1985'
 mitchell1977:
   authors: Mitchell, B.; Staines, B. W.; Welch, D.
   year: '1977'
@@ -554,4 +554,4 @@ guinness1978:
   year: '1978'
   link: 10.2307/3673
   read: 'as taken out by the librarian, calves born 1971 to 1976'
-  used: 'check: whether the winter column of calf survival counts from birth'
+  used: 'constants: calves lost in summer (newborn) and in the first winter (frail); check: whether the winter column of calf survival counts from birth'

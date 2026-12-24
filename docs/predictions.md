@@ -1896,3 +1896,59 @@ Then one picking of the bodies by the rule in use (hinds when few grow by 0.144 
 **What it means.** Biting twice a day was a fault that held the herds up. With it gone, deer cannot live on Rum's short grass as they did. So the rule for biting on short grass, an elk's, or the grass it is given, is wrong by about what the doubling hid. Real deer graze longer hours where grass is short; ours have no hours. That is a guess, with nothing measured here. The missing source is what red deer eat in a day on short grass, by height or weight of the sward, with hours grazed.
 
 **Nothing is adopted.** `one_day` stays 0, `frail` stays 0.0015 and marked in doubt, the 14 bodies stay. Taking the good half alone was not among the written choices that passed. Held herds stand as they were.
+
+## 82. Both of the calves' flat rates from one paper (forecast)
+
+Guinness et al. 1978, Rum, calves born 1971 to 1976: 0.18 of those born dead by the end of September, and 0.13 of the rest by the end of April. Each flat rate holds only what other causes leave: in summer ours lose 0.007 beside `newborn`, so 0.82 / 0.993 = 0.826 over its 30 days, **`newborn` 0.0064 a day** (0.004 now); **`frail` 0.0008**, as in 81. No other number is touched, and there is one pass.
+
+**Judge:** calves a year old, of those born 1977 to 1984, Rum's column read as birth to one year, not confirmed. (Our runs stop in May 1985, so calves born that year are not scored.) Rum's mean is 0.60. Same island as the source, other years; I have seen both.
+
+| mark | told |
+|---|---|
+| 1. a year old, born 1977 to 1984, within 0.10 of Rum's 0.60 | 0.67, passes, by little |
+| 2. winter alone, first three winters, within 0.05 of 0.87 | 0.89, as 81 |
+| 3. alive in October, of those born, within 0.03 of 0.82 | 0.82 |
+| 4. hinds over ten years no lower than now by more than 0.05 (x1.11) | x1.05 to 1.12 |
+| card 2.3, as now mended | 0.69 for 0.62, passes |
+
+2 and 3 are the source given back, so they show only that the sum was done right; 1 is the judge. If 1 to 4 pass, the bodies are picked once by the rule in use and the change goes to the reviewer. If 1 fails, both rates stay as they are, in doubt. Whatever is left over in 1 should be deaths in crowded years, which a flat rate must not be raised to cover.
+
+**What happened, 82.** 14 bodies, each paired with itself, middle (range). Run on the rented box, whose answer for one run is the laptop's to the last deer.
+
+| mark | told | got | |
+|---|---|---|---|
+| 1. a year old, born 1977 to 1984; Rum 0.60 | 0.67 | **0.68** (0.38 to 0.80) | passes, 0.08 off |
+| 2. winter alone, first three; 0.87 | 0.89 | 0.89 (0.70 to 0.99) | passes |
+| 3. alive in October, of those born; 0.82 | 0.82 | 0.83 (0.79 to 0.84) | passes |
+| 4. hinds over ten years, x1.11 now | x1.05 to 1.12 | x1.10 (0.35 to 1.64) | passes |
+| card 2.3; Rum 0.62 | 0.69 | 0.69 | passes, 0.06 off |
+
+Prime hinds' worst winter 0.80, 0.81 before (paired, 0.005 lower). The old rates come nearer Rum in mark 1, 0.64, by two errors that cancel; these come further off with each half right. By themselves 6 of 14 bodies are within 0.10. The bodies part: 5, 8, 13 and 39 lose far too many (0.38 to 0.47 reach a year), most others some too few (0.65 to 0.80).
+
+**The picking, 82**, by the rule in use, all 40 draws, nothing else read: **18 pass** (14 to 20 told): the 14, and 18, 25, 27, 34. Growth of the middle draw when few 0.120 a year, 0.107 before. It was started while the last two of the 14 Rum runs were still out; nothing of it was read before marks 1 to 4 were in.
+
+**The cards on the new default and the 18 bodies:**
+
+| card | before, 14 | now, 14 | now, 18 | |
+|---|---|---|---|---|
+| 1.2 growth of a herd that is few | 0.177 | | 0.177 | PASS |
+| 2.1 prime hinds, worst winter; at least 0.85 | 0.81 | 0.80 | 0.80 | FAIL, as before |
+| 2.2 prime hinds outlive calves | 9 of 14 | 8 of 14 | 11 of 18 (15 asked, the share asked before) | FAIL, as before |
+| 2.3 a year old; Rum 0.62 | 0.63 | 0.69 | 0.67 | PASS |
+| 3.1 calving lost a hind more, with a calf; 0.04 to 0.08 | 0.046 | 0.041 | **0.038** | PASS before, **FAILS now** |
+| 3.2 hinds over ten years; Rum x2.25 | x1.11 | x1.10 | x1.10 | FAIL, as before |
+
+3.1 is lost, half by the rates and half by the four bodies the rule added. The rule was written before and the four stay.
+
+**Read after, at the limit** (25 km2, 18 bodies, two seeds, some 1,300 winters each; `scripts/limit.py`): half or more lost in 1.4 winters of 100, before and now; worst winter 0.98 and 0.97; deer 14.5 and 15.1 per km2; calves dead in winter 0.23 and 0.15; prime hinds' fat in November 8.3 and 8.4 %, in May 4.9 % both. **The calves were not why herds crash.**
+
+**What it does not do.** Calves alive at one, by year born, 1977 to 1984 (the reviewer's table, 18 bodies):
+
+| | 1977 | 78 | 79 | 80 | 81 | 82 | 83 | 84 |
+|---|---|---|---|---|---|---|---|---|
+| ours | 0.64 | 0.63 | 0.66 | 0.72 | 0.66 | 0.68 | 0.69 | 0.69 |
+| Rum | 0.74 | 0.62 | 0.68 | 0.50 | 0.48 | 0.46 | 0.59 | 0.75 |
+
+Right on average and blind to the bad years. It is the gap of the crash and of the calving, seen a third way. Mark 1 passed the old rates as well as the new, so it did not choose between them: **the source did, and that is the reason for the change.** Card 3.1's fall is not sure either: the bodies drawn again give 0.028 to 0.043 about its 0.038, and the old 0.046 was as unsure.
+
+**What still rests on the old rates, and is not to be quoted as today's deer:** the held herds of 74 (calves alive over winter 0.72 to 0.79 there; more now, not run again), the crash rates of 71 and 78, and the 1 km form, whose rates were fitted to fine runs of the old bodies.

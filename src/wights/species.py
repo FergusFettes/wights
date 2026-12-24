@@ -99,8 +99,8 @@ class Species(NamedTuple):
     burn: float = 0.03  # fat share at which muscle gives a third of what is missing
     accident_f: float = 0.00006
     accident_m: float = 0.0001
-    newborn: float = 0.004  # over the first 30 days
-    frail: float = 0.0015  # first winter, December to April, whatever the cause: SET TO RUM 1974 TO 1976
+    newborn: float = 0.0064  # over the first 30 days, what other summer deaths leave of Rum's 18 % of calves born 1971 to 1976
+    frail: float = 0.0008  # first winter, December to April, what hunger leaves of Rum's 13 % of calves alive in autumn, the same years
     # rut of males
     rut_age: float = 5.0  # years, holding hinds
     rut_from: int = 268

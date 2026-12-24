@@ -22,4 +22,6 @@ for body in [a for a in sys.argv[1:] if not a.isdigit()]:
     ones = c[:, :, 1].sum(-1) / np.maximum(c[:, :, 0].sum(-1), 1)
     q = lambda x: f"{np.median(x):.2f} ({x.min():.2f} to {x.max():.2f})"  # noqa: E731
     km = n[..., 1:].sum((2, 3)) / 25
+    october = n[:, 1:, :, 0].sum(-1) / np.maximum(c[:, 1:, 0].sum(-1), 1)
+    print(f"{body}: born 1977 to 1984, a year old {q(ones[:, 3:].mean(1))}, Rum {YEAR1[3:].mean():.3f}; born and alive in October, all years {q(october.mean(1))}, born 1975 and 1976 {q(october[:, :2].mean(1))}")
     print(f"{body} [{len(d)}]: a year old, mean of years {q(ones[:, 1:].mean(1))}; winter alone {q(np.median(alive[:, :, 0], 1))}, first three winters {q(alive[:, :3, 0].mean(1))}; prime hinds worst winter {q(prime.min(1))}; hinds x{q(r['hinds'][:, 10] / r['hinds'][:, 0])}; deer over a year a km2, all years {q(km.mean(1))}, last {q(km[:, -1])}")

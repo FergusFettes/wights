@@ -1547,12 +1547,12 @@ Marks for a herd at its limit, by our own reading:
 | one year at 0.8 | | 0.24 to 0.27 | 0.52 to 0.57 |
 | one year at 0.7 | 0.4 to 0.7 | 0.42 to 0.49 | 0.76 to 0.80 |
 | one year at 0.6 | | 0.64 to 0.70 | 0.90 to 0.92 |
-| two at 1.3, then even | 0.3 to 0.5 | 0.06 to 0.09 | 0.05 to 0.08, 0.16 to 0.19 the winter after |
+| two at 1.3, then even | 0.3 to 0.5 | 0.07 to 0.09 | 0.07 to 0.08, 0.16 to 0.19 the winter after |
 | two at 1.3, then 0.7 | | 0.13 to 0.14 | 0.27 to 0.32, 0.33 to 0.36 the winter after |
 
 - *The cliff:* held. One poor year is enough, with number level for 40 years. A fifth less grass kills a quarter of the working herd and half of the old one.
 - *Overshoot:* wrong. Good years before a poor one make it milder: the grass left over and the fat carry the herd. Only the old body runs ahead at all (38 to 65 per km2), and that costs it 0.19.
-- *Shared table:* held but for the weeks: the middle eight tenths of a crash's deaths take 13 weeks, not 8 for nine tenths. In the worst winter traced (`scripts/crash_trace.py trace 1`: growth 0.88 then 0.64, 588 deer to 126) prime hinds stood at 3 % fat in January with 0.9 between them (sd, points), 1 % in March with 0.6. Every class goes together: from January to April 74 % of old hinds, 72 % of prime hinds, 63 % of grown stags, 85 % of calves. Green grass fell to 64 kg per ha on every kind of ground alike, 60 to 65 for ten weeks. Every cell here has the same mix of ground, so alike ground is partly built in; theirs is not so mixed, and crashes as often. The chance of dying climbs from nothing to 4 in 100 a day over about 1 point of fat, so a herd whose animals lie within a point crosses together.
+- *Shared table:* held but for the weeks: the middle eight tenths of a crash's deaths take 13 weeks, not 8 for nine tenths. In the worst winter traced (`scripts/crash_trace.py trace 1`: growth 0.88 then 0.64, 588 deer to 126) prime hinds stood at 3 % fat in January with 0.9 between them (sd, points), 1 % in March with 0.6. Every class goes together: from January to April 79 % of old hinds, 72 % of prime hinds, 67 % of grown stags, 86 % of the young, 93 % of calves. Green grass stood at 63 to 65 kg per ha on every kind of ground alike in March and April. Every cell here has the same mix of ground, so alike ground is partly built in; theirs is not so mixed, and crashes as often. The chance of dying climbs from nothing to 4 in 100 a day over about 1 point of fat, so a herd whose animals lie within a point crosses together.
 - They were already thin: 6 % fat at best that autumn.
 - *The box:* its size is not it, as told.
 

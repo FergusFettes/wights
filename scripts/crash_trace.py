@@ -7,7 +7,7 @@ from functools import partial
 from itertools import product
 
 import numpy as np
-from crash_rate import KM2, N, WORK
+from crash_rate import KM2, WORK, N
 
 from wights import RED_DEER, Herd
 from wights.herd import Land

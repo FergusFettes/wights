@@ -2039,6 +2039,20 @@ On the loop's ground, 18 seeds, middle (worst):
 
 As told: calves pass now; hinds still calve too seldom. **Fit for use at 2 to 10, as before.** These herds bite two days' worth a day.
 
+On weald's plants, 18 bodies, 24 years, middle (worst):
+
+| | 2 | 5 | 10 |
+|---|---|---|---|
+| autumns it holds | 1.00 (0.56) | 1.00 (0.12) | 1.00 (0.00) |
+| calves alive over winter; 0.85 | **0.82** (0.78) | 0.85 (0.71) | **0.82** (0.64) |
+| prime hinds alive; 0.95 | 0.99 (0.92) | 0.99 (0.92) | 0.98 (0.92) |
+| hinds with a calf, calving; 0.75 | **0.71** (0.30) | **0.67** (0.33) | **0.61** (0.28) |
+| hinds without, calving; 0.75 | 0.80 (0.11) | 0.82 (0.14) | 0.78 (0.15) |
+| worst usual winter | 0.10 (0.27) | 0.09 (0.49) | 0.11 (0.49) |
+| after a poor year | 0.06 (0.64) | 0.11 (0.69) | 0.22 (0.69) |
+
+Told: calves 0.86 to 0.90, so **wrong here**: up from 0.72 to 0.76 in 74, and still short at 2 and 10. The middle body is well otherwise, but the worst are much worse than in 74: at least one body, old or new, does not hold even 2 to the km2. A run on weald's plants should not rest on one body picked blind.
+
 ## 86. Grass under trees, told to the 1 km2 rule (forecast)
 
 In 85 the largest single cause of how much a body browses was the grass our own ground grew under trees. weald grows that grass itself, so the rule should be told it.

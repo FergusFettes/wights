@@ -1497,3 +1497,17 @@ Winter over summer, as told. The jump from 0.06 in July to 0.47 in August is not
 | hinds in 1984, from 188 | 200 (68 to 295) | 8 (0 to 132) | 0 (0 to 17) | |
 
 Read from one body, 60 deer on 25 km2: at 4 they eat 53 % heather, near the 58 % in Cairngorm dung, some 2.1 kg a day in June for 2.7 without, lose fat through the summer and starve in winter. So the diet is about right and the body cannot live on it, where real deer do. Either heather gives a deer more than is written here (its gut room, its worth in summer, how much goes down in a day) or real deer take it when it costs them little, as the July of 0.06 in Perthshire hints. The bodies were picked while they ate grass alone, so that they pass may owe something to grass they should not have had. **It stops here.** `heath_mix` stays 0, the 14 bodies stay, and Rum is the same to the last bit without it.
+
+## 71. Why herds crash on palimpsest's ground (forecast)
+
+Theirs: 100 km2 of the Lakes, 250 m cells, crowns about half, 69 years, the default body of `RED_DEER` on an older pin. Herds grow by a quarter a year from 4 to anywhere between 20 and 79 deer per km2, then lose 60 to 97 % in a year with hardly a calf; ten such years in two runs, the same in average weather. Rum's herd, never culled, did nothing of the kind: its worst winter took 8 % of prime hinds and 61 % of calves.
+
+Tried on 25 km2 of the same sort of ground (a third each of grassland, heath and wet, crowns half, cells of 250 m, 70 years, three seeds), a year lost being half the herd or more (`scripts/crash.py`), one thing changed at a time:
+
+1. as theirs: default body, no browse rule. Told: crashes, 3 to 10 in 100 years.
+2. growth the same every year. Told: fewer by half or more, for the bad grass year is what tips a full herd over.
+3. browse in the diet. Told: about as many; browse is a small part of so much ground.
+4. the working body (`breed`, `build`, `womb_size`). Told: fewer by half; few calves when crowded slows the overshoot, and animals of unequal size do not starve together.
+5. six of the 14 bodies, working. Told: 0 to 4 in 100 years, unlike from body to body.
+
+If 5 still crashes more than once in 100 years, a joined run cannot use it bare and shooting or wolves must hold the herd, or the fault must be found.

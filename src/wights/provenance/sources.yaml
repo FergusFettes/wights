@@ -425,3 +425,31 @@ borkowski2021:
   link: 10.1002/ece3.7538
   read: parts
   used: 'comparison: red deer per km2 in the Słowiński park, not hunted, with wolves'
+kirkland2026:
+  authors: Kirkland, H. E.; and others
+  year: '2026'
+  title: Monarch or Menace of the Glen? Gauging Deer Browse Pressure in Upland Birchwoods
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC13831277/
+  read: part
+  used: 'docs/deer-and-trees.md: choice among birch, rowan, aspen, willow and oak; survival when browsed'
+ohse2017:
+  authors: Ohse, B.; and others
+  year: '2017'
+  title: Different facets of tree sapling diversity influence browsing intensity by deer dependent on spatial scale
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5587474/
+  read: part
+  used: 'docs/deer-and-trees.md: choice among eleven trees, table 4'
+harmergill2000:
+  authors: Harmer, R.; Gill, R.
+  year: '2000'
+  title: 'Natural regeneration in broadleaved woodlands: deer browsing and the establishment of advance regeneration. Forestry Commission Information Note 35'
+  link: https://cdn.forestresearch.gov.uk/2000/01/fcin035.pdf
+  read: full
+  used: 'docs/deer-and-trees.md: seedlings alive after five years of clipping, share browsed by tree, deer at which woods come back'
+tanentzap2013:
+  authors: Tanentzap, A. J.; and others
+  year: '2013'
+  title: 'Getting the biggest birch for the bang: restoring and expanding upland birchwoods in the Scottish Highlands by managing red deer'
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3728932/
+  read: part
+  used: 'docs/deer-and-trees.md: growth and survival lost by young birch'

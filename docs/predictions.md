@@ -313,6 +313,8 @@ I expect:
 Added before any run, once wold's depths were in: two real rivers, on their riffles. The Spey at 1,011 km2 can be waded in one month of twelve with the low limit and always with the high; a middle-sized river near it (416 km2) in four, July to October,
 with the low limit. So the high limit is one case, wading all year. For the Spey with the low limit I expect a slow leak: the east bank reaches a tenth to a third of all deer-days by year ten.
 
+> **Out of date:** the low and high limits were walls; since 35 depth and speed are chances.
+
 **What happened, 24.** Means of three herds; shares of deer-days are of both banks together.
 
 | map | wadable | east bank's share, year 3, 5, 10 | food standing east over west | deer at the end, three herds | crossings a deer a year |
@@ -999,6 +1001,8 @@ To set beside it, afterwards: red deer in New Zealand, mapped as they spread (Cl
 4. If so, hinds need a chance of settling far off, small and with a long tail. It is to be taken from marked hinds and never set to give New Zealand's speed.
 Read after the forecast, before the run: Mitchell, Staines and Welch 1977 (3.2.5): on Rhum and in Ross-shire "most deer move very little from their place of birth" (Lowe 1966, Staines 1974, Red Deer Commission 1975); in New Zealand few tagged animals were found more than 8 km away, all young males (Gibb and Flux 1973); stags come first and hinds later. That bears the 200 m out in full country; it says nothing of the rare hind that goes far. The two New Zealand papers refuse automated fetching and are not read.
 
+> **Void, the speeds:** a front measured on a strip hangs on what the strip does at its ends (62, 24 December); not to be quoted.
+
 **What happened, 59. Faster than told, and for a reason I had passed over.** 17 draws. The front of hinds goes 0.27 km a year in the middle, 0.20 low and 0.35 high, against 0.05 to 0.15 told; it neither gains nor loses speed between km 2 and 9. My first sum gave 0.15, as it counted years after the front had met the far wall at 12 km; it is now taken from km 2 to 9 only, a change made after seeing the runs.
 
 1. Miss. Hinds do not stay put: the middle of a hind's range moves toward where the day was spent (`drift`, 0.002 a visit, assumed), 90 m in the middle year, 360 m in one of ten, and at the front 60 to 270 m a year toward empty ground. Daughters of three live 280 to 660 m from the mother's last home, not 200. So the speed rests on an assumed number more than on the 200 m.
@@ -1089,6 +1093,8 @@ Asked: does the machinery run at the size of the nation, how fast, in how much m
 3. No deer in the sea, no name twice; both are checked and stop the run.
 4. What I fear: small islands emptying by chance and never filled again, and coasts thin, as the edge of the test squares was.
 
+> **Void, the front and the numbers of deer:** made by the 1 km form while deer past nine never aged and calved too well on fresh ground (62), and before any deer left home for good. What is said of speed, memory and sameness stands.
+
 **61, the runs.** Nothing broke: no deer in the sea, no name twice, and three million deer over five years are the same to the bit on one core and on four.
 
 | | said | draw 3 | draw 39 |
@@ -1143,6 +1149,8 @@ On the hill ours are right for uncropped deer. On good lowland grass they stand 
 
 24 deer are put down on the near shore, ten seeds, 400 years (`scripts/nation_islands.py`, draw 3). I expect: Anglesey (0.2 km) and Skye (0.5) with a breeding group in every try, within 100 years; Mull (1.8) in most, within 200; Wight (2.2 on this map, too wide: the spit at Hurst is lost) in about half; Arran (4.7) stags within 100 years in every try and a breeding group in none. The whole nation is slowed by under a tenth.
 
+> **Void, the years:** made by the 1 km form while deer past nine never aged and calved too well on fresh ground (62), and before any deer left home for good.
+
 **61, water, the runs.** Draw 3, ten seeds, 400 years; years from the start, in order:
 
 | | narrowest | first deer | first hind | breeding group |
@@ -1162,6 +1170,8 @@ The nation with water: 0.34 s a year against 0.25 on four cores, a third slower 
 **61, ten thousand years, before the run.** `scripts/nation_long.py`, draw 3, drift 1, one seed: 24 deer in Kent 10,000 years before 1950, on today's coast and ground, treeless, no people, no wolves, one climate throughout. It shows that the machine runs long and gives its rows; it dates nothing. A row is written for the first deer, first hind and first breeding group on each island of 5 km2 or more, and for herds founded, lost and come again by squares of 20 km (912 of them, 77 islands).
 
 I expect: the front at 0.2 km a year, so breeding deer in Cornwall and at the Tees by some 2,000 years, in Caithness by 4,500 to 5,500; Skye and Anglesey soon after the land by them; Mull and Wight held for most of the time after; Arran, Lewis and Shetland without a breeding group to the end; 1,500 to 4,000 rows, most of them small islands and coasts losing herds and getting them back; 5 to 8 million deer once full, swinging by a tenth, with no drift up or down over the last 3,000 years; 1.5 to 2.5 hours on four cores of a busy laptop, under 5 GB.
+
+> **Void, the dates and numbers:** made by the 1 km form while deer past nine never aged and calved too well on fresh ground (62), and before any deer left home for good. That it runs, and goes on from a stop to the bit, stands.
 
 **61, ten thousand years, the run.** 67 minutes on four cores of a busy laptop, less than I said. A trial of 300 years stopped at 150 and gone on with was the same to the bit as one run through.
 
@@ -1235,6 +1245,8 @@ What I had wrong beforehand: 8 km for the leavers. The middles of all are not th
 3. Behind the front, deer per km2 within 10 % of what the draw holds without the rule; hinds' share as before within 0.03.
 4. The 1 km form on the same strips within 25 % of the fine model's front in the middle, and slower, as it was before.
 
+> **Void:** Hangs on what the strip does at its ends (62, 24 December); not to be quoted.
+
 **62, the 1 km form on the strips, before the fine model's runs are in.** Told 1 to 2.5 km a year; a MISS, too low. Six tries a draw at the working values: 4.3, 4.3, 4.3, 5.5, 4.6 (draws 0, 3, 8, 22, 39), single tries 3 to 6.7. Without the rule 0.19 to 0.26 on three of them, as before. Low values: 1.3, 1.3, 1.6. The wanting of a stag slows it far less than I thought: stags leave in their hundreds and are there first. After some 15 to 20 years in which hardly anything moves, patches rise all along the strip at once, so it is no front of steady speed, and 100 km is short for it.
 Taking the roomiest of four bearings was my first suspect, since at a front that is nearly always forward. It is not the cause: one bearing, by chance, gives 4.0, 3.8, 3.5; two give 3.6, 3.3, 4.3. In the paper leavers settled where deer were a fifth fewer than chance (0.23 for 0.30, stags; 0.26 for 0.32, hinds, bars touching), so four may be too choosy, but little hangs on it for the front.
 So the speed is the length of the hinds' leaves, and that is the number not measured: it is the stags'. My forecast of the fine model (0.6 to 2) stands as written, though I now think it too low.
@@ -1253,6 +1265,8 @@ So the speed is the length of the hinds' leaves, and that is the number not meas
 | the same and a stag | 94 (83 to 99) | 99 | 99 | 99 |
 
 It still FAILS: one party of five inside, small groups last too well by 5 to 24 points in a hundred. Not mended further; the error is carried: chance founders near the front take too often. These are repairs of what the form does where it was never fitted, not a fourth fitting of what it was: against the runs it was built on deer change by a few per cent and its old front by under a tenth. Every 1 km result before today had deer without old age, the 10,000-year run among them.
+
+> **Void, the speeds:** a front measured on a strip hangs on what the strip does at its ends (62, 24 December); not to be quoted.
 
 **62, the front bracketed, 1 km form, both repairs in** (km a year, middle of six tries on each of five draws):
 
@@ -1284,6 +1298,8 @@ I expect, draw 3, working: room falls from about 6 million on treeless ground to
 
 **What happened, 63, room alone, no deer run yet** (draw 3; the joined run had reached 5,500 BP). Treeless 6.05 million. At 7,600 BP 3.8 million at the working values, 0.62 of treeless, inside the 3.3 to 4 told; low 3.2, high 4.5, a fifth either way as told. A MISS on the woods: where cover is 80 % or more there is room for 9.0 deer per km2 (5.4 to 14.5), not 6 to 8, since a wood four fifths shut keeps an open fifth; its shut part alone holds about 6. That is twice Białowieża's 4 to 5 and a third of Słowiński's 26.
 What still makes the deer many is open land: weald's cover is 48 to 57 % from 8,000 BP on, and the half without trees is counted as good open ground. So the number hangs on weald's cover before anything of the deer's. Room is not deer: the 1 km deer have not been run on it.
+
+> **Void, the speeds:** a front measured on a strip hangs on what the strip does at its ends (62, 24 December); not to be quoted.
 
 **62, what the slack in founding is worth to the front.** Asked once, as a trial and not a mend: calving cut to 0.42 where fewer than six deer are within 2 km (`thin`), which brings a hind and a stag to 65 % (68 in the fine model), four parties of five inside their range, the hind alone too low at 6 for 15. Sixteen tries on each of five draws, km a year:
 

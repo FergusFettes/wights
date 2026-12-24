@@ -1,0 +1,84 @@
+"""Rum's open years, 1974 to 1985, on weald's plants with Tiree's weather: what cards 2 and 3 score. The 17 draws that grow when few (docs/predictions.md 46).
+Bodies: `working` (breed=1, build=0.08) and `default`. Each run is kept under the mark of the code that made it, so a card never tells of older code.
+uv run --with "weald @ git+file://weald@e6bec75" python checks/rum.py working|default DRAW..."""
+
+import hashlib
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).parents[1]
+DRAWS = (0, 3, 5, 6, 8, 11, 12, 13, 18, 20, 22, 23, 27, 31, 32, 35, 39)
+BODY = {"default": {}, "working": {"breed": 1.0, "build": 0.08}}
+CODE = [ROOT / "src/wights" / f"{m}.py" for m in ("engine", "herd", "species", "start", "standin", "wealdplants")] + [ROOT / "scripts/joint.py", Path(__file__)]
+
+
+def mark():
+    return hashlib.sha256(b"".join(p.read_bytes() for p in CODE)).hexdigest()[:10]
+
+
+def path(body, draw):
+    return ROOT / "out/cards" / f"rum_{mark()}_{body}_{draw}.npz"
+
+
+def live(body, draw):
+    """By year from June: deer in October and those lost by the next June (sex; calf, yearling, 2 to 8, older); hinds over a year in June; milk and yeld hinds over three, and of them calving."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from joint import build, draws, tiree
+
+    from wights import Herd
+    from wights.standin import AIR
+    from wights.start import founders
+    from wights.wealdplants import WealdPlants
+
+    weather = tiree() | {(1986, m): AIR[m] for m in range(12)}
+    s, p = build(draws()[draw])
+    sq = WealdPlants(5000.0, 100.0, draw % 5, p, weather)
+    h = Herd(sq.land, sq.standing(5), draw % 5, 12 * 1974 + 5, s._replace(**BODY[body]))
+    founders(h, 430, draw % 5, 88 / 206)
+    n, lost, hinds, bred = np.zeros((11, 2, 4)), np.zeros((11, 2, 4)), np.zeros(12), np.zeros((11, 4))
+    for y in range(11):
+        hinds[y] = ((h.a["sex"] == 0) & (h.years >= 1)).sum()
+        for m in range(12):
+            a = h.a
+            if m == 4:  # the first of October
+                who, sex, age = a["ident"].copy(), a["sex"].copy(), np.digitize(h.years, (1, 2, 9))
+                np.add.at(n[y], (sex, age), 1)
+                f = (sex == 0) & (h.years > 3)
+                sort = [who[f & (a["calf"] >= 0)], who[f & (a["calf"] < 0)]]
+            if m == 11:
+                alive, first = a["ident"].copy(), h.next_id
+            h.step(sq.food(h.month, h.standing))
+        gone = ~np.isin(who, h.a["ident"])
+        np.add.at(lost[y], (sex[gone], age[gone]), 1)
+        dams = np.union1d(h.a["dam"][h.a["ident"] >= first], h.a["ident"][h.a["conceived"] >= 0])
+        for k, w in enumerate(sort):
+            w = w[np.isin(w, alive)]
+            bred[y, 2 * k : 2 * k + 2] = len(w), np.isin(w, dams).sum()
+    hinds[11] = ((h.a["sex"] == 0) & (h.years >= 1)).sum()
+    return dict(n=n, lost=lost, hinds=hinds, bred=bred)
+
+
+def runs(body):
+    """Every draw's run by today's code, stacked; FileNotFoundError, which a card prints as NOT RUN, if any is wanting."""
+    if gone := [d for d in DRAWS if not path(body, d).exists()]:
+        raise FileNotFoundError(f"{len(gone)} of 17 runs by today's code: checks/rum.py {body} {' '.join(map(str, gone))}")
+    z = [np.load(path(body, d)) for d in DRAWS]
+    return {k: np.array([q[k] for q in z]) for k in ("n", "lost", "hinds", "bred")}
+
+
+def winters(body):
+    """Alive by class (draw, year, class), hinds; and each draw's worst year for hinds."""
+    r = runs(body)
+    n, lost = r["n"][:, :, 0], r["lost"][:, :, 0]
+    alive = np.where(n > 4, 1 - lost / np.maximum(n, 1), np.nan)
+    worst = (lost[:, :, 1:].sum(-1) / np.maximum(n[:, :, 1:].sum(-1), 1)).argmax(1)
+    return alive, worst
+
+
+if __name__ == "__main__":
+    (ROOT / "out/cards").mkdir(parents=True, exist_ok=True)
+    for d in map(int, sys.argv[2:]):
+        if not path(sys.argv[1], d).exists():
+            np.savez(path(sys.argv[1], d), **live(sys.argv[1], d))

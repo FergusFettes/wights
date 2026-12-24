@@ -7,7 +7,8 @@ import wights
 from wights import provenance
 
 SRC, DOCS = Path(wights.__file__).parent, Path(__file__).parents[1] / "docs"
-COPIED = {"provenance/walk.py": "99482bd7565cbc79d08968ce579bec30886d6e182c57a01ad418bfd96a3e3f32"}  # wold 7b3c355
+COPIED = {"provenance/walk.py": "99482bd7565cbc79d08968ce579bec30886d6e182c57a01ad418bfd96a3e3f32",  # wold 7b3c355
+          "cards.py": "f57a20e732261e2181a67a16e7bdd432c078ae0fd8cc929044e4307b9b788201"}  # wold ad5c640  # fmt: skip
 
 
 def test_every_number_has_a_record():

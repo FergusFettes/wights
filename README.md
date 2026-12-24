@@ -25,15 +25,18 @@ Numbers of the animal are fields of `Species`, changed by name: `RED_DEER._repla
 ## Tests
 
 ```
-uv run pytest tests/test_wights.py
+uv run pytest
 uv run --with "weald @ git+ssh://git@github.com/FergusFettes/weald@e6bec75" pytest tests/test_wealdplants.py
 ```
 
 Without weald the second file is skipped.
 
+`uv run wights cards` prints how the model stands on every check there should be: pass, fail, void, parked, or not yet written. Cards 2 and 3 read runs made by `checks/rum.py`, card 5 fine runs in `out/`; a check whose runs are wanting says so. `checks/results/` is only ever added to.
+
 ## Where things are
 
 - **Results:** [predictions, written before each run, and what happened](docs/predictions.md), the failures with the rest. [The waiting rule](docs/waiting-rule.md): when a first breeding group stands over a river seldom crossed.
+- **How it stands:** `uv run wights cards`; the checks are in [checks/](checks/cards.yaml)
 - **Numbers:** [every value and rule, and what kind it is](docs/numbers.md), made by `uv run wights provenance` and held to the code by a test, [evidence and ranges](docs/evidence.md), [food of the stand-in](docs/food.md)
 - **Sources:** [docs/sources.tsv](docs/sources.tsv), with what each is used for and whether it was read. Data and licences: [data/README.md](data/README.md)
 - **Rules of testing:** [how the Rum record is split](docs/rum-split.md), [what the kept part will score](docs/kept-test.md). Rum from 1986 on is not opened.

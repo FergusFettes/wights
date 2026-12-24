@@ -1,5 +1,5 @@
 """2.3 Calves a year old, of those born, middle of all years. Rum's column of winter survival is read as birth to one year: read so, not confirmed (docs/predictions.md 80, 81).
-A pass here does not show that calves are right: two errors cancel. In October 0.88 of ours are alive, Rum 0.81; over the first three winters 0.82, Rum 0.87. With winter deaths as Guinness et al. 1978 have them it fails, 0.12 off."""
+A pass here does not show that calves are right: two errors cancel. In October 0.88 of ours are alive, Rum 0.81; over the first three winters 0.82, Rum 0.87. With winter deaths as Guinness et al. 1978 have them it fails, 0.11 off."""
 
 import numpy as np
 from rum import runs

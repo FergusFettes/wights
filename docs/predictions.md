@@ -1952,3 +1952,7 @@ Prime hinds' worst winter 0.80, 0.81 before (paired, 0.005 lower). The old rates
 Right on average and blind to the bad years. It is the gap of the crash and of the calving, seen a third way. Mark 1 passed the old rates as well as the new, so it did not choose between them: **the source did, and that is the reason for the change.** Card 3.1's fall is not sure either: the bodies drawn again give 0.028 to 0.043 about its 0.038, and the old 0.046 was as unsure.
 
 **What still rests on the old rates, and is not to be quoted as today's deer:** the held herds of 74 (calves alive over winter 0.72 to 0.79 there; more now, not run again), the crash rates of 71 and 78, and the 1 km form, whose rates were fitted to fine runs of the old bodies.
+
+## 84. Held herds again, with the calves' new rates (forecast)
+
+As 74, its marks as written there, the default now and 18 seeds or bodies. Told: calves alive over winter 0.86 to 0.90 at 2, 5 and 10, over the 0.85 they missed; everything else within 0.03 of 74, so hinds with a calf still calve too seldom (0.6 to 0.7 for 0.75) and stay too thin. The herd left alone crashes as before.

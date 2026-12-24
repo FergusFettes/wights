@@ -2042,3 +2042,7 @@ One shape for all bodies; each body and mix gets its own q and nothing else. Low
 
 Nothing in the deer changes.
 Cost: rung 2, 5 min, 0 gpu-min, 0.1 GB, seeds 2 and 2.
+
+**Fitted, 86, before the Humber box was run** (`scripts/floor_fit.py`). All five numbers tell 0.606 of the spread between squares in the share eaten; without f 0.606, and k went to nothing by itself; without m 0.549, blind to the floor 0.533. So by the rule above f goes, and k is nothing: how much a wood is bitten rests on the grass under it, not on its crowns. What is left has three numbers and is shorter than 85's:
+share eaten = 1 - exp(-q (1 + 3.20 F) x deer x (grass + 0.177) / (its mean round about + 0.177) / (offer + 13.8)), F = floor x crowns / 1000.
+q by body and mix: middle 0.754, sd of its log 0.32, so low 0.50 and high 1.135. Body 22, the least of all in 85, is still the least, and 5 is no longer the high end: its q is 0.60 and 0.75.

@@ -23,8 +23,8 @@ if __name__ == "__main__":
         x = []
         for seed, years in RUNS:
             s = i + seed
-            air = lambda m: AIR_SD[m % 12] * np.random.default_rng([s, 3, m]).standard_normal()  # noqa: E731, B023
-            grow = lambda y: np.random.default_rng([s, 2, y]).standard_normal()  # noqa: E731, B023
+            air = lambda m: AIR_SD[m % 12] * np.random.default_rng([s, 3, m]).standard_normal()  # noqa: B023
+            grow = lambda y: np.random.default_rng([s, 2, y]).standard_normal()  # noqa: B023
             for y in range(10, years):
                 a = np.array([air(10 + 12 * y + m) for m in range(12)]).reshape(4, 3).mean(1)
                 x.append([*a, grow(y + 1), grow(y)])

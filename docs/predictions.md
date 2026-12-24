@@ -1118,3 +1118,12 @@ Faults of the size of the nation, not to be seen on 12 km squares:
 Warmth makes 0.055 of the 0.21 by which growth differs between years, 7 % of the variance. What makes the rest is not measured; rain is taken for it, an assumption, and warmth is run beside it as the far case. A made year is a chance mix of the recorded ones, so the sharing is the record's at every pair of places, with no length assumed. A third to a half of the fitted luck is not explained by growth and may be the chance of one small herd: shared too, so too much is shared. That real deer's winters matter so little is the fine model's word and is not tested here.
 
 I expect: the nation's deer swing by 0.7 of what they did, 0.12 to 0.16 (sd of the log, last fifty years) by rain, 0.16 to 0.21 by warmth; no slower by more than a tenth; the mean number of deer within 5 % of before.
+
+**61, years that differ by place, the runs.** Four seeds each, the stocked nation, years 20 to 100:
+
+| | swing, one year for all | shared as rain | ratio | mean number of deer |
+|---|---|---|---|---|
+| draw 3 | 0.165 (0.118 to 0.196) | 0.119 (0.107 to 0.137) | 0.72 | 1 % fewer |
+| draw 39 | 0.175 (0.144 to 0.208) | 0.125 (0.099 to 0.157) | 0.71 | 3 % fewer |
+
+As told, both. The first seed alone gave half the swing and, on draw 39, 16 % more deer: one century of one seed says little about either, and the figures of the last fifty years given above for one seed are no better. By warmth one seed only, 0.14 and 0.17: not told apart from the others. It costs more than I said, 10 and 18 % on two cores. Sharing as rain is now what `scripts/nation.py` does unless told otherwise.

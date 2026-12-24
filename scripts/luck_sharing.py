@@ -3,7 +3,6 @@
 April to September each year, 1884 on: warmth over 4 degrees and rain, each less its ten years' running mean, over its own spread. Saves them with their places in km east and km south of 1230 km north."""
 
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import h5py

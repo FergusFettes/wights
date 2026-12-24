@@ -1673,3 +1673,23 @@ No crash is no gain here: there is no herd to crash.
 Mark 1: 12 and 32 pass, on either food; 31 fails on either. Mark 2: none passes on the new food. Mark 3: 31 alone passes on it, with 26; the middle is 18. None passes all.
 
 So: (1) the body turns food into fat as elk do, June to October; (2) a year as uneven as the measured one does lift calves at the limit, by 3 to 5 in 100 in each of the three, which is the right way and about a third of what is wanted; (3) which body is drawn moves both marks more than the food's worth does; (4) our deer cannot winter on what hill sheep ate, nor on heather (70). Red deer do winter on such hills. Either they find better than a sheep flock does, or they lose less in winter than ours. Nothing read here says which. A pen trial of red deer hinds on poor food from November to April, with weights, would.
+
+## 74. A herd held below its limit
+
+Every fault left in the body shows when food runs short: crashes, few calves, prime hinds that die together. Deer among wolves and people most likely stood below that. So a herd is held: each autumn, at the end of October, animals are taken at random, every one with the same chance whatever its age or sex, until a given number stands. Fewer than that, and none is taken. `wights.hold` is **a stand-in for wolves and hunters**, not a rule about either: real ones choose, and move the deer about.
+
+The 14 bodies with the working fields, each on its own ground, stand-in food, 25 km2, 40 years, held at 2, 5, 10 and 20 deer per km2, and left alone. The last 20 years are read, growth as dealt; then one year with 0.6 of the usual growth.
+
+**Marks, at 2, 5 and 10, the middle body** (20 is only told; Rum's are its open build years, 14 to 18 deer over a year old per km2 in 1971 to 1973, just after shooting there ended):
+
+| | mark | from |
+|---|---|---|
+| holds | within a tenth of its number at nine autumns in ten | |
+| prime hinds alive over winter, mean | at least 0.95 | Rum 1974 to 1983: 0.94 to 0.99 a year |
+| calves alive over winter, mean | at least 0.85 | Rum 1971 to 1977: 0.82 to 0.98 |
+| hinds over three calving, with a calf the year before and without | both at least 0.75 | Rum 1971 to 1973: 0.79 to 0.96, 0.73 to 0.94 |
+| fat at the end of October | with a calf at least 9 %, and without no less | Cook 2013: over 9 %, elk seldom miss a year |
+| the usual winter | none in any body takes a quarter of the deer | |
+| the winter after the poor year | takes under a tenth | left alone, 0.27 to 0.70 (71) |
+
+**Told:** 2 and 5 pass on all; 10 passes for the middle body, with two or three poor bodies that fail; at 20 half of them are at their limit and the faults are back. About a fifth of the herd is taken a year.

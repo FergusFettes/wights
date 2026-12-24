@@ -320,6 +320,14 @@ rules:
     read: source
     how: weald e6bec75; the stand-in's woods count as heath
     numbers: {30: years weald's plants grow first, 2000.0: mm of rain, 1.0e-30: guard, 0.95: most lost in a month, 0.45: digestible where weald has none standing, 0.3: digestible dead where none stands, 0.15: least digestible, 0.85: most digestible, 0.75: gut room of heather}
+  a herd held at a number:
+    code: [held.hold]
+    equation: 'once a year, at the end of October, animals taken at random, each with the same chance, until the number stands'
+    status: prior
+    cite: []
+    read: none
+    how: a stand-in for wolves and hunters; real ones choose by age, sex and place
+    numbers: {15485863: apart for the taking, 100: ha in a km2}
   food on small trees:
     code: [browse.within, browse.offer]
     equation: 'BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each'

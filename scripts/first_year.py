@@ -1,5 +1,6 @@
-"""Calves dead by a year old in herds held at 5, 10 and 15 deer per km2, by sex, summer and winter (docs/predictions.md 77). uv run python scripts/first_year.py"""
+"""Calves dead by a year old in herds held at 5, 10 and 15 deer per km2, by sex, summer and winter (docs/predictions.md 77). uv run python scripts/first_year.py [field=value ...]"""
 
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 
@@ -16,10 +17,10 @@ SEEDS = range(5)
 
 def one(job):
     """By sex: born, alive at the end of October, left after the taking, alive in June. All born from the 20th year to the 39th."""
-    at, seed = job
+    at, seed, more = job
     p = Pasture(Land(250.0, np.zeros((N, N)), np.ones((N, N), bool)), 0.34, 0.33, 0.33, seed=seed)
     p.lay(np.random.default_rng([seed, 8]).uniform(0.2, 0.8, (N, N)))
-    h = Herd(p.land, p.standing(0), seed, species=RED_DEER._replace(**WORK))
+    h = Herd(p.land, p.standing(0), seed, species=RED_DEER._replace(**(WORK | more)))
     founders(h, 100, seed=seed)
     out, first, left = np.zeros((2, 4)), 0, np.empty(0)
     for t in range(12 * 40):
@@ -45,8 +46,9 @@ def one(job):
 
 
 if __name__ == "__main__":
+    more = {k: float(v) for k, v in (a.split("=") for a in sys.argv[1:])}
     with ProcessPoolExecutor(4) as pool:
-        got = list(pool.map(one, product((5, 10, 15), SEEDS)))
+        got = list(pool.map(one, product((5, 10, 15), SEEDS, [more])))
     print("| held at | born | dead by November, males, females | dead November to May of those left, males, females | dead in the first year, males, females, all; lowest and highest seed |\n|" + "---|" * 5)
     for at in (5, 10, 15):
         runs = [o for a, o in got if a == at]

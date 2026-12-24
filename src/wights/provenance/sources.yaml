@@ -537,3 +537,15 @@ cluttonbrock1982nature:
   year: '1982'
   read: 'table 1, as taken out by the librarian'
   used: 'check: calves dead in the first year on Rum, 1971 to 1979, by sex and size of the family group'
+suttie1983calves:
+  authors: Suttie, J. M.; Hamilton, W. J.
+  year: '1983'
+  link: 10.1111/j.1469-7998.1983.tb04267.x
+  read: 'as taken out by the librarian (winter-food-1.md)'
+  used: 'check: growth of stag calves in a winter pen on two rations'
+suttie1983stags:
+  authors: Suttie, J. M.; et al.
+  year: '1983'
+  link: 10.1079/BJN19830145
+  read: 'as taken out by the librarian (winter-food-1.md)'
+  used: 'check: weight of stags held to 0.7 of full food in winter'

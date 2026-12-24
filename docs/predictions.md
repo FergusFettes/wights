@@ -1774,3 +1774,36 @@ A look for the viewer's page (`scripts/told.py`), 25 km2 of mixed ground, 50 yea
 | Rum 1974 to 1985, growing, not at its limit | | | 0.08 | none | 0.09 |
 
 The worst years nearly all follow a summer with 0.6 to 0.75 of the usual grass, which chance deals about one year in twelve. "Between 1 and over 100" was the spread of the first sweep of bodies and ground, long since cut to 14.
+
+## 79. Calves in a winter pen: the deaths are a rate of my own
+
+A look, no forecast, nothing changed. The librarian found two Scottish trials (Suttie & Hamilton 1983; Suttie et al. 1983); `scripts/pen_winter.py` puts ours through them.
+
+**A quarter of our stag calves die in the pen whatever they eat**, fat ones on rich food too. The cause is `frail`: 0.0015 a day from December to April, 20 % of calves, whatever their condition, fitted by me to Rum 1974 to 1976. Herds held on the loop's ground, five seeds, calves dead (`scripts/first_year.py`):
+
+| `frail` | November to May, at 5, 10, 15 deer per km2 | whole first year |
+|---|---|---|
+| 0.0015, as it is | 0.21, 0.22, 0.21 | 0.32, 0.32, 0.32 |
+| 0.0003 | 0.07, 0.05, 0.06 | 0.19, 0.18, 0.18 |
+| 0 | 0.02, 0.01, 0.02 | 0.15, 0.14, 0.15 |
+| Rum | 0.02 to 0.04 in 1971 to 1973, few deer; 0.18 the mean of 1974 to 1983 | 0.25, 1971 to 1979 |
+
+**It was most likely fitted to a misread column.** `checks/data/rum_rates_building.csv` has calves' summer and winter survival from Coulson et al. 2004. Read as winter alone, the winter column gives 0.40 dead over 1974 to 1983; Rum's calving paper has 0.18 for the same ten winters. Read as birth to one year, it gives 0.25 for the winter and goes with that paper year by year better (0.80 against 0.72), it is below the summer column in all 24 pairs, and it agrees with the first-year deaths of 77. Card 2.3 reads the same column as winter alone, so its mark is in doubt too. The paper's own words are asked for.
+
+So "calves die too often at any number of deer" (74, 77) is not hunger, nor the body, nor the worth of food. Without the flat rate, hunger kills one or two calves in a hundred at these numbers; whether it then kills enough in a full herd, as Rum's did, is not looked at.
+
+**Growth.** Calves of 37 kg in December stood in mid May at 59.7 kg on much barley and 43.1 on hay with a little. Ours reach 45.6 at the end of April on food 0.55 digestible, 53.4 at 0.60, 62.0 at 0.65. The trial does not say what its hay was worth; ours are in its range on likely food.
+
+**A second fault, seen on the way.** `bite` is meant as the most a deer can bite off in a day. A deer feeds in two places a day, and each gives a full day of biting, so it can take twice that. Where grass is plenty the gut fills first and it does not matter. Where grass is short our deer eat well for longer than they should, and then all run out together. Not looked at further.
+
+**Ours spend far too much in winter.** Yearling stags of 89 kg, held from November to May to 34.9 g dry pellets per kg^0.75 a day, about held their weight through the winter by the paper's table; by its chart, about 97 to 83 kg from autumn, the rut included, 14 %. None is told to have starved. Ours on the same ration, six months:
+
+| pellets digestible (not given) | start | April | alive |
+|---|---|---|---|
+| 0.60 | 89 kg, 5 to 10 % fat | 49 to 54 kg | 0.03 to 0.17 |
+| 0.70 | | 56 to 59 | 0.20 to 0.22 |
+| 0.80 | | 62 to 67 | 0.63 to 0.65 |
+
+The pellets held 0.53 MJ in all per kg^0.75 a day. A deer that digests 0.7 of that and turns 0.82 of it to use has 0.30; ours spend 0.50 in midwinter, and save only once fat is under 6 %. They stood indoors in still air, and ours are given the upkeep of a hill winter, so part of the gap is right; no such part was measured here. They were young stags, not hinds.
+
+This is the answer 73 lacked: real deer lose less in winter than ours, whatever they find to eat. What it should be instead is not settled here.

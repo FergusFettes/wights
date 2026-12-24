@@ -5,7 +5,7 @@ import pytest
 
 from wights import Herd
 from wights.coarse import Coarse, Rates
-from wights.passing import Deer, bodies, down, mothers, up
+from wights.passing import Deer, bodies, child, down, mothers, up
 from wights.standin import Square
 
 ROOM, PAST = np.full((4, 4), 20.0), np.full((4, 4), 5.0)
@@ -82,3 +82,22 @@ def test_no_stag_no_hind_in_calf(herd):
     new = again(herd)
     up(new, d, bodies(herd, PAST, ROOM), PAST, ROOM)
     assert (new.a["conceived"] == -1).all() and (new.a["womb"] == 0).all()
+
+
+def test_names_are_one_deers_only_within_a_place_and_between_two(herd):
+    """One herd passed up as two places side by side, each with two springs of calves, beside the calves the 1 km form would name."""
+    d, table, names = down(herd), bodies(herd, PAST, ROOM), []
+    west = d.x < np.median(d.x)
+    for side in (west, ~west):
+        part, new, sq = Deer(*(v[side] for v in d)), again(herd), Square(4000.0, 100.0, 3)
+        up(new, part, table, PAST, ROOM)
+        names.append(part.who)
+        for _ in range(20):
+            before = new.next_id
+            new.step(sq.food(new.month, new.standing))
+            names.append(np.arange(before, new.next_id))
+        assert len(np.unique(new.a["ident"])) == new.n
+    names += [child(d.who, y) for y in range(20)]
+    assert sum(map(len, names[1:21])) > 0 and sum(map(len, names[22:42])) > 0
+    names = np.concatenate(names)
+    assert len(np.unique(names)) == len(names)

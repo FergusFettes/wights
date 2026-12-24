@@ -1956,3 +1956,21 @@ Right on average and blind to the bad years. It is the gap of the crash and of t
 ## 84. Held herds again, with the calves' new rates (forecast)
 
 As 74, its marks as written there, the default now and 18 seeds or bodies. Told: calves alive over winter 0.86 to 0.90 at 2, 5 and 10, over the 0.85 they missed; everything else within 0.03 of 74, so hinds with a calf still calve too seldom (0.6 to 0.7 for 0.75) and stay too thin. The herd left alone crashes as before.
+
+## 85. What a held herd takes off the trees of 1 km2 in a year (forecast)
+
+For weald's national driver: no animals in it, one step a year, a square of 1 km, a number of deer held. Wanted: kg of browse eaten per ha from the browse on offer (`browse.offer`), the crowns, the open ground and the deer per km2. What it then does to each tree is `browse.split` and `browse.effect`, as now.
+
+**The rule tried first:** share of the offer eaten = 1 - exp(-q D / (offer + c)), with q = q0 (1 + k crowns), D deer per km2 held. Little on offer: the share hangs on the deer alone. Much: each deer eats what it wants, q kg. Three numbers, fitted to our own fine herds and to nothing measured outside, so it can be no truer than they are.
+
+**Truth to fit to** (`scripts/browse_square.py`): 25 km2 of 100 m cells, made-up woods whose cover, stems in reach and patchiness differ from km2 to km2; 2, 5 and 10 deer held; bodies 0, 3, 8, 22; two seeds; three years to settle, five read; each km2 a row.
+
+**Carried by every use of it:** the choice table (two), `twig_mix` 0.6 and 2.0, low, middle and high body. And our deer bite two days' worth of grass a day (81): so each is run with `one_day` 0 and 1, and the share of the browse owed to that is told.
+
+**Marks, on ground not fitted to: the Lakes box** (10 km), bodies 12, 21, 31 and seeds not used, one look:
+
+1. browse eaten over the whole box within 15 % of the fine herd's at 2, 5 and 10;
+2. square by square, the error (rms of the log share) no more than 1.25 times that between two fine seeds;
+3. each tree's share bitten, over the box, within 0.05.
+
+Told: 1 passes at 5 and 10 and is near its bar at 2; 2 fails, by up to a half, since deer gather in some km2 and the rule gives every one the same; 3 passes. With `one_day` 1 they take more browse, not less, by 10 to 40 %, as less grass can be had. At 5 deer per km2 a young wood loses 0.05 to 0.2 of its offer, a closed one half or more. If 2 fails, the leftover spread between squares is given as a yearly draw by square, never thrown away: the quiet years are what let a wood come back.

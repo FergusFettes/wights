@@ -1284,3 +1284,12 @@ I expect, draw 3, working: room falls from about 6 million on treeless ground to
 
 **What happened, 63, room alone, no deer run yet** (draw 3; the joined run had reached 5,500 BP). Treeless 6.05 million. At 7,600 BP 3.8 million at the working values, 0.62 of treeless, inside the 3.3 to 4 told; low 3.2, high 4.5, a fifth either way as told. A MISS on the woods: where cover is 80 % or more there is room for 9.0 deer per km2 (5.4 to 14.5), not 6 to 8, since a wood four fifths shut keeps an open fifth; its shut part alone holds about 6. That is twice Białowieża's 4 to 5 and a third of Słowiński's 26.
 What still makes the deer many is open land: weald's cover is 48 to 57 % from 8,000 BP on, and the half without trees is counted as good open ground. So the number hangs on weald's cover before anything of the deer's. Room is not deer: the 1 km deer have not been run on it.
+
+**62, what the slack in founding is worth to the front.** Asked once, as a trial and not a mend: calving cut to 0.42 where fewer than six deer are within 2 km (`thin`), which brings a hind and a stag to 65 % (68 in the fine model), four parties of five inside their range, the hind alone too low at 6 for 15. Sixteen tries on each of five draws, km a year:
+
+| | as it is | pair forced down |
+|---|---|---|
+| hinds as far as stags | 3.6, 4.0, 3.8, 3.5, 3.3; mean 3.65 | 2.9, 3.5, 3.4, 3.1, 3.8; mean 3.33 |
+| hinds just past 8.7 km | 0.74 to 0.82 | 0.73 to 0.82 |
+
+So the slack makes the far front some 9 % too fast, and the near one no faster. With more tries the far front stands at 3.3 to 4.0 by draw, for the 3.5 to 5.2 of six tries above. The slack stays off in all runs; New Zealand is told with 9 % taken from the 1 km form.

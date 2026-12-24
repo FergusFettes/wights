@@ -178,7 +178,7 @@ def water(dry, x0, y0, x1, y1, round_m):
 
 
 @njit(cache=True, parallel=True)
-def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, more, pull, wander, leave, looks, mate, drift, reach, dry, inland, swim, go):
+def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, more, pull, wander, leave, looks, mate, drift, reach, dry, inland, swim, go, thin):
     ny, nx = room.shape
     n = len(who)
     heads, stags = np.zeros((ny, nx)), np.zeros((ny, nx), np.bool_)
@@ -187,11 +187,13 @@ def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, m
         heads[v, u] += 1
         stags[v, u] |= sex[i] == 1 and age[i] >= 3
     crowd, sire, flow = np.log1p(crowding(heads, room)), np.zeros((ny, nx), np.bool_), pulls(past, room, reach)
+    few = np.zeros((ny, nx), np.bool_)
     for v in range(ny):
         for u in range(nx):
             if heads[v, u] == 0:
                 continue
             sire[v, u] = stags[max(0, v - mate) : v + mate + 1, max(0, u - mate) : u + mate + 1].any()
+            few[v, u] = thin < 1 and heads[max(0, v - mate) : v + mate + 1, max(0, u - mate) : u + mate + 1].sum() < 6
     tired = np.log1p(wear(past, room))
     # Each part writes to its own stretch, wide enough for all its deer and a calf a hind; then they are closed up in order.
     cut = np.array([n * p // PARTS for p in range(PARTS + 1)])
@@ -209,7 +211,7 @@ def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, m
             k = min(age[i], 3) if age[i] < 9 else 4
             c = sex[i] * 5 + k
             lives = draw(seed, me, year, LIVE) < 1 / (1 + np.exp(-(live[c, 0] + live[c, 1] * crowd[v, u] + live[c, 2] * tired[v, u] + shift[c] + blur - (AGEING * (age[i] - AT[sex[i]]) if k == 4 else 0.0))))
-            calf = sex[i] == 0 and k > 0 and sire[v, u] and draw(seed, me, year, CALVE) < 1 / (1 + np.exp(-(min(calve[k, 0] + calve[k, 1] * crowd[v, u] + calve[k, 2] * tired[v, u], TOP[k]) + shift[10 + k] + blur)))
+            calf = sex[i] == 0 and k > 0 and sire[v, u] and draw(seed, me, year, CALVE) < (thin if few[v, u] else 1.0) / (1 + np.exp(-(min(calve[k, 0] + calve[k, 1] * crowd[v, u] + calve[k, 2] * tired[v, u], TOP[k]) + shift[10 + k] + blur)))
             if not (lives or calf):
                 continue
             tx, ty = x[i], y[i]
@@ -314,14 +316,15 @@ class Coarse:
     sharing: how places share a year's luck, a Sharing; none: one year for the whole map.
     dry: dry land, FINE cells to a km; with it a move over water is made with the chance `swim` gives (reluctance.WATER.month, its months' part 1), else homes leap water unseen.
     leaving: how many leave home for good and how far, a Leaving; none: no hind does, and stags by the fine model's assumed 3 km.
-    drift: how readily homes shift, 1 as in the fine model. mate: cells within which a stag is found. reach: cells within which a trip counts."""
+    drift: how readily homes shift, 1 as in the fine model. mate: cells within which a stag is found. reach: cells within which a trip counts.
+    thin: calving where fewer than six deer are within `mate`, over what the rates give; for trials only."""
 
-    def __init__(self, sex, age, x, y, room, rates, seed=0, year=0, mate=2, drift=1.0, reach=11, who=None, past=None, sharing=None, dry=None, swim=None, leaving=None):
+    def __init__(self, sex, age, x, y, room, rates, seed=0, year=0, mate=2, drift=1.0, reach=11, who=None, past=None, sharing=None, dry=None, swim=None, leaving=None, thin=1.0):
         n = len(sex)
         self.deer = (np.arange(n) if who is None else np.asarray(who, np.int64), np.asarray(sex, np.int8), np.asarray(age, np.int16), np.asarray(x, float), np.asarray(y, float))
         self.room, self.r, self.seed, self.year, self.mate, self.drift, self.reach = np.asarray(room, float), rates, seed, year, mate, drift, reach
         self.past = np.zeros(self.room.shape) if past is None else np.array(past, float)  # deer in each cell of late years; none: ground no deer has grazed
-        self.sharing = sharing
+        self.sharing, self.thin = sharing, thin
         self.dry = np.zeros((0, 0), bool) if dry is None else np.ascontiguousarray(dry, bool)
         self.inland = np.zeros(self.room.shape, bool)  # dry in this cell and the eight round it
         if dry is not None:
@@ -352,7 +355,7 @@ class Coarse:
         heads = np.bincount(self.deer[4].astype(np.int64) * nx + self.deer[3].astype(np.int64), minlength=ny * nx).reshape(ny, nx)
         self.past += (heads - self.past) / SLOW
         if self.n:
-            self.deer, self.swam = step(*self.deer, self.room, self.past, self.seed, self.year, r.live, r.calve, r.years, *self.luck(), r.pull, r.wander, r.leave, r.looks, self.mate, self.drift, self.reach, self.dry, self.inland, self.swim, self.leaving)
+            self.deer, self.swam = step(*self.deer, self.room, self.past, self.seed, self.year, r.live, r.calve, r.years, *self.luck(), r.pull, r.wander, r.leave, r.looks, self.mate, self.drift, self.reach, self.dry, self.inland, self.swim, self.leaving, self.thin)
         self.year += 1
 
 

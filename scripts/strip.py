@@ -1,5 +1,5 @@
 """Fronts on a long strip with leaving for good: the fine model's runs (scripts/spread.py long=, far=3) and the 1 km form on the same ground and first deer (docs/predictions.md 62).
-scripts/strip.py fine NAME | coarse DRAW... [leave=working] [seed=0] [tries=10] [bearings= hinds= stags= fall= dies= hinds_far=] [side=4] [long=100] [years=60]"""
+scripts/strip.py fine NAME | coarse DRAW... [leave=working] [seed=0] [tries=10] [bearings= hinds= stags= fall= dies= hinds_far=] [thin=1] [side=4] [long=100] [years=60]"""
 
 import sys
 from pathlib import Path
@@ -55,7 +55,7 @@ if __name__ == "__main__":
             for t in range(int(o.get("tries", 10))):
                 rng, n = np.random.default_rng([i + seed, 59]), 40
                 sex, age = (np.arange(n) % 4 == 3).astype(int), rng.integers(2, 9, n)
-                c = Coarse(sex, age, rng.uniform(0, 0.5, n), rng.uniform(0, SIDE, n), room, rates, seed=100 + t, leaving=leave)
+                c = Coarse(sex, age, rng.uniform(0, 0.5, n), rng.uniform(0, SIDE, n), room, rates, seed=100 + t, leaving=leave, thin=float(o.get("thin", 1)))
                 rows = [year(sex, age, c.deer[3])]
                 for _ in range(T):
                     c.step()

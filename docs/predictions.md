@@ -983,3 +983,4 @@ To set beside it, afterwards: red deer in New Zealand, mapped as they spread (Cl
 2. Stags run ahead by 5 to 10 km and found nothing, as hinds do not follow.
 3. This is ten times too slow for any deer in a new country. The fault would be the 200 m, not the growth.
 4. If so, hinds need a chance of settling far off, small and with a long tail. It is to be taken from marked hinds and never set to give New Zealand's speed.
+Read after the forecast, before the run: Mitchell, Staines and Welch 1977 (3.2.5): on Rhum and in Ross-shire "most deer move very little from their place of birth" (Lowe 1966, Staines 1974, Red Deer Commission 1975); in New Zealand few tagged animals were found more than 8 km away, all young males (Gibb and Flux 1973); stags come first and hinds later. That bears the 200 m out in full country; it says nothing of the rare hind that goes far. The two New Zealand papers refuse automated fetching and are not read.

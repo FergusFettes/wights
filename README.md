@@ -43,7 +43,7 @@ Scripts say at the top how they are run. Their output goes to `out/`, which is n
 
 ## Logging an experiment
 
-The log is the git log. A commit that states, settles or withdraws an experiment ends with a block: `Experiment:` a name kept for good, `Verdict:` forecast, adopted, off, failed, open or withdrawn, `Finding:` one line with the number and what it is held against, and `Relies-on:` and `Replaces:` where there are any. Forecast and result are two commits. A pushed commit is never edited: a correction is a new block, in an empty commit if need be.
+The log is the git log. A commit that states, settles or withdraws an experiment ends with a block: `Experiment:` a name kept for good, `Verdict:` forecast, adopted, off, failed, open or withdrawn, `Finding:` one line with the number and what it is held against, and `Relies-on:` and `Replaces:` where there are any. Forecast and result are two commits. A paper read or a dataset drawn on is logged the same way in the commit that uses it: `Source:` first author and year, `Read:` full, part, abstract, secondhand, data or withdrawn, `Took:` what was got, with table or page, `Used-in:` and `Link:`; an experiment names it as `source:key`. A pushed commit is never edited: a correction is a new block, in an empty commit if need be.
 
 ## What it does not do well
 

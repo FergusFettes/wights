@@ -36,7 +36,8 @@ def offer(stems, dbh, height, seedlings=0.0, reach=REACH, light=1.0, xp=np):
 
 
 def taken(deer, on_offer, crowns, grass, grass_round, rule=HELD["middle"], xp=np):
-    """kg dry per ha of browse a held herd eats in a year from a square of 1 km. deer: held, per km2 of land, the same over the country round. on_offer: offer() summed over trees, kg per ha of the square. crowns, grass: shares of the square under trees, and of open grassland. grass_round: mean of grass over the 5 km round about, for deer gather where the grass is."""
+    """kg dry per ha of LAND of browse a held herd eats in a year from a square of 1 km. Water is left out of every input and of the answer: times the square's land share for kg per ha of the square.
+    deer: held, per km2 of land, the same over the country round. on_offer: offer() summed over trees, kg per ha of land. crowns, grass: shares of the land under trees, and of open grassland. grass_round: mean of grass over the land of the 5 km round about, sea and lakes not counted, for deer gather where the grass is."""
     q0, under, c, pull = rule
     here = deer * (grass + pull) / (grass_round + pull)
     return on_offer * -xp.expm1(-q0 * (1 + under * crowns) * here / (on_offer + c))

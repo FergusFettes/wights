@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from wights import browse
 
@@ -46,3 +47,12 @@ def test_the_cases_given_out_still_hold():
         np.testing.assert_allclose(v, z[f"out_{k}"], rtol=1e-9, err_msg=k)
     assert (z["out_taken_low"][z["in_deer"] == 0] == 0).all()
     assert (z["out_taken_middle"] <= z["out_offer"].sum(-1)).all()
+
+
+def test_water_in_a_square_changes_nothing_on_its_land():
+    """Told per ha of square instead, a half-water square is bitten a quarter too little."""
+    land, on, crowns, grass, round_ = 0.5, 10.0, 0.4, 0.3, 0.3
+    right = browse.taken(5, on, crowns, grass, round_)
+    wrong = browse.taken(5, on * land, crowns * land, grass * land, round_) / land
+    assert right == pytest.approx(1.29 / land, rel=0.01)
+    assert wrong < 0.8 * right

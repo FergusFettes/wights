@@ -1088,3 +1088,22 @@ Asked: does the machinery run at the size of the nation, how fast, in how much m
 2. **24 deer in Kent, 300 years, same draws, drift at half, 1 and 2:** the furthest cell with two grown hinds 65 to 80 km off at drift 1, 40 to 55 at half, 80 to 100 at double. Seconds of work each.
 3. No deer in the sea, no name twice; both are checked and stop the run.
 4. What I fear: small islands emptying by chance and never filled again, and coasts thin, as the edge of the test squares was.
+
+**61, the runs.** Nothing broke: no deer in the sea, no name twice, and three million deer over five years are the same to the bit on one core and on four.
+
+| | said | draw 3 | draw 39 |
+|---|---|---|---|
+| deer, stocked, over 100 years (millions) | 5 to 7 | 4.7 to 7.6 | 5.8 to 10.7, by tens of years |
+| seconds a year, four cores | 0.25 to 0.35 | 0.21 | 0.23 |
+| 10,000 years | 0.7 to 1 h | 0.6 h | 0.6 h |
+| peak memory | under 2 GB | 2.3 | 3.1 |
+| furthest breeding cell from Kent after 300 years, drift 0.5 / 1 / 2 | 40 to 55 / 65 to 80 / 80 to 100 km | 48 / 65 / 101 | 41 / 64 / 109 |
+
+Speed is better than said; memory worse, though small; the numbers of deer swing beyond what I said; the front is at the low end, 0.19 and 0.20 km a year over the last 200 years, and known to run slow, draw 39 most.
+
+Faults of the size of the nation, not to be seen on 12 km squares:
+
+- **One luck for all Britain.** Every place draws the same year, so the whole country's deer rise and fall together, by about a fifth (sd of the log 0.18 and 0.22 over the last fifty years). A bad winter in Sutherland is not one in Kent. Yearly luck must be alike nearby and differ far off.
+- **Water is stepped over.** Homes move by leaps, and a leap that ends on land is taken whatever lies between: some small islands emptied and were filled again so. Crossings need the fine model's swim before any date on an island or beyond an estuary is given.
+- Coasts are thin, as feared: the first km holds 1.17 of its room for 1.26 further in (draw 3), 1.16 for 1.45 (draw 39).
+- Of stocked islands under 10 km2, 4 of 22 and 8 of 24 stood empty at the end; none larger did.

@@ -351,6 +351,13 @@ rules:
     cite: []
     read: none
     how: to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch
+  grass and its dead bitten as one stand:
+    code: [engine._sward]
+    equation: 'bite of the stand = bite x (all that stands - leave) / (full - leave); live part of it = sward x live / (sward x live + dead)'
+    status: prior
+    cite: []
+    read: none
+    how: off by default; the pick is a plain preference, not measured
   what bites do:
     code: [browse.effect]
     equation: 'growth lost = share bitten; killed = KILL x share; seedlings through = exp(-SEEDLING_DEATH x years more) x (1 - KILL x share)^years, years = SEEDLING_YEARS / (1 - share)'
@@ -381,6 +388,7 @@ constants:
   species.one_day: {status: prior, read: none, cite: [], range: '0 or 1', how: 'a switch: that the day is shared evenly between two places is assumed'}
   species.full: {status: published, read: secondhand, cite: [wickstrom1984, hudson1986, coughenour], range: '600 to 1900', how: 'elk; farm deer are said to need more'}
   species.heath_mix: {status: fitted, read: source, cite: [cuartas2000, jayakody2011], range: '0 to 4', how: '0, off: with 2 or 4 herds starve; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June'}
+  species.sward: {status: prior, read: none, cite: [], range: '0, or 1 to 20', how: 'a switch, off; how readily live grass is picked out of dead is asked of the librarian'}
   species.twig_half: {status: prior, read: none, cite: [], range: '1 to 20', how: 'a deer walks straight from plant to plant, so twigs run short only at a few kg/ha'}
   species.twig_mix: {status: fitted, read: source, cite: [dzieciolowski1967], range: '0.35 to 1.0', how: '0.5 to 0.7 is nearest to trees and shrubs in the diet by season'}
   species.leave: {status: prior, read: none, cite: [], range: '', how: 'stubble that cannot be bitten'}

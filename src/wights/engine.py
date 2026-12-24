@@ -171,6 +171,24 @@ def _feed(a, b, K, order, share, worth, fill, able):
 
 
 @njit(cache=True)
+def _sward(c, K, stock, share, per_gut, into, h, twig, s, ha):
+    """Grass and the litter it dies into bitten as one stand: how fast by all that stands, live before dead by s.sward."""
+    stand = live = 0.0
+    for k in range(K):
+        if k != h and k != twig and (into[k] >= 0 or (into == k).any()):
+            x = stock[c, k] * 1e-6 / ha
+            stand += x
+            live += x if into[k] >= 0 else 0.0
+    picked = s.sward * live + stand - live
+    if picked <= 0:
+        return
+    ease = max(0.0, min(1.0, (stand - s.leave) / (s.full - s.leave)))
+    for k in range(K):
+        if k != h and k != twig and (into[k] >= 0 or (into == k).any()):
+            share[c, k] = s.bite / per_gut[c, k] * ease * stock[c, k] * 1e-6 / ha * (s.sward if into[k] >= 0 else 1.0) / picked
+
+
+@njit(cache=True)
 def _early(a, b, K, order, share, per_gut, fill, able, grass, h):
     """Give kind h at least the share of the diet that sheep gave heather with this much herbage standing on the pasture, green and dead (kg/ha)."""
     x = max(share[a, h], share[b, h] if a != b else 0.0) * able
@@ -344,6 +362,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if k == twig:
                     share[c, k] = s.bite / per_gut[c, k] * stock[c, k] * 1e-6 / (stock[c, k] * 1e-6 + s.twig_half * ha)
                 asked[c, k] = 0
+            if s.sward > 0:
+                _sward(c, K, stock, share, per_gut, into, h, twig, s, ha)
         # bodies as they stand this morning
         sires[:] = 0
         for i in range(n):

@@ -8,8 +8,8 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
-| rules | 6 | 3 | 12 | 18 | 6 | 45 |
-| constants | 12 | 33 | 27 | 62 | 22 | 156 |
+| rules | 6 | 3 | 12 | 19 | 6 | 46 |
+| constants | 12 | 33 | 27 | 63 | 22 | 157 |
 | tables | 4 | 5 | 9 | 15 | 9 | 42 |
 
 ## Red deer, `species.py`
@@ -29,6 +29,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `one_day` | 0 | 1: two feeding places in a day give half a day's biting each; 0: a whole day's each | assumed | 0 or 1 |  | a switch: that the day is shared evenly between two places is assumed |
 | `full` | 920.0 | kg/ha of a food from which there is plenty | published, as another quotes it | 600 to 1900 | wickstrom1984, hudson1986, coughenour | elk; farm deer are said to need more |
 | `leave` | 20.0 | kg/ha that cannot be bitten off | assumed |  |  | stubble that cannot be bitten |
+| `sward` | 0.0 | live grass is bitten out of the whole stand, dead and all, this many times as readily as its part of it; 0: each as if it stood alone | assumed | 0, or 1 to 20 |  | a switch, off; how readily live grass is picked out of dead is asked of the librarian |
 | `twig_half` | 5.0 | kg/ha of browse within reach at which half as much is bitten as where there is plenty | assumed | 1 to 20 |  | a deer walks straight from plant to plant, so twigs run short only at a few kg/ha |
 | `twig_mix` | 0.6 | weight of browse in a mixed diet, beside food of equal worth | fitted, read there | 0.35 to 1.0 | dzieciolowski1967 | 0.5 to 0.7 is nearest to trees and shrubs in the diet by season |
 | `heath_mix` | 0.0 | the same for heather; 0: only when better food runs out | fitted, read there | 0 to 4 | cuartas2000, jayakody2011 | 0, off: with 2 or 4 herds starve; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June |
@@ -283,4 +284,5 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | food on small trees | BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each |  | adapted, as another quotes it | huber2019 | the leaves are ForClim's, as weald holds them, made on trees and not on saplings; the even crown, the mouth's share and the seedlings are assumed. No kg under 2 m was found for British trees | `browse.within`, `browse.offer` |
 | who is bitten | share bitten = 1 - exp(-choice x pressure), pressure such that it adds up to what was eaten | 60.0 bisections, and the pressure past which nothing is left | assumed |  | the usual form of bites falling at random; what is eaten of browse in all comes from the herd | `browse.split` |
 | what a held herd takes from 1 km2 | eaten = offer x (1 - exp(-q (1 + more x floor x crowns / 1000) x deer (grass + pull) / (grass round about + pull) / (offer + c))) |  | fitted |  | to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch | `browse.taken` |
+| grass and its dead bitten as one stand | bite of the stand = bite x (all that stands - leave) / (full - leave); live part of it = sward x live / (sward x live + dead) |  | assumed |  | off by default; the pick is a plain preference, not measured | `engine._sward` |
 | what bites do | growth lost = share bitten; killed = KILL x share; seedlings through = exp(-SEEDLING_DEATH x years more) x (1 - KILL x share)^years, years = SEEDLING_YEARS / (1 - share) | 0.98 most by which a seedling is held back in a year | adapted, read there | harmergill2000, kirkland2026, tanentzap2013 | seedlings with every new shoot cut hardly thickened and died 0.03 to 0.05 a year faster; straight lines between none and all are assumed, and so is the wait of a seedling held back | `browse.effect` |

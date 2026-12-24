@@ -114,3 +114,27 @@ Take gb-01851de. Its floodplains carry 2.2 flood days a year, where gb-d2f7cd1 c
 Decided 24 December 2026, before any count by group was seen. Of every deer management group counted twice or more, the latest count is a test: a script takes it out of the table before anyone reads it, and it is asked once. Earlier counts may start a run. National totals of deer shot, by year, sex and calves, are for building. Shooting in groups goes with the counts: seasons after a group's last open count are kept aside with it.
 
 Done the same day, by place, as the layer has no group names: `scripts/deer_counts_split.py 2018` keeps aside every count from the season 2018-2019 on, and in each 5 km square counted in two seasons or more its latest season before that too. The year was chosen from the number of counts a season, no number of deer seen. So a building count can miss some squares of its area: read it per square, never as a total for a glen. The kept part and the packages as fetched lie in `data/raw/deercount-kept-do-not-open`.
+
+## What in the engine is red deer and not animal
+
+A list, for the day a second kind is wanted. Most of `species.py` is a red deer's value of something every grazer has. What follows is in the form of the code, so that a new set of numbers would not change it.
+
+| In `engine.py` | Red deer | Another animal |
+|---|---|---|
+| One calf a birth, one calf at foot | `calf` holds one row | roe have two, a wolf five or six: rows for a litter |
+| Pregnant from mating to birth, cost rising by one exponent over `gestation` | 233 days | roe carry the egg asleep from August to January |
+| One rut a year, each hind on one day; no second try | October | returns to heat, or no fixed season |
+| Any stag of `sire_age` on the same bank will do | harem breeder at high number | pairs, packs, holders of ground |
+| Stags fast and burn more in the rut | `rut_eat`, `rut_keep` | not in most |
+| Young stags leave in their third summer, hinds stay by the mother; leaving for good at 26 months, fewer as it fills | from Norway | roe leave at one year, wolves at one to three, both sexes |
+| A calf goes where its mother goes from birth to `follow_days` | 330 days, lying out not told apart | fawns lie hidden; pups stay at a den |
+| Milk by one curve from birth, food from day 20, full gut at 150 | 210 days | other lengths, other weaning |
+| Homes overlap, none is defended, no herd or rank | hinds on a hill | territory in roe bucks and wolves |
+| Food is standing plants, bitten in line with what stands, gut-bound by digestibility | grazer and browser on grass | roe choose more finely; a wolf's food is another row of the table |
+| Stags are led by the same rule as hinds, with a wider home and other growth | `range_m`, `grown_m`, `adult_lean_m` | near alike in roe |
+| Cold bites only below a 74 kg body's loss | `hardy` | small bodies need their own |
+| Swimming by width, depth, speed and cold | Norwegian red deer | nothing known here for others |
+| Conception by weight and crowding | five Scottish hills (`breed`) | red deer only |
+| Hunger, accident and newborn deaths; nobody eats a deer | | wolves need a kill, on both sides |
+
+Not bound to red deer: the books of joules and milligrams, the keyed draws, sharing a cell's food, fat and lean as stores, walking and its cost, water and banks, months and stopping.

@@ -1339,3 +1339,5 @@ Death as fat runs out, spare energy into lean and fat, birth weight, and when mi
 | | `milk_days` | 190 | 210 | 280 |
 
 I expect: `lost_lean` moves prime hinds most, by 0.05 to 0.10 across its range, since it sets how much lean a thin hind may lose; `burn` next, 0.03 to 0.08, more fat burnt first being the better; milk 0.02 to 0.05, less milk the better; birth under 0.02. None lifts the middle draw to 0.85 alone. Calves in ordinary winters move by under 0.05 for all but `least_lean` and `burn`. Mothers' slope hardly moves, under 0.005: conception goes by weight in October.
+
+The nine draws turn out to be the better ones (prime hinds 0.93 in the middle, 0.76 over all 17), seen before any arm but one was read; the other eight are added, all 17 are told.

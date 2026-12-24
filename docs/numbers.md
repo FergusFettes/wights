@@ -84,7 +84,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `milk_fat` | 0.09 | fat share below which a hind cuts her milk | fitted | 0.05 to 0.10 |  | by eye |
 | `milk_least` | 0.1 | share of the milk she gives however thin; 0: none when her fat is gone | assumed | 0 to 0.3 |  | range assumed too; keeps a starved hind in milk |
 | `milk_eff` | 0.62 |  | assumed | 0.55 to 0.70 |  |  |
-| `milk_days` | 210 |  | published, abstract only | 190 to 280 | arman1974 |  |
+| `milk_days` | 210 |  | published, read there | 190 to 280 | krzywinski1980, arman1974 | to the end of December in hinds in calf, the end of March at the most (Krzywinski, p. 344); no such end is told for a barren hind, whose milk lasts a year or two |
 | `milk_fall` | 110.0 | days | adapted, abstract only |  | arman1974 | a curve through the peak and the length |
 | `womb_gut` | 0.35 | extra gut from day 210, growing from day 130 | adapted, as another quotes it | 0 to 0.35 | asher2000, mulley2003 | 23 to 31 MJ a day between weeks 18 and 30; added after seeing herds |
 | `milk_gut` | 0.8 | extra gut at the peak | adapted, as another quotes it | 0.4 to 1.0 | drew1996, mulley2003 | 49 MJ in summer against 27 in autumn; no intake in milk measured |

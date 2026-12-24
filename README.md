@@ -51,4 +51,6 @@ The log is the git log. A commit that states, settles or withdraws an experiment
 
 ## What it does not do well
 
+Rum tests the body and the winter. It is an island without wolves, woods or much culling, so it is no target for how many deer a wood holds.
+
 On weald's plants a crowded herd still loses too many grown hinds in its worst winters: on Rum, 1974 to 1985, the worst year took 6% of hinds, here 20% or more. No wolves, people, disease or harm from inbreeding.

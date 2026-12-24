@@ -157,6 +157,13 @@ scott2011:
   link: https://researcharchive.lincoln.ac.nz/server/api/core/bitstreams/9e5ac759-8f5f-4c8b-b04e-46470489794c/content
   read: full
   used: 'constants: gestation, energy to the womb'
+krzywinski1980:
+  authors: Krzywinski, A.; Krzywinska, K.; Kisza, J.; Roskosz, A.; Kruk, A.
+  year: '1980'
+  title: Milk composition, lactation and the artificial rearing of red deer
+  link: https://rcin.org.pl/ibs//Content/10655/PDF/BI002_2613_Cz-40-2_Acta-T25-nr27-341-347_o.pdf
+  read: full
+  used: 'constants: when a hind in calf dries off; peak a month after birth, 1.2 to 2.85 litres a day'
 arman1974:
   authors: Arman, P.; Kay, R. N. B.; Goodall, E. D.; Sharman, G. A. M.
   year: '1974'

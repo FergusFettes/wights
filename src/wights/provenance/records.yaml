@@ -378,7 +378,7 @@ constants:
   species.milk_j: {status: prior, read: none, cite: [], range: '', how: 'noted as secondhand, from whom was not written down'}
   species.milk_fat: {status: fitted, read: none, cite: [], range: '0.05 to 0.10', how: 'by eye'}
   species.milk_eff: {status: prior, read: none, cite: [], range: '0.55 to 0.70', how: ''}
-  species.milk_days: {status: published, read: unread, cite: [arman1974], range: '190 to 280', how: ''}
+  species.milk_days: {status: published, read: source, cite: [krzywinski1980, arman1974], range: '190 to 280', how: 'to the end of December in hinds in calf, the end of March at the most (Krzywinski, p. 344); no such end is told for a barren hind, whose milk lasts a year or two'}
   species.milk_fall: {status: adapted, read: unread, cite: [arman1974], range: '', how: 'a curve through the peak and the length'}
   species.womb_gut: {status: adapted, read: secondhand, cite: [asher2000, mulley2003], range: '0 to 0.35', how: '23 to 31 MJ a day between weeks 18 and 30; added after seeing herds'}
   species.milk_gut: {status: adapted, read: secondhand, cite: [drew1996, mulley2003], range: '0.4 to 1.0', how: '49 MJ in summer against 27 in autumn; no intake in milk measured'}

@@ -526,4 +526,9 @@ mitchell1976annual:
   authors: Mitchell, B.; et al.
   year: '1976'
   read: 'tables II and III, as taken out by the librarian (red-deer-hinds-by-month.csv)'
-  used: 'check: weight, fat and calving of hinds with and without a calf, by month'
+  used: 'check: weight, fat and calving of Rum hinds with and without a calf, by month, at 10 to 17 deer per km2'
+ford1993seasonal:
+  authors: Ford; Wilson
+  year: '1993'
+  read: 'fig. 1, as taken out by the librarian (hill-grass-by-month.csv)'
+  used: 'check: live and dead grass by month on a hill seldom grazed'

@@ -1731,3 +1731,18 @@ Mitchell et al. 1976 came in at its source after 74 (hinds of 5 to 10 years shot
 - **Calves die too often in winter.** This paper says nothing on it. It stands.
 
 The verdict of 74 stays failed.
+
+**The hinds of 75 lived at 10 to 17 deer per km2**, all on Rum (the paper, by the librarian). So the fair arms are ours held at 10 and 20. On the loop's ground: with a calf 0.61 and 0.48 calve (real 0.43), without 0.69 and 0.59 (real 0.93). At like numbers it is the hinds **without** a calf that do badly in ours, not those with one. On weald's plants at 10: 0.63 and 0.86.
+
+## 76. The stand-in's grass against a second hill
+
+Nothing run or changed. Ford & Wilson 1993 cut Agrostis-Festuca at 310 m near Cabrach nine times, 1990 to 1992, seldom grazed (by eye off fig. 1). Ours is the stand-in's grassland, never grazed, set from Holland 2001. Dry g per m2:
+
+| | Jan | Mar | Apr | Jun | Aug | Sep | Nov |
+|---|---|---|---|---|---|---|---|
+| live, Cabrach, grass (with forbs) | 46 (64) | 43 (60) | 64 (81) | 95 (140) | 122 (197) | 135 to 145 (171 to 238) | 92 (132) |
+| live, ours | 95 | 71 | 67 | 135 | 244 | 246 | 170 |
+| dead, Cabrach, with forbs | 204 | 187 | 210 | 174 | 138 | 215, 250 | 188 |
+| dead, ours | 267 | 249 | 236 | 166 | 143 | 151 | 232 |
+
+The shape is right: least live in March and April, most in September, dead always there. Ours keeps more live in August, November and January, by a quarter to a half. In late winter about four fifths of the grass is dead on both.

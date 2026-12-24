@@ -41,4 +41,4 @@ It passes: five of six inside, none beyond the 99.9 % range.
 - Whether calves of a year and grown daughters cross only with the mother is assumed. It made no difference found.
 - The chance of drowning is assumed; no measured rate was found.
 - Willingness to cross comes from Norway, where the engine's share of swims still fails its test at wide water.
-- The date is of a first group. Whether it lasts fifty years has not been tested.
+- The date is of a first group. On weald's plants, with nobody joining, three hinds in calf and a calf last fifty years in 53 % of tries (35 to 70) without a grown stag and 94 % (80 to 99) with one. Where stags are rare a first lasting herd so comes up to about two times later than the first group.

@@ -958,6 +958,20 @@ Correction to 56: weald's heather has Milne's 0.465 in winter. The 0.42 was one 
 
 **What happened, 56, the rule read as written.** No collapse, so the reading was the fault. But two of four told missed, narrowly: heather 0.12 of the winter diet and the worst winter's prime hinds up 0.032 draw by draw (0.012 to 0.054; I said within 0.03, and up is not down); one of 17 died out (none told) and 8 keep the growth mark (9 to 12 told; 11 without it). It stays off: sheep's share, read off a figure by eye, for nothing gained.
 
+**What happened, 57. Small groups fail for want of a stag, not of food.** 34 tries a party, alive after fifty years:
+
+| set down in November | alive | told | ever had a stag of three | of those alive |
+|---|---|---|---|---|
+| hind in calf | 15 % (5 to 31) | 10 to 25 | 10 of 34 | 5 of 10 |
+| she with calf and yearling | 68 % (49 to 83) | 55 to 80 | 28 | 23 of 28 |
+| hind in calf and stag | 68 % (49 to 83) | 60 to 85 | 34 | 23 of 34 |
+| three hinds and a calf | **53 % (35 to 70)** | 80 to 95 | 20 | 18 of 20 |
+| the same and a stag | 94 % (80 to 99) | 90 to 100 | 33 | 32 of 33 |
+
+None of the 45 that never had a grown stag lasted. With a stag and three or four grown hinds at once 95 % did, with one hind 66 %. I had missed that all sons may die before three. The lost linger: the last deer went after some 20 years, not 12 as told, though the last calf mostly came in the first two. All 101 herds that reached 21 deer lived on, as told; the living stand at 410 to 540 deer after fifty years, more than the 150 to 400 told.
+The mark of the waiting rule falls under 80 % when no stag is over: such a group lasts about one time in two, one with a stag nineteen in twenty. So first lasting herds come later than first groups by up to about two times where stags are rare, hardly at all where they cross too. For a coarse form: what must arrive is a stag and hinds within one lifetime of each other, and past 20 deer a herd is safe from chance.
+Mates are found anywhere on 25 km2 here; on open country a lone stag and hind may never meet, which would make it worse.
+
 ## 58. My hill's grass against a measured hill, month by month. A look, nothing foretold
 
 Holland 2001 (Glasgow thesis, table 5.7), two years on Nardus grassland at Kirkton, three enclosures of about 40 ha, sheep all year: enclosure 1 held 37 ewes, some 90 per km2, which by weight^0.75 eat as about 60 hinds. Mine with a single deer, average years, draws 12 and 23 alike (`scripts/sward.py`), kg/ha of each ground:

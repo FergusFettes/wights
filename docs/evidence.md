@@ -48,7 +48,7 @@ spread of deer is not a blind test. The order is in predictions.md, steps 8 to 1
 
 1. **Heather against grass.** With 25% pasture and 75% heather, heather in a sheep's diet falls from 0.60 at 250 kg/ha of grass to 0.30 at 500, 0.10 at 800 and 0.04 at 1,000 (Milne & Grant 1987, in Milne 1991, fig. 4,
    read by eye; the paper's words are herbage biomass of a grass pasture, dry matter: green and dead, by the hectare of pasture). Deer and sheep on a heather and grass mosaic ate similar shares (Hester et al. 1999, abstract). **Pass:** within 0.15 at each of the four points.
-2. **Season.** Heather is 58% of Highland deer dung in spring and 77% in winter, the rest mostly grass (Jayakody et al. 2011, abstract). In plantations, heaths are 30 to 60% of winter rumens (Gorman et al. 1999, secondhand).
+2. **Season.** Heather is 58% of Highland deer dung in spring and 77% in winter, the rest mostly grass (Jayakody et al. 2011, abstract). In plantations, heaths are 30 to 60% of winter rumens (Latham, Staines & Gorman 1999, secondhand).
    **Pass:** on a heather hill with 5% grassland, over half the winter diet is heather, and more in winter than in summer.
 3. **Rum.** 78% of feeding on Agrostis-Festuca in summer and 65% in winter (secondhand, wildlifeonline.me.uk). **Pass:** on the made-up square, grassland gets 50 to 90% of deer-days in both seasons.
 
@@ -68,6 +68,9 @@ spread of deer is not a blind test. The order is in predictions.md, steps 8 to 1
 - **Weight and conception** (Albon, Mitchell & Staines 1983, J. Anim. Ecol. 52:969): five Scottish hills, 1.6 to 34.4 deer per km2, 2,543 yeld and 614 milk hinds shot. Carcase weight at which half conceive rises 0.314 kg for each deer more per km2 in yeld hinds and 0.564 in milk hinds: 45.4 and about 50 kg on Rum, 42.8 yeld at Glen Dye, 52.5 and about 59 on
   Scarba. Yeld curves reach 0.98, Rum's milk hinds about 0.8. Live weight is carcase over 0.66 for yeld and 0.60 for milk hinds. Kidney fat did not explain it. Why crowding should act beyond weight they do not know: food just before the rut, or suckling. Rum in it is 1957 to 1978, whole island, not the North Block's exam. Milk values read off the figures by eye.
 
+- **Heather's share of the diet: a finding withdrawn.** It was said here that our deer eat too little heather, 10% in winter. That leaned on Milne & Grant's curve fed with green grass only. The curve is for all the herbage of a pasture; with dead grass counted ours stands at some 1,070 to 1,470 kg/ha, where the
+  curve gives under 4%. Nor do Highland dung (77%) and plantation rumens (30 to 60%) settle it, both being from other ground, and deer on heather and grass mosaics showed no great shift as grass ran down (Hester et al. 1999, abstract). What share is right on ground like ours is not known.
+
 ## Still set by eye
 
-Growth split between lean and fat (`grow`, `lean_first`, `lean_taper`, `lean_swing`, `fat_first`), conception (`conceive_*`), milk cut (`milk_fat`), tooth wear, the death curve (`hunger*`, `spare_lean`), newborn loss, and the calf loss above. Assumed without a source: the 6% fat at which saving starts, the fade of calf appetite to two years, wind at a deer's height, the stubble of leaf that always remains, 74 kg as the weight whose upkeep holds the cold.
+Growth split between lean and fat (`grow`, `lean_first`, `lean_taper`, `lean_swing`, `fat_first`), conception while `breed` is 0 (`conceive_*`), milk cut (`milk_fat`), tooth wear, the death curve (`hunger*`, `spare_lean`), newborn loss, and the calf loss above. Assumed without a source: the 6% fat at which saving starts, the fade of calf appetite to two years, wind at a deer's height, the stubble of leaf that always remains, 74 kg as the weight whose upkeep holds the cold.

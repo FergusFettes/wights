@@ -92,10 +92,12 @@ home centre. Grazing does not change how grass grows next month; the supplier de
 `runner.ground_month(state, m, tas_m) -> state, table`: one month of its ground layer; deer graze; `set_ground` gives back what is left. Months 0 to 11 in order, then the tree year, which does not step the ground again. Tree floor light is a year behind; kinds arrive at m = 0; the trees' establishment factor is summed by month, so grazing helps seedlings the same year.
 Dead heather and bracken are not eaten. It replaces `wealdground.py`, which stays only while its old rounds may need rerunning. Growth differs between years as in the stand-in, through weald's `much`.
 
+weald 3a3e412 takes browsing by class and species: stems killed, growth eaten, and the reach of the animal. wights does not send any yet, and stays on e6bec75.
+
 ## Asked for and refused
 
-PMC4525327 and PMC3280896 (red deer in winter, Arnold and others): PMC asks for a human, the public API gave errors. Hall et al. 2023 at oro.open.ac.uk/93412, and wiley.com: refused.
-Clutton-Brock, Major & Guinness 1985 (doi 10.2307/4381) is not openly available and is the one most worth fetching. It covers 1971 to 1983 and so lies wholly in the building part.
+Hall et al. 2023 at oro.open.ac.uk/93412, and wiley.com: refused.
+Mattiello et al. 2009 (spread of fat between deer) at air.unimi.it: refused. Ford & Wilson 1993 (grass on a hill in north-east Scotland by month), Clutton-Brock, Albon & Guinness 1982 and Mitchell, McCowan & Nicholson 1976: no open copy found.
 
 ## wold's national store, when deer first use it
 

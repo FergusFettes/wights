@@ -22,5 +22,6 @@ A deer year runs from 1 June to 31 May and is named by the year it starts in.
 - The same paper, fig. 1: the first crop ran half a year too far and showed numbers of both sexes rising steeply from 1985 to 1986.
 - The same paper, fig. 4, axis strip: low survival (0.4 to 0.45) of yearlings about 1992, and of older animals about 1988, 1992 and 1999.
 - Moore 2014 (Edinburgh thesis), methods: 110 to 180 deer in a 14 km2 count area that includes Kilmory Glen, 2010 to 2012 (6 to 10 per km2), and 6 to 8 per km2 round Harris.
+- A web search's summary of a paper of 2000 on seaweed: the share of their time Rum's deer spend on it. Perhaps counted after 1985; not used, and the figure is not written down.
 
 So a flat average near 300 after 1985, a rise in 1986 and bad years for old animals cannot count as passed tests.

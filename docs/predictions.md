@@ -1304,3 +1304,5 @@ So the slack makes the far front some 9 % too fast, and the near one no faster. 
 So the ends alone take two thirds off the far front. Told anew for the running five, before any is in: 0.8 to 1.3 km a year, the 1 km form somewhat the faster. They also lose nobody who should go on a month's last day. The rule is mended in the fine model (best of the four that is land), and no strip has been run on it.
 
 Fine against 1 km under the kept rule, the second five, and New Zealand are parked (docs/parked.md). Its two papers are unread.
+
+**Every speed of a front measured on a strip hangs on what the strip does at its ends. None of those above (59, 62) is to be quoted until spread is opened again.**

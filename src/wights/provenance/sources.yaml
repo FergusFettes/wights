@@ -532,3 +532,8 @@ ford1993seasonal:
   year: '1993'
   read: 'fig. 1, as taken out by the librarian (hill-grass-by-month.csv)'
   used: 'check: live and dead grass by month on a hill seldom grazed'
+cluttonbrock1982nature:
+  authors: Clutton-Brock, T. H.; Albon, S. D.; Guinness, F. E.
+  year: '1982'
+  read: 'table 1, as taken out by the librarian'
+  used: 'check: calves dead in the first year on Rum, 1971 to 1979, by sex and size of the family group'

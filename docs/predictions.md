@@ -1746,3 +1746,18 @@ Nothing run or changed. Ford & Wilson 1993 cut Agrostis-Festuca at 310 m near Ca
 | dead, ours | 267 | 249 | 236 | 166 | 143 | 151 | 232 |
 
 The shape is right: least live in March and April, most in September, dead always there. Ours keeps more live in August, November and January, by a quarter to a half. In late winter about four fifths of the grass is dead on both.
+
+## 77. How many calves die in their first year
+
+A look, no forecast: Clutton-Brock, Albon & Guinness 1982 came in, 43 known hinds of Rum and their calves, 1971 to 1979. Ours on the loop's ground, working body, five seeds, 20 years (`scripts/first_year.py`).
+
+| dead in the first year | sons | daughters | all |
+|---|---|---|---|
+| Rum | 0.26 of 235 | 0.23 of 182 | 0.25 |
+| ours, held at 5 per km2 | 0.33 | 0.31 | 0.32 (seeds 0.31 to 0.34) |
+| 10 | 0.32 | 0.33 | 0.32 (0.30 to 0.36) |
+| 15 | 0.28 | 0.35 | 0.32 (0.30 to 0.33) |
+
+So the fault is 7 calves in 100, less than winter alone made it look. By November 0.14 of ours are dead, where Rum lost 0.11 to 0.36 by sex and year, 1974 to 1985; from November to May 0.21 of the rest.
+
+On Rum sons of hinds in large family groups died more than twice as often as those in small ones, 0.36 against 0.16, and daughters the same in both, 0.22 and 0.24. Ours has no such thing: at 15 it is daughters that die more. That goes to the parked row on mothers' ground and rank.

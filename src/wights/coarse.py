@@ -11,6 +11,7 @@ from .engine import _mix, draw
 CLASS = ("calf", "yearling", "two", "grown", "old")  # in each sex: under 1, 1, 2, 3 to 8, 9 and more
 TYPICAL = 20.0  # crowding is told as deer per km2 of ground with room for so many
 FILL = 0.1  # share of its room at which a cell is worth half as much
+PARTS = 64  # the deer are worked in so many parts, on as many cores as there are
 LIVE, CALVE, SEX, SHIFT, LOOK = 1, 2, 3, 4, 16  # what a draw is for
 
 
@@ -68,7 +69,7 @@ def pulls(heads, room, reach):
     return out
 
 
-@njit(cache=True)
+@njit(cache=True, parallel=True)
 def step(who, sex, age, x, y, room, seed, year, live, calve, shift, pull, wander, leave, looks, mate, drift, reach):
     ny, nx = room.shape
     n = len(who)
@@ -89,43 +90,56 @@ def step(who, sex, age, x, y, room, seed, year, live, calve, shift, pull, wander
                     area += room[b, a]
             crowd[v, u] = np.log1p(TYPICAL * d / area)
             sire[v, u] = stags[max(0, v - mate) : v + mate + 1, max(0, u - mate) : u + mate + 1].any()
-    out = 0
-    grown = n + int((sex == 0).sum())
+    # Each part writes to its own stretch, wide enough for all its deer and a calf a hind; then they are closed up in order.
+    cut = np.array([n * p // PARTS for p in range(PARTS + 1)])
+    first, last = np.zeros(PARTS + 1, np.int64), np.zeros(PARTS, np.int64)
+    for p in range(PARTS):
+        first[p + 1] = first[p] + cut[p + 1] - cut[p] + (sex[cut[p] : cut[p + 1]] == 0).sum()
+    grown = first[PARTS]
     who2, sex2, age2, x2, y2 = np.empty(grown, np.int64), np.empty(grown, np.int8), np.empty(grown, np.int16), np.empty(grown), np.empty(grown)
-    for i in range(n):
-        v, u, me = int(y[i]), int(x[i]), who[i]
-        k = min(age[i], 3) if age[i] < 9 else 4
-        c = sex[i] * 5 + k
-        lives = draw(seed, me, year, LIVE) < 1 / (1 + np.exp(-(live[c, 0] + live[c, 1] * crowd[v, u] + shift[c])))
-        calf = sex[i] == 0 and k > 0 and sire[v, u] and draw(seed, me, year, CALVE) < 1 / (1 + np.exp(-(calve[k, 0] + calve[k, 1] * crowd[v, u] + shift[10 + k])))
-        if not (lives or calf):
-            continue
-        tx, ty = x[i], y[i]
-        if sex[i] == 1 and age[i] == 1:
-            best = 1e30
-            for q in range(looks):
-                far = -leave * np.log(draw(seed, me, year, LOOK + 2 * q))
-                turn = 2 * np.pi * draw(seed, me, year, LOOK + 1 + 2 * q)
-                a, b = x[i] + far * np.cos(turn), y[i] + far * np.sin(turn)
+    for part in prange(PARTS):
+        out = first[part]
+        for i in range(cut[part], cut[part + 1]):
+            v, u, me = int(y[i]), int(x[i]), who[i]
+            k = min(age[i], 3) if age[i] < 9 else 4
+            c = sex[i] * 5 + k
+            lives = draw(seed, me, year, LIVE) < 1 / (1 + np.exp(-(live[c, 0] + live[c, 1] * crowd[v, u] + shift[c])))
+            calf = sex[i] == 0 and k > 0 and sire[v, u] and draw(seed, me, year, CALVE) < 1 / (1 + np.exp(-(calve[k, 0] + calve[k, 1] * crowd[v, u] + shift[10 + k])))
+            if not (lives or calf):
+                continue
+            tx, ty = x[i], y[i]
+            if sex[i] == 1 and age[i] == 1:
+                best = 1e30
+                for q in range(looks):
+                    far = -leave * np.log(draw(seed, me, year, LOOK + 2 * q))
+                    turn = 2 * np.pi * draw(seed, me, year, LOOK + 1 + 2 * q)
+                    a, b = x[i] + far * np.cos(turn), y[i] + far * np.sin(turn)
+                    if 0 <= a < nx and 0 <= b < ny and room[int(b), int(a)] > 0:
+                        full = (1 + heads[int(b), int(a)]) / room[int(b), int(a)]
+                        if full < best:
+                            best, tx, ty = full, a, b
+            else:
+                g = 0 if age[i] == 0 else 1 + sex[i]
+                w = wander[g, int(draw(seed, me, year, SHIFT) * wander.shape[1])]
+                a = x[i] + drift * (pull[g] * flow[v, u, 0]).sum() + w[0]
+                b = y[i] + drift * (pull[g] * flow[v, u, 1]).sum() + w[1]
                 if 0 <= a < nx and 0 <= b < ny and room[int(b), int(a)] > 0:
-                    full = (1 + heads[int(b), int(a)]) / room[int(b), int(a)]
-                    if full < best:
-                        best, tx, ty = full, a, b
-        else:
-            g = 0 if age[i] == 0 else 1 + sex[i]
-            w = wander[g, int(draw(seed, me, year, SHIFT) * wander.shape[1])]
-            a = x[i] + drift * (pull[g] * flow[v, u, 0]).sum() + w[0]
-            b = y[i] + drift * (pull[g] * flow[v, u, 1]).sum() + w[1]
-            if 0 <= a < nx and 0 <= b < ny and room[int(b), int(a)] > 0:
-                tx, ty = a, b
-        if lives:
-            who2[out], sex2[out], age2[out], x2[out], y2[out] = me, sex[i], age[i] + 1, tx, ty
-            out += 1
-        if calf:
-            who2[out] = np.int64(_mix(np.uint64(me) * np.uint64(0x9E3779B97F4A7C15) + np.uint64(year + 1)) >> np.uint64(2))
-            sex2[out], age2[out], x2[out], y2[out] = draw(seed, me, year, SEX) >= 0.5, 0, tx, ty
-            out += 1
-    return who2[:out], sex2[:out], age2[:out], x2[:out], y2[:out]
+                    tx, ty = a, b
+            if lives:
+                who2[out], sex2[out], age2[out], x2[out], y2[out] = me, sex[i], age[i] + 1, tx, ty
+                out += 1
+            if calf:
+                who2[out] = np.int64(_mix(np.uint64(me) * np.uint64(0x9E3779B97F4A7C15) + np.uint64(year + 1)) >> np.uint64(2))
+                sex2[out], age2[out], x2[out], y2[out] = draw(seed, me, year, SEX) >= 0.5, 0, tx, ty
+                out += 1
+        last[part] = out
+    end = last[0]
+    for p in range(1, PARTS):
+        m = last[p] - first[p]
+        for k in range(m):
+            who2[end + k], sex2[end + k], age2[end + k], x2[end + k], y2[end + k] = who2[first[p] + k], sex2[first[p] + k], age2[first[p] + k], x2[first[p] + k], y2[first[p] + k]
+        end += m
+    return who2[:end], sex2[:end], age2[:end], x2[:end], y2[:end]
 
 
 class Coarse:

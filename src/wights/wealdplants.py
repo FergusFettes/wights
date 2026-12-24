@@ -3,6 +3,7 @@ Needs weald at e6bec75 or later: uv run --with "weald @ git+file://weald@e6bec75
 Open hill only: no trees grow, and the stand-in's woods count as heath."""
 
 import jax
+import jax.numpy as jnp
 import numpy as np
 
 jax.config.update("jax_enable_x64", True)
@@ -14,18 +15,23 @@ from .herd import Food  # noqa: E402
 from .standin import AIR, Square, Supply  # noqa: E402
 
 KINDS = ("grass", "dead", "heather", "wet grass")  # dead is that of both grasses; bracken and dead heather are not eaten
+# Heather at the green mass measured on hills, 4.3 t/ha and more (Mac Arthur 2011); growth from a blanket bog's net yearly 1.77 t/ha (1966, abstract only, may count wood); the loss is what follows from the two, not measured.
+HEATHER = {("dwarf_shrub", "g"): 1770.0, ("dwarf_shrub", "loss"): 0.034}
 PLACES = (SiteClass("greens", 0.2, base_status=0.9), SiteClass("heath", 0.2, base_status=0.1), SiteClass("wet", 1.0, base_status=0.1))
 
 
 class WealdPlants(Square):
     """The stand-in's map of grounds and its weather, weald's plants. settle: years weald's plants have had before the deer come, in `start`, a month from 0."""
 
-    def __init__(self, side=10000.0, size=100.0, seed=0, supply=Supply(), weather=None, settle=30, rain=2000.0, start=5):
+    def __init__(self, side=10000.0, size=100.0, seed=0, supply=Supply(), weather=None, settle=30, rain=2000.0, start=5, traits=None):
         super().__init__(side, size, seed, supply, weather)
         c = self.cover
         self.frac = np.stack([c[..., 0], c[..., 1] + c[..., 3], c[..., 2]], -1)
         ground = SyntheticGround(Grid(*self.land.shape, size), t_mean=AIR.mean() - supply.chill, t_amp=np.ptp(AIR) / 2, precip=rain, site_fraction=self.frac, classes=PLACES)
         self.plants = runner("bins", ground, seed_rain=0.0, ground_layer="simple", ground_step="months")
+        model = self.plants.model
+        for (kind, trait), v in (traits or {}).items():  # weald's plant numbers changed by name, for a trial
+            model.gl[trait] = model.gl[trait].at[list(model.gl_names).index(kind)].set(jnp.asarray(v))
         self.start, self.settle, self.next = start, settle, None  # next: the month the deer ask for next, once they have begun
         self.state = self.plants.init_state()
         for t in range(12 * settle + start):

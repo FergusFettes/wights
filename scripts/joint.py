@@ -40,10 +40,10 @@ def tiree():
     return {(int(r[0]), int(r[1]) - 1): (r[2] + r[3]) / 2 for r in t}
 
 
-def run(species, supply, years, start, first=5, seed=0, weather=None, side=5000.0, ground=Square):
+def run(species, supply, years, start, first=5, seed=0, weather=None, side=5000.0, ground=Square, females=0.55):
     sq = ground(side, 100.0, seed, supply, weather)
     h = Herd(sq.land, sq.standing(5), seed, first, species)
-    founders(h, start, seed)
+    founders(h, start, seed, females)
     out = np.full((years, 9), np.nan)  # n, hinds, winter calves, prime hinds, heather in winter, calving over 3, calving at 3, hind kg in October, winter prime stags
     for y in range(years):
         a = h.a

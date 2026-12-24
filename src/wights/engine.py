@@ -172,7 +172,7 @@ def _feed(a, b, K, order, share, worth, fill, able):
 
 @njit(cache=True)
 def _early(a, b, K, order, share, per_gut, fill, able, grass, h):
-    """Give kind h at least the share of the diet that sheep gave heather with this much grass standing (kg/ha)."""
+    """Give kind h at least the share of the diet that sheep gave heather with this much herbage standing on the pasture, green and dead (kg/ha)."""
     x = max(share[a, h], share[b, h] if a != b else 0.0) * able
     total = fill.sum()
     if x <= 0 or total <= 0:
@@ -192,11 +192,18 @@ def _early(a, b, K, order, share, per_gut, fill, able, grass, h):
 
 
 @njit(cache=True)
-def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book):
+def built(s, seed, who):
+    """How large this animal grows, against the mean of its sex: one draw for life."""
+    return np.exp(s.build * _pair(draw(seed, who, 0, 60), draw(seed, who, 0, 61))[1]) if s.build > 0 else 1.0
+
+
+@njit(cache=True)
+def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book, big):
     """Put the day's energy into the body or take what is missing out of it."""
     if net >= 0:
         kg = lean[i] / (s.lean_j * 1e6)
         top, grown = (s.adult_lean_m, s.grown_m) if sex[i] == 1 else (s.adult_lean_f, s.grown_f)
+        top *= big
         if lean[i] < frame[i]:
             part, gain = 0.6, 0.01 * frame[i] / (s.lean_j * 1e6)
         else:
@@ -455,7 +462,11 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             able = W[i] ** 0.75 / max(G[i], 1e-9)
             _feed(a, b, K, order, share, worth, fill, able)
             if s.early > 0 and h >= 0:
-                _early(a, b, K, order, share, per_gut, fill, able, max(stock[a, 0], stock[b, 0]) * 1e-6 / ha, h)
+                all_a, all_b = 0, 0  # herbage as the pasture was measured: grasses, and the litter they die into
+                for k in range(K):
+                    if k != h and (k == 0 or into[k] >= 0 or (into == k).any()):
+                        all_a, all_b = all_a + stock[a, k], all_b + stock[b, k]
+                _early(a, b, K, order, share, per_gut, fill, able, max(all_a, all_b) * 1e-6 / ha, h)
             for q in range(2):
                 for k in range(K):
                     c = spots[i, q]
@@ -491,7 +502,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 cost = np.int64(milk[calf[i]] / s.milk_eff)
                 book[MILK_HEAT] += cost - milk[calf[i]]
                 net -= cost
-            _lay(s, i, net, sex, lean, fat, frame, FS[i], years, sun, book)
+            _lay(s, i, net, sex, lean, fat, frame, FS[i], years, sun, book, built(s, seed, ident[i]))
         for i in range(n):
             if alive[i]:
                 for q in range(2):
@@ -539,6 +550,15 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
         # rut, leaving, births
         nd = 0
         year = day // 365
+        side = max(1, int(s.crowd_m / size))
+        across = (nx + side - 1) // side
+        crowd = np.zeros(1)
+        if s.breed > 0 and abs(doy - s.rut_day) < 5 * s.rut_sd + 1:
+            crowd = np.zeros(((ny + side - 1) // side) * across)
+            for i in range(n):
+                if alive[i] and day - born[i] >= 365:
+                    r, c = cell[i] // nx // side, cell[i] % nx // side
+                    crowd[r * across + c] += 1e6 / (size * size * min(side, ny - r * side) * min(side, nx - c * side))
         for i in range(n):
             if not alive[i]:
                 continue
@@ -548,7 +568,14 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     a, b = _pair(draw(seed, ident[i], year, 43), draw(seed, ident[i], year, 44))
                     if doy == int(np.floor(s.rut_day + s.rut_sd * a)):
                         x = (W[i] - s.conceive_kg) / s.conceive_kg_w + (FS[i] - s.conceive_fat) / s.conceive_fat_w
-                        if draw(seed, ident[i], day, 45) < 1 / (1 + np.exp(-x)):
+                        top = 1.0
+                        if s.breed > 0:
+                            d = crowd[cell[i] // nx // side * across + cell[i] % nx // side]
+                            dry = s.yeld_at + s.yeld_crowd * d
+                            x, top = (W[i] - dry) / s.yeld_w, s.yeld_top
+                            if calf[i] >= 0:
+                                x, top = min(x, (W[i] - s.milk_at - s.milk_crowd * d) / s.milk_w), s.milk_top
+                        if draw(seed, ident[i], day, 45) < top / (1 + np.exp(-x)):
                             conceived[i] = day
                 elif conceived[i] >= 0 and day - conceived[i] >= s.gestation:
                     due[nd] = i

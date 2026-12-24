@@ -7,7 +7,7 @@ pytest.importorskip("weald")
 from wights import Herd
 from wights.standin import AIR, Supply
 from wights.start import founders
-from wights.wealdplants import WealdPlants
+from wights.wealdplants import HEATHER, WealdPlants
 
 PLACE = {"side": 1000.0, "settle": 15}
 MEAN = {(y, m): AIR[m] for y in range(5) for m in range(12)}
@@ -43,3 +43,8 @@ def test_a_poor_year_grows_less():
         grown.append(sq.food(5, sq.standing(5)).growth[..., 0].sum() / much)
     assert much != 1.0
     np.testing.assert_allclose(grown[1], grown[0], rtol=1e-6)
+
+
+def test_a_plant_number_changed_by_name_reaches_the_ground():
+    plain, more = (WealdPlants(**PLACE, weather=MEAN, traits=t).standing(5).mean((0, 1)) for t in (None, HEATHER))
+    assert more[2] > 1.5 * plain[2] and plain[0] > 0

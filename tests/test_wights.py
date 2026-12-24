@@ -458,3 +458,42 @@ def test_a_party_goes_over_the_water_whole_and_never_without_the_mother():
         assert sq.land.swims.sum() > 50 and both > 50
         apart[party] = split / both
     assert max(apart[1], apart[2]) < 0.01 < 0.03 < apart[0], apart
+
+
+def test_crowded_hinds_breed_less_by_the_named_rule():
+    """Hinds of 70 kg without calves at 2 and at 13 deer per km2: Albon et al. 1983 give 0.80 and 0.54."""
+    sq = Square(5000.0, 100.0, 0)
+    for n, told in ((60, 0.80), (330, 0.54)):
+        got = []
+        for seed in range(8 if n < 100 else 3):
+            h = Herd(sq.land, sq.standing(9), seed, 9, RED_DEER._replace(breed=1.0))
+            founders(h, n, seed)
+            kg = h.kg
+            for k in ("lean", "fat", "frame"):
+                h.a[k][:] = (h.a[k] * 70.0 / kg).astype(np.int64)
+            h.step(sq.food(9, h.standing))
+            h.step(sq.food(10, h.standing))
+            got.append((h.a["conceived"][(h.a["sex"] == 0) & (h.years > 2)] >= 0).mean())
+        assert abs(np.mean(got) - told) < 0.12, (n, got)
+
+
+def test_animals_grow_to_their_own_size():
+    """With build 0.08 the size drawn for life has mean near 1 and that spread; with 0 all are alike."""
+    from wights.engine import built
+
+    v = np.array([built(RED_DEER._replace(build=0.08), 5, i) for i in range(4000)])
+    assert abs(v.mean() - 1) < 0.01 and abs(np.log(v).std() - 0.08) < 0.005
+    assert built(RED_DEER, 5, 7) == 1.0
+
+
+def test_all_herbage_counts_as_grass_when_heather_is_taken_early():
+    """As much herbage in one green kind, in two, or half of it dead: Milne & Grant 1987 measured the whole of the pasture."""
+    n, got = 10, []
+    for dry, dead, wet in ((900.0, 0.0, 0.0), (450.0, 0.0, 450.0), (450.0, 450.0, 0.0)):
+        stock = np.broadcast_to([dry, dead, 1500.0, wet], (n, n, 4)).copy()
+        h = Herd(Land(100.0, np.zeros((n, n)), np.ones((n, n), bool)), stock, 0, 0, RED_DEER._replace(early=1.0))
+        founders(h, 10, 0)
+        food = Food(("grass", "dead", "heather", "wet"), np.zeros((n, n, 4)), np.zeros(4), np.array([1, -1, -1, 1]), np.array([0.63, 0.3, 0.465, 0.63]), np.array([1.0, 1.0, 0.75, 1.0]), 12.0, 2)
+        e = h.step(food).eaten.sum((0, 1))
+        got.append(e[2] / e.sum())
+    assert np.ptp(got) < 0.06, got

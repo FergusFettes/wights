@@ -1,6 +1,6 @@
 # wights
 
-Animals as individuals on a grid, living on food that somebody else grows. So far red deer: sex, age, weight, fat, pregnancy, milk, birth and death. It knows nothing of any real place.
+Animals as individuals on a grid, living on food that somebody else grows. So far red deer: sex, age, weight, fat, pregnancy, milk, birth and death, where each goes in a day, the long trips a few take, and whether they cross a river. It knows nothing of any real place.
 
 ```python
 from wights import Herd
@@ -14,18 +14,33 @@ for _ in range(120):
     month = herd.step(ground.food(herd.month, herd.standing))   # month.eaten, month.presence, month.deaths, month.births
 ```
 
-A grower of real plants takes the place of `Square`: it gives a `Food` each month, puts its own standing crop back with `herd.put_stock`, and reads `month.eaten`.
-
-- [Design](docs/design.md), [evidence and ranges](docs/evidence.md), [numbers and sources](docs/numbers.md), [food](docs/food.md)
-- [Predictions, written before each run, and what happened](docs/predictions.md)
-- [A field study that would settle the winter diet](docs/field-study.md)
-- [How the Rum record is split](docs/rum-split.md), [what the kept part will score](docs/kept-test.md)
+A grower of real plants takes the place of `Square`: it gives a `Food` each month, puts its own standing crop back with `herd.put_stock`, and reads `month.eaten`. `wights.wealdplants.WealdPlants` does this with the grass and heather of [weald](https://github.com/FergusFettes/weald), pinned at e6bec75:
 
 ```
-uv run pytest
-uv run python scripts/century.py century --years 100 --film
-uv run python scripts/plot.py; uv run python scripts/film.py     # out/century.png, out/film.html
-uv run python scripts/diet.py                                    # the diet tests
-seq 0 3 | xargs -P 2 -n 1 uv run python scripts/joint.py         # 200 draws, 15 minutes on two cores
-uv run python scripts/joint_report.py                            # the spread, out/spread.png
+uv run --with "weald @ git+ssh://git@github.com/FergusFettes/weald@e6bec75" python scripts/rum_weald.py 0 1
 ```
+
+Numbers of the animal are fields of `Species`, changed by name: `RED_DEER._replace(breed=1.0, build=0.08)`. What is unproven is off by default.
+
+## Tests
+
+```
+uv run pytest tests/test_wights.py
+uv run --with "weald @ git+ssh://git@github.com/FergusFettes/weald@e6bec75" pytest tests/test_wealdplants.py
+```
+
+Without weald the second file is skipped.
+
+## Where things are
+
+- **Results:** [predictions, written before each run, and what happened](docs/predictions.md), the failures with the rest. [The waiting rule](docs/waiting-rule.md): when a first breeding group stands over a river seldom crossed.
+- **Numbers:** [every value and what kind it is](docs/numbers.md), [evidence and ranges](docs/evidence.md), [food of the stand-in](docs/food.md)
+- **Sources:** [docs/sources.tsv](docs/sources.tsv), with what each is used for and whether it was read. Data and licences: [data/README.md](data/README.md)
+- **Rules of testing:** [how the Rum record is split](docs/rum-split.md), [what the kept part will score](docs/kept-test.md). Rum from 1986 on is not opened.
+- [Design](docs/design.md); [a field study that would settle the winter diet](docs/field-study.md)
+
+Scripts say at the top how they are run. Their output goes to `out/`, which is not in git, nor are fetched papers and data in `data/raw/` (`scripts/fetch.sh`).
+
+## What it does not do well
+
+On weald's plants a crowded herd still loses too many grown hinds in its worst winters: on Rum, 1974 to 1985, the worst year took 6% of hinds, here 20% or more. No wolves, people, disease or harm from inbreeding.

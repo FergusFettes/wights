@@ -798,3 +798,160 @@ PASS: at least five of six in the 95 % range and none outside the 99.9 %. No thi
 **Added before the 40 were run (draw 0 alone had been seen, not its hinds).** 45 of Rum's stags were shot when they strayed from the block to 1983 (Clutton-Brock et al. 1985), and stags moved out; mine do neither. So the total is an unfair
 measure and hinds are the fair one: 88 in 1974, 195 in 1985, 2.22 times, never falling by more than 6 % in a year.
 5. Hinds in 1985 over 1974 in the middle draw 1.3 to 2.0, below Rum: with the stags kept, the food is shared by more. Rum inside the middle 80 %.
+
+**What happened, 45.** 1 held: total 1985 over 1974 in the middle 1.09, 0.20 to 2.07 for the middle 80 %, Rum 1.55 inside. 2 held: 13 of 40 died out, 12 of them among the 20 draws that pick food least. 3 held: living swing 1.65. 4 near: heather 5 % of the winter diet in the Rum years, 11 % over the hundred. **5 failed**: hinds 0.74 in
+the middle, 0.17 to 1.90, where Rum's rose to 2.22: outside, and too few. Rum's worst fall in a year was 6 %, the middle draw's 29 %. So weald's hill feeds deer worse than Rum's did, and the total had hidden it.
+
+## 46. Why herds die out: a question asked of the same draws
+
+Herds that died kept shrinking with 10 to 20 deer on 25 km2, so not for want of food. I put 60 deer (2.4 per km2) on weald's plants for each of the 40 draws, ten years, and take the yearly growth over years 3 to 10. I expect: at least 11 of the 13 that died to shrink when few, at most 4 of the other 27; the middle draw to grow by 5 to 12 % a year.  If so the fault is that these deer cannot live on the hill even alone, and draws that cannot are no picture of red deer: a check by growth when few, not by density.
+
+**The mark, written before the outcome was read.** Red deer and elk let into empty country, or after heavy killing, grew at 0.19 to 0.38 a year (natural log), seven studies, mean 0.30 (Forsyth et al. 2010, NZ J. Ecol. 34, table 1; the studies themselves not read). Rum's hinds went from 57 to 129 from 1971 to 1976, 0.163 a year (**wrong, see below**), with 14 and more deer per km2
+there already. So hinds that are few on a hill like Rum's must grow by at least 0.16 a year; a draw that does not is not red deer, whatever density it gives. Stags on Rum were shot when they strayed, so hinds are counted.
+
+**What happened, 46.** Half wrong, and more useful than the forecast. Hinds when few grow 0.14 a year in the middle draw (-0.04 to 0.22), more than I said. Of the 13 that died out 7 shrink when few, not 11; of the 27 that lived none does. **By the mark of 0.16 a year 17 draws pass, and none of the 17 died out in 100 years; all 13 deaths are among the 23 that fail it.**
+So herds died because those draws were not red deer. Picking matters most (rank correlation 0.61): its low end lets deer eat no better than the mean of the sward. The 17 are the draws to go on with: 0 3 5 6 8 11 12 13 18 20 22 23 27 31 32 35 39.
+
+Still wrong among the 17: Rum's hinds 1985 over 1974 0.98 in the middle (0.49 to 1.92), Rum 2.22. They climb as Rum's did and then lose half or more in one winter, most often 1981 to 1982, where Rum's worst loss was 6 % and its prime hinds never fell below 0.92 a year. Mine also start with 9.8 hinds per km2, Rum had 7.3; that is to be set right.
+
+## 47. Heather at the mass measured on real hills
+
+weald's heather holds a quarter or less of the green mass measured at Smeath Hill (4.3 to 9.4 t/ha). Trial, by name: growth 1.77 t/ha a year, loss 0.034 a month, so that full cover holds about 4.3. The growth is from an abstract, the loss only follows from it. The 17 draws of 46, both arms begun with Rum's own share of hinds (88 of 206), Tiree's weather, then 100 years.
+1. Heather in the winter diet of the 100 years rises from 16 % to 30 to 50 %.
+2. The worst winter's loss of hinds in the Rum years, middle draw, shrinks from about a half to 15 to 30 %; Rum's 6 % is still not met.
+3. Hinds 1985 over 1974, middle draw: 1.5 to 2.2, Rum's 2.22 inside the middle 80 %; as it is, 1.0 to 1.5.
+4. None of the 17 dies out in 100 years. Density rises by a tenth to a half; it is told, not judged.
+If the crash stays, heather is not what is missing, and the way all deer starve in the same weeks is next.
+
+## 48. Who dies in the bad winter, and how alike the deer are
+
+Asked by the orchestrator before heather is credited. The 17 draws, heather as it is, Rum's open years. I expect: in the worst winter prime hinds (2 to 8) fall to 0.5 to 0.7 alive, near the calves' 0.3 to 0.5, where Rum's own prime hinds never fell below 0.92; within one October the fat of hinds of a kind is spread by 0.10 to 0.20 of its mean,
+far narrower than larders show. If prime hinds hold and only calves and old fall, food is the fault and not likeness.
+
+**What happened, 48.** As feared, and worse: in the worst winter all ages go together, and prime hinds more than calves. Alive to June, middle draw: hinds of 2 to 8 0.48 (Rum's worst 0.92), hind calves 0.58 (0.39), old hinds 0.26 (0.52), prime stags 0.70 (0.91). In every other winter mine do about as Rum's: prime hinds 0.96, calves 0.74. October fat among hinds of 4 to 8 with a calf is spread by
+0.11 of its mean, weight by 0.054; without a calf 0.17 and 0.088. No measured spread is at hand yet. So it is not simply too little food: a winter that on Rum takes calves and the old takes everyone here at once. The bad winters are 1981 to 1982 (8 of 17) and 1983 to 1984 (5).
+The winters that kill were not cold on Tiree (November to April 8.3 and 8.9, middle 8.4). What goes before is number: in October before the crash most of the 17 hold 32 to 52 deer per km2 of all ages; Rum's count of June, over a year old, reached 27. So mine climb past what the hill feeds and fall; Rum's slowed in time by fewer calves. The brake is too weak and too late, and then too sudden.
+
+**Correction to 46.** The paper's table gives 117 hinds in 1976, not 129 (that is another count's figure): 57 to 117 is 0.144 a year, not 0.163. The mark should have been 0.144. The same 17 draws pass at either, and none of them died out, so nothing drawn from it changes.
+
+**What happened, 47.** Wrong, and the other way. With heather as measured, the hundred years hold 3.5 deer per km2 in the middle (17.7 as it is), 2 of 17 die out, hinds 1985 over 1974 are 0.19 (1.32 as it is), the worst winter is harder (0.32 of hinds left, against 0.60). Heather is 19 % of the winter diet, not 30 to 50.
+Why: heather shades the grass out. In June on heath 675 kg/ha of grass become 367, on the greens 1,128 become 801, and the greens then carry 2.1 t/ha of heather, where a real green has next to none. The measured stands were heather stands, and I put their mass on every kind of ground. So the trial does not say what heather does where it belongs; it stays off, and heather is not credited.
+Starting with Rum's own share of hinds helps by itself: 1.32 against 0.98, and Rum's 2.22 now lies inside the middle 80 % (0.54 to 2.31).
+
+## 49. How my mothers do in Rum's exam, before anything is changed
+
+The 17 draws, Rum's open years, heather as it is. Each October a hind over 3 either has a living calf (milk) or not (yeld); does she calve next June? Rum, 1971 to 1983: milk hinds lose 0.058 of calving for each hind more per km2, yeld hinds 0.007. I expect mine: milk hinds 0.01 to 0.03, yeld hinds under 0.01, and milk hinds at 0.55 to 0.75 in the
+early years, when Rum's stood at 0.68 to 0.91: the brake there, but a half or a third as strong.
+
+## 50. The breeding brake: conception by weight and crowding, as measured on five hills
+
+`breed=1`: Albon, Mitchell & Staines 1983, separate curves for hinds with and without a calf, nothing tuned. The 17 draws as they are otherwise. The curves come from shot deer on whole hills, Rum's among them to 1978; the exam is the North Block's own calving.
+1. Exam: milk hinds lose 0.04 to 0.08 of calving for each hind more per km2 (Rum 0.058), yeld hinds 0.01 to 0.03 (Rum 0.007). At few hinds milk hinds calve at 0.45 to 0.65, too low, for their curve stops at 0.8 and Rum's stood at 0.8 to 0.9.
+2. The worst winter in the Rum years, middle draw: 0.70 to 0.85 of hinds left (0.60 now, Rum 0.94).
+3. Hinds 1984 over 1974: 1.3 to 1.9 (Rum 2.2).
+4. Growth when few falls; I fear 4 to 8 of the 17 drop under the mark of 0.144. If more than half do, the rule is too hard on hinds that are few and is not taken as it stands.
+5. A hundred years: fewer deer, 10 to 15 per km2 told and not judged, swing under 1.6, none dies out.
+
+**What happened, 49.** The brake is missing: my milk hinds calve at 0.93 when hinds are few and 0.89 when many (Rum 0.82 and 0.41). They lose 0.013 for each hind more per km2 (told 0.01 to 0.03), yeld hinds 0.011. The early level told, 0.55 to 0.75, was wrong. In mine it is the yeld hinds that fail when crowded, 0.90 to 0.63, the wrong way round; Rum's stay at 0.86.
+
+**What happened, 50.** The brake works, too hard on mothers at every number.
+
+| | as they were | with the rule | Rum |
+|---|---|---|---|
+| milk hinds calving, few and many hinds | 0.93, 0.89 | 0.45, 0.24 | 0.82, 0.41 |
+| yeld hinds | 0.90, 0.63 | 0.79, 0.63 | 0.92, 0.86 |
+| lost by milk hinds for a hind more per km2 | 0.013 | 0.030 | 0.058 |
+| hinds left after the worst winter | 0.55 | 0.79 | 0.94 |
+| hinds 1984 over 1974 | 1.32 | 1.38 | 2.20 |
+| growth when few | 0.18 | 0.15 | 0.144 |
+| 100 years: swing; worst year; prime hinds a year | 1.66; 0.54; 0.85 | 1.50; 0.65; 0.91 | |
+
+1 failed for milk hinds (0.030, told 0.04 to 0.08) and held for yeld. 2, 3 held. 4 held: 5 of 17 fall under 0.144, fewer than half, so the rule may go on. 5: none died out, swing under 1.6, but deer 16.6 per km2, more than told.
+The level is out by a factor near two at both ends, the fall between them about right in proportion. My milk hinds weigh 81 to 83 kg in October, 49 to 50 kg of carcase by the paper's 0.60; at 17 deer per km2 half conceive at 49. For Rum's block to reach 0.8 to 0.9 its mothers must have been heavier than that, or felt less crowded than all deer counted
+together: there the hinds trebled while the total rose by half. Neither is known, and nothing is tuned. `breed=1` goes on as the body for the next step; the default stays until the steps are done.
+
+## 51. Step 2 looked at before it is built: calves already have their brake
+
+From the runs of 48, the deer as they were. Calves dead from October to June, middle winter: 0.15 under 9 hinds per km2, 0.28 to 12.5, 0.31 above. Rum, October to April (1985 paper): 0.08, and 0.22 above 12.5. So mine rise with number about as Rum's do, from a level somewhat high, and over two months more. Birth weight did not follow density on Rum at all. Making calves of thin mothers lighter would add deaths
+where there are too many already, so step 2 is not built. What is wrong is among prime hinds: middle loss 0.02, 0.04, 0.12, but one crowded winter in ten takes over half. Rum's two sources differ on calves (0.69 of hind calves alive in 1974 in one, 12.5 % of calves dead in the other); over which months each counts must be read before either is a mark.
+
+**Two checks at the paper (50).** Albon et al. count all deer of the spring count over the area (527 on 15.3 km2 is their 34.4), as `breed=1` does. Rum's milk hinds shot over the whole island weighed about 51 kg of carcase in the middle, 85 kg live (80 to 90 on the four hills), mine 81 to 83: light by a few per cent; and about 0.51 of them were fertile at 16.7 deer per km2, mine 0.45. All read off figure 4.
+So with the rule my mothers breed like those of Rum as a whole, and the North Block's were better than the island's. What they cost over summer is not far out.
+
+## 52. Does her patch decide a hind's worst winter? A look before anything is built
+
+Daughters already settle 200 m from their mothers, so patches exist. The 17 draws, breed=1, Rum's open years. If patches differed as they should, prime hinds in the worst winter would live or die by the square kilometre. I expect they do not: spread of survival between squares under 1.5 times chance alone, and a hind's weight and fat to tell more than greens near her home, since every deer walks to the same greens.
+
+**What happened, 52.** As told. In the worst winter 0.73 of prime hinds live in the middle draw, and survival differs between square kilometres by 0.12, where chance alone gives 0.13. Greens near home (from none to all of the ground within 500 m) go with living at -0.01, deer near home at 0.00; fat in October at 0.42 and weight at 0.31, a calf at 0.01. The hill is one table. So homes exist and mean nothing: a hind looks at places over all of her
+1.1 km radius alike. How real hinds spread their days about the centre of their range can be measured on the Norwegian build animals.
+
+## 53. How tightly a hind keeps to the middle of her month: ours against the Norwegian build animals
+
+Build animals, one fix a day, months of 20 days or more (`scripts/norway_home.py`): half of a hind's days lie within 359 m of the month's middle in winter, 359 in spring, 390 in summer, 447 in autumn, and nine in ten within 838, 1099, 1049 and 1647. Between hinds the middle runs from about 170 to 1000 m. Ours were given the 400 ha of a range by Lowe, secondhand; roaming it all alike would give half within 543 m.
+Told: ours, choosing for food, keep half within 480 to 560 m, a third too wide, and hardly differ from one another. A tighter month would be a small change; I do not expect it alone to give patches a meaning.
+
+**What happened, 53.** Told wrong: ours are not too wide. Four draws, January, April, July and October: half of a hind's days within 361 to 500 m of the month's middle (build animals 359 to 447 by season), nine in ten within 781 to 922 (838 to 1647). So the 400 ha holds up against measured hinds, short only of their long days, for trips are off in these runs. Our hinds do differ less from one another: 140 to 700 m for the
+middle eight in ten, theirs 135 to 1062.
+So homes are the right size and still mean nothing (52). The likely reason, not tested: each hind goes where food is best within her range, ranges overlap, and good ground is eaten down until it is worth no more than poor. Closer kin or narrower homes would not mend that. What did go with living was a hind's own fat and weight.
+
+## 54. Deer that grow to different sizes
+
+Found in Albon et al. 1983, figure 4: the milk hinds shot on four hills differ in carcase weight by 0.084 to 0.114 of the mean (middles of equal groups, read by eye; years and parts of a hill pooled). Ours, pooled over years in the same way, by 0.059: every hind grows towards the same 85 kg of lean. `build=0.08` gives each animal its own full grown size for life, not inherited, so that the two together come near the
+four hills' 0.10. That is an upper value, since part of theirs is good and bad ground. Everything else as in 50; the 17 draws.
+1. Milk hinds' weights differ by 0.085 to 0.11.
+2. Prime hinds alive in the worst of Rum's years, middle draw: 0.73 to between 0.74 and 0.80. A help, not a cure: size spreads need as well as store.
+3. Worst year of all hinds 0.79 to between 0.79 and 0.84; hinds 1984 over 1974 stays within 0.1 of 1.38.
+4. Calving by number of hinds: milk slope within 0.01 of -0.030. Growth when few: 11 to 13 of 17 over the mark, 12 now.
+If prime hinds gain under 0.03 it does not mend the crash, and the next look is at how much a winter of 50 deer per km2 leaves to eat, not at the deer.
+
+**What happened, 54.** 1 held: milk hinds differ by 0.092. 2 held for the middle of the draws (0.725 to 0.763) but that flatters it: draw by draw prime hinds gain 0.012 (0.002 to 0.022), up in 12 of 17. 3 held: worst year of all hinds 0.80, hinds 1984 over 1974 1.45. 4 held: milk slope -0.032, 11 of 17 over the growth mark. Under the 0.03 set before the run, so size does not mend the crash. It is kept as an option, being
+nearer to measured deer. A hundred years: swing 1.47, worst year 0.61.
+
+**Looked at after it.** Over the 17 draws the depth of the worst winter goes with how much growth is drawn to differ between years (rank -0.61) and how choosy deer are for good bites (+0.56); of 24 numbers the best would reach 0.54 by chance. Fault looked for: warmth counted both by weald and by our own part. Not so: with next to no deer grass on weald's plants differs between years by 0.04 to 0.15, less than the 0.16 to 0.30
+drawn and the 0.13 to 0.30 measured near Kirkton, and weald's weather alone makes 0.01 to 0.03 (`scripts/growth_swing.py`, four draws). If anything our years are too alike.
+
+## 55. What is left to eat in winter
+
+The 17 draws, breed=1, build=0.08, Rum's open years: green grass, dead grass and heather standing in October and in March, by year, beside prime hinds alive.
+Told: green grass in March is eaten to the last bite (under 40 kg/ha over the hill) in good and bad winters alike; dead grass and heather stay plentiful, over 300 kg/ha each. A bad winter is told by deer per kg of October's green grass (rank under -0.5 within a draw), better than by heather or by warmth.
+
+**What happened, 55.** Middle draw, kg/ha over the hill:
+
+| | worst winter | the five best |
+|---|---|---|
+| deer per km2, October | 29.7 | 22.4 |
+| green, dry and wet ground, October | 773 | 1155 |
+| green, March | 186 | 290 |
+| dead grass, October and March | 696, 881 | 957, 1312 |
+| heather, October and March | 1002, 680 | 1165, 794 |
+| prime hinds alive | 0.76 | 0.99 |
+
+Told wrong: green is not eaten to the last bite, 186 kg/ha stands in March of the worst winter, and in the one herd looked at cell by cell none had under 40. Told right: dead grass and heather stay plentiful; deer per kg of October's green goes with prime hinds alive at -0.63, October heather at 0.18 and winter's warmth at -0.01. So the deer starve among plenty of food too poor to keep them (dead grass 0.38 to 0.40 digestible,
+heather 0.42, green 0.57 to 0.65), and the winter is settled by October. All stocks are middles over draws of separate winters and do not add up to one hill.
+A floor of short grass (20 kg/ha) and slower eating on thin grass are both in already. Where eating slows is drawn from 600 to 1,900 kg/ha and is not among the eight numbers that go most with deep crashes. Seaweed is not in. A web search for it showed me a secondhand share of time Rum's deer spend on it, perhaps counted after 1985: not used and not written down.
+
+## 56. The poor food against feeding trials, and heather before the grass is gone
+
+What a kg^0.75 of hind gets a day in midwinter, 42 g held (Milne et al. 1978, measured in deer), by the rule in use: green at 0.65 digestible 0.53 MJ, heather at 0.42 0.27, at Milne's 0.465 0.31, dead grass at 0.39 0.24. She spends 0.50 in good condition (chambers and pens, 0.45 to 0.57) and 0.31 with no fat. So heather holds a deer already lean, near enough, and dead grass does not. Of these only heather on
+weald's plants stands off its measure, 0.42 where Milne found 0.465 in winter: noted for its own step.
+The diet is off by more. Heather is 77 % of Highland deer's dung in winter (Jayakody et al. 2011, abstract; dung overstates what digests poorly), 30 to 60 % of plantation rumens (Gorman et al. 1999, secondhand); ours eat 10 %. Measured diets turn to heather by degrees: 0.60 of the diet at 250 kg/ha of grass, 0.30 at 500, 0.10 at 800 (Milne & Grant 1987, sheep; deer alike, Hester et al. 1999, abstract). `early=1` does that and
+has been off. The 17 draws, breed=1, build=0.08, early=1.
+Told: 1. heather in winter 0.30 to 0.50 of the diet; 2. more green left in March; 3. prime hinds alive in the worst winter change by less than 0.05 draw by draw, sooner down than up, for heather feeds a hind half as well as the green it spares; 4. swing over a hundred years falls, 1.47 to 1.35 to 1.45; 5. of 17, 9 to 12 over the growth mark (11 now).
+
+**What happened, 56: the run was at fault and does not count.** Heather came to 0.29 of the winter diet, but prime hinds in the worst winter lost 0.277 draw by draw, 4 of 17 died out and 1 kept the growth mark. The rule asks how much grass stands and was given the grass of dry ground alone; on weald's plants near half the green stands on wet ground, so deer were sent to heather too soon. `early=1` had been
+written for plants with one kind of grass. Mended: every green that dies back to litter counts. Not mended, only noted: Milne & Grant counted grass by the hectare of pasture beside pure heather, ours is by the hectare of ground where the two mingle, which still reads somewhat short.
+
+**56 again, with all grass counted.** Told: heather 0.18 to 0.28 of the winter diet; prime hinds in the worst winter lose 0.03 to 0.15 draw by draw, for the reason given before; none to two die out; 4 to 9 of 17 over the growth mark. If so, deer that eat as measured cannot live as measured, and what is wrong is what they get from heather or what they spend, not the diet: the diet would then stay off until that is found.
+
+**What happened, 56 again: heather 0.28 of the winter diet, and still a collapse, but the rule was misread and this run does not count either.** Prime hinds in the worst winter lost 0.229 draw by draw, 2 of 17 died out, 1 kept the growth mark: worse than told on two of four. Read again, Milne 1991 gives heather against the herbage biomass of a grass pasture, all of it, by the hectare of pasture. I had given it green
+grass alone, on ground where over half of what stands is dead. With all herbage, some 1,070 to 1,470 kg/ha from March to October, the measured share of heather is under 0.04. So that measurement never said our deer eat too little heather. What speaks for more is dung from hills with more heather than ours, and plantations; feeding on Rum is 65 % on Agrostis-Festuca in winter (secondhand). The case is open, not made.
+
+**56, the rule read as written.** Told: as `build=0.08` alone: heather 0.10 to 0.14 of the winter diet, prime hinds in the worst winter within 0.03, none dies out, 9 to 12 over the growth mark. A check of the reading, not a cure.
+
+## 57. Whether a first group lasts fifty years
+
+The working body from here: `breed=1`, `build=0.08`, and heather read as the pasture's herbage or off, which is to be the same; defaults unchanged. Five parties of 1 to 5 deer set down in November on 25 km2 of empty hill, weald's plants, the 17 draws, two tries each, 34 a party, nobody ever joining. Ages 2 to 10 at random, grown hinds in calf. No wolves, no people, no harm from
+inbreeding, a stag anywhere on the ground is found: all of these flatter small groups.
+Told, alive after fifty years: a hind in calf alone 10 to 25 %; with calf and yearling 55 to 80 %; hind and stag 60 to 85 %; three hinds and a calf, the waiting rule's mark, without a stag 80 to 95 %; with one 90 to 100 %. Nearly all that are lost go within 12 years and never had more than 8 deer. No herd that has reached 20 dies out. The living stand at 150 to 400 deer after fifty years.
+If the mark lasts under 80 % the waiting rule's dates are of groups, and lasting herds come later by one over that share.
+Correction to 56: weald's heather has Milne's 0.465 in winter. The 0.42 was one of our own draws, which shift it by up to 0.05.

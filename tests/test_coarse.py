@@ -62,3 +62,36 @@ def test_places_share_their_years_as_the_record_does():
     assert not np.allclose(s.year(3, 5, 0), s.year(3, 5, 1))
     got = np.bincount(rank(z[:, :1], 10).ravel(), minlength=10) / len(z)
     assert np.abs(got - 0.1).max() < 0.02
+
+
+def test_water_is_swum_by_chance_gone_round_or_drowned_in():
+    from wights.coarse import FINE, water
+
+    dry = np.ones((20 * FINE, 20 * FINE), bool)
+    dry[:, 100:105] = False  # a strait of 500 m
+    assert water(dry, 9.55, 5.0, 10.95, 5.0, 3000.0) == pytest.approx(500, abs=60)
+    assert water(dry, 3.0, 5.0, 4.0, 5.0, 3000.0) == 0
+    assert water(dry, 9.55, 5.0, 10.25, 5.0, 3000.0) == -1
+    dry[52, 100:105] = True  # a neck of land 200 m off
+    assert water(dry, 9.55, 5.0, 10.95, 5.0, 3000.0) == 0
+
+
+def test_a_strait_holds_back_and_no_home_is_wet(rates):
+    from wights.coarse import FINE
+
+    dry = np.ones((20 * FINE, 20 * FINE), bool)
+    dry[:, 100:105] = False
+    over = {}
+    for name, swim in {"unseen": None, "swum": (0.38, 0.21, 1.3, 1.0, 0.005, 3000.0), "drowning": (0.38, 0.21, 1.3, 1.0, 50.0, 3000.0)}.items():
+        rng = np.random.default_rng(0)
+        c = Coarse(rng.integers(0, 2, 2000), rng.integers(0, 10, 2000), rng.uniform(5, 9.9, 2000), rng.uniform(0, 20, 2000), np.full((20, 20), 20.0), rates, seed=1, dry=None if swim is None else dry, swim=swim)
+        swam = np.zeros(4, int)
+        for _ in range(15):
+            c.step()
+            swam += c.swam
+        x, y = c.deer[3], c.deer[4]
+        over[name] = (x > 10.5).sum()
+        if swim:
+            assert dry[(y * FINE).astype(int), (x * FINE).astype(int)].all()
+            assert swam[:2].sum() > 0
+    assert over["unseen"] > over["swum"] > over["drowning"] >= 0

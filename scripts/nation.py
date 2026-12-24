@@ -1,6 +1,6 @@
-"""The 1 km deer over all Britain, alone, on open ground (docs/predictions.md 61). scripts/nation.py full|found DRAW [years=100] [drift=1] [seed=0] [share=rainfall|tas|one]
-full: every cell stocked to nine tenths of its room. found: 18 hinds and 6 stags put down in Kent. share: places share a year's luck as they share the rain, or the warmth, of a growing season (scripts/luck_sharing.py), or all alike.
-Reads out/nation/ground.npz and seasons.npz, writes out/nation/<mode>_<draw>_<drift>_<share>.npz"""
+"""The 1 km deer over all Britain, alone, on open ground (docs/predictions.md 61). scripts/nation.py full|found DRAW [at=608.5,150.5] [years=100] [drift=1] [seed=0] [share=rainfall|tas|one]
+full: every cell stocked to nine tenths of its room. found: 18 hinds and 6 stags put down at a place, km east and north, Kent unless told. share: places share a year's luck as they share the rain, or the warmth, of a growing season (scripts/luck_sharing.py), or all alike.
+Reads ground.npz, seasons.npz and shore.npz of out/nation, writes out/nation/<mode>_<draw>_<drift>_<share>.npz"""
 
 import resource
 import sys
@@ -9,9 +9,7 @@ import time
 import numba
 import numpy as np
 
-from wights.coarse import Coarse, Sharing, load
-
-KENT = (608.5, 1230 - 150.5)  # km east, km south of the map's top
+from wights.coarse import FINE, Coarse, Sharing, load
 
 
 def seasons(name, shape, block=10):
@@ -35,12 +33,16 @@ def hinds(c):
 if __name__ == "__main__":
     mode, i = sys.argv[1], int(sys.argv[2])
     o = dict(a.split("=") for a in sys.argv[3:])
-    share = o.pop("share", "rainfall")
+    share, at = o.pop("share", "rainfall"), o.pop("at", "608.5,150.5")
+    east, north = map(float, at.split(","))
+    here = east, 1230 - north
     o = {k: float(v) for k, v in o.items()}
     years, drift, seed = int(o.get("years", 100)), o.get("drift", 1.0), int(o.get("seed", 0))
     rates = load(f"data/coarse/{i}.npz")
     room = np.load("out/nation/ground.npz")["cover"].astype(float) @ rates.room[:3]
     ny, nx = room.shape
+    z = np.load("out/nation/shore.npz")
+    dry = np.unpackbits(z["dry"], count=z["shape"].prod()).reshape(z["shape"]).astype(bool)
     rng = np.random.default_rng([seed, 61])
     if mode == "full":
         at = np.repeat(np.arange(room.size), rng.poisson(room.ravel() * 0.9))
@@ -49,11 +51,13 @@ if __name__ == "__main__":
     else:
         n = 24
         sex, age = (np.arange(n) % 4 == 3).astype(int), rng.integers(2, 9, n)
-        x, y = KENT[0] + rng.uniform(-1, 1, n), KENT[1] + rng.uniform(-1, 1, n)
-    c = Coarse(sex, age, x, y, room, rates, seed=seed, drift=drift, past=room * 0.9 if mode == "full" else None, sharing=None if share == "one" else Sharing(seasons(share, room.shape), room.shape))
+        x, y = here[0] + rng.uniform(-1, 1, n), here[1] + rng.uniform(-1, 1, n)
+    ashore = dry[(y * FINE).astype(int), (x * FINE).astype(int)]
+    sex, age, x, y = sex[ashore], age[ashore], x[ashore], y[ashore]
+    c = Coarse(sex, age, x, y, room, rates, seed=seed, drift=drift, past=room * 0.9 if mode == "full" else None, sharing=None if share == "one" else Sharing(seasons(share, room.shape), room.shape), dry=dry)
     v, u = np.mgrid[:ny, :nx] + 0.5
-    away = np.hypot(u - KENT[0], v - KENT[1])
-    log, maps, spent = [], [], []
+    away = np.hypot(u - here[0], v - here[1])
+    log, maps, spent, swam = [], [], [], np.zeros(4, int)
     for t in range(years + 1):
         h = hinds(c)
         held = h >= 2
@@ -64,10 +68,11 @@ if __name__ == "__main__":
             t0 = time.time()
             c.step()
             spent.append(time.time() - t0)
-    if (room[c.deer[4].astype(int), c.deer[3].astype(int)] <= 0).any() or len(np.unique(c.deer[0])) != c.n:
+            swam += c.swam
+    if not dry[(c.deer[4] * FINE).astype(int), (c.deer[3] * FINE).astype(int)].all() or len(np.unique(c.deer[0])) != c.n:
         raise ArithmeticError("a deer in the sea, or two of one name")
     log = np.array(log)
     np.savez_compressed(f"out/nation/{mode}_{i}_{drift:g}_{share}.npz", log=log, maps=np.array(maps), room=room, spent=spent)
     s = np.median(spent[-20:])
-    print(f"{mode} draw {i}, drift {drift:g}, years shared by {share}: {years} years; deer {log[0, 0]:,.0f} to {log[-1, 0]:,.0f}, room {room.sum():,.0f}; cells with 2 hinds {log[-1, 1]:,.0f}, furthest {log[-1, 2]:.0f} km"
+    print(f"{mode} draw {i}, drift {drift:g}, years shared by {share}: {years} years; deer {log[0, 0]:,.0f} to {log[-1, 0]:,.0f}, room {room.sum():,.0f}; cells with 2 hinds {log[-1, 1]:,.0f}, furthest {log[-1, 2]:.0f} km; {swam[0]:,} hinds and {swam[1]:,} stags swam, {swam[2:].sum():,} drowned"
           f"; {sum(spent):.0f} s in steps, {s:.2f} s a year at the end on {numba.get_num_threads()} cores, so {s * 10000 / 3600:.1f} h for 10,000; peak {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**30:.1f} GB")  # fmt: skip

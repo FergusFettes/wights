@@ -1127,3 +1127,18 @@ I expect: the nation's deer swing by 0.7 of what they did, 0.12 to 0.16 (sd of t
 | draw 39 | 0.175 (0.144 to 0.208) | 0.125 (0.099 to 0.157) | 0.71 | 3 % fewer |
 
 As told, both. The first seed alone gave half the swing and, on draw 39, 16 % more deer: one century of one seed says little about either, and the figures of the last fifty years given above for one seed are no better. By warmth one seed only, 0.14 and 0.17: not told apart from the others. It costs more than I said, 10 and 18 % on two cores. Sharing as rain is now what `scripts/nation.py` does unless told otherwise.
+
+**61, the 1 km deer beside measured ones.** Mean of years 30 to 100, deer of all ages in November, draws 3 and 39:
+
+| ground | ours, per km2 | measured, not culled |
+|---|---|---|
+| Highlands by our reading, a fifth grassland | 20 and 23 | Rum to 1983, 16 rising to 21 over a year old, so somewhat more with calves (Clutton-Brock, Major & Guinness 1985) |
+| all Britain | 29 and 42 | none |
+| lowland England by our reading, over half grassland | 34 and 52 | New Zealand forest with good grass by it: 30 to 50 at the peak, from dung (Forsyth and others 2010, citing Nugent & Fraser 2005); lower after it |
+| nearly all grassland | 49 and 84 | Oostvaardersplassen, clay polder: 39 to 59 over the whole 56 km2 in 2010 and 2011, more on its dry part, beside some 1,400 to 1,500 horses and cattle (secondhand) |
+
+On the hill ours are right for uncropped deer. On good lowland grass they stand at a peak others reached and did not keep: draw 3 within what was seen, draw 39 above it for deer that have the rest of the country to share. There the rates are used outside the climate they were taken in. And no such Britain was: it had trees, wolves, people and other grazers. **So 5 to 11 million is too many to be quoted as a number of deer for any past or present Britain.** It is what the machine holds on bare ground with nothing to stop it.
+
+**61, water, before the runs.** A move over water is made with the chance the Norwegian deer gave (0.38 for hinds at 200 m, falling as width to the power 0.21, stags 1.3 times it), a way round of 3 km or less taken instead; 0.005 a km drown, assumed. The shore is the Ordnance Survey's at 100 m, 230,098 km2 dry. Rivers above the tide are not in it, nor the month, nor currents, nor whether the climate is colder. Leaps of homes had a longest, the longest seen (2 to 6 km), a wall by accident: over 2 km they fall away evenly, by 0.46 km for hinds and 0.40 for stags over 3.1 million deer-years, and now go on so without end.
+
+24 deer are put down on the near shore, ten seeds, 400 years (`scripts/nation_islands.py`, draw 3). I expect: Anglesey (0.2 km) and Skye (0.5) with a breeding group in every try, within 100 years; Mull (1.8) in most, within 200; Wight (2.2 on this map, too wide: the spit at Hurst is lost) in about half; Arran (4.7) stags within 100 years in every try and a breeding group in none. The whole nation is slowed by under a tenth.

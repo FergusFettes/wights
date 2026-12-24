@@ -1,0 +1,1 @@
+{"value": 0.2820339484491662, "unit": "log, rms", "passed": false, "parts": {"one fine run from its twin": 0.25398877168253575}, "n": 10, "note": "twins 0.254 apart; on the whole -15%", "state": "FAIL", "read": {}, "level": "full", "part": "", "seconds": 5.54, "peak_mb": 80, "date": "2026-12-24", "wights": "7321f21"}

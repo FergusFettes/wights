@@ -1,0 +1,1 @@
+{"value": 0.0, "unit": "without a record", "passed": true, "parts": {"measured": 12, "published": 32, "adapted": 26, "prior": 53, "fitted": 20}, "note": "of 143 constants 37% assumed, 14% fitted, 18% adapted, 22% published, 8% measured", "state": "PASS", "read": {}, "level": "full", "part": "", "seconds": 0.75, "peak_mb": 88, "date": "2026-12-24", "wights": "7321f21"}

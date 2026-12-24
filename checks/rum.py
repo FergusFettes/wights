@@ -1,4 +1,4 @@
-"""Rum's open years, 1974 to 1985, on weald's plants with Tiree's weather: what cards 2 and 3 score. The 17 draws that grow when few (docs/predictions.md 46).
+"""Rum's open years, 1974 to 1985, on weald's plants with Tiree's weather: what cards 2 and 3 score. The draws of checks/bodies.py.
 Bodies: `working` (breed=1, build=0.08) and `default`. Each run is kept under the mark of the code that made it, so a card never tells of older code.
 uv run --with "weald @ git+file://weald@28d4b57" python checks/rum.py BODY[,field=value] DRAW..."""
 
@@ -9,10 +9,10 @@ from importlib.metadata import distribution
 from pathlib import Path
 
 import numpy as np
+from bodies import DRAWS
 
 ROOT = Path(__file__).parents[1]
 WEALD = "28d4b57"  # to go on it is to run every body again
-DRAWS = (0, 3, 5, 6, 8, 11, 12, 13, 18, 20, 22, 23, 27, 31, 32, 35, 39)
 BODY = {"default": {}, "working": {"breed": 1.0, "build": 0.08}}  # another is told as working,field=value
 CODE = [ROOT / "src/wights" / f"{m}.py" for m in ("engine", "herd", "species", "start", "standin", "wealdplants")] + [ROOT / "scripts/joint.py", Path(__file__)]
 
@@ -68,17 +68,17 @@ def live(body, draw):
     return dict(n=n, lost=lost, hinds=hinds, bred=bred)
 
 
-def runs(body):
+def runs(body, draws=DRAWS):
     """Every draw's run by today's code, stacked; FileNotFoundError, which a card prints as NOT RUN, if any is wanting."""
-    if gone := [d for d in DRAWS if not path(body, d).exists()]:
-        raise FileNotFoundError(f"{len(gone)} of 17 runs by today's code: checks/rum.py {body} {' '.join(map(str, gone))}")
-    z = [np.load(path(body, d)) for d in DRAWS]
+    if gone := [d for d in draws if not path(body, d).exists()]:
+        raise FileNotFoundError(f"{len(gone)} of {len(draws)} runs by today's code: checks/rum.py {body} {' '.join(map(str, gone))}")
+    z = [np.load(path(body, d)) for d in draws]
     return {k: np.array([q[k] for q in z]) for k in ("n", "lost", "hinds", "bred")}
 
 
-def winters(body):
+def winters(body, draws=DRAWS):
     """Alive by class (draw, year, class), hinds; and each draw's worst year for hinds."""
-    r = runs(body)
+    r = runs(body, draws)
     n, lost = r["n"][:, :, 0], r["lost"][:, :, 0]
     alive = np.where(n > 4, 1 - lost / np.maximum(n, 1), np.nan)
     worst = (lost[:, :, 1:].sum(-1) / np.maximum(n[:, :, 1:].sum(-1), 1)).argmax(1)

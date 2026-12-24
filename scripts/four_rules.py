@@ -6,7 +6,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "checks"))
-from rum import DRAWS, path  # noqa: E402
+from bodies import BEFORE as DRAWS  # noqa: E402
+from rum import path  # noqa: E402
 
 ARMS = ["lost_lean=0.2", "lost_lean=0.6", "least_lean=0.5", "least_lean=0.65", "refill=0.4", "refill=0.8", "refill_day=0.005", "refill_day=0.02", "burn=0.015", "burn=0.06", "birth_least=0.5", "birth_least=0.9",
         "milk_least=0", "milk_least=0.3", "milk_days=190", "milk_days=280"]  # fmt: skip

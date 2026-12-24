@@ -3,11 +3,11 @@
 import numpy as np
 from rum import winters
 
-CHECK = dict(id="2.2", mark="in at least 14 of 17 draws", data=["checks/data/rum_rates_building.csv"], licence="Coulson and others 2004, read off figures; look at before a release", kind="open", expected="6 to 12", levels=["full"], minutes=1)
+CHECK = dict(id="2.2", mark="in at least 12 of 14 draws", data=["checks/data/rum_rates_building.csv"], licence="Coulson and others 2004, read off figures; look at before a release", kind="open", expected="6 to 12", levels=["full"], minutes=1)
 
 
 def run(level, data):
     alive, worst = winters("working")
-    calf, prime = (alive[np.arange(17), worst, k] for k in (0, 2))
+    calf, prime = (alive[np.arange(len(alive)), worst, k] for k in (0, 2))
     n = int((prime > calf).sum())
-    return dict(value=float(n), unit="of 17 draws", better="higher", passed=n >= 14, n=17, note=f"middle draw: calves {np.nanmedian(calf):.2f} alive, hinds of 2 to 8 {np.nanmedian(prime):.2f}; Rum's worst 0.39 and 0.92")
+    return dict(value=float(n), unit="of 14 draws", better="higher", passed=n >= 12, n=len(alive), note=f"middle draw: calves {np.nanmedian(calf):.2f} alive, hinds of 2 to 8 {np.nanmedian(prime):.2f}; Rum's worst 0.39 and 0.92")

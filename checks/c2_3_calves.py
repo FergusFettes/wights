@@ -10,4 +10,4 @@ def run(level, data):
     seen = np.median(np.genfromtxt(data.file("rum_rates_building.csv"), delimiter=",", names=True)["calf_winter_f"])
     alive, worst = winters("working")
     ours = np.nanmedian(np.where(np.arange(11)[None] != worst[:, None], alive[:, :, 0], np.nan))
-    return dict(value=float(abs(ours - seen)), unit="off", passed=bool(abs(ours - seen) <= 0.1), n=17, note=f"ours {ours:.2f}, Rum {seen:.2f}")
+    return dict(value=float(abs(ours - seen)), unit="off", passed=bool(abs(ours - seen) <= 0.1), n=len(alive), note=f"ours {ours:.2f}, Rum {seen:.2f}")

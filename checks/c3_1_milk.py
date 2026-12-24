@@ -1,4 +1,4 @@
-"""3.1 Share of hinds with a living calf that calve again, lost for each hind more per km2: a line through each draw's years, the middle of 17."""
+"""3.1 Share of hinds with a living calf that calve again, lost for each hind more per km2: a line through each draw's years, the middle draw."""
 
 import numpy as np
 from rum import runs

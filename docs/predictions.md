@@ -1363,3 +1363,5 @@ So how a body meets hunger, within these rules, is not why too many grown hinds 
 ## 65. The same 17 bodies on weald's mended ground (28d4b57)
 
 Working body, all else as it was. I expect fewer deer and a worse record: hinds over ten years 0.8 to 1.1 in the middle (1.45), since the start of 430 is now over what the hill feeds; prime hinds in the worst winter 0.60 to 0.75; mothers' slope about the same. The other way is possible for the winter: slower growth gives slower swings, so a smaller overshoot. Growth when few on this ground, the mark by which the 17 were picked, is asked again for all 40 draws: I expect 8 to 14 of the 17 still to pass 0.144.
+
+**The set of bodies, chosen again before the winter was opened.** Same rule as 46, hinds that are few must grow by 0.144 a year, nothing else read, all 40 draws on weald 28d4b57. The middle draw grows 0.107 (0.141 on the old ground). 14 pass: 0 3 5 6 8 12 13 20 21 22 23 31 32 39. Out: 11 18 27 35; in: 21. 13 of the 17 still pass, inside the 8 to 14 told. The mark of card 2.2, 14 of 17, becomes 12 of 14, the same share.

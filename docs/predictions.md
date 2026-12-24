@@ -1924,3 +1924,22 @@ Guinness et al. 1978, Rum, calves born 1971 to 1976: 0.18 of those born dead by 
 | card 2.3; Rum 0.62 | 0.69 | 0.69 | passes, 0.06 off |
 
 Prime hinds' worst winter 0.80, 0.81 before (paired, 0.005 lower). The old rates come nearer Rum in mark 1, 0.64, by two errors that cancel; these come further off with each half right. By themselves 6 of 14 bodies are within 0.10. The bodies part: 5, 8, 13 and 39 lose far too many (0.38 to 0.47 reach a year), most others some too few (0.65 to 0.80).
+
+**The picking, 82**, by the rule in use, all 40 draws, nothing else read: **18 pass** (14 to 20 told): the 14, and 18, 25, 27, 34. Growth of the middle draw when few 0.120 a year, 0.107 before. It was started while the last two of the 14 Rum runs were still out; nothing of it was read before marks 1 to 4 were in.
+
+**The cards on the new default and the 18 bodies:**
+
+| card | before, 14 | now, 14 | now, 18 | |
+|---|---|---|---|---|
+| 1.2 growth of a herd that is few | 0.177 | | 0.177 | PASS |
+| 2.1 prime hinds, worst winter; at least 0.85 | 0.81 | 0.80 | 0.80 | FAIL, as before |
+| 2.2 prime hinds outlive calves | 9 of 14 | 8 of 14 | 11 of 18 (15 asked, the share asked before) | FAIL, as before |
+| 2.3 a year old; Rum 0.62 | 0.63 | 0.69 | 0.67 | PASS |
+| 3.1 calving lost a hind more, with a calf; 0.04 to 0.08 | 0.046 | 0.041 | **0.038** | PASS before, **FAILS now** |
+| 3.2 hinds over ten years; Rum x2.25 | x1.11 | x1.10 | x1.10 | FAIL, as before |
+
+3.1 is lost, half by the rates and half by the four bodies the rule added. The rule was written before and the four stay.
+
+**Read after, at the limit** (25 km2, 18 bodies, two seeds, some 1,300 winters each; `scripts/limit.py`): half or more lost in 1.4 winters of 100, before and now; worst winter 0.98 and 0.97; deer 14.5 and 15.1 per km2; calves dead in winter 0.23 and 0.15; prime hinds' fat in November 8.3 and 8.4 %, in May 4.9 % both. **The calves were not why herds crash.**
+
+**What still rests on the old rates:** the held herds of 74 (calves alive over winter 0.72 to 0.79 there; more now, not run again), the crash rates of 71 and 78, and the 1 km form, whose rates were fitted to fine runs of the old bodies.

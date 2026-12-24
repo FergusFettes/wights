@@ -2112,3 +2112,22 @@ q (1 + **7.35** F) x deer x (grass + **0.173**) / (round + 0.173) / (offer + **1
 - **On poor hill ground the rule is a third too low**, at every number and both floors. Little there is grassland (0.18), and the rule knows only how grass is shared out, not how much there is: where there is little, deer turn to trees. "Fed", the form that could have told this, found nothing on the first three grounds, none so poor. No third fitting; the error goes with the rule.
 - **How much of the gap goes.** 85's low to high was 3 to 16 % of the browse at 5 deer on the Lakes box, a factor of 4.6, and part of it was the bodies' own wood floors. With one floor for all it is a factor of 2.5 to 2.8. That is the spread of eight bodies in ten and 85's held 16 of 18, so the two are not quite alike. What is left is the deer's own: no more of it comes from the ground.
 - On Rannoch body 27 ate next to no browse. I have not looked whether its herd lived.
+
+## 88. Live grass standing in dead: the bite of the whole stand (forecast)
+
+(85 to 87, the browsing rule, are on another branch until reviewed.)
+
+**What our deer do in January to March** (`scripts/winter_table.py`, one body, Rum's ground, 1974 to 1977, today's rule and with `one_day`): greens carry 230 to 276 kg live and 1,200 to 1,300 dead per ha (Gordon 1989, poorer greens: 270 and 1,660). They may eat dead grass and heath already, and do eat heather, 0.06 of the diet, 0.27 with `one_day`; dead grass 0.00 and 0.01. They are on greens 0.29 and 0.35 of the time, 0.28 of hinds' feeding sightings on Rum. So neither food is shut to them, and the first two guesses fall. What is wrong is the third: **live grass is bitten as if the dead were not there.** With 130 kg live among 920 dead a deer gets 0.12 of a full day's biting.
+
+**The rule** (`Species.sward`, off by default): live grass and its dead are one stand; all that stands sets how fast it is bitten; live is picked w times as readily as its part of the stand. **w = 3**, from the librarian's pairs (live-dead-diet-1.md): sheep in November 2.6, in late October 3.2; red deer stags in May and June 4.4; cattle 1 to 1.4. Tried at 1.5 and 6 beside it. No trial had under 900 kg live per ha, none was in December to March, none had hinds: **on our stands it is a stretch.** Spring, when w is higher (13 for sheep in May), is told too low by one number. Digestibility stays ours: live 0.57 and dead 0.36 in winter, measured 0.60 to 0.65 and 0.35 to 0.40 (Eadie & Black 1968, by way of Sibbald 1979, by the librarian).
+
+**Runs:** Rum's open years to 1985 on weald's plants, 18 bodies, `one_day=1` always; w = 0, 1.5, 3, 6. Short start: one body at w = 0 and 3; if hinds do not end higher at 3 it stops there.
+
+**Marks**, w = 3, the middle body, 81's: (1) a year old, of those born, mean of years within 0.10 of Rum's 0.61; (2) winter alone, first three, within 0.05 of 0.87; (3) deer over a year up by 1985, x1.5 asked; prime hinds' worst winter 0.92, within 0.05. And (4) hinds on greens in January to March 0.28, within 0.10.
+
+*Told:* hinds over ten years x0.47 rises to x0.9 to 1.3 at w = 3; prime hinds' worst winter 0.59 to 0.75 to 0.85: mark 3 fails still. Marks 1, 2 and 4 pass. w = 1.5 gives about half the gain, 6 half as much again. Heather falls below 0.15 of the diet, which is likely too little.
+
+**Which way for Rannoch and the trees:** a deer that gets more from thin grass turns less to twigs, and keeps its place on poor ground. So with this on, more bodies should stand on Rannoch and each deer should browse less there, by a quarter or so; the rule's miss there shrinks. If it is adopted the browsing rule is run again on Breckland and Rannoch.
+
+If it passes 1, 2 and 4 and does no worse than today's default on 3, it goes to the reviewer as a pair with `one_day`; no picking of bodies. A pass at one w only is told as that.
+Cost: rung 3, 25 min on the box in 6 jobs, 0 gpu-min, 0.1 GB, 18 paired bodies. Dropped if the short start fails.

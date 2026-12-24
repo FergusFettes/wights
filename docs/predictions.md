@@ -1761,3 +1761,16 @@ A look, no forecast: Clutton-Brock, Albon & Guinness 1982 came in, 43 known hind
 So the fault is 7 calves in 100, less than winter alone made it look. By November 0.14 of ours are dead, where Rum lost 0.11 to 0.36 by sex and year, 1974 to 1985; from November to May 0.21 of the rest.
 
 On Rum sons of hinds in large family groups died more than twice as often as those in small ones, 0.36 against 0.16, and daughters the same in both, 0.22 and 0.24. Ours has no such thing: at 15 it is daughters that die more. That goes to the parked row on mothers' ground and rank.
+
+## 78. Numbers to tell of a herd left alone, as it is now
+
+A look for the viewer's page (`scripts/told.py`), 25 km2 of mixed ground, 50 years after the first 20; the sd is of the yearly change in log numbers.
+
+| | deer per km2, mean of a run | any single year | yearly change, sd | half or more lost | worst year |
+|---|---|---|---|---|---|
+| default body, 14 seeds | 17 to 32 | 0.6 to 100 | 0.49 | 7 years in 100 | 0.98 |
+| working body, 14 seeds | 16 to 31 | 2 to 52 | 0.25 | 4 in 100 | 0.92 |
+| 14 bodies, each on its own ground | 1 to 29 | 0 to 57 | 0.13 (0.06 to 0.59) | 2 in 100 | 0.96 |
+| Rum 1974 to 1985, growing, not at its limit | | | 0.08 | none | 0.09 |
+
+The worst years nearly all follow a summer with 0.6 to 0.75 of the usual grass, which chance deals about one year in twelve. "Between 1 and over 100" was the spread of the first sweep of bodies and ground, long since cut to 14.

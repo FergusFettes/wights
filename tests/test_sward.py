@@ -1,30 +1,53 @@
-"""Live grass bitten out of a stand with dead in it."""
+"""Live and dead grass eaten as one stand."""
 
 import numpy as np
 import pytest
 
-from wights import RED_DEER
+from wights import RED_DEER, Herd
 from wights.engine import _sward
+from wights.standin import Square
+from wights.start import founders
 
 
-def shares(live, dead, sward=5.0):
-    """Parts of a day's full biting that can be live and dead."""
-    share, one = np.zeros((1, 3)), np.ones((1, 3))
-    _sward(0, 3, (np.array([[live, dead, 500.0]]) * 1e6).astype(np.int64), share, one, np.array([1, -1, -1]), 2, -1, RED_DEER._replace(sward=sward), 1.0)
-    return share[0] / RED_DEER.bite
+def stand(live, dead, sward=3.0):
+    """A full day's biting in shares of the gut, what a gut of it is worth, and the kinds' shares of that gut."""
+    K = 3
+    share, worth, order, part = np.ones((1, K)), np.ones((1, K)), np.zeros((1, K), np.int64), np.zeros((1, K))
+    per_gut, digest = np.array([[60.0, 50.0, 55.0]]), np.array([[0.6, 0.38, 0.45]])
+    s = RED_DEER._replace(sward=sward)
+    first = _sward(0, K, (np.array([[live, dead, 500.0]]) * 1e6).astype(np.int64), share, worth, order, per_gut, digest, part, np.array([1, -1, -1]), 2, -1, s, 1.0)
+    return first, share[0], worth[0], part[0], per_gut[0], digest[0]
 
 
-def test_one_stand_gives_one_bite():
-    s = shares(130.0, 920.0)
-    assert s[:2].sum() == pytest.approx(1.0)
-    assert s[0] == pytest.approx(650 / 1570)
-    assert s[2] == 0  # heather is not its business
+def test_every_mouthful_holds_live_and_dead():
+    first, share, worth, part, per_gut, digest = stand(130.0, 920.0)
+    grams = part * per_gut
+    assert first == 0 and part.sum() == pytest.approx(1.0)
+    assert grams[0] / grams.sum() == pytest.approx(390 / 1310)  # 0.30 live, of 0.12 standing
+    assert share[0] * grams.sum() == pytest.approx(RED_DEER.bite)  # over 920 kg stands, so a full day's biting
+    assert worth[0] == pytest.approx((grams * digest).sum() * RED_DEER.me * 1e-3)
+    assert (share[2], worth[2]) == (1, 1) and share[1] == 0  # heather is not its business; dead alone is not on offer
 
 
 def test_without_dead_it_is_the_old_rule():
     s = RED_DEER
-    assert shares(400.0, 0.0)[0] == pytest.approx((400 - s.leave) / (s.full - s.leave))
+    _, share, _, part, per_gut, _ = stand(400.0, 0.0)
+    assert part.tolist() == [1, 0, 0]
+    assert share[0] == pytest.approx(s.bite / per_gut[0] * (400 - s.leave) / (s.full - s.leave))
 
 
 def test_nothing_stands_nothing_is_bitten():
-    assert (shares(0.0, 0.0) == 0).all()
+    assert (stand(0.0, 0.0)[1][:2] == 0).all()
+
+
+def test_a_herd_eats_dead_with_the_live():
+    def dead_share(sward):
+        sq = Square(3000.0, 100.0, 1)
+        h = Herd(sq.land, sq.standing(0), 1, species=RED_DEER._replace(one_day=1, sward=sward))
+        founders(h, 60, seed=1)
+        e = sum(h.step(sq.food(h.month, h.standing)).eaten.sum((0, 1)) for _ in range(3))
+        assert h.stock.min() >= 0
+        return e[1] / e[:2].sum()
+
+    assert dead_share(3.0) > max(0.2, 2 * dead_share(0.0))
+    assert dead_share(3.0) > dead_share(10.0)

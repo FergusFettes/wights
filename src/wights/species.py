@@ -18,7 +18,7 @@ class Species(NamedTuple):
     one_day: int = 0  # 1: two feeding places in a day give half a day's biting each; 0: a whole day's each
     full: float = 920.0  # kg/ha of a food from which there is plenty
     leave: float = 20.0  # kg/ha that cannot be bitten off
-    sward: float = 0.0  # live grass is bitten out of the whole stand, dead and all, this many times as readily as its part of it; 0: each as if it stood alone
+    sward: float = 0.0  # live and dead grass are eaten together, bitten by all that stands, live this many times as readily as its weight; 0: each as if it stood alone
     twig_half: float = 5.0  # kg/ha of browse within reach at which half as much is bitten as where there is plenty
     twig_mix: float = 0.6  # weight of browse in a mixed diet, beside food of equal worth
     heath_mix: float = 0.0  # the same for heather; 0: only when better food runs out

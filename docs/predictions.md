@@ -2187,3 +2187,19 @@ A herd left alone, 25 km2, stand-in ground, 18 bodies, two seeds, 50 winters rea
 
 *Told at w = 3:* half or more lost in 0.2 to 0.8 winters of 100; worst winter 0.6 to 0.9; deer 16 to 22 per km2; the yearly change falls by a third. One day alone: 0.8 to 1.5, as in 80. This judges nothing by the number of deer. If heavy losses are more frequent than today's, the pair is not put forward.
 Cost: rung 3, 5 min on the box, 0 gpu-min, 0.1 GB, 18 bodies by 2 seeds.
+
+**Mark 4 of 88** (12 of 18 bodies in at w = 3 when read): hinds on greens in January to March 0.27, middle body, Rum 0.28: passes; with one day's biting alone 0.45. By body 0.08 to 0.49, 5 of 12 within 0.10.
+
+**What happened, 89: FAILED.** Half or more lost in 1.4 winters of 100 now, 1.4 with one day alone, **1.5** at w = 3, 1.6 at 6; worst winter 0.97, 0.93, 0.98, 0.99; deer 15.1, 21.7 (of the few bodies that lived), 16.3, 18.5 per km2; yearly change 0.13, 0.16, 0.12, 0.10. Told 0.2 to 0.8. By the rule written before, the pair is not put forward. **Biting is not why herds crash**, in either form.
+
+**And 88's pass is worth less than it looked: a fault of mine.** Dead was 0.00 of what those deer ate, where every animal measured on such stands ate 5 to 71 % dead. My rule let a deer bite the whole stand and swallow the live part only. So w was not the measured w. In the measured one live and dead come in the same mouthful, and the gut fills with dead. The runs of 88 and 89 are of that easier rule (kept at the commit before this); they show that access to live grass is enough to carry hinds through Rum's worst winter, not that deer have it.
+
+## 90. Live and dead in the same mouthful (forecast)
+
+`Species.sward` now does what was measured: a stand of grass is one food, its mouthful w x live to dead by weight, its worth and its room in the gut that mixture's. With 130 kg live among 920 dead at w = 3, 0.30 live. Deer leave it for heather where that is worth more.
+
+**Runs:** Rum to 1985 as in 88, `one_day=1`, 18 bodies, w = 3 all year (late autumn's) and 10 (between a deer's 4.4 to 7.9 and a sheep's 13 of May). Marks as in 88, for w = 3; (5) dead 0.3 to 0.7 of the grass eaten in January to March.
+
+*Told:* w = 3 FAILS: hinds over ten years x0.2 to 0.7, prime hinds' worst winter 0.55 to 0.75, calves' winter 0.75 to 0.85, since a winter diet of 0.45 to 0.50 digestible does not keep a hind on 55 g a day. Heather rises to 0.3 or more of the diet, hinds on greens fall to 0.15 to 0.25. w = 10: x0.6 to 1.1. If so, what is short is not the bite but the worth or the amount of winter food, or what a hind needs, and today's double biting stands in for it.
+Nothing is changed for a pass. Short start: body 3.
+Cost: rung 3, 15 min on the box in 6 jobs, 0 gpu-min, 0.1 GB, 18 paired bodies.

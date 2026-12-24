@@ -171,21 +171,30 @@ def _feed(a, b, K, order, share, worth, fill, able):
 
 
 @njit(cache=True)
-def _sward(c, K, stock, share, per_gut, into, h, twig, s, ha):
-    """Grass and the litter it dies into bitten as one stand: how fast by all that stands, live before dead by s.sward."""
-    stand = live = 0.0
+def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha):
+    """Grass and the litter it dies into eaten as one food, live and dead in every mouthful: how fast by all that stands, live picked s.sward times as readily as its weight. It takes the place of its first kind, whose number is returned; part is each kind's share of the gut it fills."""
+    stand, picked, first = 0.0, 0.0, -1
     for k in range(K):
+        part[c, k] = 0.0
         if k != h and k != twig and (into[k] >= 0 or (into == k).any()):
+            first = k if first < 0 else first
             x = stock[c, k] * 1e-6 / ha
             stand += x
-            live += x if into[k] >= 0 else 0.0
-    picked = s.sward * live + stand - live
+            part[c, k] = x * (s.sward if into[k] >= 0 else 1.0)
+            picked += part[c, k]
+            share[c, k] = worth[c, k] = 0.0
     if picked <= 0:
-        return
-    ease = max(0.0, min(1.0, (stand - s.leave) / (s.full - s.leave)))
+        return first
+    gut = 0.0
     for k in range(K):
-        if k != h and k != twig and (into[k] >= 0 or (into == k).any()):
-            share[c, k] = s.bite / per_gut[c, k] * ease * stock[c, k] * 1e-6 / ha * (s.sward if into[k] >= 0 else 1.0) / picked
+        part[c, k] /= picked * per_gut[c, k]
+        gut += part[c, k]
+    for k in range(K):
+        part[c, k] /= gut
+        worth[c, first] += part[c, k] * per_gut[c, k] * digest[c, k] * s.me * 1e-3
+    share[c, first] = s.bite * gut * max(0.0, min(1.0, (stand - s.leave) / (s.full - s.leave)))
+    order[c] = np.argsort(-worth[c])
+    return first
 
 
 @njit(cache=True)
@@ -314,7 +323,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             worth[c, k] = per_gut[c, k] * digest[c, k] * s.me * 1e-3
             keep_day[c, k] = (1 - loss[c, k]) ** (1.0 / days)
         order[c] = np.argsort(-worth[c])
-    share = np.empty((C, K))
+    share, part, first = np.empty((C, K)), np.zeros((C, K)), -1
     asked = np.zeros((C, K), np.int64)
     m = len(ident)
     req = np.zeros((m, 2, K), np.int64)
@@ -363,7 +372,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     share[c, k] = s.bite / per_gut[c, k] * stock[c, k] * 1e-6 / (stock[c, k] * 1e-6 + s.twig_half * ha)
                 asked[c, k] = 0
             if s.sward > 0:
-                _sward(c, K, stock, share, per_gut, into, h, twig, s, ha)
+                first = _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha)
         # bodies as they stand this morning
         sires[:] = 0
         for i in range(n):
@@ -529,6 +538,12 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 _browse(a, b, K, share, worth, fill, able, s.heath_mix, h)
             if twig >= 0:
                 _browse(a, b, K, share, worth, fill, able, s.twig_mix, twig)
+            if first >= 0:  # the stand's mouthfuls, by kind
+                for q in range(2):
+                    whole = fill[q, first]
+                    for k in range(K):
+                        if part[spots[i, q], k] > 0:
+                            fill[q, k] = whole * part[spots[i, q], k]
             for q in range(2):
                 for k in range(K):
                     c = spots[i, q]

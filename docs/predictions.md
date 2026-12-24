@@ -1430,3 +1430,18 @@ The kept three are scored once, when the rule is fixed. Beside them goes Rum, op
 | mixed | 0.2 | 0.35 | 0.75 |
 
 The closed wood is where they matter, having little in reach. Rum, open hill: no change at all, to the bit.
+
+**What happened in the three woods.** Share of the browse taken, mean of four bodies (forecast): young 0.08, 0.18, 0.48 (0.08, 0.16, 0.45); mixed 0.20, 0.38, 0.63 (0.2, 0.35, 0.75); closed 0.53, 0.68, 0.69 (0.6, 0.8, 0.95). As told but for the closed wood at 30, where the herd of body 22 starved back to 1 per km2. The bodies differ more than the forecast let on: body 22 takes a quarter of what body 8 does. Hainich choice gives oak about twice the bites of the Scottish, birch rather over half: which tree comes through turns on it.
+
+## 69. The kept diets (forecast)
+
+Another reader, told to give no diet value, described the three sites. Portugal 2023 cannot be scored: no ground cover given, seasons pooled in its table. It stays shut. The other two are scored once, rule and numbers as they stand (`scripts/kept_diets.py`, six bodies, mean over the grounds guessed):
+
+| | what | forecast | range over grounds and bodies | passes if |
+|---|---|---|---|---|
+| Białowieża 1980 | trees, shrubs and dwarf shrubs, autumn, dry weight | 0.33 | 0.20 to 0.65 | within 0.15 |
+| | winter | 0.54 | 0.30 to 0.86 | within 0.15 |
+| Cairngorms 2011 | trees, January | 0.02 | 0.01 to 0.06 | under 0.10 |
+| | April | 0.03 | 0.00 to 0.15 | under 0.10 |
+
+Told now: the hill deer eat 97 % grass in January and no heather. Scottish hill deer eat more heather in winter (Latham 1999), so that is wrong whatever the kept diets say; it is the old heather fault, not this rule's.

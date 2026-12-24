@@ -12,7 +12,7 @@ class Pasture(Square):
 
     def __init__(self, land, grassland, heath, wet, seed=0, supply=Supply(chill=0.0)):
         self.p, self.seed, self.weather, self.land = supply, seed, None, land
-        self.open = np.stack(np.broadcast_arrays(grassland, heath, wet), -1).astype(float)
+        self.open = np.stack([np.broadcast_to(np.asarray(v, float), land.shape) for v in (grassland, heath, wet)], -1)
         self.age = self.last = None
         self.lay(np.zeros(land.shape))
 

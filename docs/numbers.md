@@ -10,7 +10,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 |---|---|---|---|---|---|---|
 | rules | 6 | 3 | 12 | 18 | 6 | 45 |
 | constants | 12 | 33 | 27 | 62 | 22 | 156 |
-| tables | 4 | 6 | 9 | 15 | 10 | 44 |
+| tables | 4 | 6 | 9 | 15 | 11 | 45 |
 
 ## Red deer, `species.py`
 
@@ -232,6 +232,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `browse.SEEDLING_YEARS` | from seed to 1.3 m where nothing bites; range 4 to 15 | 6.0 | assumed |  |
 | `browse.SEEDLING_DEATH` | a year, over that time; range 0.02 to 0.25; the clipping trial lost 0.01 to 0.05 a year uncut; Creag Meagaidh 0 to 0.25 | 0.1 | assumed |  |
 | `browse.HELD` | a rule for 1 km fitted to the mean of those of our own 18 bodies that kept half their deer or more, on five grounds, by the deer that stood, one day of biting a day. low, middle, high: the 10th, 50th and 90th place of bodies and of twig_mix 0.6 and 2.0 (docs/predictions.md 87) | in the code | fitted |  |
+| `browse.MOST` | the most a deer of ours eats in a year, 380 to 750 kg by body, from the fine model (docs/predictions.md 87) | 7.5 | fitted |  |
 | `browse.POOR` | the grass round about on the grounds where the rule was too low, Rannoch 0.19 and the Ladder hills 0.15, and where it was not, 0.25 and more (docs/predictions.md 87) | in the code | fitted |  |
 | `browse.FLOOR` | the most grass and herbs measured under beech to mixed woods, 137 g per m2 a year (docs/predictions.md 63) | 1370.0 | published, read there | molder2014 |
 | `browse.SCOTTISH` | bites for the same plants on offer, birch 1. Birch, rowan, aspen, willow and oak from 15 birchwoods; ash and beech as birch by Harmer and Gill; elm, lime, hornbeam and hazel as birch, alder and the evergreens half, assumed | in the code | adapted, read there | kirkland2026, harmergill2000 |
@@ -284,5 +285,5 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | a herd held at a number | once a year, at the end of October, animals taken at random, each with the same chance, until the number stands | 15485863 apart for the taking; 100 ha in a km2 | assumed |  | a stand-in for wolves and hunters; real ones choose by age, sex and place | `held.hold` |
 | food on small trees | BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each |  | adapted, as another quotes it | huber2019 | the leaves are ForClim's, as weald holds them, made on trees and not on saplings; the even crown, the mouth's share and the seedlings are assumed. No kg under 2 m was found for British trees | `browse.within`, `browse.offer` |
 | who is bitten | share bitten = 1 - exp(-choice x pressure), pressure such that it adds up to what was eaten | 60.0 bisections, and the pressure past which nothing is left | assumed |  | the usual form of bites falling at random; what is eaten of browse in all comes from the herd | `browse.split` |
-| what a held herd takes from 1 km2 | eaten = offer x (1 - exp(-q (1 + more x floor x crowns / 1000) x deer (grass + pull) / (grass round about + pull) / (offer + c))) |  | fitted |  | to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch | `browse.taken` |
+| what a held herd takes from 1 km2 | eaten = offer x (1 - exp(-q (1 + more x floor x crowns / 1000) x deer (grass + pull) / (grass round about + pull) / (offer + c))) |  | fitted |  | to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch | `browse.taken`, `browse.known` |
 | what bites do | growth lost = share bitten; killed = KILL x share; seedlings through = exp(-SEEDLING_DEATH x years more) x (1 - KILL x share)^years, years = SEEDLING_YEARS / (1 - share) | 0.98 most by which a seedling is held back in a year | adapted, read there | harmergill2000, kirkland2026, tanentzap2013 | seedlings with every new shoot cut hardly thickened and died 0.03 to 0.05 a year faster; straight lines between none and all are assumed, and so is the wait of a seedling held back | `browse.effect` |

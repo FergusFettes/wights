@@ -8,7 +8,7 @@ TREES = tuple(browse.SCOTTISH)
 
 
 def answers(z):
-    out = {"offer": browse.offer(z["stems"], z["dbh"], z["height"], z["seedlings"])}
+    out = {"known": browse.known(z["grass_round"]), "offer": browse.offer(z["stems"], z["dbh"], z["height"], z["seedlings"])}
     on = out["offer"]  # stems, seedlings, crowns and grass are all told per land, not per square
     for k, rule in browse.HELD.items():
         eaten = out[f"taken_{k}"] = browse.taken(z["deer"], on.sum(-1), z["crowns"], z["floor"], z["grass"], z["grass_round"], rule)

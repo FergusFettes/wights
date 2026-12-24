@@ -345,7 +345,7 @@ rules:
     how: the usual form of bites falling at random; what is eaten of browse in all comes from the herd
     numbers: {60.0: 'bisections, and the pressure past which nothing is left'}
   what a held herd takes from 1 km2:
-    code: [browse.taken]
+    code: [browse.taken, browse.known]
     equation: 'eaten = offer x (1 - exp(-q (1 + more x floor x crowns / 1000) x deer (grass + pull) / (grass round about + pull) / (offer + c)))'
     status: fitted
     cite: []
@@ -566,6 +566,7 @@ tables:
   browse.SEEDLING_YEARS: {status: prior, read: none, cite: [], what: 'from seed to 1.3 m where nothing bites; range 4 to 15'}
   browse.SEEDLING_DEATH: {status: prior, read: none, cite: [], what: 'a year, over that time; range 0.02 to 0.25; the clipping trial lost 0.01 to 0.05 a year uncut; Creag Meagaidh 0 to 0.25'}
   browse.HELD: {status: fitted, read: none, cite: [], what: 'a rule for 1 km fitted to the mean of those of our own 18 bodies that kept half their deer or more, on five grounds, by the deer that stood, one day of biting a day. low, middle, high: the 10th, 50th and 90th place of bodies and of twig_mix 0.6 and 2.0 (docs/predictions.md 87)'}
+  browse.MOST: {status: fitted, read: none, cite: [], what: 'the most a deer of ours eats in a year, 380 to 750 kg by body, from the fine model (docs/predictions.md 87)'}
   browse.POOR: {status: fitted, read: none, cite: [], what: 'the grass round about on the grounds where the rule was too low, Rannoch 0.19 and the Ladder hills 0.15, and where it was not, 0.25 and more (docs/predictions.md 87)'}
   browse.FLOOR: {status: published, read: source, cite: [molder2014], what: 'the most grass and herbs measured under beech to mixed woods, 137 g per m2 a year (docs/predictions.md 63)'}
   browse.SCOTTISH: {status: adapted, read: source, cite: [kirkland2026, harmergill2000], what: 'bites for the same plants on offer, birch 1. Birch, rowan, aspen, willow and oak from 15 birchwoods; ash and beech as birch by Harmer and Gill; elm, lime, hornbeam and hazel as birch, alder and the evergreens half, assumed'}

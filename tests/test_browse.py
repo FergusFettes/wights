@@ -61,10 +61,18 @@ def test_water_in_a_square_changes_nothing_on_its_land():
 def test_grass_under_trees_past_what_was_measured_does_not_count():
     at = lambda floor: browse.taken(1, 1e6, 0.8, floor, 0.3, 0.3)  # noqa: E731
     assert at(6000) == at(browse.FLOOR) > at(1000)
-    assert at(browse.FLOOR) * 100 < 750  # kg a deer a year: all that ours eat
 
 
 def test_only_high_takes_more_on_poor_ground():
     at = lambda k, r: float(browse.taken(1e-6, 10.0, 0.4, 400, r, r, browse.HELD[k]))  # noqa: E731
     assert at("high", 0.15) == pytest.approx(1.4 * at("high", 0.4))
     assert at("middle", 0.15) == pytest.approx(at("middle", 0.4))
+
+
+def test_no_deer_eats_more_browse_than_it_eats_of_everything():
+    for rule in browse.HELD.values():
+        assert browse.taken(1, 1e6, 0.8, 1370, 0.15, 0.15, rule) * 100 <= 750
+
+
+def test_poor_ground_is_not_known():
+    assert browse.known(np.array([0.1, 0.24, 0.25, 0.6])).tolist() == [False, False, True, True]

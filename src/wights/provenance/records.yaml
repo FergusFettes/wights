@@ -451,7 +451,7 @@ constants:
   species.accident_f: {status: prior, read: none, cite: [], range: '1 to 4 % a year', how: ''}
   species.accident_m: {status: prior, read: none, cite: [], range: '2 to 6 % a year', how: ''}
   species.newborn: {status: fitted, read: source, cite: [coulson2004], range: '8 to 20 % in all', how: ''}
-  species.frail: {status: fitted, read: source, cite: [coulson2004], range: '0 to 0.003', how: 'set to Rum 1974 to 1976'}
+  species.frail: {status: fitted, read: source, cite: [coulson2004], range: '0 to 0.003', how: 'IN DOUBT: set to Rum 1974 to 1976 by a column most likely misread; 0.0008 by Guinness et al. 1978 (docs/predictions.md 81)'}
   species.rut_age: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}
   species.rut_from: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}
   species.rut_to: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}

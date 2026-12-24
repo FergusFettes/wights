@@ -106,7 +106,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `accident_f` | 6e-05 |  | assumed | 1 to 4 % a year |  |  |
 | `accident_m` | 0.0001 |  | assumed | 2 to 6 % a year |  |  |
 | `newborn` | 0.004 | over the first 30 days | fitted, read there | 8 to 20 % in all | coulson2004 |  |
-| `frail` | 0.0015 | first winter, December to April, whatever the cause: SET TO RUM 1974 TO 1976 | fitted, read there | 0 to 0.003 | coulson2004 | set to Rum 1974 to 1976 |
+| `frail` | 0.0015 | first winter, December to April, whatever the cause: SET TO RUM 1974 TO 1976 | fitted, read there | 0 to 0.003 | coulson2004 | IN DOUBT: set to Rum 1974 to 1976 by a column most likely misread; 0.0008 by Guinness et al. 1978 (docs/predictions.md 81) |
 | `rut_age` | 5.0 | years, holding hinds | assumed, as another quotes it |  | mitchell1977 |  |
 | `rut_from` | 268 |  | assumed, as another quotes it |  | mitchell1977 |  |
 | `rut_to` | 298 |  | assumed, as another quotes it |  | mitchell1977 |  |

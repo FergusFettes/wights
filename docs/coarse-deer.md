@@ -8,14 +8,14 @@ The first plan was counts by class in each cell. It failed: homes shift by some 
 
 **A year**
 
-1. Room. A cell has room for so many deer, by its ground: some 50 to 60 per km2 on grassland, 10 on heath, 7 to 20 on wet ground, 11 to 18 in wood, as the fine model's herds came to be spread. Crowding is deer over room in the cell and the eight round it.
+1. Room. A cell has room for so many deer, by its ground: some 50 to 60 per km2 on grassland, 10 on heath, 7 to 20 on wet ground, 11 to 18 in wood, as the fine model's herds came to be spread. Crowding is deer over room in the cell and the eight round it. Wear is the same over the last ten years or so and within 3 km: the ground remembers. Without it herds never level off.
 2. A grown stag within two cells, or no calves.
-3. Deaths and calves by class and crowding, shifted by the year. The year is drawn whole from those of the fine model, so all classes suffer together, with some spread added so that a year may be worse than any seen. No year remembers the last: in the fine model none does.
-4. Homes shift toward better ground next door, and toward better ground within reach of a trip of 2 km or more, plus what was left over in the fine model, long shifts among it. Young stags look at four places some 3 km off and take the emptiest.
+3. Deaths and calves by class, crowding and wear, shifted by the year. The year is drawn whole from those of the fine model, so all classes suffer together, with some spread added so that a year may be worse than any seen. No year remembers the last: in the fine model none does.
+4. Homes shift toward better ground next door, and toward better ground within reach of a trip of 2 km or more, better meaning less grazed of late years and by enough to pay for the walk, plus what was left over in the fine model, long shifts among it. Young stags look at four places some 3 km off and take the emptiest.
 
 **Why deer spread in the fine model.** Mostly by trips. A hind on a trip who finds fresh ground lingers, since staying costs no walk, and each day there draws her home that way by `drift`. That gives nine tenths of the front's steady going. Real hinds mostly come back from such trips (34 of 40 in Norway), and how long they linger on empty ground is not measured. So the speed of the front rests on this rule and on `drift` together.
 
-**Passing over.** Fine to coarse keeps every animal, its age, sex, name and home: exact. Coarse to fine must make up weight and fat, usual for that age, season and crowding, and tie calves to mothers.
+**Passing over.** Fine to coarse keeps every animal, its age, sex, name and home: exact. The ground's memory must go over with them. Coarse to fine must make up weight and fat, usual for that age, season and crowding, and tie calves to mothers.
 
 **Knobs:** cell size; reach of trips; `drift`, 1 as in the fine model; cells within which a stag is found; the spread added to years.
 

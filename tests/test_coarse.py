@@ -8,8 +8,8 @@ from wights.coarse import Coarse, Rates
 
 @pytest.fixture
 def rates():
-    live = np.tile([3.0, -0.3], (10, 1))
-    return Rates(live, np.tile([0.5, -0.2], (5, 1)), np.zeros((3, 15)), 0.1, np.full((3, 2), 0.1), np.random.default_rng(0).normal(0, 0.2, (3, 50, 2)), 3.0, 4, np.full(4, 20.0))
+    live = np.tile([3.0, -0.2, -0.2], (10, 1))
+    return Rates(live, np.tile([0.5, -0.1, -0.2], (5, 1)), np.zeros((3, 15)), 0.1, np.full((3, 2), 0.1), np.random.default_rng(0).normal(0, 0.2, (3, 50, 2)), 3.0, 4, np.full(4, 20.0))
 
 
 def herd(rates, n=300, sexes=2, **kw):

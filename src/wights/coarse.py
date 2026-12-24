@@ -10,14 +10,17 @@ from .engine import _mix, draw
 
 CLASS = ("calf", "yearling", "two", "grown", "old")  # in each sex: under 1, 1, 2, 3 to 8, 9 and more
 TYPICAL = 20.0  # crowding is told as deer per km2 of ground with room for so many
-FILL = 0.1  # share of its room at which a cell is worth half as much
+FILL = 0.1  # share of its room, held of late years, at which a cell is worth half as much
+SLOW = 10.0  # years or so that ground remembers its deer
+WIDE = 3  # cells round a deer whose past crowding tells on it: wear
+COST = 10.0  # deer per km2 of room, fresh, that must be found before staying pays for the walk
 PARTS = 64  # the deer are worked in so many parts, on as many cores as there are
 LIVE, CALVE, SEX, SHIFT, LOOK = 1, 2, 3, 4, 16  # what a draw is for
 
 
 class Rates(NamedTuple):
-    live: np.ndarray  # 10 x 2, hinds then stags: log odds of living the year, at no crowding and for each log(1 + crowding)
-    calve: np.ndarray  # 5 x 2: of a hind having a calf alive next November
+    live: np.ndarray  # 10 x 3, hinds then stags: log odds of living the year, at no crowding, for each log(1 + crowding) and for each log(1 + wear)
+    calve: np.ndarray  # 5 x 3: of a hind having a calf alive next November
     years: np.ndarray  # years x 15: how each year shifted `live` and `calve`; whole years are drawn, so classes suffer together
     blur: float  # spread added to a drawn year, so that a year may be worse than any seen
     pull: np.ndarray  # 3 x 2, calves, hinds, stags: km a year a home shifts for each unit of `pulls`, next door and by trips
@@ -28,15 +31,15 @@ class Rates(NamedTuple):
 
 
 @njit(cache=True, parallel=True)
-def pulls(heads, room, reach):
-    """What pulls a home from each cell with deer, east and north: ground next to it, and better ground that a trip of 2 km or more would find, where a hind lingers.
-    Worth of a cell: its room, less as it fills. Trips fall with distance as in the fine model (r^-1.6 beyond r), and a day spent far off pulls by the distance."""
-    ny, nx = heads.shape
+def pulls(past, room, reach):
+    """What pulls a home from each cell, east and north: ground next to it, and better ground that a trip of 2 km or more would find, where a hind lingers.
+    Worth of a cell: its room, less as it has been grazed of late years (`past`). Trips fall with distance as in the fine model (r^-1.6 beyond r), and a day spent far off pulls by the distance."""
+    ny, nx = past.shape
     worth = np.zeros((ny, nx))
     for v in range(ny):
         for u in range(nx):
             if room[v, u] > 0:
-                worth[v, u] = room[v, u] / (1 + heads[v, u] / room[v, u] / FILL)
+                worth[v, u] = room[v, u] / (1 + past[v, u] / room[v, u] / FILL)
     spots = [(b, a) for b in range(-reach, reach + 1) for a in range(-reach, reach + 1) if 0 < np.hypot(a, b) <= reach]
     m = len(spots)
     by, ax, close, trip = np.empty(m, np.int64), np.empty(m, np.int64), np.empty(m), np.zeros(m)
@@ -48,7 +51,7 @@ def pulls(heads, room, reach):
     out = np.zeros((ny, nx, 2, 2))
     for v in prange(ny):
         for u in range(nx):
-            if heads[v, u] == 0:
+            if past[v, u] == 0:
                 continue
             here = worth[v, u]
             e0 = n0 = e1 = n1 = 0.0
@@ -57,7 +60,7 @@ def pulls(heads, room, reach):
                 if p < 0 or q < 0 or p >= ny or q >= nx:
                     continue
                 w = worth[p, q]
-                part = 1 / (w + here)
+                part = 1 / (w + here + COST)
                 near = close[i] * w * part
                 e0 += near * ax[i]
                 n0 += near * by[i]
@@ -69,8 +72,33 @@ def pulls(heads, room, reach):
     return out
 
 
+@njit(cache=True)
+def around(a, k):
+    """Sum of `a` over the cells within k each way, the map's edge allowed for."""
+    ny, nx = a.shape
+    s = np.zeros((ny + 1, nx + 1))
+    for v in range(ny):
+        row = 0.0
+        for u in range(nx):
+            row += a[v, u]
+            s[v + 1, u + 1] = s[v, u + 1] + row
+    out = np.empty((ny, nx))
+    for v in range(ny):
+        for u in range(nx):
+            v0, v1, u0, u1 = max(0, v - k), min(ny, v + k + 1), max(0, u - k), min(nx, u + k + 1)
+            out[v, u] = s[v1, u1] - s[v0, u1] - s[v1, u0] + s[v0, u0]
+    return out
+
+
+@njit(cache=True)
+def wear(past, room):
+    """Crowding of late years in the country round each cell: ground long grazed feeds deer worse than ground lately filled."""
+    d, area = around(past, WIDE), around(room, WIDE)
+    return np.where(area > 0, TYPICAL * d / np.maximum(area, 1e-9), 0.0)
+
+
 @njit(cache=True, parallel=True)
-def step(who, sex, age, x, y, room, seed, year, live, calve, shift, pull, wander, leave, looks, mate, drift, reach):
+def step(who, sex, age, x, y, room, past, seed, year, live, calve, shift, pull, wander, leave, looks, mate, drift, reach):
     ny, nx = room.shape
     n = len(who)
     heads, stags = np.zeros((ny, nx)), np.zeros((ny, nx), np.bool_)
@@ -78,7 +106,7 @@ def step(who, sex, age, x, y, room, seed, year, live, calve, shift, pull, wander
         v, u = int(y[i]), int(x[i])
         heads[v, u] += 1
         stags[v, u] |= sex[i] == 1 and age[i] >= 3
-    crowd, sire, flow = np.zeros((ny, nx)), np.zeros((ny, nx), np.bool_), pulls(heads, room, reach)
+    crowd, sire, flow = np.zeros((ny, nx)), np.zeros((ny, nx), np.bool_), pulls(past, room, reach)
     for v in range(ny):
         for u in range(nx):
             if heads[v, u] == 0:
@@ -90,6 +118,7 @@ def step(who, sex, age, x, y, room, seed, year, live, calve, shift, pull, wander
                     area += room[b, a]
             crowd[v, u] = np.log1p(TYPICAL * d / area)
             sire[v, u] = stags[max(0, v - mate) : v + mate + 1, max(0, u - mate) : u + mate + 1].any()
+    tired = np.log1p(wear(past, room))
     # Each part writes to its own stretch, wide enough for all its deer and a calf a hind; then they are closed up in order.
     cut = np.array([n * p // PARTS for p in range(PARTS + 1)])
     first, last = np.zeros(PARTS + 1, np.int64), np.zeros(PARTS, np.int64)
@@ -103,8 +132,8 @@ def step(who, sex, age, x, y, room, seed, year, live, calve, shift, pull, wander
             v, u, me = int(y[i]), int(x[i]), who[i]
             k = min(age[i], 3) if age[i] < 9 else 4
             c = sex[i] * 5 + k
-            lives = draw(seed, me, year, LIVE) < 1 / (1 + np.exp(-(live[c, 0] + live[c, 1] * crowd[v, u] + shift[c])))
-            calf = sex[i] == 0 and k > 0 and sire[v, u] and draw(seed, me, year, CALVE) < 1 / (1 + np.exp(-(calve[k, 0] + calve[k, 1] * crowd[v, u] + shift[10 + k])))
+            lives = draw(seed, me, year, LIVE) < 1 / (1 + np.exp(-(live[c, 0] + live[c, 1] * crowd[v, u] + live[c, 2] * tired[v, u] + shift[c])))
+            calf = sex[i] == 0 and k > 0 and sire[v, u] and draw(seed, me, year, CALVE) < 1 / (1 + np.exp(-(calve[k, 0] + calve[k, 1] * crowd[v, u] + calve[k, 2] * tired[v, u] + shift[10 + k])))
             if not (lives or calf):
                 continue
             tx, ty = x[i], y[i]
@@ -146,10 +175,11 @@ class Coarse:
     """x, y: homes in km from the map's first corner. room: deer each cell has room for, its ground times `Rates.room`, 0 on water.
     drift: how readily homes shift, 1 as in the fine model. mate: cells within which a stag is found. reach: cells within which a trip counts."""
 
-    def __init__(self, sex, age, x, y, room, rates, seed=0, year=0, mate=2, drift=1.0, reach=11, who=None):
+    def __init__(self, sex, age, x, y, room, rates, seed=0, year=0, mate=2, drift=1.0, reach=11, who=None, past=None):
         n = len(sex)
         self.deer = (np.arange(n) if who is None else np.asarray(who, np.int64), np.asarray(sex, np.int8), np.asarray(age, np.int16), np.asarray(x, float), np.asarray(y, float))
         self.room, self.r, self.seed, self.year, self.mate, self.drift, self.reach = np.asarray(room, float), rates, seed, year, mate, drift, reach
+        self.past = np.zeros(self.room.shape) if past is None else np.array(past, float)  # deer in each cell of late years; none: ground no deer has grazed
 
     @property
     def n(self):
@@ -162,9 +192,11 @@ class Coarse:
         return t[k] + self.r.blur * np.sqrt(-2 * np.log(draw(self.seed, me, self.year, 1))) * np.cos(2 * np.pi * draw(self.seed, me, self.year, 2))
 
     def step(self):
-        r = self.r
+        r, (ny, nx) = self.r, self.room.shape
+        heads = np.bincount(self.deer[4].astype(np.int64) * nx + self.deer[3].astype(np.int64), minlength=ny * nx).reshape(ny, nx)
+        self.past += (heads - self.past) / SLOW
         if self.n:
-            self.deer = step(*self.deer, self.room, self.seed, self.year, r.live, r.calve, self.shift(), r.pull, r.wander, r.leave, r.looks, self.mate, self.drift, self.reach)
+            self.deer = step(*self.deer, self.room, self.past, self.seed, self.year, r.live, r.calve, self.shift(), r.pull, r.wander, r.leave, r.looks, self.mate, self.drift, self.reach)
         self.year += 1
 
 

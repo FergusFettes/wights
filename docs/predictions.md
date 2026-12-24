@@ -2096,3 +2096,20 @@ The runs of 86 again, every arm on all five grounds, each row with the deer that
 Cost: rung 2, 6 min on the box, 0 gpu-min, 0.1 GB, one seed.
 
 **Fitted and frozen, 87, before the new boxes were looked at** (`scripts/stood_fit.py fit`). Bodies that kept fewer than half their deer, of 18, by arm: 1 to 3 on the made-up ground, 2 to 3 Humber, 1 to 4 Lakes, 1 Breckland, 5 to 10 Rannoch. q (1 + **4.74** F) x deer x (grass + **0.191**) / (round + 0.191) / (offer + **21.0**), q low **0.547**, middle **0.853**, high **1.367**. High over low 2.5 (2.2 told). With 21.0 for 12.2 the numbers are not to be set beside 86's one by one; on 10 kg of offer one deer's middle share is up by about half. Each ground left out in turn: told over fine 0.93 to 1.00 Lakes, 1.11 to 1.22 Humber, 1.09 to 1.20 Breckland, 0.96 to 1.39 made up, **0.58 to 0.65 Rannoch**.
+
+**What happened, 87: the chalk passes the main mark, the hill FAILS.** One look, 18 bodies, those that kept half their deer:
+
+| box; deer, floor | stood | fine: middle (range) | middle over fine | held |
+|---|---|---|---|---|
+| chalk; 5, 250 | 34 of 36 | 0.069 (0.025 to 0.149) | 1.06 | 26 of 34 |
+| 5, 800 | 34 of 36 | 0.114 (0.039 to 0.189) | 1.09 | 25 of 34 |
+| 2, 400 | 17 of 18 | 0.025 | **1.46** | **10 of 17** |
+| 10, 400 | 17 of 18 | 0.127 | **1.28** | 12 of 17 |
+| Ladder hills; 5, 250 | 21 of 36 | 0.080 (0.030 to 0.178) | **0.71** | 14 of 21 |
+| 5, 800 | 25 of 36 | 0.128 (0.052 to 0.242) | **0.75** | **14 of 25** |
+| 2, 400 | 14 of 18 | 0.032 | 0.96 | **7 of 14** |
+| 10, 400 | 8 of 18 | 0.157 | **0.73** | **3 of 8** |
+
+Chalk: 1 passes, 2 passes at 5 deer, 3 fails. The hill fails 1, as told, and 2 and 3 but for one arm each. The arms at 2 and 10 were run at a mix of 0.6 only and the middle is of both mixes, which alone puts it some 14 % over there; that was mine to see before.
+
+**By how poor the ground is** (open grass, share of the country round; middle over fine at 5 deer, two floors): Ladder hills 0.15, 0.71 and 0.75; Rannoch 0.19, 0.85 and 0.75; Humber 0.25, 1.35 and 1.24; Lakes 0.37, 1.11 and 1.02; Breckland 0.59, 1.01 and 1.04; chalk 0.64, 1.06 and 1.09. So under a fifth of open grass the rule is a quarter to a third too low, and `high` is raised 1.4 times there, fading out by a quarter. Those squares are to be marked as not known: most of our bodies cannot live there at 5, and they eat too little heather. No fitting after this but for a change in the deer themselves.

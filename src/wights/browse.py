@@ -18,8 +18,9 @@ SEEDLING_DEATH = 0.1  # a year, over that time
 SCOTTISH = {"birch": 1.0, "rowan": 1.9, "aspen": 1.7, "willow": 1.0, "oak": 0.8, "ash": 1.0, "elm": 1.0, "lime": 1.0, "hornbeam": 1.0, "hazel": 1.0, "beech": 1.0, "alder": 0.5, "pine": 0.5, "holly": 0.5, "yew": 0.5, "juniper": 0.5}  # fmt: skip
 HAINICH = SCOTTISH | {"oak": 5.2, "ash": 2.8, "elm": 4.1, "hornbeam": 1.5, "lime": 1.2, "beech": 0.4}
 
-# What one deer per km2 takes in a year from the trees of a square of 1 km, fitted to our own fine herds that stood at 1 to 10 (docs/predictions.md 87): kg per ha wanted where nothing grows under trees, how many times more for each 1,000 kg per ha a year of grass that does, kg per ha on offer at which finding it is half the trouble, and grass's pull (small, strong)
-HELD = {"low": (0.547, 4.74, 21.0, 0.191), "middle": (0.853, 4.74, 21.0, 0.191), "high": (1.367, 4.74, 21.0, 0.191)}
+# What one deer per km2 takes in a year from the trees of a square of 1 km, fitted to our own fine herds that stood at 1 to 10 (docs/predictions.md 87): kg per ha wanted where nothing grows under trees, how many times more for each 1,000 kg per ha a year of grass that does, kg per ha on offer at which finding it is half the trouble, grass's pull (small, strong), and how many times more they take on poor ground: high carries what the rule misses there
+HELD = {"low": (0.547, 4.74, 21.0, 0.191, 1.0), "middle": (0.853, 4.74, 21.0, 0.191, 1.0), "high": (1.367, 4.74, 21.0, 0.191, 1.4)}
+POOR = (0.20, 0.25)  # share of open grass round about: poor ground up to the first, none past the second; on poor ground most of our bodies cannot keep 5 per km2, and what deer do there is not known
 FLOOR = 1370.0  # kg per ha a year: the most grass measured under trees; past it the straight line above is not to be trusted
 
 
@@ -39,7 +40,8 @@ def offer(stems, dbh, height, seedlings=0.0, reach=REACH, light=1.0, xp=np):
 def taken(deer, on_offer, crowns, floor, grass, grass_round, rule=HELD["middle"], xp=np):
     """kg dry per ha of LAND of browse a held herd eats in a year from a square of 1 km. Water is left out of every input and of the answer: times the square's land share for kg per ha of the square.
     deer: that truly stand, per km2 of land, the same over the country round. on_offer: offer() summed over trees, kg per ha of land. crowns, grass: shares of the land under trees, and of open grassland. floor: grass, not bramble, fern or herbs, grown in a year were it not grazed on the ground under crowns, kg dry per ha of that ground; no more than FLOOR counts. grass_round: mean of grass over the land of the 5 km round about, sea and lakes not counted, for deer gather where the grass is."""
-    q, more, c, pull = rule
+    q, more, c, pull, poor = rule
+    q = q * (1 + (poor - 1) * xp.clip((POOR[1] - grass_round) / (POOR[1] - POOR[0]), 0.0, 1.0))
     here = deer * (grass + pull) / (grass_round + pull)
     return on_offer * -xp.expm1(-q * (1 + more * xp.minimum(floor, FLOOR) * crowns / 1000) * here / (on_offer + c))
 

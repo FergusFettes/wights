@@ -1162,3 +1162,21 @@ The nation with water: 0.34 s a year against 0.25 on four cores, a third slower 
 **61, ten thousand years, before the run.** `scripts/nation_long.py`, draw 3, drift 1, one seed: 24 deer in Kent 10,000 years before 1950, on today's coast and ground, treeless, no people, no wolves, one climate throughout. It shows that the machine runs long and gives its rows; it dates nothing. A row is written for the first deer, first hind and first breeding group on each island of 5 km2 or more, and for herds founded, lost and come again by squares of 20 km (912 of them, 77 islands).
 
 I expect: the front at 0.2 km a year, so breeding deer in Cornwall and at the Tees by some 2,000 years, in Caithness by 4,500 to 5,500; Skye and Anglesey soon after the land by them; Mull and Wight held for most of the time after; Arran, Lewis and Shetland without a breeding group to the end; 1,500 to 4,000 rows, most of them small islands and coasts losing herds and getting them back; 5 to 8 million deer once full, swinging by a tenth, with no drift up or down over the last 3,000 years; 1.5 to 2.5 hours on four cores of a busy laptop, under 5 GB.
+
+**61, ten thousand years, the run.** 67 minutes on four cores of a busy laptop, less than I said. A trial of 300 years stopped at 150 and gone on with was the same to the bit as one run through.
+
+| | said | came |
+|---|---|---|
+| Cornwall, Tees | by some 2,000 years | 2,100 and 1,800 |
+| Caithness | 4,500 to 5,500 | 4,300 |
+| deer once full | 5 to 8 million | 6.2 million in the middle, single years 3.2 to 9.2 |
+| swing | a tenth | 0.10 to 0.14, sd of the log by thousand years |
+| drift over the last 3,000 years | none | 0.1 % a thousand years, give or take 0.7 |
+| rows | 1,500 to 4,000 | 1,228 |
+| Arran, Lewis, Shetland | no breeding group | none; none on Orkney either |
+
+First breeding groups on islands, years from the start: Anglesey 1,864, Wight 3,478, Skye 3,685, Jura 4,870, Islay 5,112, Mull 5,189. Mull stood some 1,500 years with stags and no hind after 200 deer were first there. 189 herds were lost by squares of 20 km and 186 came again. Tries of hinds on islands that died out before a breeding group: 10.
+
+Fault, plainer now: 9.4 million stags swam for 0.38 million hinds, 25 to 1, and empty islands fill with stags. A young stag takes the emptiest of four places he looks at, however far over the sea. One seed and one draw: no spread is told.
+
+A named debt, not paid: a thin herd passed to 1 km and back escapes its bad winter (60). The mend would be to carry the herd's condition down and to draw new bodies only from Novembers like it; it needs the table of bodies made again and the pairs run again, some two hours of the machine.

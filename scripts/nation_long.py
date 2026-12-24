@@ -15,7 +15,7 @@ from scipy.ndimage import label
 from wights.coarse import FINE, Coarse, Sharing, load
 
 START, SQUARE, LEAST, KENT = 10_000, 20, 5, (608.5, 1230 - 150.5)
-NAMES = {(130, 840): "Skye", (155, 735): "Mull", (195, 640): "Arran", (448, 86): "Wight", (243, 380): "Anglesey", (597, 170): "Sheppey", (155, 675): "Jura", (138, 660): "Islay", (115, 930): "Lewis and Harris", (80, 830): "South Uist", (82, 868): "North Uist",
+NAMES = {(144, 839): "Skye", (449, 1192): "Yell", (460, 1209): "Unst", (99, 745): "Tiree", (81, 852): "Benbecula", (120, 758): "Coll", (155, 735): "Mull", (195, 640): "Arran", (448, 86): "Wight", (243, 380): "Anglesey", (597, 170): "Sheppey", (155, 675): "Jura", (138, 660): "Islay", (115, 930): "Lewis and Harris", (80, 830): "South Uist", (82, 868): "North Uist",
          (135, 797): "Rum", (445, 1150): "Mainland of Shetland", (333, 1012): "Mainland of Orkney", (325, 1000): "Hoy", (208, 664): "Bute", (157, 836): "Raasay"}  # fmt: skip
 
 

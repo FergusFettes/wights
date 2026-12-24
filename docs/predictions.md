@@ -2046,3 +2046,19 @@ Cost: rung 2, 5 min, 0 gpu-min, 0.1 GB, seeds 2 and 2.
 **Fitted, 86, before the Humber box was run** (`scripts/floor_fit.py`). All five numbers tell 0.606 of the spread between squares in the share eaten; without f 0.606, and k went to nothing by itself; without m 0.549, blind to the floor 0.533. So by the rule above f goes, and k is nothing: how much a wood is bitten rests on the grass under it, not on its crowns. What is left has three numbers and is shorter than 85's:
 share eaten = 1 - exp(-q (1 + 3.20 F) x deer x (grass + 0.177) / (its mean round about + 0.177) / (offer + 13.8)), F = floor x crowns / 1000.
 q by body and mix: middle 0.754, sd of its log 0.32, so low 0.50 and high 1.135. Body 22, the least of all in 85, is still the least, and 5 is no longer the high end: its q is 0.60 and 0.75.
+
+**What happened, 86, on the Humber box: FAILED** (`scripts/floor_judge.py` as first committed). Ten bodies not fitted to, both mixes:
+
+| deer, floor | fine: middle (range) | rule: low, middle, high | middle over fine | held |
+|---|---|---|---|---|
+| 5, 250 | 0.048 (0.005 to 0.114) | 0.050, 0.074, 0.107 | **1.55** | 7 of 20 |
+| 5, 800 | 0.092 (0.006 to 0.149) | 0.074, 0.108, 0.156 | 1.18 | 14 of 20 |
+| 2, 400 | 0.020 | 0.023, 0.035, 0.052 | **1.74** | 2 of 10 |
+| 10, 400 | 0.098 | 0.108, 0.155, 0.218 | **1.58** | 4 of 10 |
+
+Mark 1 passes at one floor of two and so fails; 2 fails; 3 fails, 1.47 for 1.81; 4 fails; 5 fails, 1.43 for a bar of 0.68. **Why:** by chance the eight bodies fitted to browse more than the other ten, and on made-up ground they stood closer together than on real ground. On the same box the eight themselves give 1.16 and 0.99 at 5 deer. Body 27 eats next to no browse anywhere.
+
+**So every body goes in, and only the ground is left to be judged.** All 18 were run on the made-up ground, the Humber box and the Lakes box, all now spent, and their mean fitted (`scripts/floor_forms.py`). Five richer forms (floor in the pull, a power on the pull, two ways for much grass to spare the trees, a power on the floor) were each fitted to two grounds and tried on the third: none told the third better, so the form stays. With one real box left out the rule tells it within 21 %, 9 to 18 % over on the Humber box and 13 to 21 % under on the Lakes. Frozen, all three in:
+q (1 + **7.35** F) x deer x (grass + **0.173**) / (round + 0.173) / (offer + **12.2**); q low **0.243**, middle **0.407**, high **0.729**, the 10th, 50th and 90th place of the 36 of body and mix on the two real boxes.
+
+**A second judging, written before it is run** (forecast): the Breckland and Rannoch boxes, 5 km of each, wold's ground, woods made up anew, all 18 bodies. The marks again, on each box by itself: (1) middle within 20 % of the fine middle at 5 deer, both floors; (2) low to high holds 24 to 34 of 36 at each floor; (3) the ratio of the floors within 15 %; (4) within 25 % at 2 and 10; (5) by km2 as before. *Told: Breckland passes 1, 2 and 4, Rannoch, nearly all steep-less upper slope with little grass, misses 1 at one floor; 3 passes on both; 5 fails on both.* No third fitting: if 1 fails on a box, that error is given with the rule.

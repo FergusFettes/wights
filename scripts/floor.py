@@ -1,7 +1,8 @@
-"""Grass under trees as an input to the 1 km2 browsing rule (docs/predictions.md 86). python scripts/floor.py fit BODY SEED | humber BODY ... -> out/floor/*.npz"""
+"""Grass under trees as an input to the 1 km2 browsing rule (docs/predictions.md 86). python scripts/floor.py fit BODY SEED | BOX BODY ... -> out/floor/*.npz"""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from itertools import product
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from wights.start import founders
 COLS = ("body", "mix", "deer", "level", "seed", "land", "offer", "crowns", "grass", "floor", "round", "round_floor", "eaten")
 OUT = Path("out/floor")
 SETTLE, READ = 3, 5
+WOODS = dict(humber=99, lakes=98, breckland=97, rannoch=96)
 
 
 def by_km2(x):
@@ -79,24 +81,24 @@ def made_up(seed, level):
     return kinds, crowns, on, level * np.kron(x, np.ones((10, 10)))
 
 
-def humber(level):
-    """The Humber box, real ground, made-up woods over two fifths of it."""
-    z = np.load("out/humber_ground.npz")
+def box(name, level):
+    """A shared box, real ground, made-up woods over two fifths of it."""
+    z = np.load(f"out/{name}_ground.npz")
     dry = z["names"] != "water"
     share, wet, base = z["share"][..., dry], np.clip(z["wet"][dry], 0, 1), np.clip(z["base"][..., dry], 0, 1)
     kinds = np.stack([(share * (1 - wet) * base).sum(-1), (share * (1 - wet) * (1 - base)).sum(-1), (share * wet).sum(-1)], -1)
-    rng = np.random.default_rng([86, 99])
-    s = smooth(rng, 100, 4)
+    rng = np.random.default_rng([86, WOODS[name]])
+    s = smooth(rng, len(kinds), 4)
     wood = (s >= np.quantile(s, 0.6)) * kinds.sum(-1)
-    stems = 10 ** (2.6 + 0.6 * smooth(rng, 100, 8))
+    stems = 10 ** (2.6 + 0.6 * smooth(rng, len(kinds), 8))
     part = np.array([0.45, 0.15, 0.3, 0.1])
     on = wood[..., None] * browse.offer(stems[..., None, None] * part[:, None], 1.5, 2.0, 2000 * part)
-    return kinds, (wood > 0) * np.clip(0.7 + 0.1 * smooth(rng, 100, 6), 0.3, 0.95), on, level * 2 ** np.clip(smooth(rng, 100, 15), -1, 1)
+    return kinds, (wood > 0) * np.clip(0.7 + 0.1 * smooth(rng, len(kinds), 6), 0.3, 0.95), on, level * 2 ** np.clip(smooth(rng, len(kinds), 15), -1, 1)
 
 
-def on_humber(job):
+def on_box(name, job):
     body, mix, deer, level, seed = job
-    g = humber(level)
+    g = box(name, level)
     return rows(*job, *g, held(body, mix, deer, seed, *g))
 
 
@@ -114,5 +116,5 @@ if __name__ == "__main__":
         jobs = [(b, m, 5, v, 7) for b in bodies for m in (0.6, 2.0) for v in (250, 800)] + [(b, 0.6, d, 400, 7) for b in bodies for d in (2, 10)]
         jobs += [(b, 0.6, 5, 250, 8) for b in bodies]
         with ProcessPoolExecutor(4) as pool:
-            got = [r for x in pool.map(on_humber, jobs) for r in x]
-        np.savez(OUT / f"humber_{'_'.join(map(str, bodies))}.npz", rows=np.array(got))
+            got = [r for x in pool.map(partial(on_box, sys.argv[1]), jobs) for r in x]
+        np.savez(OUT / f"{sys.argv[1]}_{'_'.join(map(str, bodies))}.npz", rows=np.array(got))

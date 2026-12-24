@@ -1,10 +1,12 @@
 """The marks of docs/predictions.md 86: uv run python scripts/floor_judge.py, after floor.py humber"""
 
+import sys
+
 import numpy as np
 from floor_fit import load
 
-RULE = dict(m=3.20, a=0.177, c=13.8)
-Q = {"low": 0.50, "middle": 0.754, "high": 1.135}
+RULE = dict(m=7.35, a=0.173, c=12.2)
+Q = {"low": 0.243, "middle": 0.407, "high": 0.729}
 
 
 def rule(z, q):
@@ -13,7 +15,7 @@ def rule(z, q):
 
 
 if __name__ == "__main__":
-    z = load("humber_*.npz")
+    z = load(sys.argv[1] if sys.argv[1:] else "humber_*.npz")
     part = lambda a, x: (x * z["land"])[a].sum() / (z["offer"] * z["land"])[a].sum()  # noqa: E731
     told = {n: rule(z, q) for n, q in Q.items()}
     B = np.unique(z["body"])

@@ -356,7 +356,7 @@ constants:
   species.young_gut: {status: adapted, read: unread, cite: [webster2000, milne1978], range: '1.0 to 1.4', how: 'two papers'' intakes set against each other; added after the first herd lost every calf; the fade to two years is assumed'}
   species.bite: {status: published, read: secondhand, cite: [watkins1991, coughenour], range: '95 to 125', how: 'elk, 2.7 to 3.1 % of weight a day; made a cap of its own after seeing herds'}
   species.full: {status: published, read: secondhand, cite: [wickstrom1984, hudson1986, coughenour], range: '600 to 1900', how: 'elk; farm deer are said to need more'}
-  species.heath_mix: {status: fitted, read: source, cite: [cuartas2000, jayakody2011], range: '2 to 4 where on', how: '0, off, by default; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June'}
+  species.heath_mix: {status: fitted, read: source, cite: [cuartas2000, jayakody2011], range: '0 to 4', how: '0, off: with 2 or 4 herds starve; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June'}
   species.twig_half: {status: prior, read: none, cite: [], range: '1 to 20', how: 'a deer walks straight from plant to plant, so twigs run short only at a few kg/ha'}
   species.twig_mix: {status: fitted, read: source, cite: [dzieciolowski1967], range: '0.35 to 1.0', how: '0.5 to 0.7 is nearest to trees and shrubs in the diet by season'}
   species.leave: {status: prior, read: none, cite: [], range: '', how: 'stubble that cannot be bitten'}

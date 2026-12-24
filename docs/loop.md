@@ -48,7 +48,7 @@ def deer_year(pasture, herd, stems, dbh, height, recruits, crowns):
 
 **To hold to.** Cells of 50 to 200 m; past 500 m wights refuses. `Food.twig` must name the browse, as `Pasture` does, or deer leave trees alone. Between two calls of `lay` the herd keeps what stands. More can be eaten in a year than was offered in it, by what stood over; the share bitten is then 1. A cell that is part sea or lake: give stems, crowns and open ground as shares of the whole cell.
 
-**Run each of these, and tell what turns on it:** the choice table (Scottish, Hainich), `twig_mix` (0.6, 2.0), `heath_mix` on open hill (2, 4), and several bodies (`checks/bodies.py`). Bodies differ most.
+**Run each of these, and tell what turns on it:** the choice table (Scottish, Hainich), `twig_mix` (0.6, 2.0), and several bodies (`checks/bodies.py`). Bodies differ most. Leave `heath_mix` at 0: with it on, herds starve (docs/predictions.md 70). Without it deer take almost no heather, so nothing may be said yet of what they do to it.
 
 **The two meet rightly when** (`tests/test_loop.py` does the first four on a toy wood; the loop should do them on weald)
 

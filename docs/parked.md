@@ -18,7 +18,7 @@ One chapter is open at a time. A new question comes here first.
 | Rum from 1986 on | the one exam of the body | Fergus opens it |
 | Mothers' ground, unequal ground, rank at the food | why prime hinds die together | the two short winter tries are written down |
 | Counts of deer, Carrifran, roe, shooting | deer numbers under culling; a second animal | Fergus says |
-| Heather: Cairngorm deer ate 58 % of it in April, ours none | food and shelter on open hill, and what deer do to heather | open hill is joined to weald's ground layer; it would move the bodies and Rum's cards |
+| Our deer cannot live on the heather real deer eat: a diet 53 % heather starves them (docs/predictions.md 70) | whether the bodies stand on grass they should not have had; what deer do to heather | first of the body's questions: intake and worth of heather in deer, by season, from feeding trials; it would pick the bodies anew |
 | `twig_mix` between two Polish autumns, 0.22 and 0.69 | how hard deer press a wood in autumn | a joined result turns on it; carried as 0.6 and 2.0 till then |
 | Cold and snow: on palimpsest's Lakes, 1963 killed 19.9 % of the deer against 19.5 % in a mean year; no snow in it | whether a hard winter kills | deer and trees have met; snow cover comes from wold |
 | Herds crash on palimpsest's Lakes: from any number, 20 to 79 deer per km2, by up to 97 % in a year, hardly a calf, the same in average weather (ten such years in two runs of 69; both seeds in 2016, late, when crowns have closed over the open food; `runs`) | whether it is the food, the body or the one air for the map | next after the present order: a joined run cannot be believed with it. First look: their default body and old pin against ours, with heather and browse mixed in |

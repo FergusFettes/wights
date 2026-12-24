@@ -30,7 +30,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `leave` | 20.0 | kg/ha that cannot be bitten off | assumed |  |  | stubble that cannot be bitten |
 | `twig_half` | 5.0 | kg/ha of browse within reach at which half as much is bitten as where there is plenty | assumed | 1 to 20 |  | a deer walks straight from plant to plant, so twigs run short only at a few kg/ha |
 | `twig_mix` | 0.6 | weight of browse in a mixed diet, beside food of equal worth | fitted, read there | 0.35 to 1.0 | dzieciolowski1967 | 0.5 to 0.7 is nearest to trees and shrubs in the diet by season |
-| `heath_mix` | 0.0 | the same for heather; 0: only when better food runs out | fitted, read there | 2 to 4 where on | cuartas2000, jayakody2011 | 0, off, by default; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June |
+| `heath_mix` | 0.0 | the same for heather; 0: only when better food runs out | fitted, read there | 0 to 4 | cuartas2000, jayakody2011 | 0, off: with 2 or 4 herds starve; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June |
 | `me` | 15.7 | MJ per kg digested organic matter | published, as another quotes it | 15 to 16 | afrc1993, lwin2022 | 0.0157 x digestible organic matter |
 | `heat` | 0.0576 | MJ a day per degree per kg^0.5 through the coat | adapted, abstract only | x 0 to 1.3 | semiadi1996 | four young deer; 60 kg taken for their weight |
 | `warm` | 33.3 | degrees at which that loss is nothing | adapted, abstract only |  | semiadi1996 | from the same comfort limit and heat |

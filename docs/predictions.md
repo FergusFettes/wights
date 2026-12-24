@@ -1485,3 +1485,15 @@ One pass, on the orchestrator's word. The Cairngorm diet (58 % heather in April,
 Winter over summer, as told. The jump from 0.06 in July to 0.47 in August is not in the rule at all: ours is flat through the summer. 4 was set beforehand and it is 4 that failed; that 2 would have passed is said and not used. Both are carried, 2 and 4, for every herd on heather. No heather at all, as before, is further off than either.
 
 **Forecast, the bodies and Rum with heather mixed in.** Written rule as before: hinds when few grow by 0.144 a year or more, `heath_mix` the one thing changed, all 40 draws. Heather is poorer food than green grass, so herds grow slower: 8 to 12 pass at 4 (14 now), 11 to 14 at 2. Rum's cards on the set that passes at 4: prime hinds in the worst winter 0.76 (0.70 to 0.84), still short of 0.85; calves in other winters 0.70. If prime hinds gain, it is because more grass is left standing for the winter. One pass, and it stops whatever they say.
+
+**What happened: with heather in the diet no herd holds.** The rule that picks bodies (hinds when few grow by 0.144 a year): at 4 none of 40 passes and 36 die out in ten years; at 2 none passes and 21 die out. 8 to 12 and 11 to 14 were told. Failed. With no set to take, Rum is told on the 14 bodies as they are, middle draw:
+
+| Rum 1974 to 1984 | before, no mixing | `heath_mix` 2 | 4 | Rum |
+|---|---|---|---|---|
+| prime hinds, worst winter | 0.81 | 0.56 | 0.33 | 0.92 |
+| calves, other winters | 0.72 | 0.80 | 0.40 | 0.65 |
+| calving lost to a calf at foot | 0.046 | 0.029 | too few hinds | 0.058 |
+| hinds after ten years, times the first | 1.11 | 0.04 | 0.00 | 2.25 |
+| hinds in 1984, from 188 | 200 (68 to 295) | 8 (0 to 132) | 0 (0 to 17) | |
+
+Read from one body, 60 deer on 25 km2: at 4 they eat 53 % heather, near the 58 % in Cairngorm dung, some 2.1 kg a day in June for 2.7 without, lose fat through the summer and starve in winter. So the diet is about right and the body cannot live on it, where real deer do. Either heather gives a deer more than is written here (its gut room, its worth in summer, how much goes down in a day) or real deer take it when it costs them little, as the July of 0.06 in Perthshire hints. The bodies were picked while they ate grass alone, so that they pass may owe something to grass they should not have had. **It stops here.** `heath_mix` stays 0, the 14 bodies stay, and Rum is the same to the last bit without it.

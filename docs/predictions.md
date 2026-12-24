@@ -1502,7 +1502,7 @@ Read from one body, 60 deer on 25 km2: at 4 they eat 53 % heather, near the 58 %
 
 Theirs: 100 km2 of the Lakes, 250 m cells, crowns about half, 69 years, the default body of `RED_DEER` on an older pin. Herds grow by a quarter a year from 4 to anywhere between 20 and 79 deer per km2, then lose 60 to 97 % in a year with hardly a calf; ten such years in two runs, the same in average weather. Rum's herd, never culled, did nothing of the kind: its worst winter took 8 % of prime hinds and 61 % of calves.
 
-Tried on 25 km2 of the same sort of ground (a third each of grassland, heath and wet, crowns half, cells of 250 m, 70 years, three seeds), a year lost being half the herd or more (`scripts/crash.py`), one thing changed at a time:
+Tried on 25 km2 of the same sort of ground (a third each of grassland, heath and wet, crowns half, cells of 250 m, 70 years, three seeds), a year lost being half the herd or more (`scripts/crash_rate.py`), one thing changed at a time:
 
 1. as theirs: default body, no browse rule. Told: crashes, 3 to 10 in 100 years.
 2. growth the same every year. Told: fewer by half or more, for the bad grass year is what tips a full herd over.

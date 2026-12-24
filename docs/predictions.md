@@ -1227,3 +1227,10 @@ What I had wrong beforehand: 8 km for the leavers. The middles of all are not th
 **The rule as built in the 1 km form,** each deer once, in its third summer: hinds 0.10 (low 0.02, high 0.20); stags by log odds from 0.82 on empty ground to 0.33 on full, no further; 8.7 km and beyond that an even falling-away with no end, 17 km on the mean on empty ground and 28 on full (low: half of these); of four bearings the roomiest; one in twenty dies of it; water by its width. The curve is a choice: the longest found, 147 km among some 200 stags, is what such a curve would give (130). Stags that do not leave keep their short looks round home.
 
 **Expected of the 1 km form, 24 deer in Kent, before it is run:** 1 to 2.5 km a year at the working values, slower than the sum since a hind alone needs a stag within 2 km; 0.4 to 1 at the low; patches ahead of the front and not a line; Skye, Mull and Arran bred on within a hundred years of their near shore. That is within what New Zealand is said to have seen, and by the mark written in section 59 it must not be set by it.
+
+**62, the fine model with the rule, before it is run.** The rule is in the fine model as in the 1 km form, off by default: at 26 months, both sexes, the best fed of four bearings. A 12 km square cannot hold leaves of 26 km, so the ground is a strip of 4 by 100 km: who leaves past its north or south edge comes in at the other, as from land like it; past its ends is lost. Five draws, new ground (seed 6000), forty deer along the west end, 60 years. The front is the furthest km with one hind of two or more per km2, whatever lies behind, timed from km 20 to 80.
+
+1. Front 0.6 to 2 km a year, 1.2 in the middle, against 0.27 without the rule: less than the sum's 3.5, as 400 km2 hold few leavers and a hind alone must meet a stag.
+2. The furthest hind some 20 to 40 km past the front after 30 years; patches, not a line.
+3. Behind the front, deer per km2 within 10 % of what the draw holds without the rule; hinds' share as before within 0.03.
+4. The 1 km form on the same strips within 25 % of the fine model's front in the middle, and slower, as it was before.

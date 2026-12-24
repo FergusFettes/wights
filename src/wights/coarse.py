@@ -45,9 +45,10 @@ class Leaving(NamedTuple):
     beyond: tuple = (17.3, 28.3)  # km past that, on the mean, from empty and from full ground; it falls away evenly and has no end
     full: float = 20.0  # crowding that counts as full
     dies: float = 0.05  # of leaving
+    round: float = 0.0  # 1: who leaves past the north or south edge comes in at the other, as on the fine model's strip
 
     def flat(self):
-        return (self.hinds, self.stags, self.fall, self.near, *self.beyond, self.full, self.dies)
+        return (self.hinds, self.stags, self.fall, self.near, *self.beyond, self.full, self.dies, self.round)
 
 
 LEAVING = {"low": Leaving(hinds=0.02, beyond=(8.7, 14.2), dies=0.2), "working": Leaving(), "high": Leaving(hinds=0.20, dies=0.0)}
@@ -215,6 +216,8 @@ def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, m
                 for q in range(looks):
                     turn = 2 * np.pi * draw(seed, me, year, RING + q)
                     a, b = x[i] + far * np.cos(turn), y[i] + far * np.sin(turn)
+                    if go[8] > 0:
+                        b = b % ny
                     if 0 <= a < nx and 0 <= b < ny and room[int(b), int(a)] > 0 and (not shore or dry[int(b * FINE), int(a * FINE)]):
                         crush = (1 + heads[int(b), int(a)]) / room[int(b), int(a)]
                         if crush < best:
@@ -319,7 +322,7 @@ class Coarse:
             ny, nx = self.room.shape
             self.inland = around(1.0 - self.dry.reshape(ny, FINE, nx, FINE).mean((1, 3)), 1) < 1e-9
         self.swim = (*WATER.month(5)[:3], 1.0, *WATER.month(5)[4:]) if swim is None else swim
-        self.leaving = (0.0,) * 8 if leaving is None else leaving.flat()
+        self.leaving = (0.0,) * 9 if leaving is None else leaving.flat()
         self.swam = np.zeros(4, np.int64)  # over the last year: hinds and stags that crossed water, and of them the drowned
         c = rates.years - rates.years.mean(0)
         v = np.linalg.svd(c, full_matrices=False)[2][0]

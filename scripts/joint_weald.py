@@ -7,7 +7,7 @@ from functools import partial
 import numpy as np
 from joint import NAMES, build, draws, run
 
-from wights.wealdground import WealdSquare
+from wealdground import WealdSquare
 
 N = 15
 

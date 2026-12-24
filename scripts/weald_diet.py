@@ -8,7 +8,7 @@ from winter import PLACES
 from wights import RED_DEER, Herd
 from wights.standin import Supply
 from wights.start import founders
-from wights.wealdground import WealdSquare
+from wealdground import WealdSquare
 
 share = lambda x, m: x[m].sum(0) / x[m].sum()
 W, S = [11, 0, 1, 2], [5, 6, 7]

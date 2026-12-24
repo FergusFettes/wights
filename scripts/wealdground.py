@@ -6,8 +6,8 @@ import jax.numpy as jnp
 import numpy as np
 from weald.processes import ground_layer as gl
 
-from .herd import Food, Land
-from .standin import AIR, SHELTER, Square, Supply
+from wights.herd import Food, Land
+from wights.standin import AIR, SHELTER, Square, Supply
 
 jax.config.update("jax_enable_x64", True)
 KINDS = ("grass", "dead", "heather", "wet grass")  # dead is that of both grasses; bracken and dead heather are not eaten

@@ -90,7 +90,7 @@ home centre. Grazing does not change how grass grows next month; the supplier de
 ## weald's plants as food (`wealdplants.py`, weald e6bec75)
 
 `runner.ground_month(state, m, tas_m) -> state, table`: one month of its ground layer; deer graze; `set_ground` gives back what is left. Months 0 to 11 in order, then the tree year, which does not step the ground again. Tree floor light is a year behind; kinds arrive at m = 0; the trees' establishment factor is summed by month, so grazing helps seedlings the same year.
-Dead heather and bracken are not eaten. It replaces `wealdground.py`, which stays only while its old rounds may need rerunning. Growth differs between years as in the stand-in, through weald's `much`.
+Dead heather and bracken are not eaten. `scripts/wealdground.py` is the older form, kept only for its old rounds. Growth differs between years as in the stand-in, through weald's `much`.
 
 weald 3a3e412 takes browsing by class and species: stems killed, growth eaten, and the reach of the animal. wights does not send any yet, and stays on e6bec75.
 
@@ -105,7 +105,7 @@ Take gb-01851de. Its floodplains carry 2.2 flood days a year, where gb-d2f7cd1 c
 
 ## Shared with weald, wold and palimpsest
 
-- The library takes fields and gives fields, and imports none of the others; palimpsest owns the loop and the clock. `wealdground.py` and `wealdplants.py` import weald: they move to palimpsest or to `scripts/` when next changed.
+- The library takes fields and gives fields, and imports none of the others; palimpsest owns the loop and the clock. `wealdplants.py` alone knows weald: an adapter nothing else in the package imports, so wights runs without weald.
 - Chance in the fine model is keyed by seed, animal, day and use (`engine.draw`). A coarse form keys it by seed, year, national cell and process, by the rule and test numbers weald writes, so that a tile or another order of work gives the same arrivals.
 - Cells are on the national grid, in metres, row 0 north. The made-up squares here have no place on it.
 

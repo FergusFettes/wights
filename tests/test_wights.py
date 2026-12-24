@@ -1,4 +1,6 @@
 """Things that must hold whatever the numbers are. Closed energy books, shared food and storage order follow the tests in Codex's sim (test_critter_guild, test_critter_vital)."""
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -202,7 +204,7 @@ def test_growth_between_years_has_the_measured_spread():
     sq = Square(1000.0)
     made = np.array([sq.much(y) for y in range(2000)])
     assert np.log(made).std() == pytest.approx(0.21, abs=0.01)
-    t = np.loadtxt("data/tiree_monthly_1960_1985.csv", delimiter=",", skiprows=1)
+    t = np.loadtxt(Path(__file__).parents[1] / "data/tiree_monthly_1960_1985.csv", delimiter=",", skiprows=1)
     air = {(int(r[0]), int(r[1]) - 1): (r[2] + r[3]) / 2 for r in t}
     real = [np.log(Square(1000.0, seed=s, weather=air).much(y)) for s in range(60) for y in range(1960, 1986)]
     assert np.std(real) == pytest.approx(0.21, abs=0.02)  # the warmth is not counted twice

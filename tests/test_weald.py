@@ -1,4 +1,7 @@
 """The join to weald's ground layer. Skipped unless weald is there: uv run --with <weald checkout> pytest tests/test_weald.py"""
+import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -6,7 +9,9 @@ pytest.importorskip("weald")
 from wights import Herd
 from wights.standin import AIR, Supply
 from wights.start import founders
-from wights.wealdground import BASE, WET, WealdSquare
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
+from wealdground import BASE, WET, WealdSquare
 
 STEADY = Supply(vary_growth=0.0, vary_air=0.0)
 

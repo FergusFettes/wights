@@ -1,5 +1,5 @@
 """Fronts on a long strip with leaving for good: the fine model's runs (scripts/spread.py long=, far=3) and the 1 km form on the same ground and first deer (docs/predictions.md 62).
-scripts/strip.py fine NAME | coarse DRAW... [leave=working] [seed=0] [tries=10] [bearings= hinds= stags= dies=] [side=4] [long=100] [years=60]"""
+scripts/strip.py fine NAME | coarse DRAW... [leave=working] [seed=0] [tries=10] [bearings= hinds= stags= fall= dies= hinds_far=] [side=4] [long=100] [years=60]"""
 
 import sys
 from pathlib import Path
@@ -45,7 +45,7 @@ if __name__ == "__main__":
 
         from wights.standin import Square
 
-        speeds, dial = [], {k: float(o[k]) for k in ("bearings", "hinds", "stags", "dies") if k in o}
+        speeds, dial = [], {k: float(o[k]) for k in ("bearings", "hinds", "stags", "fall", "dies", "hinds_far") if k in o}
         for i in (int(a) for a in sys.argv[2:] if "=" not in a):
             rates, seed = load(f"data/coarse/{i}.npz"), int(o.get("seed", 0))
             cover = Square((SIDE * 1000.0, LONG * 1000.0), 100.0, i + seed, build(draws()[i])[1]).cover

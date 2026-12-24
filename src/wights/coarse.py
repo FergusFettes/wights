@@ -33,6 +33,10 @@ class Rates(NamedTuple):
     looks: int  # places looked at
     room: np.ndarray  # deer per km2 that each ground came to hold: grassland, heath, wet, wood
 
+AGEING, AT = 0.24, (13.0, 12.4)  # log odds of living the year lost by each year of age past nine, and the mean age of those deer, hinds and stags: 440,000 deer-years of the runs the rates come from
+
+TOP = np.log(np.array([0.01, 0.44, 0.60, 0.66, 0.62]) / (1 - np.array([0.01, 0.44, 0.60, 0.66, 0.62])))  # calves alive in November a hind, by class, below 10 deer per km2 in those same runs: the fitted lines run past it on fresh ground
+
 
 class Leaving(NamedTuple):
     """Deer that leave their birthplace for good, once, in their third summer. Shares and stags' lengths: 468 marked deer of Snillfjord, Norway (Loe and others 2009, doi 10.1098/rspb.2009.0224),
@@ -43,13 +47,14 @@ class Leaving(NamedTuple):
     fall: float = -2.80  # and for each unit of it: 0.1 stands for empty ground, 0.9 for full
     near: float = 8.7  # km, the least that counts as leaving
     beyond: tuple = (17.3, 28.3)  # km past that, on the mean, from empty and from full ground; it falls away evenly and has no end
+    hinds_far: float = 1.0  # a hind's length past `near` over a stag's: none is printed; 0.06 is only just past
     full: float = 20.0  # crowding that counts as full
     dies: float = 0.05  # of leaving
     bearings: float = 4.0  # ways thought of, the roomiest taken; 1 is chance. Marked deer settled where there were a fifth fewer than chance gives
     round: float = 0.0  # 1: who leaves past the north or south edge comes in at the other, as on the fine model's strip
 
     def flat(self):
-        return (self.hinds, self.stags, self.fall, self.near, *self.beyond, self.full, self.dies, self.round, self.bearings)
+        return (self.hinds, self.stags, self.fall, self.near, *self.beyond, self.full, self.dies, self.round, self.bearings, self.hinds_far)
 
 
 LEAVING = {"low": Leaving(hinds=0.02, beyond=(8.7, 14.2), dies=0.2), "working": Leaving(), "high": Leaving(hinds=0.20, dies=0.0)}
@@ -203,8 +208,8 @@ def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, m
             shift, blur = years[row[v, u]], more[v, u]
             k = min(age[i], 3) if age[i] < 9 else 4
             c = sex[i] * 5 + k
-            lives = draw(seed, me, year, LIVE) < 1 / (1 + np.exp(-(live[c, 0] + live[c, 1] * crowd[v, u] + live[c, 2] * tired[v, u] + shift[c] + blur)))
-            calf = sex[i] == 0 and k > 0 and sire[v, u] and draw(seed, me, year, CALVE) < 1 / (1 + np.exp(-(calve[k, 0] + calve[k, 1] * crowd[v, u] + calve[k, 2] * tired[v, u] + shift[10 + k] + blur)))
+            lives = draw(seed, me, year, LIVE) < 1 / (1 + np.exp(-(live[c, 0] + live[c, 1] * crowd[v, u] + live[c, 2] * tired[v, u] + shift[c] + blur - (AGEING * (age[i] - AT[sex[i]]) if k == 4 else 0.0))))
+            calf = sex[i] == 0 and k > 0 and sire[v, u] and draw(seed, me, year, CALVE) < 1 / (1 + np.exp(-(min(calve[k, 0] + calve[k, 1] * crowd[v, u] + calve[k, 2] * tired[v, u], TOP[k]) + shift[10 + k] + blur)))
             if not (lives or calf):
                 continue
             tx, ty = x[i], y[i]
@@ -213,7 +218,7 @@ def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, m
                 full = min((np.exp(crowd[v, u]) - 1) / go[6], 1.0)
                 gone = draw(seed, me, year, GO) < (go[0] if sex[i] == 0 else 1 / (1 + np.exp(-(go[1] + go[2] * (0.1 + 0.8 * full)))))
             if gone:
-                far, best = go[3] - (go[4] + (go[5] - go[4]) * full) * np.log(draw(seed, me, year, HOW_FAR)), 1e30
+                far, best = go[3] - (go[4] + (go[5] - go[4]) * full) * (go[10] if sex[i] == 0 else 1.0) * np.log(draw(seed, me, year, HOW_FAR)), 1e30
                 for q in range(int(go[9])):
                     turn = 2 * np.pi * draw(seed, me, year, RING + q)
                     a, b = x[i] + far * np.cos(turn), y[i] + far * np.sin(turn)
@@ -323,7 +328,7 @@ class Coarse:
             ny, nx = self.room.shape
             self.inland = around(1.0 - self.dry.reshape(ny, FINE, nx, FINE).mean((1, 3)), 1) < 1e-9
         self.swim = (*WATER.month(5)[:3], 1.0, *WATER.month(5)[4:]) if swim is None else swim
-        self.leaving = (0.0,) * 10 if leaving is None else leaving.flat()
+        self.leaving = (0.0,) * 11 if leaving is None else leaving.flat()
         self.swam = np.zeros(4, np.int64)  # over the last year: hinds and stags that crossed water, and of them the drowned
         c = rates.years - rates.years.mean(0)
         v = np.linalg.svd(c, full_matrices=False)[2][0]

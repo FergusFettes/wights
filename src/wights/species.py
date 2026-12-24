@@ -119,6 +119,7 @@ class Species(NamedTuple):
     far_near: float = 8700.0  # m, the least that counts as leaving
     far_empty: float = 17_300.0  # m past that on the mean, from empty ground; no longest
     far_crowded: float = 28_300.0  # from full ground
+    far_hinds: float = 1.0  # a hind's length past far_near over a stag's: none is printed; 0.06 is only just past
     far_dies: float = 0.05  # of leaving, a guess
 
 

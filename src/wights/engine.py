@@ -589,7 +589,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if draw(seed, ident[i], 0, 65) < s.far_dies:
                     away[i] = True  # dies on the way, told among those gone
                     continue
-                far = s.far_near - (s.far_empty + (s.far_crowded - s.far_empty) * full) * np.log(draw(seed, ident[i], 0, 66))
+                far = s.far_near - (s.far_empty + (s.far_crowded - s.far_empty) * full) * (s.far_hinds if sex[i] == 0 else 1.0) * np.log(draw(seed, ident[i], 0, 66))
                 best, bx, by = -1.0, hx[i], hy[i]
                 for q in range(4):
                     turn = 2 * np.pi * draw(seed, ident[i], 0, 67 + q)

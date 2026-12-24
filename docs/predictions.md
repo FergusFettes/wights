@@ -1238,3 +1238,28 @@ What I had wrong beforehand: 8 km for the leavers. The middles of all are not th
 **62, the 1 km form on the strips, before the fine model's runs are in.** Told 1 to 2.5 km a year; a MISS, too low. Six tries a draw at the working values: 4.3, 4.3, 4.3, 5.5, 4.6 (draws 0, 3, 8, 22, 39), single tries 3 to 6.7. Without the rule 0.19 to 0.26 on three of them, as before. Low values: 1.3, 1.3, 1.6. The wanting of a stag slows it far less than I thought: stags leave in their hundreds and are there first. After some 15 to 20 years in which hardly anything moves, patches rise all along the strip at once, so it is no front of steady speed, and 100 km is short for it.
 Taking the roomiest of four bearings was my first suspect, since at a front that is nearly always forward. It is not the cause: one bearing, by chance, gives 4.0, 3.8, 3.5; two give 3.6, 3.3, 4.3. In the paper leavers settled where deer were a fifth fewer than chance (0.23 for 0.30, stags; 0.26 for 0.32, hinds, bars touching), so four may be too choosy, but little hangs on it for the front.
 So the speed is the length of the hinds' leaves, and that is the number not measured: it is the stags'. My forecast of the fine model (0.6 to 2) stands as written, though I now think it too low.
+
+**62, does a lone hind meet a stag? The 1 km form held to the founding table of 57** (mark 2 of 60, never run till now; `scripts/coarse_fifty.py`). It FAILED outright, and for two faults of the form, both on ground with few deer:
+
+- All deer past nine were one class, so that on fresh ground none aged: a hind lived on past 18 without end. Now the log odds of living the year fall by 0.24 a year of age past nine, read from the runs the rates come from (440,000 deer-years), and are left as they were at the class's mean age.
+- Calving ran past anything seen: 0.82 to 0.88 calves in November a grown hind on fresh ground, where those runs have 0.65 to 0.76. The fitted line is now capped at what they show below 10 deer per km2.
+
+| alive after fifty years | fine | 1 km before | with ageing | and the cap |
+|---|---|---|---|---|
+| hind in calf | 15 % (6 to 29) | 81 | 30 | 23 |
+| she with calf and yearling | 68 (51 to 81) | 99 | 88 | 82 |
+| hind in calf and stag | 68 (51 to 81) | 97 | 94 | 92 |
+| three hinds and a calf | 53 (36 to 69) | 99 | 78 | 70 |
+| the same and a stag | 94 (83 to 99) | 99 | 99 | 99 |
+
+It still FAILS: one party of five inside, small groups last too well by 5 to 24 points in a hundred. Not mended further; the error is carried: chance founders near the front take too often. These are repairs of what the form does where it was never fitted, not a fourth fitting of what it was: against the runs it was built on deer change by a few per cent and its old front by under a tenth. Every 1 km result before today had deer without old age, the 10,000-year run among them.
+
+**62, the front bracketed, 1 km form, both repairs in** (km a year, middle of six tries on each of five draws):
+
+| who leaves | hinds only just past 8.7 km | half the stags' length | as far as stags |
+|---|---|---|---|
+| shares as at the fullest ground (hinds 5 %, stags 33 %) | 0.59 to 0.67 | | 2.9 to 5.0 |
+| shares as built (10 %, by crowding) | 0.72 to 0.85 | 2.1 to 2.3 | 3.5 to 5.2 |
+| shares as at the emptiest (20 %, 82 %) | 0.90 to 0.96 | | 4.0 to 4.7 |
+
+No hind leaving: 0.21 to 0.24. So how many leave matters little, how far hinds go decides. The fine model is run at both ends of that, five draws each. Forecast for it, now with this in hand: 0.5 to 1 km a year with hinds just past, 2 to 5 as far as stags; and the 1 km form somewhat too fast, for it founds too readily.

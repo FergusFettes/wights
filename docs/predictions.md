@@ -1065,3 +1065,17 @@ Share of hinds is within 0.03 on all ten runs and passes. The bar is kind to dee
 By the first marks, against the mean of each pair: deer 18.0 for 16.7, 19.5 for 20.0, 20.5 for 19.1, 18.7 for 18.7, 16.7 for 15.2, four draws of five within 10 % and draw 39 just over; swing within 20 % on three; front, either way of telling, within 20 % on four. Draw 39 is the bad one, 0.18 for 0.27 km a year; it was 0.18 for 0.30 on the second test too. Without it the front would still lie outside the bar, about 0.10 for 0.08.
 
 I had said deer, swing and the furthest front would pass. Deer did; the other two did not. The front is not near its bar. No fourth round of fitting. The errors the form carries: front some 13 % slow in the middle and a third slow on draw 39; swing a fifth too small; the first km from an edge too empty.
+
+**60, mark 4, the pairs.** 150 herds, five draws; 149 of them reached 20 and 200. On the day, number, sexes, names, mothers and homes are the same in every herd. A herd left alone is the same to the bit whether or not a passed copy is run beside it (`scripts/passing_apart.py`, draws 3 and 22). Deer passed over deer left alone, with 95 % range:
+
+| met at | after 1 year | after 5 | after 20 |
+|---|---|---|---|
+| 5 | 1.001 (0.985 to 1.016) | 0.992 (0.948 to 1.039) | 0.941 (0.863 to 1.024) |
+| 20 | 0.995 (0.985 to 1.005) | 0.988 (0.966 to 1.010) | 0.986 (0.963 to 1.010) |
+| 200 | 1.002 (0.998 to 1.007) | 1.001 (0.993 to 1.009) | 1.006 (0.997 to 1.015) |
+
+PASSES as written: no shift beyond chance, and 5 % would have been seen at 200. I had said a few per cent fewer at 5 after a year, for want of fat: wrong, the bodies there were 3 % heavier, not lighter.
+
+What it does not show. Dying out: one herd of each kind in 150, so nothing is learnt of it. At 5 after twenty years a loss of 14 % could hide.
+
+What the means hide. The passing wipes out a herd's bad condition. Three herds of 200 fared more than 7 % apart in the first year, all three the same way: left alone they lost up to a fifth or barely grew, passed they did not, as thin herds had been given usual bodies, 9 to 24 % fatter. The fatter the new bodies against the old, the better the first year (r 0.49, 149 herds). So first-year luck is narrower in passed herds of 200, by 0.71 (0.60 to 0.99), nearly all of it from those three; by year five it is not (0.97). A herd passed over in a bad autumn escapes its bad winter. The mend is one more number carried down, the herd's fat against the usual; the 1 km years between have no such number, so there it would hold for the first winter only. Not done yet.

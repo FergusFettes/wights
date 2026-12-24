@@ -17,7 +17,7 @@ The first plan was counts by class in each cell. It failed: homes shift by some 
 
 **Why deer spread in the fine model.** Mostly by trips. A hind on a trip who finds fresh ground lingers, since staying costs no walk, and each day there draws her home that way by `drift`. That gives nine tenths of the front's steady going. Real hinds mostly come back from such trips (34 of 40 in Norway), and how long they linger on empty ground is not measured. So the speed of the front rests on this rule and on `drift` together.
 
-**Passing over.** Fine to coarse keeps every animal, its age, sex, name and home: exact. The ground's memory must go over with them. Coarse to fine (`src/wights/passing.py`, in November only) ties calves to mothers and takes weight, fat and calf in the womb whole from a like deer: one of the thirty nearest by age, crowding and wear, drawn by a keyed chance.
+**Passing over.** Fine to coarse keeps every animal, its age, sex, name and home: exact. The ground's memory must go over with them. Coarse to fine (`src/wights/passing.py`, in November only) ties calves to mothers and takes weight, fat and calf in the womb whole from a like deer: one of the thirty nearest by age, crowding and wear, drawn by a keyed chance. Herds passed down and straight up again fare as those left alone, in the mean; but a thin herd comes back in usual condition and so escapes a bad winter.
 
 **Knobs:** cell size; reach of trips; `drift`, 1 as in the fine model; cells within which a stag is found; the spread added to years.
 

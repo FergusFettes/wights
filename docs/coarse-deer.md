@@ -16,3 +16,5 @@ A coarse form of the fine model, for runs of thousands of years. Every rate in i
 **Chance** is keyed by seed, year, national cell and process, so a tile gives what the whole map gives.
 
 **Knobs:** cell size; years a step; classes; reach for a mate; whether crowding is counted in the cell or over 5 km.
+
+**What it tells the map.** Rows for palimpsest's national file, each written as it happens in the run and never worked out from the picture afterwards: a herd founded (first November with 20 deer in reach of each other where there were none, and the year its first hind came), a herd lost (once past 20, now none), a long move with its path, the first deer and the first herd on an island or beyond a named river. Fields: year before 1950, east, north, kind, text, path, km2. Small tries that fail are counted by century, not listed.

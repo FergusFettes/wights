@@ -1462,3 +1462,7 @@ So in an old mixed forest these deer eat too little browse, by half in autumn. T
 **Heather.** The Cairngorm deer ate 58 % heather in April, 39 % grasses and herbs. Ours eat 91 to 93 % green grass and no heather. The old fault, now with a number on it.
 
 **The high case, `twig_mix` 2.0, in the three woods** at 5, 10 and 30: young 0.14, 0.26, 0.55; mixed 0.25, 0.45, 0.71; closed 0.60, 0.72, 0.70. So the mix moves a young wood by half again or more at 5 and 10, a closed one by little: there what is in reach is soon gone either way. The body matters more: at 10 in the young wood, 0.12 to 0.46 over four bodies.
+
+## 70. Heather on the open hill
+
+One pass, on the orchestrator's word. The Cairngorm diet (58 % heather in April, 2011) has been seen, so it is a number to build on. Chosen by title before either was opened: *The grazing ecology of red deer and blackface sheep in Perthshire* (Colquhoun, thesis, 1970) is kept as the test; *The effect of heather fragmentation and mixed grazing on the diet of sheep and red deer* (2000) may be built on. First the ground: is the made-up hill too green?

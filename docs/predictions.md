@@ -1796,7 +1796,7 @@ So "calves die too often at any number of deer" (74, 77) is not hunger, nor the 
 
 **A second fault, seen on the way.** `bite` is meant as the most a deer can bite off in a day. A deer feeds in two places a day, and each gives a full day of biting, so it can take twice that. Where grass is plenty the gut fills first and it does not matter. Where grass is short our deer eat well for longer than they should, and then all run out together. Not looked at further.
 
-**Ours spend far too much in winter.** Yearling stags of 89 kg, held from November to May to 34.9 g dry pellets per kg^0.75 a day, about held their weight through the winter by the paper's table; by its chart, about 97 to 83 kg from autumn, the rut included, 14 %. None is told to have starved. Ours on the same ration, six months:
+**Withdrawn, see 80 B: that ours spend far too much in winter.** Yearling stags of 89 kg, held from November to May to 34.9 g dry pellets per kg^0.75 a day, about held their weight through the winter by the paper's table; by its chart, about 97 to 83 kg from autumn, the rut included, 14 %. None is told to have starved. Ours on the same ration, six months:
 
 | pellets digestible (not given) | start | April | alive |
 |---|---|---|---|
@@ -1806,7 +1806,6 @@ So "calves die too often at any number of deer" (74, 77) is not hunger, nor the 
 
 The pellets held 0.53 MJ in all per kg^0.75 a day. A deer that digests 0.7 of that and turns 0.82 of it to use has 0.30; ours spend 0.50 in midwinter, and save only once fat is under 6 %. They stood indoors in still air, and ours are given the upkeep of a hill winter, so part of the gap is right; no such part was measured here. They were young stags, not hinds.
 
-This is the answer 73 lacked: real deer lose less in winter than ours, whatever they find to eat. What it should be instead is not settled here.
 
 ## 80. Three faults put right: the plan and the marks (forecast)
 
@@ -1835,3 +1834,23 @@ If the pellets' digestibility is not found, upkeep can only be given as a range 
 | yearly change, sd of the log | 0.25 | 0.15 to 0.22 |
 
 If the poor year still kills 0.6 or more, biting twice was not a cause of the crash.
+
+**What happened, 80 A: one day's biting, alone.** Working body, 25 km2. Growth set by hand, five paired seeds (`scripts/crash_trace.py set one_day=1`); weather as dealt, 14 paired seeds (`scripts/told.py working one_day=1`).
+
+| | off | on | told | |
+|---|---|---|---|---|
+| dead after one year of growth at 0.6, mean (range) | 0.70 (0.64 to 0.73) | 0.63 (0.54 to 0.74) | 0.45 to 0.60 | FAILS |
+| the same at 0.7 | 0.46 | 0.39 | | |
+| the same at 0.8 | 0.26 | 0.22 | | |
+| usual winter, even growth | 0.09 | 0.10 | 0.10 to 0.18 | at the edge |
+| deer per km2, even growth | 29 | 21 | 10 to 40 % fewer | as told |
+| deer per km2, weather as dealt, middle seed (range) | 23.6 (16 to 31) | 11.5 (1.7 to 18) | 10 to 40 % fewer | FAILS, half |
+| yearly change, sd of the log | 0.25 | 0.14 | 0.15 to 0.22 | a little better than told |
+| half or more lost, years in 100 | 3.7 | 0.8 | | |
+| worst year | 0.92 | 0.65 | | |
+
+By the line written before the run (still 0.6 or more) biting twice did not cause the crash: a poor year out of a level herd kills nearly as many. In ordinary weather heavy losses are much rarer, partly because there are half as many deer to feed; which part is which was not separated. It is a fault in the counting whatever it does to the herds. Off until the three are judged together.
+
+**80 B withdrawn, and with it the claim in 79 that winter upkeep is too high.** The librarian corrected the first reading: 34.9 g of pellets is a floor, since by the paper's chart those stags lost weight, and how digestible the pellets were is not given. New Zealand hinds of 5 to 17 months, indoors on concentrates, needed 0.52 MJ of usable energy per kg^0.75 a day to hold weight (abstract only, by the librarian). Ours have 0.50. So the stags' trial cannot set upkeep, the hinds' figure agrees with ours, and `keep_winter` stays. That ours lose more on that ration than the stags did still stands, but with the food's worth unknown it does not say why.
+
+**80 C, the calves' column.** The librarian will not open Coulson et al. 2004, which holds the kept test, so its words are not to be had. What can be had without it: the same project's count for calves born 1971 to 1976 (Guinness, Clutton-Brock & Albon 1978, as the librarian took it out) has 0.71 of those born alive after a year, and 0.87 of those alive in autumn alive after the winter. Our column for 1974 to 1976 has a mean of 0.64. It is also below the summer column in all 24 pairs, and nearer to the calving paper read as birth to one year (79). Three signs one way, no proof.

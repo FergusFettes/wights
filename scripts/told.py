@@ -1,6 +1,7 @@
-"""Numbers told of a herd left alone: deer per km2, change from year to year, worst year and the grass that led to it (default and working body, 14 seeds; the 14 bodies on their own ground). uv run python scripts/told.py"""
+"""Numbers told of a herd left alone: deer per km2, change from year to year, worst year and the grass that led to it (default and working body, 14 seeds; the 14 bodies on their own ground). uv run python scripts/told.py [working ...] [field=value ...]"""
 
 import csv
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from itertools import product
@@ -16,14 +17,17 @@ from wights.pasture import Pasture
 from wights.standin import Supply
 from wights.start import founders
 
+MORE = {k: float(v) for k, v in (a.split("=") for a in sys.argv[1:] if "=" in a)}
+KINDS = [a for a in sys.argv[1:] if "=" not in a] or ["default", "working", "bodies"]
 BODIES = (0, 3, 5, 6, 8, 12, 13, 20, 21, 22, 23, 31, 32, 39)
 
 
 def one(job):
     """Deer on 1 November of years 20 to 69, and growth of each year against the mean."""
-    kind, d = job
+    kind, d, more = job
     s, supply = build(draws()[d]) if kind == "bodies" else (RED_DEER, Supply())
     s = s if kind == "default" else s._replace(**WORK)
+    s = s._replace(**more)
     p = Pasture(Land(250.0, np.zeros((N, N)), np.ones((N, N), bool)), 0.34, 0.33, 0.33, seed=d, supply=replace(supply, chill=0.0) if kind == "bodies" else supply)
     p.lay(np.random.default_rng([d, 8]).uniform(0.2, 0.8, (N, N)))
     h = Herd(p.land, p.standing(0), d, species=s)
@@ -41,8 +45,8 @@ if __name__ == "__main__":
     rum = [float(r["all"]) for r in csv.DictReader(open(Path(__file__).parents[1] / "checks/data/rum_counts_building.csv"))]
     print(f"Rum 1974 to 1985, sd of the yearly change in log: {np.diff(np.log(rum)).std():.3f}; worst year {1 - np.exp(np.diff(np.log(rum)).min()):.2f}")
     with ProcessPoolExecutor(4) as pool:
-        got = list(pool.map(one, product(("default", "working", "bodies"), BODIES)))
-    for kind in ("default", "working", "bodies"):
+        got = list(pool.map(one, product(KINDS, BODIES, [MORE])))
+    for kind in KINDS:
         runs = [(n, g) for k, n, g in got if k == kind]
         mid = np.array([n.mean() for n, _ in runs])
         sd = [np.diff(np.log(np.maximum(n, 1 / KM2))).std() for n, _ in runs]

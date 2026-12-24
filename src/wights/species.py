@@ -15,6 +15,7 @@ class Species(NamedTuple):
     gut_size: float = 0.0  # power of weight, over 0.75
     young_gut: float = 1.36  # times that in the first year, back to one at two years
     bite: float = 107.0  # g organic matter that can be bitten off in a day where there is plenty
+    one_day: int = 0  # 1: two feeding places in a day give half a day's biting each; 0: a whole day's each
     full: float = 920.0  # kg/ha of a food from which there is plenty
     leave: float = 20.0  # kg/ha that cannot be bitten off
     twig_half: float = 5.0  # kg/ha of browse within reach at which half as much is bitten as where there is plenty

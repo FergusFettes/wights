@@ -286,6 +286,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     C, K = stock.shape
     ha = size * size / 1e4
     J = 1e6
+    half = 0.5 if s.one_day else 1.0  # of a day's biting, in each of two places
     # per cell: g of a food that fills one share of the gut, MJ in it, and the foods in order of that
     per_gut, worth, keep_day = np.empty((C, K)), np.empty((C, K)), np.empty((C, K))
     order = np.empty((C, K), np.int64)
@@ -450,7 +451,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     if wide > 0 and ((lead[i] >= 0 and bank[c] != bank[bc]) or draw(seed + 7919, ident[i], day, 32 + q) > _willing(wide, swim, sex[i])):
                         continue
                 dist = path[bc, c] if paths else np.hypot((c % nx + 0.5) * size - x1, (c // nx + 0.5) * size - y1)
-                score = _feed(bc, c, K, order, share, worth, fill, able) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
+                score = _feed(bc, c, K, order, share, worth, fill, able * half) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
                 if score > alone:
                     alone, c2 = score, c
             if s.heath_mix > 0 and h >= 0 and away_at < 0:  # a mixed diet: the second place is the best heather it thought of
@@ -496,7 +497,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             a, b = spots[i, 0], spots[i, 1]
             presence[a] += 1
             presence[b] += 1
-            able = W[i] ** 0.75 / max(G[i], 1e-9)
+            able = W[i] ** 0.75 / max(G[i], 1e-9) * (half if a != b else 1.0)
             _feed(a, b, K, order, share, worth, fill, able)
             if s.early > 0 and h >= 0:
                 all_a, all_b = 0, 0  # herbage as the pasture was measured: grasses, and the litter they die into

@@ -9,7 +9,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
 | rules | 6 | 3 | 12 | 18 | 5 | 44 |
-| constants | 12 | 33 | 27 | 61 | 22 | 155 |
+| constants | 12 | 33 | 27 | 62 | 22 | 156 |
 | tables | 4 | 5 | 9 | 15 | 8 | 41 |
 
 ## Red deer, `species.py`
@@ -26,6 +26,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `gut_size` | 0.0 | power of weight, over 0.75 | published, abstract only | -0.1 to 0.15 | webster2000 | calves ate no less for their size than adults |
 | `young_gut` | 1.36 | times that in the first year, back to one at two years | adapted, abstract only | 1.0 to 1.4 | webster2000, milne1978 | two papers' intakes set against each other; added after the first herd lost every calf; the fade to two years is assumed |
 | `bite` | 107.0 | g organic matter that can be bitten off in a day where there is plenty | published, as another quotes it | 95 to 125 | watkins1991, coughenour | elk, 2.7 to 3.1 % of weight a day; made a cap of its own after seeing herds |
+| `one_day` | 0 | 1: two feeding places in a day give half a day's biting each; 0: a whole day's each | assumed | 0 or 1 |  | a switch: that the day is shared evenly between two places is assumed |
 | `full` | 920.0 | kg/ha of a food from which there is plenty | published, as another quotes it | 600 to 1900 | wickstrom1984, hudson1986, coughenour | elk; farm deer are said to need more |
 | `leave` | 20.0 | kg/ha that cannot be bitten off | assumed |  |  | stubble that cannot be bitten |
 | `twig_half` | 5.0 | kg/ha of browse within reach at which half as much is bitten as where there is plenty | assumed | 1 to 20 |  | a deer walks straight from plant to plant, so twigs run short only at a few kg/ha |

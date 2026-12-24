@@ -1,5 +1,5 @@
 """One crash month by month, and herds given one bad year or two good ones (docs/predictions.md 71).
-scripts/crash_trace.py trace SEED | set [old] | winters [old] [mosaic] [vary=0.08] [patch=0.21] [diet=1]     old: the default body, else the working one. mosaic: each cell one kind of ground"""
+scripts/crash_trace.py trace SEED | set [old] [field=value] | winters [old] [mosaic] [vary=0.08] [patch=0.21] [diet=1]     old: the default body, else the working one. mosaic: each cell one kind of ground"""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -16,6 +16,8 @@ from wights.standin import Supply, smooth
 from wights.start import founders
 
 SETS = {"even": {}, "one at 0.8": {40: 0.8}, "one at 0.7": {40: 0.7}, "one at 0.6": {40: 0.6}, "two at 1.3": {40: 1.3, 41: 1.3}, "two at 1.3, one at 0.7": {40: 1.3, 41: 1.3, 42: 0.7}}
+
+SEEDS = (1, 2, 3, 4, 5)
 
 
 def start(seed, supply, body=WORK, years=None, mosaic=False):
@@ -92,10 +94,11 @@ if __name__ == "__main__":
         print(f"{len(d)} winters: middle {np.median(d):.2f}, mean {d.mean():.2f}, worst {d.max():.2f}, half or more {(d >= 0.5).mean():.3f}, over 0.6 {(d > 0.6).mean():.3f}; eight tenths of them {np.quantile(d, 0.1):.2f} to {np.quantile(d, 0.9):.2f}")
     else:
         old = "old" in sys.argv
+        more = {k: float(v) for k, v in (a.split("=") for a in sys.argv if "=" in a)}
         with ProcessPoolExecutor(4) as pool:
-            got = dict(pool.map(given, product(SETS, (1, 2, 3), [old])))
+            got = dict(pool.map(partial(given, **more), product(SETS, SEEDS, [old])))
         print("| growth set by hand | deer per km2, 1 December, years 39 to 44 | share dead that winter |\n|---|---|---|")
         for name in SETS:
-            for s in (1, 2, 3):
+            for s in SEEDS:
                 r = got[name, s, old][-6:]
                 print(f"| {name}, seed {s} | {', '.join(f'{v:.0f}' for v in r[:, 1])} | {', '.join(f'{v:.2f}' for v in r[:, 2])} |")

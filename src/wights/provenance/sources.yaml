@@ -290,7 +290,7 @@ crawley2021:
   title: The dynamics of vegetation grazed by a food-limited population of Soay sheep on St Kilda
   link: 10.1111/1365-2745.13782
   read: full
-  used: 'comparison: how far an unculled herd swings'
+  used: 'comparison: how far an unculled herd swings; check: how far grass growth differs between years, fig. 8 by eye (vary_growth)'
 forsyth2010:
   authors: Forsyth, D. M., and others
   year: '2010'
@@ -481,3 +481,24 @@ jayakody2011:
   link: 'https://doi.org/10.1007/s10344-011-0508-z'
   read: source
   used: 'constants: heath_mix; heather 58 %, grasses and herbs 39 % in April'
+parkgrass2025:
+  authors: Rothamsted Research
+  year: '2025'
+  title: Park Grass Yields and Fertilizer Treatments 1965-2024, and Hay Yields 1903-1964
+  link: 10.23637/rpg5-pgyields19652024-1
+  read: data, CC BY 4.0
+  used: 'check: how far grass growth differs between years (vary_growth)'
+lehman2019:
+  authors: Lehman, C. P.; Rota, C. T.; Millspaugh, J. J.
+  year: '2019'
+  title: Nutritional condition and physiological stress levels of elk in the Black Hills, South Dakota
+  link: 10.7717/peerj.7185
+  read: part, table 1
+  used: 'check: how far hinds differ in winter fat (vary)'
+ovp2016:
+  authors: Staatsbosbeheer
+  year: '2016'
+  title: Jaarrapportage monitoring Oostvaardersplassen 2015-2016
+  link: https://www.staatsbosbeheer.nl/-/media/oostvaardersplassen/oostvaardersplassen-beheer/2015-2016-jaarrapportage-monitoring-oostvaardersplassen.pdf
+  read: part, figure 7.3 by eye
+  used: 'test: share of red deer dead each winter, herd not culled for number'

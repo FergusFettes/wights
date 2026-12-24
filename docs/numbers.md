@@ -8,7 +8,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
-| rules | 6 | 3 | 12 | 16 | 5 | 42 |
+| rules | 6 | 3 | 12 | 17 | 5 | 43 |
 | constants | 12 | 33 | 26 | 61 | 22 | 154 |
 | tables | 4 | 5 | 8 | 15 | 8 | 40 |
 
@@ -179,10 +179,10 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `leaf` | 0.02244 | m2 of leaf in a g of green | adapted, as another quotes it |  | jouven2006 | 330 cm2 a g, 68 % leaf |
 | `stubble` | 0.2 | layers of leaf that always remain, assumed | assumed |  |  |  |
 | `mire` | True | grass of wet ground dies back in November, as on Holland's rush mire (fig. 5.13) | published, read there | 0 or 1 | holland2001 | fig. 5.13 |
-| `patch` | 0.0 | spread of growth between places about 1 km across | assumed | 0 to 0.4 |  | off |
+| `patch` | 0.0 | spread of growth between places about 1 km across | assumed | 0 to 0.4 |  | off: at 0.21, the spread between far-off sites, it changed crashes little (docs/predictions.md 72) |
 | `chill` | 1.0 | degrees taken off for height | assumed |  |  | for height |
 | `wind` | 4.0 | and for wind at a deer's height | adapted, abstract only | 0 to 8 | semiadi1996 | 11 km/h at a deer's height, assumed, at the paper's 2.2 degrees for 6 km/h |
-| `vary_growth` | 0.21 | spread between years: 0.22 and about 0.21 near Kirkton | adapted, as another quotes it | 0.13 to 0.30 | tiley1986, holland2008 | few years, and error of cages in it |
+| `vary_growth` | 0.21 | spread between years: 0.22 and about 0.21 near Kirkton | adapted, as another quotes it | 0.13 to 0.30 | tiley1986, holland2008, parkgrass2025, crawley2021 | few years, and error of cages in it; hay without manure in the dry lowland 0.31 to 0.49, St Kilda by eye 0.12 to 0.27 |
 | `warmth` | 0.055 | the part of it that warmth over 4 degrees makes at Tiree | measured, read there |  | tiree | by the model's own rule |
 | `vary_air` | 1.0 | times Tiree's | measured, read there |  | tiree |  |
 
@@ -270,6 +270,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | fast water | 1 / (1 + (push / half)^tail); drowning by push squared |  | assumed |  | no track or paper found says how red deer meet fast rivers | `reluctance.Fast.chance`, `reluctance.Fast.drowned` |
 | stand-in's ground | smoothed chance cut into grassland, wet ground, heath and wood | 50 m of its finest map; 500 m over which ground is alike; 300 m over which woods are alike | assumed |  | a made-up place | `standin.smooth`, `standin.Square.__init__` |
 | stand-in's grass | growth x light caught (1 - exp(-0.6 leaf)) over that of ungrazed grass; age in degree-days | 0.6 light caught by a layer of leaf; 72 months until ungrazed grass is steady | adapted, as another quotes it | jouven2006 | from the public code of another's version | `standin.Square._loss`, `standin.Square._ungrazed`, `standin.Square._growth`, `standin.Square._older` |
+| stand-in's uneven places | growth x exp(patch z - patch^2 / 2), z smooth over 500 m | 500 m, how far a rich place reaches | assumed |  | False | `standin.Square.rich` |
 | stand-in's weather | growth x exp(vary z); with real weather, warmth over 4 degrees gives its part | 9 September | adapted, as another quotes it | tiree, tiley1986, holland2008 | 4 degrees is the usual base for grass, no source noted | `standin.Square.year`, `standin.Square.air`, `standin.Square.much` |
 | stand-in's food | digestible less with age of leaf; gut room 1, 1, 0.75 and 0.9 of grass, dead, heather and browse | 0.95 most lost in a month; 0.15 least digestible; 0.85 most digestible; 0.75 gut room of heather; 0.9 gut room of browse | assumed, read there | milne1978 | only the table of digestibility has sources; gut room and bounds were written without one | `standin.Square.food`, `standin.Square.standing` |
 | stand-in food on other ground | open ground x (1 - crowns) and woodland floor x crowns, each with the growth of its kind; browse as given | 72 months until ungrazed grass is steady | assumed |  | the stand-in's own food, moved to a place given from outside; open grass under light crowns is taken as a wood's | `pasture.Pasture.__init__`, `pasture.Pasture.lay`, `pasture.Pasture._ungrazed`, `pasture.Pasture.air`, `pasture.Pasture.food` |

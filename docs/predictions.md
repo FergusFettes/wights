@@ -1585,3 +1585,20 @@ Forecast, 25 km2, eight seeds, winters with 100 deer or more; the working body a
 | each cell one kind of ground (a control, not a mend) | 0.08 to 0.11 | 0.3 to 1.5 | |
 
 I expect the try to fail: neither marks for the usual winter nor for the worst will pass.
+
+**What happened, 72: failed, as told.** 25 km2, eight seeds, 468 to 480 winters each; Rum on the 14 bodies.
+
+| | middle winter | half or more, in 100 | above 0.6, in 100 | worst | Rum's prime hinds, worst winter, against as it is |
+|---|---|---|---|---|---|
+| mark | 0.15 to 0.30 | 7.7 at most | none | 0.60 | 0.92 |
+| as it is | 0.08 | 1.7 | 1.3 | 0.83 | 0.81 |
+| `vary` 0.08 | 0.08 | 1.5 | 1.0 | 0.83 | +0.003 (-0.023 to +0.035) |
+| `patch` 0.21 | 0.07 | 1.9 | 1.5 | 0.91 | -0.012 (-0.022 to -0.002) |
+| both | 0.07 | 1.9 | 1.3 | 0.91 | +0.014 (-0.020 to +0.048) |
+| each cell one kind of ground | 0.06 | 3.0 | 1.3 | 0.92 | |
+| that and `patch` | 0.06 | 3.8 | 1.9 | 0.91 | |
+
+- Uneven ground does not help and may harm a little; a real mosaic crashes as deep. So the ground is cleared, which 71 could not do. `patch` stays 0, `vary` 0.06.
+- `vary` 0.08 does nothing for the winter. It takes a third or more off what a hind more costs mothers (0.046 to 0.025, Rum 0.058), so it would fail that card.
+- **The first mark, the usual winter, asks for the wrong thing.** A level herd can lose only what it bears. The Dutch herd bore 32 calves to 100 deer (2011, printed); ours, level, bears 14, the old body 26 (`born and dead a year`, one seed). So 0.15 to 0.30 cannot be met by a herd as barren as ours, whatever the winters do. It stays FAILED; what it shows is few calves at the limit, not mild winters.
+- What is left is how a short table is shared. Well-fed hinds lie 2.8 points of fat apart, in the crash 0.6 to 0.9: scarcity makes them alike, for every deer comes to the same floor of short grass and none gets more than another.

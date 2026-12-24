@@ -1079,3 +1079,12 @@ PASSES as written: no shift beyond chance, and 5 % would have been seen at 200. 
 What it does not show. Dying out: one herd of each kind in 150, so nothing is learnt of it. At 5 after twenty years a loss of 14 % could hide.
 
 What the means hide. The passing wipes out a herd's bad condition. Three herds of 200 fared more than 7 % apart in the first year, all three the same way: left alone they lost up to a fifth or barely grew, passed they did not, as thin herds had been given usual bodies, 9 to 24 % fatter. The fatter the new bodies against the old, the better the first year (r 0.49, 149 herds). So first-year luck is narrower in passed herds of 200, by 0.71 (0.60 to 0.99), nearly all of it from those three; by year five it is not (0.97). A herd passed over in a bad autumn escapes its bad winter. The mend is one more number carried down, the herd's fat against the usual; the 1 km years between have no such number, so there it would hold for the first winter only. Not done yet.
+
+## 61. The 1 km deer over all Britain, alone, short in time
+
+Asked: does the machinery run at the size of the nation, how fast, in how much memory, and does anything break. It is not a map of deer. Ground is wold's (store gb-01851de, today's coast): grassland, heath and wet read from its wetness and base status by an assumed rule (`scripts/nation_ground.py`), no trees. The rates were taken in one cool wet hill climate and are used from Kent to Shetland; every place has the same year; no deer swims.
+
+1. **Stocked to nine tenths, 100 years, draws 3 and 39:** five to seven million deer throughout; 0.25 to 0.35 s a year on four cores, 0.7 to 1 hour for 10,000 years; under 2 GB.
+2. **24 deer in Kent, 300 years, same draws, drift at half, 1 and 2:** the furthest cell with two grown hinds 65 to 80 km off at drift 1, 40 to 55 at half, 80 to 100 at double. Seconds of work each.
+3. No deer in the sea, no name twice; both are checked and stop the run.
+4. What I fear: small islands emptying by chance and never filled again, and coasts thin, as the edge of the test squares was.

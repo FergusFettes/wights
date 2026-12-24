@@ -1394,3 +1394,16 @@ Before trees and deer are joined: are the sizes sane? A fixed place of 9 km2, 10
 The mark is from outside: upland birch and pine come back at under 4 to 7 deer per km2 (docs/deer-and-trees.md).
 
 Forecast: at 5 deer per km2 they take 0.2 of what the wood offers (0.1 to 0.5), at 20 they take 0.6 (0.35 to 0.9). Rowan loses about 1.7 times birch's share at 5; oak is under birch by the Scottish choice and most bitten of all by Hainich. Taken as wrong if they take more than half at 5, or less than a third at 20.
+
+**What happened, 67. The forecast failed: these deer do not eat trees.** Share of the young wood's browse taken a year, four bodies:
+
+| let go per km2 | there in the years read | share taken |
+|---|---|---|
+| 2 | 2.5 to 3.8 | 0.00 |
+| 5 | 8.1 to 8.9 | 0.00 to 0.01 |
+| 10 | 15.7 to 16.5 | 0.00 to 0.03 |
+| 20 | 27 to 32 | 0.00 to 0.09 |
+
+A third at 20 was the least that would pass. Joined to trees as they are, deer would leave a wood untouched, and it would have looked like a finding. Known since the first round (browse under 3 % of the food) and never mended.
+
+Read from the engine, not yet tried apart: (a) a food is bitten freely only from 920 kg/ha (`full`), a number for grass; this wood offers 160 in a whole year, so a mouthful of twig is made as slow as grass on a bare lawn; (b) the best food is taken first, and green grass is always better than browse. Heather had the same trouble and has its own rule (`_early`). The herds also grew by half or more in three years, so the deer per km2 let go are not those read.

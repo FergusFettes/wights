@@ -1472,3 +1472,12 @@ One pass, on the orchestrator's word. The Cairngorm diet (58 % heather in April,
 **The deer.** On such a hill they spent 4 to 12 % of their days on heath that was half of it, for they go where the energy is best. In a trial with a fifth grass and four fifths heather, red deer hinds ate 27 % grass on one site and 44 to 48 % on another in June and July (Cuartas et al. 2000). The rule: on days when neither feeding place has as much heather as the best place thought of, that becomes the second one; then heather is mixed in as browse is, by `heath_mix`. At 4: Cairngorms in April, heather 0.56 on the ground as made up and 0.61 with the bog (measured 0.58), grass 0.44 and 0.39 (0.39); the plots, grass 0.44. At 2: heather 0.36 and 0.39, grass in the plots 0.60. So 4, with 2 as the low case.
 
 **Forecast, Perthshire** (Colquhoun 1970), from the ground's shares and the counts of deer and sheep only, heather's share by month, six bodies: winter hill, December to March, 0.47 (0.42 to 0.54 over bodies; 0.32 at 2). Summer hill, June to September, 0.30 (0.25 to 0.38; 0.22 at 2). Sheep are counted as 0.6 deer; its Nardus grass is taken as our grassland, and it may be much poorer. Passes if each mean is within 0.15 and winter is over summer. Heather is *Calluna* alone.
+
+**What happened, 70. Failed in winter.** Heather in the dung of the Perthshire deer, by month: December 0.23, January 0.27, February 0.24, March 0.41; June 0.04, July 0.06, August 0.47, September 0.40.
+
+| | forecast at 4 | at 2 | with no mixing | measured | |
+|---|---|---|---|---|---|
+| December to March | 0.47 | 0.32 | 0.00 | 0.29 | FAIL, 0.18 off |
+| June to September | 0.30 | 0.22 | 0.00 | 0.24 | passes |
+
+Winter over summer, as told. The jump from 0.06 in July to 0.47 in August is not in the rule at all: ours is flat through the summer. 4 was set beforehand and it is 4 that failed; that 2 would have passed is said and not used. Both are carried, 2 and 4, for every herd on heather. No heather at all, as before, is further off than either.

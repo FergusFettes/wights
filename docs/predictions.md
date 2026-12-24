@@ -1942,4 +1942,13 @@ Prime hinds' worst winter 0.80, 0.81 before (paired, 0.005 lower). The old rates
 
 **Read after, at the limit** (25 km2, 18 bodies, two seeds, some 1,300 winters each; `scripts/limit.py`): half or more lost in 1.4 winters of 100, before and now; worst winter 0.98 and 0.97; deer 14.5 and 15.1 per km2; calves dead in winter 0.23 and 0.15; prime hinds' fat in November 8.3 and 8.4 %, in May 4.9 % both. **The calves were not why herds crash.**
 
-**What still rests on the old rates:** the held herds of 74 (calves alive over winter 0.72 to 0.79 there; more now, not run again), the crash rates of 71 and 78, and the 1 km form, whose rates were fitted to fine runs of the old bodies.
+**What it does not do.** Calves alive at one, by year born, 1977 to 1984 (the reviewer's table, 18 bodies):
+
+| | 1977 | 78 | 79 | 80 | 81 | 82 | 83 | 84 |
+|---|---|---|---|---|---|---|---|---|
+| ours | 0.64 | 0.63 | 0.66 | 0.72 | 0.66 | 0.68 | 0.69 | 0.69 |
+| Rum | 0.74 | 0.62 | 0.68 | 0.50 | 0.48 | 0.46 | 0.59 | 0.75 |
+
+Right on average and blind to the bad years. It is the gap of the crash and of the calving, seen a third way. Mark 1 passed the old rates as well as the new, so it did not choose between them: **the source did, and that is the reason for the change.** Card 3.1's fall is not sure either: the bodies drawn again give 0.028 to 0.043 about its 0.038, and the old 0.046 was as unsure.
+
+**What still rests on the old rates, and is not to be quoted as today's deer:** the held herds of 74 (calves alive over winter 0.72 to 0.79 there; more now, not run again), the crash rates of 71 and 78, and the 1 km form, whose rates were fitted to fine runs of the old bodies.

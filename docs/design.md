@@ -102,3 +102,9 @@ Mattiello et al. 2009 (spread of fat between deer) at air.unimi.it: refused. For
 ## wold's national store, when deer first use it
 
 Take gb-01851de. Its floodplains carry 2.2 flood days a year, where gb-d2f7cd1 carries 10: never compare runs across the two without setting that alike (wold, 23 December 2026).
+
+## Shared with weald, wold and palimpsest
+
+- The library takes fields and gives fields, and imports none of the others; palimpsest owns the loop and the clock. `wealdground.py` and `wealdplants.py` import weald: they move to palimpsest or to `scripts/` when next changed.
+- Chance in the fine model is keyed by seed, animal, day and use (`engine.draw`). A coarse form keys it by seed, year, national cell and process, by the rule and test numbers weald writes, so that a tile or another order of work gives the same arrivals.
+- Cells are on the national grid, in metres, row 0 north. The made-up squares here have no place on it.

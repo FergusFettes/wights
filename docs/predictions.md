@@ -2164,3 +2164,26 @@ Chalk: 1 passes, 2 passes at 5 deer, 3 fails. The hill fails 1, as told, and 2 a
 
 If it passes 1, 2 and 4 and does no worse than today's default on 3, it goes to the reviewer as a pair with `one_day`; no picking of bodies. A pass at one w only is told as that.
 Cost: rung 3, 25 min on the box in 6 jobs, 0 gpu-min, 0.1 GB, 18 paired bodies. Dropped if the short start fails.
+
+**What happened, 88: PASSES 1 and 2; 3 in part; 4 is still running.** Rum's open years to 1985, 18 bodies, `one_day=1`, middle (range) (`scripts/sward_tell.py`):
+
+| | Rum | today's deer | w = 0 | 1.5 | **3** | 6 |
+|---|---|---|---|---|---|---|
+| a year old, of those born | 0.61 | 0.67 | 0.65 | 0.58 | **0.66** (0.05 to 0.78) | 0.67 |
+| calves' winter, first three | 0.87 | 0.88 | 0.86 | 0.84 | **0.88** (0.38 to 0.99) | 0.89 |
+| prime hinds' worst winter | 0.92 | 0.80 (0.08 to 0.97) | 0.58 (0.00 to 0.94) | 0.79 | **0.92** (0.66 to 0.96) | 0.93 |
+| hinds over ten years | x2.22 | x1.17 | x0.50 | x0.24 | **x1.38** (0.25 to 2.44) | x1.66 |
+| deer over a year per km2, first and last | climbs, x1.5 asked | 17, 18 | 17, 8 | 17, 5 | 17, **20** | 17, 25 |
+| hinds with a calf, calving | | 0.41 | 0.45 | 0.40 | **0.30** | 0.25 |
+| hinds without, calving | | 0.70 | 0.62 | 0.57 | **0.56** | 0.51 |
+
+- At w = 3, 17 of 18 bodies end with more hinds than with one day's biting alone, and prime hinds come through the worst winter as Rum's did. Told 0.75 to 0.85: better than told. Growth falls short, x1.17 in deer for x1.5, but beats today's.
+- **It rests on w:** 1.5 fails, and helps no more than 8 bodies of 18, not the half gain I told; 3 and 6 are near alike. Measured on hill grass in late autumn 2.6 and 3.2 (sheep), 4.4 for deer in spring; cattle 1 to 1.4.
+- What it costs: hinds calve less, 0.30 with a calf at foot, at a number that is higher.
+
+## 89. The same at the limit, before any default is changed (forecast)
+
+A herd left alone, 25 km2, stand-in ground, 18 bodies, two seeds, 50 winters read (`scripts/limit.py`): today's deer, one day's biting alone, with w = 3, and 6. In 82 half or more were lost in 1.4 winters of 100, the worst winter 0.97, 15 deer per km2.
+
+*Told at w = 3:* half or more lost in 0.2 to 0.8 winters of 100; worst winter 0.6 to 0.9; deer 16 to 22 per km2; the yearly change falls by a third. One day alone: 0.8 to 1.5, as in 80. This judges nothing by the number of deer. If heavy losses are more frequent than today's, the pair is not put forward.
+Cost: rung 3, 5 min on the box, 0 gpu-min, 0.1 GB, 18 bodies by 2 seeds.

@@ -1912,3 +1912,15 @@ Guinness et al. 1978, Rum, calves born 1971 to 1976: 0.18 of those born dead by 
 | card 2.3, as now mended | 0.69 for 0.62, passes |
 
 2 and 3 are the source given back, so they show only that the sum was done right; 1 is the judge. If 1 to 4 pass, the bodies are picked once by the rule in use and the change goes to the reviewer. If 1 fails, both rates stay as they are, in doubt. Whatever is left over in 1 should be deaths in crowded years, which a flat rate must not be raised to cover.
+
+**What happened, 82.** 14 bodies, each paired with itself, middle (range). Run on the rented box, whose answer for one run is the laptop's to the last deer.
+
+| mark | told | got | |
+|---|---|---|---|
+| 1. a year old, born 1977 to 1984; Rum 0.60 | 0.67 | **0.68** (0.38 to 0.80) | passes, 0.08 off |
+| 2. winter alone, first three; 0.87 | 0.89 | 0.89 (0.70 to 0.99) | passes |
+| 3. alive in October, of those born; 0.82 | 0.82 | 0.83 (0.79 to 0.84) | passes |
+| 4. hinds over ten years, x1.11 now | x1.05 to 1.12 | x1.10 (0.35 to 1.64) | passes |
+| card 2.3; Rum 0.62 | 0.69 | 0.69 | passes, 0.06 off |
+
+Prime hinds' worst winter 0.80, 0.81 before (paired, 0.005 lower). The old rates come nearer Rum in mark 1, 0.64, by two errors that cancel; these come further off with each half right. By themselves 6 of 14 bodies are within 0.10. The bodies part: 5, 8, 13 and 39 lose far too many (0.38 to 0.47 reach a year), most others some too few (0.65 to 0.80).

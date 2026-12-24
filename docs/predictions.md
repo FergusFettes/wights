@@ -1180,3 +1180,15 @@ First breeding groups on islands, years from the start: Anglesey 1,864, Wight 3,
 Fault, plainer now: 9.4 million stags swam for 0.38 million hinds, 25 to 1, and empty islands fill with stags. A young stag takes the emptiest of four places he looks at, however far over the sea. One seed and one draw: no spread is told.
 
 A named debt, not paid: a thin herd passed to 1 km and back escapes its bad winter (60). The mend would be to carry the herd's condition down and to draw new bodies only from Novembers like it; it needs the table of bodies made again and the pairs run again, some two hours of the machine.
+
+## 62. Who leaves home: the 25 stags to a hind, looked into
+
+In the long run, full, 1,200 stags swim a year out of 336,000 that leave home in their third summer, 1 in 280; of 2.9 million hinds 46 do, 1 in 64,000. So stags do not swim much. Hinds hardly ever leave home. From calf to the age of four our fine model's hinds end 0.3 km from where they were born in the middle, 2.0 km at one in a hundred, none over 5; stags 1.6 km, 8.6 at one in a hundred. Both are assumed (`leave_m` 3 km for stags, homes 200 m from the mother for hinds).
+
+Measured: 468 young red deer marked in Snillfjord, Norway, over 20 years (Loe and others 2009, Proc. R. Soc. B, doi 10.1098/rspb.2009.0224; abstract read). Fewer stags left as deer grew more numerous; fewer hinds than stags left, at any density alike; stags that left went 26 km in 1977 and 37 in 1997, to ground with fewer deer. Secondhand, from a search's summary and not seen in the paper: found again at 21 km in the middle for stags and 6 for hinds. What counts as leaving, the shares that leave, and whether those middles are of all or only of leavers, are in the paper, which refuses robots.
+
+Male-biased dispersal in the Highlands, with sea lochs the strongest bar to it: Pérez-Espona and others 2008 and 2010, abstracts only.
+
+So the "fault" told in 61, too many stags in the water, is likely the wrong way round: too few hinds leave, and stags go a tenth of the way they should. Nothing is changed until the paper is read. Marked deer are the source section 59 named beforehand for the rare far settler, so taking it from here breaks no rule; New Zealand's speeds stay a check only, and stay unread.
+
+**What I expect, before the paper is read.** If a fifth of young hinds leave, 8 km on the mean, the usual sum (growth 0.16 a year, a generation of six years) gives a front of some 0.8 km a year where ours goes 0.2 to 0.27; between a tenth and a third leaving, 0.6 to 1.1. Mull and Wight would be bred on within some decades of the near shore, not centuries; Arran would be reached by hinds. Swimmers would come to 3 to 8 stags a hind. Every date in 61 would then be too late by three times or so.

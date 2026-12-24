@@ -54,8 +54,9 @@ def rows_of(c, before, lands, herds, sizes, names, state, year, main):
             i = np.flatnonzero((spot == k) & grown)[0]
             say("herd come again" if again else "herd founded", f"ten hinds and a calf in this square of {SQUARE} km" + (f", {year - state['lost'][k]} years after the last was lost" if again else " for the first time"), i)
     for k in [k for k in state["held"] if by[1][k] == 0]:
-        v, u = herds.square[k].tolist()
-        out.append(dict(bp=bp, east=(u * SQUARE + SQUARE // 2) * 1000, north=(1230 - v * SQUARE - SQUARE // 2) * 1000, kind="herd lost", text=f"no grown hind left in this square of {SQUARE} km, held for {year - state['held'][k]} years"))
+        was = herds.map[(before[4] * FINE).astype(int), (before[3] * FINE).astype(int)]
+        j = np.flatnonzero((was == k) & (before[1] == 0) & (before[2] >= 1))[-1]  # where the last hind had her home the November before
+        out.append(dict(bp=bp, east=round(float(before[3][j]) * 1000), north=round(float(1230 - before[4][j]) * 1000), kind="herd lost", text=f"no grown hind left in this square of {SQUARE} km, held for {year - state['held'][k]} years"))
         state["lost"][k] = year
         del state["held"][k]
     return out
@@ -66,7 +67,6 @@ class Herds(NamedTuple):
 
     map: np.ndarray  # that number on the shore map
     land: np.ndarray  # by number, the piece of land
-    square: np.ndarray  # by number, squares down and across
 
 
 def herds_of(lands, sizes):
@@ -74,8 +74,7 @@ def herds_of(lands, sizes):
     across = u.max() + 1
     key = np.where(sizes[lands] >= LEAST, lands.astype(np.int64) * (v.max() + 1) * across + v[:, None] * across + u, -1)
     kinds, at = np.unique(key, return_inverse=True)
-    q = np.maximum(kinds, 0) % ((v.max() + 1) * across)
-    return Herds(at.reshape(lands.shape).astype(np.int32), np.maximum(kinds, 0) // ((v.max() + 1) * across), np.stack([q // across, q % across], -1))
+    return Herds(at.reshape(lands.shape).astype(np.int32), np.maximum(kinds, 0) // ((v.max() + 1) * across))
 
 
 if __name__ == "__main__":

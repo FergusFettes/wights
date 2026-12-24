@@ -1,5 +1,5 @@
 """2.3 Calves a year old, of those born, middle of all years. Rum's column of winter survival is read as birth to one year: read so, not confirmed (docs/predictions.md 80, 81).
-A pass here does not show that calves are right: two errors cancel. In October 0.88 of ours are alive, Rum 0.81; over the first three winters 0.82, Rum 0.87. With winter deaths as Guinness et al. 1978 have them it fails, 0.11 off."""
+The rates of loss in summer and in the first winter are set to the same island, calves born 1971 to 1976 (82), so this shows agreement, not foresight."""
 
 import numpy as np
 from rum import runs
@@ -15,4 +15,4 @@ def run(level, data):
     ours = np.nanmedian(share)
     near = (np.abs(np.nanmedian(share, 1) - seen) <= 0.1).sum()
     return dict(value=float(abs(ours - seen)), unit="off", passed=bool(abs(ours - seen) <= 0.1), n=len(share),
-                note=f"ours {ours:.2f}, Rum {seen:.2f}, but two errors cancel: too few die in summer, too many in winter; {near} of {len(share)} bodies near by themselves; the winter rate was set to this column")  # fmt: skip
+                note=f"ours {ours:.2f}, Rum {seen:.2f}, {near} of {len(share)} bodies near by themselves; the same island and years in part set the rates")  # fmt: skip

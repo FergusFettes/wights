@@ -96,7 +96,7 @@ def judge(name, z, p, Q):
         print(f"{name} {d:.0f} deer, floor {v:.0f}: {len(fine)} of {n} stood; fine middle {np.median(fine):.3f} ({min(fine):.3f} to {max(fine):.3f}); middle rule over fine {1 / np.median(1 / np.array(told)):.2f}; held {held} of {len(fine)}")
 
 
-FROZEN = None  # log of q, a, c, m; then low, middle, high
+FROZEN = ((0.191, 21.0, 4.74), (0.547, 0.853, 1.367))  # a, c, m; q low, middle, high
 
 if __name__ == "__main__":
     if sys.argv[1] == "fit":

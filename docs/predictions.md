@@ -2094,3 +2094,5 @@ The runs of 86 again, every arm on all five grounds, each row with the deer that
 
 *Told:* q middle rises from 0.41 to 0.5 to 0.6 and low rises most, to 0.3 or more, so high over low falls from 3.0 to about 2.2. The chalk passes 1 to 3. The hill, if there is one, misses 1, too low by 10 to 30 %. Rannoch, now fitted to, is still 10 to 40 % too low.
 Cost: rung 2, 6 min on the box, 0 gpu-min, 0.1 GB, one seed.
+
+**Fitted and frozen, 87, before the new boxes were looked at** (`scripts/stood_fit.py fit`). Bodies that kept fewer than half their deer, of 18, by arm: 1 to 3 on the made-up ground, 2 to 3 Humber, 1 to 4 Lakes, 1 Breckland, 5 to 10 Rannoch. q (1 + **4.74** F) x deer x (grass + **0.191**) / (round + 0.191) / (offer + **21.0**), q low **0.547**, middle **0.853**, high **1.367**. High over low 2.5 (2.2 told). With 21.0 for 12.2 the numbers are not to be set beside 86's one by one; on 10 kg of offer one deer's middle share is up by about half. Each ground left out in turn: told over fine 0.93 to 1.00 Lakes, 1.11 to 1.22 Humber, 1.09 to 1.20 Breckland, 0.96 to 1.39 made up, **0.58 to 0.65 Rannoch**.

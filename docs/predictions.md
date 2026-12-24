@@ -1192,3 +1192,19 @@ Male-biased dispersal in the Highlands, with sea lochs the strongest bar to it: 
 So the "fault" told in 61, too many stags in the water, is likely the wrong way round: too few hinds leave, and stags go a tenth of the way they should. Nothing is changed until the paper is read. Marked deer are the source section 59 named beforehand for the rare far settler, so taking it from here breaks no rule; New Zealand's speeds stay a check only, and stay unread.
 
 **What I expect, before the paper is read.** If a fifth of young hinds leave, 8 km on the mean, the usual sum (growth 0.16 a year, a generation of six years) gives a front of some 0.8 km a year where ours goes 0.2 to 0.27; between a tenth and a third leaving, 0.6 to 1.1. Mull and Wight would be bred on within some decades of the near shore, not centuries; Arran would be reached by hinds. Swimmers would come to 3 to 8 stags a hind. Every date in 61 would then be too late by three times or so.
+
+**62, how the paper would become a rule, written before it is read.**
+
+*Its deer and the 29 sealed ones.* By ids alone, nothing opened: none of the 29 is named for Snillfjord, Agdenes or Hemne beside it; one is for Orkdal, next to them, one each for Aure and Smøla further along the coast; eight bear a project's letters (sf, hm) and no place. Seven Snillfjord animals lie in the test part, which had its two looks. The marks run over some 20 years to 1997 by the abstract, the collars from 2002 to 2010. A hind marked as a calf in the last years could have been collared as an old one; I cannot rule it out.
+
+*The rule.*
+1. **Whether.** Once in life each deer draws, by its own key, whether it leaves its birthplace: hinds a fixed share, stags a share that falls with crowding where it was born, in log odds, as the paper fits it. Its crowding must be put on ours: by its lowest and highest years against our emptiest and fullest ground, not by its deer per km2. If "leaving" in the paper means past some distance, the share is of moves past that distance, and shorter ones stay as our homes' own shifts.
+2. **How far.** A length drawn from a curve fitted to the leavers of each sex, with the longest found used as found and not as an end: the tail runs on. A power, an even falling-away and a bell of logs are tried and the likeliest taken; where they part beyond the longest deer found, the spread between them is shown as low and high.
+3. **Where.** The way is drawn by chance. The abstract says stags settle on ground with fewer deer than chance; so of a few places at the drawn length the one with most room is taken, and not the emptiest at any length, which is what draws our young stags over the sea now.
+4. **When.** At the age the paper gives, else at two years for both, assumed.
+5. **Water** stands between as now, by width, for the whole way.
+6. Hinds that leave go alone unless a source says that mother and calf go together. This tells much on whether an island is ever bred on (43), so it is shown both ways.
+
+*What of Norway is not to be carried over.* Seasonal moves: deer there summer and winter many km apart, so an animal shot in autumn on its summer ground is no leaver; use only the paper's own mending of this, or take the distances as too long and show them at half. Fjords and steep valley sides stretch and steer the ways, so distance is taken as the crow flies, with no direction. Hunting ends lives early and is where most marks come back from: marks return only where men hunt, and stags shot young had less time to go. Its herd was growing sixfold and never full: its high density may be our middling one, so the fall in stags' leaving is not to be drawn on past what it saw; low and high are shown.
+
+*Tests, before it is used.* The fine model gets the same rule and the 1 km form is measured against it again. Then section 57 (do first groups last), the islands of 61, and last New Zealand's speeds, which set nothing.

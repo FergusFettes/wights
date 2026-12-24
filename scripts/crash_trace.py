@@ -1,8 +1,9 @@
 """One crash month by month, and herds given one bad year or two good ones (docs/predictions.md 71).
-scripts/crash_trace.py trace | set"""
+scripts/crash_trace.py trace SEED | set [old] | winters [old]     old: the default body, else the working one"""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from itertools import product
 
 import numpy as np
@@ -27,12 +28,12 @@ def start(seed, supply, body=WORK, years=None):
     return p, h
 
 
-def given(job):
+def given(job, months=12 * 45):
     """Deer per km2 on 1 December and the share of them dead by the end of April, winters from the 39th on."""
-    name, seed = job
-    p, h = start(seed, Supply(chill=0.0), years=SETS[name])
+    name, seed, old = job
+    p, h = start(seed, Supply(chill=0.0), {} if old else WORK, SETS.get(name))
     out = []
-    for t in range(12 * 45):
+    for t in range(months):
         if h.n == 0:
             break
         if t % 12 == 11:
@@ -79,11 +80,17 @@ def trace(body=WORK, seed=1):
 if __name__ == "__main__":
     if sys.argv[1] == "trace":
         trace(seed=int(sys.argv[2]))
-    else:
+    elif sys.argv[1] == "winters":  # growth as dealt, against Oostvaardersplassen
         with ProcessPoolExecutor(4) as pool:
-            got = dict(pool.map(given, product(SETS, (1, 2, 3))))
+            got = np.concatenate([r[(r[:, 0] >= 10) & (r[:, 1] * KM2 >= 100)] for _, r in pool.map(partial(given, months=12 * 70), product(["dealt"], (1, 2, 3, 4), ["old" in sys.argv]))])
+        d = got[:, 2]
+        print(f"{len(d)} winters: middle {np.median(d):.2f}, mean {d.mean():.2f}, worst {d.max():.2f}, half or more {(d >= 0.5).mean():.3f}, over 0.6 {(d > 0.6).mean():.3f}; eight tenths of them {np.quantile(d, 0.1):.2f} to {np.quantile(d, 0.9):.2f}")
+    else:
+        old = "old" in sys.argv
+        with ProcessPoolExecutor(4) as pool:
+            got = dict(pool.map(given, product(SETS, (1, 2, 3), [old])))
         print("| growth set by hand | deer per km2, 1 December, years 39 to 44 | share dead that winter |\n|---|---|---|")
         for name in SETS:
             for s in (1, 2, 3):
-                r = got[name, s][-6:]
+                r = got[name, s, old][-6:]
                 print(f"| {name}, seed {s} | {', '.join(f'{v:.0f}' for v in r[:, 1])} | {', '.join(f'{v:.2f}' for v in r[:, 2])} |")

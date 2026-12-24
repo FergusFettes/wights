@@ -58,3 +58,5 @@ def deer_year(pasture, herd, stems, dbh, height, recruits, crowns):
 4. stopped after any year and gone on with, the same to the bit;
 5. meeting every year against every 5, 10 and 25: stems past 2 m within a tenth. The longest that holds is what a long run may use;
 6. told, never fitted: upland birch and pine come back at under 4 to 7 deer per km2, and lowland woods now and then at 15 to 25 (Harmer & Gill 2000).
+
+**Crashes.** One poor grass year can take most of a herd at its limit: growth at 0.6 of the usual kills 0.64 to 0.70 with the working body (`breed=1, build=0.08, womb_size=0.75`) and 0.90 to 0.92 with the default one (docs/predictions.md 71). Use the working body, and do not read what trees do in the years after a crash as an effect of deer.

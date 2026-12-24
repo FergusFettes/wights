@@ -467,3 +467,17 @@ dzieciolowski1967:
   link: 'https://doi.org/10.4098/at.arch.67-48'
   read: source
   used: 'constants: twig_mix; trees and shrubs 53, 54, 38 and 22 % of bites from winter to autumn'
+cuartas2000:
+  authors: Cuartas, P., Gordon, I. J., Hester, A. J., Pérez-Barbería, F. J., Hulbert, I. A. R.
+  year: '2000'
+  title: 'The effect of heather fragmentation and mixed grazing on the diet of sheep Ovis aries and red deer Cervus elaphus. Acta Theriologica 45, 309-320'
+  link: 'https://doi.org/10.4098/at.arch.00-31'
+  read: source
+  used: 'constants: heath_mix; red deer ate 27 % grass on one site, 44 to 48 % on another, June and July, a fifth of the ground grass'
+jayakody2011:
+  authors: Jayakody, S. and others
+  year: '2011'
+  title: 'Effects of human disturbance on the diet composition of wild red deer (Cervus elaphus)'
+  link: 'https://doi.org/10.1007/s10344-011-0508-z'
+  read: source
+  used: 'constants: heath_mix; heather 58 %, grasses and herbs 39 % in April'

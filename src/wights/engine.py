@@ -453,6 +453,17 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 score = _feed(bc, c, K, order, share, worth, fill, able) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
                 if score > alone:
                     alone, c2 = score, c
+            if s.heath_mix > 0 and h >= 0 and away_at < 0:  # a mixed diet: the second place is the best heather it thought of
+                for q in range(s.looks + 1):
+                    c = look[q]
+                    if c < 0 or share[c, h] <= max(share[bc, h], share[c2, h]):
+                        continue
+                    if water:
+                        wide = width(seen, wet, ny, nx, size, bc, c, swim[5])
+                        if wide > 0 and ((lead[i] >= 0 and bank[c] != bank[bc]) or draw(seed + 7919, ident[i], day, 32 + q) > _willing(wide, swim, sex[i])):
+                            continue
+                    if not paths or np.isfinite(path[bc, c]):
+                        c2 = c
             last = spots[i, 1]
             cell[i], spots[i, 0], spots[i, 1] = bc, bc, c2
             if water:
@@ -493,6 +504,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     if k != h and (k == 0 or into[k] >= 0 or (into == k).any()):
                         all_a, all_b = all_a + stock[a, k], all_b + stock[b, k]
                 _early(a, b, K, order, share, per_gut, fill, able, max(all_a, all_b) * 1e-6 / ha, h)
+            if s.heath_mix > 0 and h >= 0:
+                _browse(a, b, K, share, worth, fill, able, s.heath_mix, h)
             if twig >= 0:
                 _browse(a, b, K, share, worth, fill, able, s.twig_mix, twig)
             for q in range(2):

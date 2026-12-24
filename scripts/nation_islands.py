@@ -1,5 +1,5 @@
 """When deer first reach an island from the land across the water: 24 deer put down on the near shore, over many seeds. scripts/nation_islands.py DRAW NAME... [tries=10] [years=400]
-Prints for each the years of the first deer, the first hind and the first breeding group (20 deer there with a calf of a hind of the island), and the share of tries that never got one."""
+Prints for each the years of the first deer, the first hind and the first breeding group (10 hinds of two years and more there, and a calf), and the share of tries that never got one."""
 
 import sys
 
@@ -39,7 +39,7 @@ if __name__ == "__main__":
             for k in range(1, years + 1):
                 c.step()
                 on = there[(c.deer[4] * FINE).astype(int), (c.deer[3] * FINE).astype(int)]
-                for j, hit in enumerate((on.any(), (on & (c.deer[1] == 0)).any(), on.sum() >= 20 and (on & (c.deer[2] == 0)).any())):
+                for j, hit in enumerate((on.any(), (on & (c.deer[1] == 0)).any(), (on & (c.deer[1] == 0) & (c.deer[2] >= 2)).sum() >= 10 and (on & (c.deer[2] == 0)).any())):
                     if hit:
                         got[t, j] = min(got[t, j], k)
                 if np.isfinite(got[t]).all():

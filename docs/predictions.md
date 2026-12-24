@@ -1142,3 +1142,19 @@ On the hill ours are right for uncropped deer. On good lowland grass they stand 
 **61, water, before the runs.** A move over water is made with the chance the Norwegian deer gave (0.38 for hinds at 200 m, falling as width to the power 0.21, stags 1.3 times it), a way round of 3 km or less taken instead; 0.005 a km drown, assumed. The shore is the Ordnance Survey's at 100 m, 230,098 km2 dry. Rivers above the tide are not in it, nor the month, nor currents, nor whether the climate is colder. Leaps of homes had a longest, the longest seen (2 to 6 km), a wall by accident: over 2 km they fall away evenly, by 0.46 km for hinds and 0.40 for stags over 3.1 million deer-years, and now go on so without end.
 
 24 deer are put down on the near shore, ten seeds, 400 years (`scripts/nation_islands.py`, draw 3). I expect: Anglesey (0.2 km) and Skye (0.5) with a breeding group in every try, within 100 years; Mull (1.8) in most, within 200; Wight (2.2 on this map, too wide: the spit at Hurst is lost) in about half; Arran (4.7) stags within 100 years in every try and a breeding group in none. The whole nation is slowed by under a tenth.
+
+**61, water, the runs.** Draw 3, ten seeds, 400 years; years from the start, in order:
+
+| | narrowest | first deer | first hind | breeding group |
+|---|---|---|---|---|
+| Anglesey | 0.2 km | 3 to 4 | 7 to 21 | 19 to 26, all ten |
+| Skye | 0.5 km | 2 to 7 | 5 to 22 | 20 to 38, all ten |
+| Mull | 1.8 km | 4 to 13 | 129, 159, 221, 380; six never | 143, 177, 234; seven never |
+| Wight | 2.2 km | 5 to 20 | 253, 312; eight never | 263, 326; eight never |
+| Arran | 4.7 km | 3 to 23 | never | never |
+
+Right on Anglesey, Skye and Arran; wrong on Mull, three in ten and not most, and on Wight, two and not half. The first count of a breeding group, 20 deer and a calf, was changed after one look: twenty stags and one hind met it. It is now ten hinds of two years and more, and a calf; the runs are the same.
+
+So stags are over any water within a generation and the hinds decide. Between half a kilometre and two the wait goes from tens of years to centuries. That rests on how far hinds' homes leap (no farther a year than the fine model's do) far more than on how willing they are to swim. Twenty-eight stags swim for each hind over the nation, as a young stag takes the emptiest of the places he looks at and an island is empty: likely too many stags.
+
+The nation with water: 0.34 s a year against 0.25 on four cores, a third slower where I said a tenth; years that differ by place cost nothing to be seen. About an hour for 10,000 years.

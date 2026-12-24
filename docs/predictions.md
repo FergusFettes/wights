@@ -1407,3 +1407,14 @@ Forecast: at 5 deer per km2 they take 0.2 of what the wood offers (0.1 to 0.5), 
 A third at 20 was the least that would pass. Joined to trees as they are, deer would leave a wood untouched, and it would have looked like a finding. Known since the first round (browse under 3 % of the food) and never mended.
 
 Read from the engine, not yet tried apart: (a) a food is bitten freely only from 920 kg/ha (`full`), a number for grass; this wood offers 160 in a whole year, so a mouthful of twig is made as slow as grass on a bare lawn; (b) the best food is taken first, and green grass is always better than browse. Heather had the same trouble and has its own rule (`_early`). The herds also grew by half or more in three years, so the deer per km2 let go are not those read.
+
+## 68. How deer feed on trees: diets dealt before they are read
+
+On the orchestrator's word: find measured diets of red deer in woods, deal them, then read. Looked for by title alone; five came with open text that I had not read. By a chance fixed beforehand (`scripts/deal_diets.py`):
+
+- to build on: Glenbranter Forest, Argyll (red and roe rumens by season, in an ITE report), and a yearly cycle in Poland (1967);
+- kept to test, unopened: Białowieża (1980), wild red deer under disturbance (2011), hinds and stags (2023).
+
+Values already seen, so never a test: the Netherlands and Denmark by season, Scottish plantations (Latham 1999), Hungary, the Czech floodplain, and the 52 % browse of the European review. That review's tables (Underhill-Day & Liley 2006, appendix 3) stay unread, as they may hold the kept studies.
+
+The kept three are scored once, when the rule is fixed. Beside them goes Rum, open hill without trees: what the change does to its deer must be told.

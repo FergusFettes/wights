@@ -1263,3 +1263,21 @@ It still FAILS: one party of five inside, small groups last too well by 5 to 24 
 | shares as at the emptiest (20 %, 82 %) | 0.90 to 0.96 | | 4.0 to 4.7 |
 
 No hind leaving: 0.21 to 0.24. So how many leave matters little, how far hinds go decides. The fine model is run at both ends of that, five draws each. Forecast for it, now with this in hand: 0.5 to 1 km a year with hinds just past, 2 to 5 as far as stags; and the 1 km form somewhat too fast, for it founds too readily.
+
+**62, which end is my main forecast, chosen before any fine strip is in: hinds that leave go as far as stags.** The paper gives no length, but it gives the furthest hind: 151 km, among 180, beside 147 for the furthest of 288 stags. Seasonal homes there lie up to 70 km apart, so that hind had left. If one hind in ten leaves, 18 did; with the stags' lengths the chance that one of them passes 151 is some 3 in 100, with half of them 1 in 10,000, with only just past 8.7 km nil. So the near end is contradicted by the paper itself and stands only as the floor; if anything the hinds' curve has a longer tail than mine. Against it: one hind is one hind, and a mark may be misread.
+
+## 63. Deer on weald's Britain, one way: how trees cut the food
+
+Trees take light, so grass; deer do not yet eat trees. The rule (`scripts/nation_wood.py`): a km2's room is its treeless room on the open part, and on the part under crowns what grows there, by kind of tree, in a straight line between. t dry matter/ha a year under a closed canopy, low / working / high:
+
+| under | floor | browse within reach |
+|---|---|---|
+| light crowns: birch, pine, hazel, oak, ash, aspen, juniper | 0.2 / 0.5 / 0.9 | 0.07 / 0.2 / 0.4 |
+| dark: beech, lime, elm, holly, yew | 0.02 / 0.25 / 0.65 | 0 / 0.05 / 0.15 |
+| wet: alder, willow | 0.4 / 1.0 / 1.35 | 0.07 / 0.2 / 0.4 |
+
+Measured: 11 to 66 g/m2 a year of herbs and grass under oak over hazel at Alice Holt, tall hazel to newly cut; 20 to 80 at the peak in oak-hornbeam; 16 to 137 and 6 to 77 in two beech to mixed woods; 1 to 80 under beech from poor soil to rich. Alder, 108 and 136, is secondhand. Assumed: that birch, ash, hazel and pine are like oak, and lime, elm, holly and yew like beech; all browse; the straight line with cover, for which no curve was found; that all of the floor is food, though garlic and dog's mercury are hardly eaten; that a wood feeds deer in the measure of the fine model's own wood floor (0.95 t, itself assumed), 5 to 11 deer per km2; and that no wood feeds more than its ground would open.
+
+To be held to, not fitted to: Białowieża, 4 to 5 red deer per km2 over 200 years with wolves, lynx and other grazers beside them, 1.7 to 7.8 in its unhunted park; Słowiński park, unhunted, some 26 with wolves.
+
+I expect, draw 3, working: room falls from about 6 million on treeless ground to 3.3 to 4 million by 7,700 BP; closed woods hold 6 to 8 deer per km2, over Białowieża's 4 to 5 but there are no wolves or bison here; low to high shifts the whole by a fifth either way, since what counts is the open part. weald's cover is about half over the land, less than pollen would have for that time, so the deer will still be too many, and that would be the trees' doing and not the food's.

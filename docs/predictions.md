@@ -955,3 +955,5 @@ inbreeding, a stag anywhere on the ground is found: all of these flatter small g
 Told, alive after fifty years: a hind in calf alone 10 to 25 %; with calf and yearling 55 to 80 %; hind and stag 60 to 85 %; three hinds and a calf, the waiting rule's mark, without a stag 80 to 95 %; with one 90 to 100 %. Nearly all that are lost go within 12 years and never had more than 8 deer. No herd that has reached 20 dies out. The living stand at 150 to 400 deer after fifty years.
 If the mark lasts under 80 % the waiting rule's dates are of groups, and lasting herds come later by one over that share.
 Correction to 56: weald's heather has Milne's 0.465 in winter. The 0.42 was one of our own draws, which shift it by up to 0.05.
+
+**What happened, 56, the rule read as written.** No collapse, so the reading was the fault. But two of four told missed, narrowly: heather 0.12 of the winter diet and the worst winter's prime hinds up 0.032 draw by draw (0.012 to 0.054; I said within 0.03, and up is not down); one of 17 died out (none told) and 8 keep the growth mark (9 to 12 told; 11 without it). It stays off: sheep's share, read off a figure by eye, for nothing gained.

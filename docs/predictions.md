@@ -1806,7 +1806,6 @@ So "calves die too often at any number of deer" (74, 77) is not hunger, nor the 
 
 The pellets held 0.53 MJ in all per kg^0.75 a day. A deer that digests 0.7 of that and turns 0.82 of it to use has 0.30; ours spend 0.50 in midwinter, and save only once fat is under 6 %. They stood indoors in still air, and ours are given the upkeep of a hill winter, so part of the gap is right; no such part was measured here. They were young stags, not hinds.
 
-
 ## 80. Three faults put right: the plan and the marks (forecast)
 
 Ordered after 79. One change at a time, then together, five paired seeds; the bodies picked once at the end by the rule already in use; crash, calves and fat at the limit read after, and nothing tuned to them. Rum from 1986 stays shut.
@@ -2218,6 +2217,10 @@ Body 3's winter food at w = 3: 0.60 of the grass eaten was dead, inside mark 5; 
 
 **So Rum's hinds did not live on a mouthful 0.30 live at 0.45.** Either they picked live better than a sheep in November, or ate something better than our heath and greens hold, or ate more. The easier rule of 88 (0.57 digestible, 0.46 MJ) gives them about the right food for a reason not shown. **Nothing is adopted**; `one_day` and `sward` stay 0. What decides it is a measured number: how digestible the winter diet of hinds on such a hill was, and how much of it they ate.
 
+**The hinds' winter food, by its nitrogen** (Staines, Crisp & Parish 1982, by the librarian, hind-winter-diet-1.md; no run). Food of hinds in February held 1.3 to 1.7 % nitrogen, on Rum in the 1970s and in Glenfeshie in 1973 to 1974, up to 2.0 in November and March. Digestibility and grams a day were never measured in wild hinds. Heather in the rumen: 22 % on Rum, 40 to 59 % in Glenfeshie; ours 0.15 to 0.29 with the old bite, none at w = 3.
+
+What w that asks for hangs on the nitrogen of live and dead grass in winter, which is not held. At guesses of 2.0 to 2.5 % live and 0.7 to 1.0 dead, with 0.12 to 0.14 of the stand live, w comes out anywhere from 1.5 to 23. So **it does not yet choose between 3, which starves them, and 10, which nearly does not**. With the two measured, w follows from it and is not fitted to any count of deer. Then one run. Appetite may be part of the gap: captive deer on cut hill grass ate 49 g dry per kg^0.75 in January and 76 in April, 0.30 and 0.48 MJ.
+
 ## 91. Bramble as browse beside the trees (forecast)
 
 weald now grows bramble, 840 to 1,660 kg per ha a year under a closed wood; the 1 km rule was fitted at some 2 to 60 kg of browse. Does `taken` still tell the kg eaten when bramble is counted in `on_offer`? Fine herds as in 87, today's deer with one day's biting, on the Lakes and the chalk box, floor 400, mix 0.6, held at 2 and 5, 18 bodies: bramble 0, 300 and 1,000 kg per ha under crowns, laid as more of the stand-in's browse (so its worth by month is that of twigs, not bramble's own 0.46 to 0.49).
@@ -2242,3 +2245,5 @@ Our deer eat hardly more browse when they stand in bramble: browse is a side dis
 Cost: rung 2, 2 min on the box, 0 gpu-min, 0.1 GB.
 
 **What happened: PASSES on Breckland.** Rule over fine without bramble 1.07 and 1.04 (2 and 5 deer); with `counted` 1.33 and 1.41 at 2, 1.17 and 1.24 at 5, so 1.13 to 1.32 times its own; without it 1.90 to 2.49. It stays a little high at 2 deer.
+
+**After the review.** By 91's own first mark, within 25 %, `counted` is still missed in 8 of 12 rows with bramble, always too high; the pass on Breckland is by a softer mark set after two boxes were seen. **What bramble does to trees is the larger claim and is not tested:** the fine runs laid it as more twigs and kept only the sum. By these functions, 5 deer, trees with 60 kg on offer lose 8 % of it alone and 1 % beside 300 kg of bramble; with 5 kg, 24 % and 1 %. Fallow as Gresham saw them would eat 250 to 480 kg a deer a year, seven to fourteen times ours, and bite trees and bramble alike some 6 %. No value of `PLENTY` closes that. So where bramble grows run two arms: low, `counted` and `split`; high, trees bitten as if no bramble stood there. Where the trees differ much between them it is not known.

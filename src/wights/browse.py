@@ -50,7 +50,8 @@ def taken(deer, on_offer, crowns, floor, grass, grass_round, rule=HELD["middle"]
 
 
 def counted(trees, bramble, xp=np):
-    """on_offer for taken() where bramble stands beside the trees, both kg per ha of land: bramble fills up what the trees leave short of PLENTY and adds nothing past it. What is eaten is then split() over trees and bramble by all that is there."""
+    """on_offer for taken() where bramble stands beside the trees, both kg per ha of land: bramble fills up what the trees leave short of PLENTY and adds nothing past it. What is eaten is then split() over trees and bramble by all that is there.
+    For our deer, which take bramble for twigs and like both alike unless split() is told otherwise; fallow eat seven to fourteen times as much of it. So this is the low end of what trees lose. The high end is the trees bitten as if no bramble stood there."""
     return xp.maximum(trees, xp.minimum(trees + bramble, PLENTY))
 
 

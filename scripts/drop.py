@@ -1,6 +1,7 @@
 """What each part of the 1 km browsing rule costs and earns: weald's trees on the four shared boxes, one part left out at a time (docs/predictions.md 92).
-Run with weald's python, PYTHONPATH=<weald>/src: drop.py ARM SEED.. | tell"""
+Run with weald's python, PYTHONPATH=<weald>/src: [BARE=1] drop.py ARM SEED.. | tell"""
 
+import os
 import sys
 import time
 from dataclasses import replace
@@ -11,7 +12,10 @@ import numpy as np
 H = Path.home()
 SIM, RUN50, OUT = H / "data", H / "tmp/landsim/water/run50.zarr", Path(__file__).resolve().parents[1] / "out/drop"
 BOX = dict(lakes=(327, 517), humber=(480, 428), breckland=(582, 288), rannoch=(253, 759))  # km east of the west side, km north of the top
-START, GROW, YEARS, PERIOD, DEER, KM = 6000, 300, 300, 10, 5.0, 10  # grown without deer, then the arm; the mean of its last 100 years is told
+YEARS, PERIOD, DEER, KM = 300, 10, 5.0, 10  # grown without deer, then the arm for YEARS; the mean of its last 100 is told
+START, GROW = 6000, 300
+if os.environ.get("BARE"):  # from bare ground, deer from the first year
+    START, GROW, OUT = 11000, 0, OUT / "bare"
 GL = dict(ground_layer="simple", ground_kinds="ground5", ground_fields=("live", "growth", "cover"))
 ARMS = {  # model settings, what is left out
     "none": (GL, ""), "middle": (GL | dict(browse="middle"), ""), "low": (GL | dict(browse="low"), ""), "high": (GL | dict(browse="high"), ""),

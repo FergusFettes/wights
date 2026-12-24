@@ -95,3 +95,19 @@ def test_a_strait_holds_back_and_no_home_is_wet(rates):
             assert dry[(y * FINE).astype(int), (x * FINE).astype(int)].all()
             assert swam[:2].sum() > 0
     assert over["unseen"] > over["swum"] > over["drowning"] >= 0
+
+
+def test_as_many_leave_as_were_marked_leaving_and_as_far(rates):
+    from wights.coarse import LEAVING
+
+    n, still = 40_000, rates._replace(live=np.tile([30.0, 0, 0], (10, 1)), pull=np.zeros((3, 2)), wander=np.zeros((3, 1, 2)), leave=1e-6)
+    for full, stags in ((0.0, 0.82), (1.0, 0.33)):
+        rng = np.random.default_rng(0)
+        sex = np.arange(n) % 2
+        c = Coarse(sex, np.ones(n), 500 + rng.random(n), 500 + rng.random(n), np.full((1000, 1000), 1e9 if full == 0 else 20.0), still, seed=2, leaving=LEAVING["working"]._replace(dies=0.0))
+        c.step()
+        order = np.argsort(c.deer[0])
+        far = np.hypot(c.deer[3][order] - 500.5, c.deer[4][order] - 500.5)
+        for s, share in ((0, 0.10), (1, stags)):
+            assert (far[sex == s] > 5).mean() == pytest.approx(share, abs=0.015)
+        assert far[(sex == 1) & (far > 5)].mean() == pytest.approx(26 if full == 0 else 37, rel=0.05)

@@ -19,7 +19,7 @@ COST = 10.0  # deer per km2 of room, fresh, that must be found before staying pa
 FINE = 10  # cells of the shore map to a km
 FROM, BEYOND = 2.0, (0.46, 0.46, 0.40)  # km: shifts of homes longer than the first fall away evenly, by these means for calves, hinds and stags, in 3.1 million deer-years of the fine model; so none is too long to happen
 PARTS = 64  # the deer are worked in so many parts, on as many cores as there are
-LIVE, CALVE, SEX, SHIFT, SWIM, SINK, TAIL, LOOK = 1, 2, 3, 4, 5, 6, 7, 16  # what a draw is for
+LIVE, CALVE, SEX, SHIFT, SWIM, SINK, TAIL, GO, HOW_FAR, ROAD, LOOK, RING = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16, 64  # what a draw is for
 
 
 class Rates(NamedTuple):
@@ -32,6 +32,25 @@ class Rates(NamedTuple):
     leave: float  # km, mean distance of a young stag's first look
     looks: int  # places looked at
     room: np.ndarray  # deer per km2 that each ground came to hold: grassland, heath, wet, wood
+
+
+class Leaving(NamedTuple):
+    """Deer that leave their birthplace for good, once, in their third summer. Shares and stags' lengths: 468 marked deer of Snillfjord, Norway (Loe and others 2009, doi 10.1098/rspb.2009.0224),
+    a hunted herd that never filled. Hinds' length is taken as the stags', the deaths are a guess (docs/predictions.md 62)."""
+
+    hinds: float = 0.10  # share that leave
+    stags: float = 1.80  # log odds that a stag leaves, at density 0 of theirs
+    fall: float = -2.80  # and for each unit of it: 0.1 stands for empty ground, 0.9 for full
+    near: float = 8.7  # km, the least that counts as leaving
+    beyond: tuple = (17.3, 28.3)  # km past that, on the mean, from empty and from full ground; it falls away evenly and has no end
+    full: float = 20.0  # crowding that counts as full
+    dies: float = 0.05  # of leaving
+
+    def flat(self):
+        return (self.hinds, self.stags, self.fall, self.near, *self.beyond, self.full, self.dies)
+
+
+LEAVING = {"low": Leaving(hinds=0.02, beyond=(8.7, 14.2), dies=0.2), "working": Leaving(), "high": Leaving(hinds=0.20, dies=0.0)}
 
 
 @njit(cache=True, parallel=True)
@@ -152,7 +171,7 @@ def water(dry, x0, y0, x1, y1, round_m):
 
 
 @njit(cache=True, parallel=True)
-def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, more, pull, wander, leave, looks, mate, drift, reach, dry, inland, swim):
+def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, more, pull, wander, leave, looks, mate, drift, reach, dry, inland, swim, go):
     ny, nx = room.shape
     n = len(who)
     heads, stags = np.zeros((ny, nx)), np.zeros((ny, nx), np.bool_)
@@ -187,7 +206,22 @@ def step(who, sex, age, x, y, room, past, seed, year, live, calve, years, row, m
             if not (lives or calf):
                 continue
             tx, ty = x[i], y[i]
-            if sex[i] == 1 and age[i] == 1:
+            gone = False
+            if go[3] > 0 and age[i] == 1 and lives:
+                full = min((np.exp(crowd[v, u]) - 1) / go[6], 1.0)
+                gone = draw(seed, me, year, GO) < (go[0] if sex[i] == 0 else 1 / (1 + np.exp(-(go[1] + go[2] * (0.1 + 0.8 * full)))))
+            if gone:
+                far, best = go[3] - (go[4] + (go[5] - go[4]) * full) * np.log(draw(seed, me, year, HOW_FAR)), 1e30
+                for q in range(looks):
+                    turn = 2 * np.pi * draw(seed, me, year, RING + q)
+                    a, b = x[i] + far * np.cos(turn), y[i] + far * np.sin(turn)
+                    if 0 <= a < nx and 0 <= b < ny and room[int(b), int(a)] > 0 and (not shore or dry[int(b * FINE), int(a * FINE)]):
+                        crush = (1 + heads[int(b), int(a)]) / room[int(b), int(a)]
+                        if crush < best:
+                            best, tx, ty = crush, a, b
+                if best < 1e30 and draw(seed, me, year, ROAD) < go[7]:
+                    lives = calf = False
+            elif sex[i] == 1 and age[i] == 1:
                 best = 1e30
                 for q in range(looks):
                     far = -leave * np.log(draw(seed, me, year, LOOK + 2 * q))
@@ -270,9 +304,10 @@ class Coarse:
     """x, y: homes in km from the map's first corner. room: deer each cell has room for, its ground times `Rates.room`, 0 on water.
     sharing: how places share a year's luck, a Sharing; none: one year for the whole map.
     dry: dry land, FINE cells to a km; with it a move over water is made with the chance `swim` gives (reluctance.WATER.month, its months' part 1), else homes leap water unseen.
+    leaving: how many leave home for good and how far, a Leaving; none: no hind does, and stags by the fine model's assumed 3 km.
     drift: how readily homes shift, 1 as in the fine model. mate: cells within which a stag is found. reach: cells within which a trip counts."""
 
-    def __init__(self, sex, age, x, y, room, rates, seed=0, year=0, mate=2, drift=1.0, reach=11, who=None, past=None, sharing=None, dry=None, swim=None):
+    def __init__(self, sex, age, x, y, room, rates, seed=0, year=0, mate=2, drift=1.0, reach=11, who=None, past=None, sharing=None, dry=None, swim=None, leaving=None):
         n = len(sex)
         self.deer = (np.arange(n) if who is None else np.asarray(who, np.int64), np.asarray(sex, np.int8), np.asarray(age, np.int16), np.asarray(x, float), np.asarray(y, float))
         self.room, self.r, self.seed, self.year, self.mate, self.drift, self.reach = np.asarray(room, float), rates, seed, year, mate, drift, reach
@@ -284,6 +319,7 @@ class Coarse:
             ny, nx = self.room.shape
             self.inland = around(1.0 - self.dry.reshape(ny, FINE, nx, FINE).mean((1, 3)), 1) < 1e-9
         self.swim = (*WATER.month(5)[:3], 1.0, *WATER.month(5)[4:]) if swim is None else swim
+        self.leaving = (0.0,) * 8 if leaving is None else leaving.flat()
         self.swam = np.zeros(4, np.int64)  # over the last year: hinds and stags that crossed water, and of them the drowned
         c = rates.years - rates.years.mean(0)
         v = np.linalg.svd(c, full_matrices=False)[2][0]
@@ -307,7 +343,7 @@ class Coarse:
         heads = np.bincount(self.deer[4].astype(np.int64) * nx + self.deer[3].astype(np.int64), minlength=ny * nx).reshape(ny, nx)
         self.past += (heads - self.past) / SLOW
         if self.n:
-            self.deer, self.swam = step(*self.deer, self.room, self.past, self.seed, self.year, r.live, r.calve, r.years, *self.luck(), r.pull, r.wander, r.leave, r.looks, self.mate, self.drift, self.reach, self.dry, self.inland, self.swim)
+            self.deer, self.swam = step(*self.deer, self.room, self.past, self.seed, self.year, r.live, r.calve, r.years, *self.luck(), r.pull, r.wander, r.leave, r.looks, self.mate, self.drift, self.reach, self.dry, self.inland, self.swim, self.leaving)
         self.year += 1
 
 

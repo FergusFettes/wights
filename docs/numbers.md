@@ -231,7 +231,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `browse.SEEDLING_LEAF` | kg dry on a seedling of half a metre, new wood with it; range 0.003 to 0.03 | 0.01 | assumed |  |
 | `browse.SEEDLING_YEARS` | from seed to 1.3 m where nothing bites; range 4 to 15 | 6.0 | assumed |  |
 | `browse.SEEDLING_DEATH` | a year, over that time; range 0.02 to 0.25; the clipping trial lost 0.01 to 0.05 a year uncut; Creag Meagaidh 0 to 0.25 | 0.1 | assumed |  |
-| `browse.HELD` | a rule for 1 km fitted to our own fine herds, bodies 0, 3, 8, 22 at 2, 5, 10 deer per km2. low: body 22; middle: all four; both biting one day a day, twig_mix 0.6. high: body 3, twig_mix 2.0, biting two (docs/predictions.md 85) | in the code | fitted |  |
+| `browse.HELD` | a rule for 1 km fitted to our own fine herds, bodies 0, 3, 8, 22 at 2, 5, 10 deer per km2. low: body 22, twig_mix 0.6; middle: all four, 0.6; high: body 3, 2.0; all biting one day a day (docs/predictions.md 85) | in the code | fitted |  |
 | `browse.SCOTTISH` | bites for the same plants on offer, birch 1. Birch, rowan, aspen, willow and oak from 15 birchwoods; ash and beech as birch by Harmer and Gill; elm, lime, hornbeam and hazel as birch, alder and the evergreens half, assumed | in the code | adapted, read there | kirkland2026, harmergill2000 |
 | `browse.HAINICH` | the same, by a beech wood with roe for the most part, tied at aspen; what it lacks is taken from the other | in the code | adapted, read there | ohse2017 |
 

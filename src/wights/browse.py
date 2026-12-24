@@ -19,7 +19,7 @@ SCOTTISH = {"birch": 1.0, "rowan": 1.9, "aspen": 1.7, "willow": 1.0, "oak": 0.8,
 HAINICH = SCOTTISH | {"oak": 5.2, "ash": 2.8, "elm": 4.1, "hornbeam": 1.5, "lime": 1.2, "beech": 0.4}
 
 # What one deer per km2 takes in a year from the trees of a square of 1 km, fitted to our own fine herds held at 2, 5 and 10 (docs/predictions.md 85): kg per ha wanted where trees are bare of crowns, how much more under them, kg per ha on offer at which finding it is half the trouble, and grass's pull (small, strong)
-HELD = {"low": (0.45, 0.68, 10.6, 0.21), "middle": (0.64, 1.97, 9.1, 0.19), "high": (0.90, 4.83, 3.5, 0.28)}
+HELD = {"low": (0.45, 0.68, 10.6, 0.21), "middle": (0.64, 1.97, 9.1, 0.19), "high": (0.89, 4.31, 3.8, 0.22)}
 
 
 def within(height, reach=REACH, xp=np):

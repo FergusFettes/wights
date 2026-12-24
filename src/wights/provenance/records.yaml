@@ -565,6 +565,6 @@ tables:
   browse.SEEDLING_LEAF: {status: prior, read: none, cite: [], what: 'kg dry on a seedling of half a metre, new wood with it; range 0.003 to 0.03'}
   browse.SEEDLING_YEARS: {status: prior, read: none, cite: [], what: 'from seed to 1.3 m where nothing bites; range 4 to 15'}
   browse.SEEDLING_DEATH: {status: prior, read: none, cite: [], what: 'a year, over that time; range 0.02 to 0.25; the clipping trial lost 0.01 to 0.05 a year uncut; Creag Meagaidh 0 to 0.25'}
-  browse.HELD: {status: fitted, read: none, cite: [], what: 'a rule for 1 km fitted to our own fine herds, bodies 0, 3, 8, 22 at 2, 5, 10 deer per km2. low: body 22; middle: all four; both biting one day a day, twig_mix 0.6. high: body 3, twig_mix 2.0, biting two (docs/predictions.md 85)'}
+  browse.HELD: {status: fitted, read: none, cite: [], what: 'a rule for 1 km fitted to our own fine herds, bodies 0, 3, 8, 22 at 2, 5, 10 deer per km2. low: body 22, twig_mix 0.6; middle: all four, 0.6; high: body 3, 2.0; all biting one day a day (docs/predictions.md 85)'}
   browse.SCOTTISH: {status: adapted, read: source, cite: [kirkland2026, harmergill2000], what: 'bites for the same plants on offer, birch 1. Birch, rowan, aspen, willow and oak from 15 birchwoods; ash and beech as birch by Harmer and Gill; elm, lime, hornbeam and hazel as birch, alder and the evergreens half, assumed'}
   browse.HAINICH: {status: adapted, read: source, cite: [ohse2017], what: 'the same, by a beech wood with roe for the most part, tied at aspen; what it lacks is taken from the other'}

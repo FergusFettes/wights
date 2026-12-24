@@ -1997,6 +1997,12 @@ The test: real ground of the Lakes box at 100 m (wold's habitat), woods made up 
 - Left between squares, by the rule for one body: 0.81 (sd of the log of biting, the same squares year after year, over five years) and 0.47 from year to year. A run without it bites every wood of a kind alike, which is too even: woods that escape are what it leaves out. To put it in, multiply `deer` by exp(0.81 z - 0.33), z keyed by square, and by exp(0.47 z - 0.11), z keyed by square and year. How long a square stays favoured past five years is not known.
 - What it does not know: fences, people, slope, snow, summer and winter grounds; heather and bramble as food. In particular our deer still take no heather, and Rum's hinds fed on heath more than on greens in winter.
 
+**"High" mended.** As first given it stood on body 3 biting two days' worth a day, so the bound was made of a known fault. It is now the same body and mix (3, 2.0) fitted with one day's biting, like the other two. On the Lakes box it eats 0.070, 0.155 and 0.263 of the offer at 2, 5 and 10 (0.078, 0.171, 0.284 in the table above); low to high still holds all seven bodies.
+
+**Why bodies differ** (`scripts/browse_why.py`: all 200 draws held at 5 on one made-up ground, one day's biting; 131 kept 4 deer or more; eight tenths of them within 2.3 times of each other). No one number is behind most of it: all 26 in a line tell 0.70, the best alone 0.12. Between body 22, which browses least, and body 3, giving 22 one number of 3's: **grass under trees (`wood_x`, 0.47 to 1.44) x1.95**, `bite` (116 to 96) x1.39, `gut_x` x1.29, the rest under x1.2. So the largest is not of the deer but of the ground: grass on a wood's floor keeps deer in the wood, and there they bite its trees.
+
+That one has sources in hand. Ours grows 32 to 152 g per m2 a year on a wood's floor, middle 92; measured, 11 to 80 in most woods and up to 137 in two (section 63's list). So the upper half of ours is too much, and with it the higher browsing. weald's ground layer will grow the floor itself; the rule should then take it as an input and not hold it as luck. To be done before the national run, not before the strip.
+
 ## 84, what happened: held herds with the calves' new rates
 
 On the loop's ground, 18 seeds, middle (worst):

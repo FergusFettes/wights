@@ -1648,3 +1648,28 @@ The pen comes first, for it parts the body from the food. Told: ours 10, 7 and 5
 February, March and May to July stand on that text; the rest are straight lines between, assumed. It is sheep's diet, and sheep pick finer than deer and digest poor grass better by 0.06 to 0.09 (Milne 1978, table 5), so for deer the winter is if anything too kind. Heather and browse stay. weald holds the same table, so the same shift is laid on its grass on Rum.
 
 At a herd's limit richer food makes more deer, not fatter ones; only the shape of the year can part summer from winter. **Told:** fewer deer, 20 to 25 per km2 for 29. Hinds with a calf 7 to 8 % at the end of October, fattest in September: mark 1 half, mark 2 FAILS still, for thin hinds go without a calf and stay thin. Calves 18 to 22 to 100: mark 3 FAILS, nearer. Watched: a poor year's winter kills as many or more; Rum's hinds die more, and too fast.
+
+**What happened, 73: FAILS. `diet` stays 0.** The told numbers were wrong, and the marks could not be read as meant: with the working body the herd is not at its limit but falls to 3 deer per km2 (told 20 to 25; three seeds, 90 years, 1 to 6) and wanders there, the grass hardly touched. Food at 0.49 is too poor in February and March however much there is of it. Its 25 to 29 calves to 100 and 7.4 % fat are those of a thin herd, and count for nothing.
+
+| watched | as it was | `diet=1` | real |
+|---|---|---|---|
+| Rum's hinds, ten years, middle of 14 draws | x 1.10 | x 0.29 | |
+| prime hinds alive in the worst winter | 0.81 | 0.56 | 0.92 |
+| dead in a winter, stand-in, middle; worst | | 0.18; 0.28 (47 winters with over 4 deer per km2, of some 480) | 0.07 to 0.41 |
+
+No crash is no gain here: there is no herd to crash.
+
+**The bodies picked anew**, same rule (few hinds on weald grow by 0.144 a year or more): three of 40 pass, 12, 31 and 32, where 14 did. Their herds do level. Each on its own ground, three seeds, end of October:
+
+| draw | food | deer per km2 | fat %, with a calf, without | fattest, without | calves to 100 deer |
+|---|---|---|---|---|---|
+| 12 | as it was | 35 | 5.7, 9.7 | September | 15 |
+| 12 | `diet=1` | 9 to 20 | 5.7, 10.5 | August | 18 |
+| 31 | as it was | 22 | 9.1, 8.1 | October | 23 |
+| 31 | `diet=1` | 15 | 10.3, 9.5 | September | 26 |
+| 32 | as it was | 14 | 6.6, 8.8 | July | 6 |
+| 32 | `diet=1` | 18 | 7.2, 9.9 | September | 11 |
+
+Mark 1: 12 and 32 pass, on either food; 31 fails on either. Mark 2: none passes on the new food. Mark 3: 31 alone passes on it, with 26; the middle is 18. None passes all.
+
+So: (1) the body turns food into fat as elk do, June to October; (2) a year as uneven as the measured one does lift calves at the limit, by 3 to 5 in 100 in each of the three, which is the right way and about a third of what is wanted; (3) which body is drawn moves both marks more than the food's worth does; (4) our deer cannot winter on what hill sheep ate, nor on heather (70). Red deer do winter on such hills. Either they find better than a sheep flock does, or they lose less in winter than ours. Nothing read here says which. A pen trial of red deer hinds on poor food from November to April, with weights, would.

@@ -1,12 +1,15 @@
 """A level herd's year by month: what stands, what is eaten, what it is worth and where that goes; hinds' fat; calves at the limit (docs/predictions.md 73).
-uv run python scripts/food_year.py [old] [field=value of Supply or Species ...]"""
+uv run python scripts/food_year.py [old] [draw=N] [field=value of Supply or Species ...]"""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 
 import numpy as np
-from crash_trace import WORK, start
+from crash_trace import KM2, WORK, start
+from joint import build, draws
 
+from wights.species import RED_DEER
 from wights.standin import Supply
 
 LAST, YEARS = 15, 45
@@ -37,8 +40,10 @@ def year(seed, supply, body):
 if __name__ == "__main__":
     args = dict(a.split("=") for a in sys.argv[1:] if "=" in a)
     args = {k: float(v) for k, v in args.items()}
-    supply = Supply(**({"chill": 0.0} | {k: v for k, v in args.items() if k in Supply.__dataclass_fields__}))
-    body = ({} if "old" in sys.argv else WORK) | {k: v for k, v in args.items() if k not in Supply.__dataclass_fields__}
+    draw = args.pop("draw", None)
+    s, p = (RED_DEER, Supply()) if draw is None else build(draws()[int(draw)])
+    supply = replace(p, **({"chill": 0.0} | {k: v for k, v in args.items() if k in Supply.__dataclass_fields__}))
+    body = s._asdict() | ({} if "old" in sys.argv else WORK) | {k: v for k, v in args.items() if k not in Supply.__dataclass_fields__}
     with ProcessPoolExecutor(3) as pool:
         got = list(pool.map(year, (1, 2, 3), [supply] * 3, [body] * 3))
     r = np.mean([g[0] for g in got], 0)
@@ -48,4 +53,5 @@ if __name__ == "__main__":
         print(f"| {m + 1} | {f(0, 1, 0)} | {f(1, 5, 0)} | {f(5, 9, 2)} | {f(9, 13, 2)} | {f(13, 19, 2)} | {f(19, 21, 1)} |")
     mix = (r[:, 5:9] * r[:, 9:13]).sum(1) / r[:, 5:9].sum(1)
     print("digestible, all food:", ", ".join(f"{v:.2f}" for v in mix))
+    print(f"deer per km2 in May: {', '.join(f'{g[0][4, 0] / KM2:.1f}' for g in got)}")
     print(f"calves to 100 deer in May: {', '.join(f'{g[1]:.0f}' for g in got)}")

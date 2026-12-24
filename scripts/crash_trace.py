@@ -1,5 +1,5 @@
 """One crash month by month, and herds given one bad year or two good ones (docs/predictions.md 71).
-scripts/crash_trace.py trace SEED | set [old] | winters [old] [mosaic] [vary=0.08] [patch=0.21]     old: the default body, else the working one. mosaic: each cell one kind of ground"""
+scripts/crash_trace.py trace SEED | set [old] | winters [old] [mosaic] [vary=0.08] [patch=0.21] [diet=1]     old: the default body, else the working one. mosaic: each cell one kind of ground"""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -33,10 +33,10 @@ def start(seed, supply, body=WORK, years=None, mosaic=False):
     return p, h
 
 
-def given(job, months=12 * 45, patch=0.0, mosaic=False, **more):
+def given(job, months=12 * 45, patch=0.0, diet=0.0, mosaic=False, **more):
     """Deer per km2 on 1 December and the share of them dead by the end of April, winters from the 39th on."""
     name, seed, old = job
-    p, h = start(seed, Supply(chill=0.0, patch=patch), ({} if old else WORK) | more, SETS.get(name), mosaic)
+    p, h = start(seed, Supply(chill=0.0, patch=patch, diet=diet), ({} if old else WORK) | more, SETS.get(name), mosaic)
     out = []
     for t in range(months):
         if h.n == 0:

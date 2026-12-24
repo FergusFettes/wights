@@ -998,3 +998,15 @@ To set beside it, afterwards: red deer in New Zealand, mapped as they spread (Cl
 3. This is ten times too slow for any deer in a new country. The fault would be the 200 m, not the growth.
 4. If so, hinds need a chance of settling far off, small and with a long tail. It is to be taken from marked hinds and never set to give New Zealand's speed.
 Read after the forecast, before the run: Mitchell, Staines and Welch 1977 (3.2.5): on Rhum and in Ross-shire "most deer move very little from their place of birth" (Lowe 1966, Staines 1974, Red Deer Commission 1975); in New Zealand few tagged animals were found more than 8 km away, all young males (Gibb and Flux 1973); stags come first and hinds later. That bears the 200 m out in full country; it says nothing of the rare hind that goes far. The two New Zealand papers refuse automated fetching and are not read.
+
+## 60. The 1 km form of the deer, and passing between it and the fine model: marks, before it is built
+
+Rates are taken from runs of the 17 draws; tests use other seeds, never used for the rates. The fine model is the truth here, whatever it lacks.
+
+1. **Herd.** On 144 km2 for 100 years: mean deer per km2 within 10 % of the fine model's, yearly swing (spread of the log) within 20 %, share of hinds within 0.03.
+2. **Small groups.** The five parties of 57 last fifty years as often as in the fine model, each inside its 95 % range, all five together by a joint test at 0.05.
+3. **Front.** Kilometres a year within 20 % of the fine model's in the middle, and its low and high draws in the same order.
+4. **Passing over.** Fine herds of 5, 20 and 200 deer turned to classes and back, then run on for 20 years, beside the same herds left alone: number and sexes the same to the animal on the day; deer after 1, 5 and 20 years and the share dying out no different beyond chance, with enough pairs to see a shift of 5 % in the herds of 200.
+5. **Speed.** 230,000 cells for 10,000 years in under an hour on one core.
+
+I expect 1, 3 and 5 to pass; 2 to pass for groups with a stag; 4 to fail at first for herds in a bad winter, where fat is what decides and classes do not carry it. If so a cell needs one more number, the herd's state in autumn.

@@ -32,18 +32,20 @@ def tell():
         R = np.load(f)["rows"]
         z = {k: R[:, i] for i, k in enumerate((*COLS, "bramble", "trees"))}
         for d, kg in product(np.unique(z["deer"]), BRAMBLE):
-            fine, over, lone, gone = [], [], [], 0
+            fine, over, lone, capped, gone = [], [], [], [], 0
             for b in np.unique(z["body"]):
                 y = {k: v[(z["body"] == b) & (z["deer"] == d) & (z["bramble"] == kg)] for k, v in z.items()}
                 if y["stood"][0] < d / 2:
                     gone += 1
                     continue
                 s = browse.taken(y["stood"], y["offer"], y["crowns"], y["floor"], y["grass"], y["round"], (0.70, *browse.HELD["middle"][1:]))
+                lid = browse.taken(y["stood"], browse.counted(y["offer"] - y["bramble"] * y["crowns"], y["bramble"] * y["crowns"]), y["crowns"], y["floor"], y["grass"], y["round"], (0.70, *browse.HELD["middle"][1:]))
+                capped.append((lid * y["land"]).sum() / (y["eaten"] * y["land"]).sum())
                 e, t = (y["eaten"] * y["land"]).sum(), (s * y["land"]).sum()
                 fine.append(e / y["land"].sum() * 100 / y["stood"][0])
                 over.append(t / e)
                 lone.append((y["eaten"] * y["land"]).sum() / (y["offer"] * y["land"]).sum())
-            print(f"{f.stem} {d:.0f} deer, bramble {kg}: {gone} bodies gone; browse a deer a year {np.median(fine):.0f} kg ({min(fine):.0f} to {max(fine):.0f}); share of offer {np.median(lone):.3f}; rule at mix 0.6 over fine {np.median(over):.2f}")
+            print(f"{f.stem} {d:.0f} deer, bramble {kg}: {gone} bodies gone; browse a deer a year {np.median(fine):.0f} kg ({min(fine):.0f} to {max(fine):.0f}); share of offer {np.median(lone):.3f}; rule at mix 0.6 over fine {np.median(over):.2f}, bramble counted to {browse.PLENTY:.0f} kg {np.median(capped):.2f}")
 
 
 if __name__ == "__main__":

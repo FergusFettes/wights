@@ -2226,3 +2226,17 @@ weald now grows bramble, 840 to 1,660 kg per ha a year under a closed wood; the 
 
 *Told:* fails at 1,000, too low by 30 to 50 %: the rule levels off by 21 kg on offer, the deer's own by what fills them. 300 fails on one box. A deer takes 60 to 100 kg of browse a year without bramble, 200 to 350 with 1,000.
 Cost: rung 2, 4 min on the box, 0 gpu-min, 0.1 GB, 18 bodies.
+
+**What happened, 91: FAILS, the other way from what was told.** The rule is not too low but twice too high (`scripts/bramble.py tell`):
+
+| | chalk, 2 deer | chalk, 5 | Lakes, 2 | Lakes, 5 |
+|---|---|---|---|---|
+| browse a deer a year, kg: no bramble, 300, 1,000 | 30, 33, 34 | 31, 38, 39 | 37, 36, 36 | 26, 29, 29 |
+| rule over fine: no bramble, 300, 1,000 | 1.21, **1.99, 2.27** | 1.13, **1.70, 1.96** | 0.99, **1.89, 2.18** | 1.36, **2.25, 2.62** |
+
+Our deer eat hardly more browse when they stand in bramble: browse is a side dish for them, some 35 kg of 550 a year, and is quickly had at a few kg per ha. What bramble does is take the biting off the trees. **That is our deer and may not be real ones:** fallow in north Wales ate bramble as 46 to 87 % of their diet by month (Gresham 2025, by weald). Ours take it for twigs.
+
+**A mend, made after seeing this:** `browse.counted`: bramble fills up what trees leave short of 20 kg per ha and adds nothing past it; what is eaten is then split over trees and bramble by all that stands. On the two boxes the rule over the fine herds is then 1.14 to 1.59, where without bramble it is 0.99 to 1.36.
+
+**One look at Breckland, written before** (same runs): with `counted`, rule over fine at 300 and at 1,000 no more than 1.35 times what it is there without bramble, and no less than 0.8 of it. *Told:* passes, 1.0 to 1.3.
+Cost: rung 2, 2 min on the box, 0 gpu-min, 0.1 GB.

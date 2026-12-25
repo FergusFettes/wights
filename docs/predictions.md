@@ -3199,3 +3199,20 @@ Neither was opened for this. The writer has a dim general memory of what both co
 *What would undo it:* a floor that feeds more deer; wolves that eat other prey; fear, which we do not have; people.
 **The kept test is asked once, after these runs, whatever they say.** Marks set now: wolves in the middle take 0.08 to 0.30 of the red deer a year if they are to agree with the first paper within a factor of two; for the second, deer beside wolves are fewer, and how far is told beside its figures, for its forests are also shot over.
 Cost: rung 3, 6 jobs of about 30 min on 2 cores, laptop queue; short start: Arran seed 1, 30 years, alone and with wolves. Dropped if wolves die out in every seed within 30 years: then the rule, not the question, is at fault.
+
+**What happened, 124: failed at the short start, and the long runs are dropped by the rule written above.** Thirty years; one seed unless said. Neither kept paper was opened: the test is unspent.
+
+| | deer alone, per km2 | with wolves | the wolves |
+|---|---|---|---|
+| Arran, middle, three seeds | about 1.1 (one seed run) | down to 0.2 to 0.4 within 8 years, then slowly back | **gone by year 8 to 11 in all three** |
+| Breckland 30 km, middle | 2 to 3 in the settled herd | 2.8 falling to 0.5 to 0.6 | 1 to 21, kept up by pairs from outside |
+| Breckland, FEW | the same | 2.0 to 3.6: not told from none | about 11 in 3 packs |
+| Breckland, MANY | the same | none left by year 12 or so | only those who keep coming |
+| Arran, FEW and MANY | about 1.1 | back to 1.1; none left | gone by year 10 |
+
+(a) missed: the middle gives 0.2 of the number alone in Breckland, not 0.4 to 0.7. The two ends run from no effect to no deer, so **the rule says nothing yet of what wolves do.** (b) to (e) were not reached.
+
+**The cause is the deer before the wolves** (`scripts/few_arena.py`; measured afterwards, no forecast). A herd thinned to a fifth, with food to spare, grows by only **7 to 12 % a year** on Arran, the Humber and Breckland, three seeds each: 7 to 16 % of deer in their prime die each year, and a quarter to a third of the calves. Rum's own hinds when few grew by 14 % (46), and 12 % is what Rum's rates give (docs/parked.md). Wolves in the middle take 16 to 35 % in a year. No herd of ours in this wood can bear that, whatever the pack's numbers. It is the open winter again: grown hinds starve in March where deer are few (115), and more so on the floor under these woods. Beside it, wolves here go on finding deer when hardly any are left, `half` being a guess carried from pack numbers; that is second.
+
+**So:** wolves stay off and unadopted. Do not tune them until deer that are few grow as real ones do, or they would be fitted to our deer's fault. Then this forecast is asked again as it stands. An unshot herd's ceiling on these places (forecast 123) carries the same fault.
+Cost: rung 2, about 12 min of 2 cores in all.

@@ -9,7 +9,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
 | rules | 6 | 3 | 13 | 20 | 6 | 48 |
-| constants | 12 | 33 | 33 | 64 | 22 | 164 |
+| constants | 12 | 33 | 33 | 65 | 22 | 165 |
 | tables | 4 | 6 | 11 | 15 | 12 | 48 |
 
 ## Red deer, `species.py`
@@ -54,6 +54,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `adult_lean_f` | 85.0 | kg, never short of food | assumed, as another quotes it | 75 to 90 | mitchell1977 | the best-fed hill deer plus some |
 | `adult_lean_m` | 135.0 |  | assumed, as another quotes it | 115 to 150 | mitchell1977 | the best-fed hill deer plus some |
 | `grow` | 0.0045 | share of what is missing, a day | fitted, read there |  | mitchell1977 | until thin herds had weights by season as in table 9 |
+| `grow_m` | 1.0 | males' over that: they go on longer, to more | assumed | 0.3 to 1 |  | off at 1; to be fitted on stags shot at Glen Feshie (docs/predictions.md 104) |
 | `lean_first` | 0.95 | share of a calf's spare energy that goes to growth; less with age, and less towards winter from one year on | fitted, read there |  | mitchell1977 | as grow |
 | `fat_first` | 0.08 | fat share below which an animal past its first year holds back growth | fitted, read there |  | mitchell1977 | as grow |
 | `lean_taper` | 2.0 |  | fitted, read there |  | mitchell1977 | as grow |

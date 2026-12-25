@@ -275,7 +275,7 @@ def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book, big):
             swing = s.lean_swing * min(1.0, years)
             part = s.lean_first * min(1.0, max(0.0, (grown - years) / (grown - 0.7))) ** s.lean_taper * (1 - swing + swing * sun)
             part *= 1 - min(1.0, years) * (1 - min(1.0, fs / s.fat_first))
-            gain = s.grow * max(0.0, top - kg) * (0.65 + 0.35 * sun)
+            gain = s.grow * (s.grow_m if sex[i] == 1 else 1.0) * max(0.0, top - kg) * (0.65 + 0.35 * sun)
         kept = np.int64(min(net * part * s.lean_eff, gain * s.lean_j * 1e6))
         rest = max(0, net - np.int64(kept / s.lean_eff))
         fatter = np.int64(rest * s.fat_eff)

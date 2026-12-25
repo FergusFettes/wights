@@ -44,6 +44,7 @@ class Species(NamedTuple):
     adult_lean_f: float = 85.0  # kg, never short of food
     adult_lean_m: float = 135.0
     grow: float = 0.0045  # share of what is missing, a day
+    grow_m: float = 1.0  # males' over that: they go on longer, to more
     lean_first: float = 0.95  # share of a calf's spare energy that goes to growth; less with age, and less towards winter from one year on
     fat_first: float = 0.08  # fat share below which an animal past its first year holds back growth
     lean_taper: float = 2.0

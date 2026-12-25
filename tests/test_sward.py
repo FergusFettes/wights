@@ -96,3 +96,16 @@ def test_more_calves_die_where_hinds_are_many():
 
     few, many = lost(10.0, 40), lost(10.0, 160)
     assert many > 1.5 * few and many > lost(0.0, 160)
+
+
+def test_males_may_grow_more_slowly():
+    def grown(m):
+        sq = Square(1000.0, 100.0, 1)
+        h = Herd(sq.land, sq.standing(5), 1, 5, RED_DEER._replace(grow_m=m))
+        h.add([0, 1], 365, 50, 0.08, np.full(2, 500.0), np.full(2, 500.0))
+        for _ in range(4):
+            h.step(sq.food(h.month, h.standing))
+        return h.kg
+
+    a, b = grown(1.0), grown(0.5)
+    assert b[1] < a[1] - 2 and abs(b[0] - a[0]) < 1

@@ -428,6 +428,7 @@ constants:
   species.adult_lean_f: {status: prior, read: secondhand, cite: [mitchell1977], range: '75 to 90', how: 'the best-fed hill deer plus some'}
   species.adult_lean_m: {status: prior, read: secondhand, cite: [mitchell1977], range: '115 to 150', how: 'the best-fed hill deer plus some'}
   species.grow: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'until thin herds had weights by season as in table 9'}
+  species.grow_m: {status: prior, read: none, cite: [], range: '0.3 to 1', how: 'off at 1; to be fitted on stags shot at Glen Feshie (docs/predictions.md 104)'}
   species.lean_first: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
   species.fat_first: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
   species.lean_taper: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}

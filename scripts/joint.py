@@ -2,6 +2,7 @@
 Each draw: 45 years on a 5 km square, then Rum's building years with Tiree's weather from Rum's 1974 density."""
 import sys
 import warnings
+from dataclasses import replace
 
 import numpy as np
 
@@ -33,6 +34,17 @@ def build(d):
     p = Supply(grassland=d["grassland"], heath=(700 * d["heath_x"], 1300 * d["heath_x"]), wet=(1800 * d["wet_x"], 200 * d["wet_x"]), wood=(800 * d["wood_x"], 150 * d["wood_x"]),
                cover=(g, *rest), pick=d["pick"], dead=d["dead"], heather=d["heather"], life=d["life"], wind=d["wind"], vary_growth=d["vary_growth"])  # fmt: skip
     return RED_DEER._replace(**s), p
+
+
+def measured(p):
+    """The draw's supply with grass at its measured worth: its own offsets on live and dead, drawn round the old table, laid within what was measured instead, 0.025 either way (docs/predictions.md 95)."""
+    lay = lambda v, name: 0.05 * (v - dict(zip(NAMES, RANGE))[name][0]) / np.ptp(dict(zip(NAMES, RANGE))[name]) - 0.025  # noqa: E731
+    return replace(p, worth=1.0, pick=lay(p.pick, "pick"), dead=lay(p.dead, "dead"))
+
+
+def winter(s, p):
+    """A draw's deer and supply with the winter of docs/predictions.md 97."""
+    return s._replace(one_day=1, sward=3.0, sward_june=8.0, heath_days=1.0, keep_least=0.30, keep_winter=0.9 * s.keep_winter, frail_at=7.1), measured(p)
 
 
 def tiree():

@@ -171,6 +171,57 @@ def _feed(a, b, K, order, share, worth, fill, able):
 
 
 @njit(cache=True)
+def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, w, over):
+    """Grass and the litter it dies into eaten as one food, live and dead in every mouthful: how fast by all that stands, live picked w times as readily as its weight. It takes the place of its first kind, whose number is returned; part is each kind's share of the gut it fills."""
+    stand, picked, first = 0.0, 0.0, -1
+    for k in range(K):
+        part[c, k] = 0.0
+        if k != h and k != twig and (into[k] >= 0 or (into == k).any()):
+            first = k if first < 0 else first
+            x = stock[c, k] * 1e-6 / (ha * over[c, k])
+            stand += x
+            part[c, k] = x * (w if into[k] >= 0 else 1.0)
+            picked += part[c, k]
+            share[c, k] = worth[c, k] = 0.0
+    if picked <= 0:
+        return first
+    gut = 0.0
+    for k in range(K):
+        part[c, k] /= picked * per_gut[c, k]
+        gut += part[c, k]
+    for k in range(K):
+        part[c, k] /= gut
+        worth[c, first] += part[c, k] * per_gut[c, k] * digest[c, k] * s.me * 1e-3
+    share[c, first] = s.bite * gut * max(0.0, min(1.0, (stand - s.leave) / (s.full - s.leave)))
+    order[c] = np.argsort(-worth[c])
+    return first
+
+
+@njit(cache=True)
+def under_snow(s, deep, tall):
+    """How fast a deer feeds on a plant `tall` cm high under `deep` cm of snow, against bare ground: what stands out is free, the rest is pawed for, slower with each cm and hardly at all past snow_dig."""
+    if deep <= 0:
+        return 1.0
+    pawed = 1 / (1 + s.snow_slow * deep) / (1 + np.exp((deep - s.snow_dig) / s.snow_soft))
+    out = max(0.0, 1 - deep / tall) if tall > 0 else 0.0
+    return out + (1 - out) * pawed
+
+
+@njit(cache=True)
+def _heath(a, b, share, worth, fill, able, g, h):
+    """A day on heath: grass g and heather h, each from the better of the two places, by what a gut of it is worth and how much of a gut can be bitten."""
+    y, z = 0 if share[a, g] >= share[b, g] else 1, 0 if share[a, h] >= share[b, h] else 1
+    at, on = (a, b)[y], (a, b)[z]
+    grass, heather = min(1.0, share[at, g] * able), min(1.0, share[on, h] * able)
+    if grass * heather <= 0:
+        return
+    v = heather * worth[on, h]
+    x = min(heather, max(1 - grass, v / (v + grass * worth[at, g])))
+    fill[:] = 0.0
+    fill[z, h], fill[y, g] = x, min(grass, 1 - x)
+
+
+@njit(cache=True)
 def _early(a, b, K, order, share, per_gut, fill, able, grass, h):
     """Give kind h at least the share of the diet that sheep gave heather with this much herbage standing on the pasture, green and dead (kg/ha)."""
     x = max(share[a, h], share[b, h] if a != b else 0.0) * able
@@ -234,7 +285,7 @@ def _lay(s, i, net, sex, lean, fat, frame, fs, years, sun, book, big):
             swing = s.lean_swing * min(1.0, years)
             part = s.lean_first * min(1.0, max(0.0, (grown - years) / (grown - 0.7))) ** s.lean_taper * (1 - swing + swing * sun)
             part *= 1 - min(1.0, years) * (1 - min(1.0, fs / s.fat_first))
-            gain = s.grow * max(0.0, top - kg) * (0.65 + 0.35 * sun)
+            gain = s.grow * (s.grow_m if sex[i] == 1 else 1.0) * max(0.0, top - kg) * (0.65 + 0.35 * sun)
         kept = np.int64(min(net * part * s.lean_eff, gain * s.lean_j * 1e6))
         rest = max(0, net - np.int64(kept / s.lean_eff))
         fatter = np.int64(rest * s.fat_eff)
@@ -282,7 +333,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive, owed = A
     ny, nx, size, shelter, walkable, path, trips, wet, swim, swims, seen = land  # path: metres of walking each trip is worth, from cell to cell, or empty
     paths, water = path.size > 0, wet.size > 0  # swim: willingness at 200 m, its fall with width, stags over hinds, the month's part, drowned a km, way round m
-    growth, loss, into, digest, gutf, air, h, twig = food
+    growth, loss, into, digest, gutf, air, h, twig, over, snow = food
     C, K = stock.shape
     ha = size * size / 1e4
     J = 1e6
@@ -296,7 +347,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             worth[c, k] = per_gut[c, k] * digest[c, k] * s.me * 1e-3
             keep_day[c, k] = (1 - loss[c, k]) ** (1.0 / days)
         order[c] = np.argsort(-worth[c])
-    share = np.empty((C, K))
+    share, part, first = np.empty((C, K)), np.zeros((C, K)), -1
     asked = np.zeros((C, K), np.int64)
     m = len(ident)
     req = np.zeros((m, 2, K), np.int64)
@@ -315,6 +366,18 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 k = np.searchsorted(ident[:n][by], dam[i])
                 if k < n and ident[by[k]] == dam[i]:
                     lead[i] = by[k]
+    # hinds a year old and over per km2 of land about each square this month, over the number at which calves die at `frail`
+    block, hinds = max(1, int(s.crowd_m / size)), np.ones(1)
+    if s.frail_at > 0:
+        hinds = np.zeros(((ny + block - 1) // block) * ((nx + block - 1) // block))
+        ground = np.zeros(len(hinds))
+        for c in range(C):
+            ground[c // nx // block * ((nx + block - 1) // block) + c % nx // block] += bank[c] >= 0
+        for i in range(n):
+            if alive[i] and sex[i] == 0 and day0 - born[i] >= 365:
+                r, c = cell[i] // nx // block, cell[i] % nx // block
+                hinds[r * ((nx + block - 1) // block) + c] += 1e6 / (size * size) / s.frail_at
+        hinds /= np.maximum(ground, 1.0)
     due = np.empty(m, np.int64)
     dead = 0
     away = owed < 0
@@ -340,10 +403,16 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     stock[c, into[k]] += gone
                     food_book[0, into[k]] += gone
             for k in range(K):
-                share[c, k] = s.bite / per_gut[c, k] * max(0.0, min(1.0, (stock[c, k] * 1e-6 / ha - s.leave) / (s.full - s.leave)))
+                share[c, k] = s.bite / per_gut[c, k] * max(0.0, min(1.0, (stock[c, k] * 1e-6 / (ha * over[c, k]) - s.leave) / (s.full - s.leave)))
                 if k == twig:
                     share[c, k] = s.bite / per_gut[c, k] * stock[c, k] * 1e-6 / (stock[c, k] * 1e-6 + s.twig_half * ha)
                 asked[c, k] = 0
+            if s.sward > 0:
+                first = _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, s.sward * ((s.sward_june or s.sward) / s.sward) ** (0.5 + 0.5 * sun), over)
+            if snow[d] > 0:
+                for k in range(K):
+                    if k != twig:
+                        share[c, k] *= under_snow(s, snow[d], s.shrub_tall if k == h else 0.0)
         # bodies as they stand this morning
         sires[:] = 0
         for i in range(n):
@@ -373,7 +442,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if years >= s.rut_age and s.rut_from <= doy < s.rut_to:
                     g *= s.rut_eat
             G[i] = g
-            base[i] = keep * (1 - s.thrift * (1 - min(1.0, fs / s.thrift_fat)))
+            base[i] = max(min(keep, s.keep_least), keep * (1 - s.thrift * (1 - min(1.0, fs / s.thrift_fat))))
             if s.vary > 0:
                 a, b = _pair(draw(seed, ident[i], 0, 60), draw(seed, ident[i], 0, 61))
                 base[i] *= np.exp(s.vary * a)
@@ -454,7 +523,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 score = _feed(bc, c, K, order, share, worth, fill, able * half) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
                 if score > alone:
                     alone, c2 = score, c
-            if s.heath_mix > 0 and h >= 0 and away_at < 0:  # a mixed diet: the second place is the best heather it thought of
+            heath = first >= 0 and h >= 0 and draw(seed, ident[i], day, 33) < s.heath_days * (0.5 - 0.5 * sun)
+            if (s.heath_mix > 0 or heath) and h >= 0 and away_at < 0:  # a mixed diet: the second place is the best heather it thought of
                 for q in range(s.looks + 1):
                     c = look[q]
                     if c < 0 or share[c, h] <= max(share[bc, h], share[c2, h]):
@@ -507,8 +577,18 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 _early(a, b, K, order, share, per_gut, fill, able, max(all_a, all_b) * 1e-6 / ha, h)
             if s.heath_mix > 0 and h >= 0:
                 _browse(a, b, K, share, worth, fill, able, s.heath_mix, h)
+            who = i if mother[i] < 0 else mother[i]  # young go with her
+            if first >= 0 and h >= 0 and draw(seed, ident[who], day, 33) < s.heath_days * (0.5 - 0.5 * sun):
+                _heath(a, b, share, worth, fill, able, first, h)
             if twig >= 0:
                 _browse(a, b, K, share, worth, fill, able, s.twig_mix, twig)
+            if first >= 0:  # the stand's mouthfuls, by kind
+                for q in range(2):
+                    whole = fill[q, first]
+                    fill[q, first] = 0.0  # where no live grass is left the dead takes it all
+                    for k in range(K):
+                        if part[spots[i, q], k] > 0:
+                            fill[q, k] = whole * part[spots[i, q], k]
             for q in range(2):
                 for k in range(K):
                     c = spots[i, q]
@@ -566,6 +646,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             p = 1.0 if low < s.least_lean else s.hunger / (1 + np.exp(min(x, 50.0)))
             a = s.accident_m if sex[i] == 1 else s.accident_f
             b = s.newborn if age < 30 else (s.frail if age < 365 and (doy >= 334 or doy < 120) else 0.0)
+            if s.frail_at > 0 and age >= 30:
+                b *= hinds[cell[i] // nx // block * ((nx + block - 1) // block) + cell[i] % nx // block]
             u = draw(seed, ident[i], day, 40)
             if mother[i] >= 0:
                 away[i] = away[mother[i]]

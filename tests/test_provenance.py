@@ -1,4 +1,5 @@
 import hashlib
+import re
 from pathlib import Path
 
 import yaml
@@ -35,3 +36,8 @@ def test_a_number_a_field_or_a_source_without_a_record_is_told(tmp_path, monkeyp
 def test_shared_files_are_as_wold_has_them():
     for name, mark in COPIED.items():
         assert hashlib.sha256((SRC / name).read_bytes()).hexdigest() == mark, f"{name}: change it in wold, then copy it"
+
+
+def test_no_source_is_entered_twice():
+    keys = re.findall(r"(?m)^(\w+):$", (Path(provenance.__file__).parent / "sources.yaml").read_text())
+    assert len(keys) == len(set(keys))

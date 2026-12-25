@@ -1806,7 +1806,6 @@ So "calves die too often at any number of deer" (74, 77) is not hunger, nor the 
 
 The pellets held 0.53 MJ in all per kg^0.75 a day. A deer that digests 0.7 of that and turns 0.82 of it to use has 0.30; ours spend 0.50 in midwinter, and save only once fat is under 6 %. They stood indoors in still air, and ours are given the upkeep of a hill winter, so part of the gap is right; no such part was measured here. They were young stags, not hinds.
 
-
 ## 80. Three faults put right: the plan and the marks (forecast)
 
 Ordered after 79. One change at a time, then together, five paired seeds; the bodies picked once at the end by the rule already in use; crash, calves and fat at the limit read after, and nothing tuned to them. Rum from 1986 stays shut.
@@ -1953,6 +1952,24 @@ Right on average and blind to the bad years. It is the gap of the crash and of t
 
 **What still rests on the old rates, and is not to be quoted as today's deer:** the held herds of 74 (calves alive over winter 0.72 to 0.79 there; more now, not run again), the crash rates of 71 and 78, and the 1 km form, whose rates were fitted to fine runs of the old bodies.
 
+## 83. Short grass: what our deer stand on and eat (a look, no forecast, nothing changed)
+
+New source, as the librarian took it out: Heydon et al. 1993, hinds at Glensaugh in October on ryegrass and clover. 51 g dry per kg^0.75 a day at 701 kg dry per ha (3.3 cm), 90 g at 1,393 (5 cm). Our rule alone allows 1.8 times the first, and that in each of two places.
+
+*My guess:* biting is judged by grass per ha of the whole cell, so a green that fills a tenth of its cell looks bare. **Wrong:** on Rum's ground a cell is all green or none. Nothing is thinned.
+
+`scripts/sward_seen.py`, two bodies (0 and 39), Rum 1974 to 1976, one run each:
+
+| | October | December, January | March, April |
+|---|---|---|---|
+| green grass where deer stand, kg per ha | 745, 688 | 274 to 433 | 143 to 202 |
+| ours eat, g dry per kg^0.75 a day | 58, 58 | 55 to 58 | 60 to 73 |
+| measured | 51 at 701 kg per ha (Heydon) | some 42 to 51 on cut hill grass, as much as they wanted (Milne et al. 1978, a tenth taken as ash) | 78 in April, the same food |
+
+So in October ours eat about what hinds did on such a sward, though the rule would let them have more: appetite holds them. From January to April the grass stands far below anything Heydon measured, and ours still eat as much as penned deer offered all they want. That is where the doubled biting works, and it is why herds starved without it.
+
+Two things follow. Heydon's one short sward does not reach the grass that decides our winter, 140 to 430 kg per ha; carried down in a line it would give 10 to 30 g, on which no hind lives, and Rum's did live. So either more stands on Rum's greens in winter than weald's plants leave there, or deer find what an average hides. **The question is now the winter sward: what stands on grazed hill greens from January to April, live and dead.** Heydon's weights count both; our figure above is live only.
+
 ## 84. Held herds again, with the calves' new rates (forecast)
 
 As 74, its marks as written there, the default now and 18 seeds or bodies. Told: calves alive over winter 0.86 to 0.90 at 2, 5 and 10, over the 0.85 they missed; everything else within 0.03 of 74, so hinds with a calf still calve too seldom (0.6 to 0.7 for 0.75) and stay too thin. The herd left alone crashes as before.
@@ -2020,6 +2037,20 @@ On the loop's ground, 18 seeds, middle (worst):
 | after a poor year | 0.07 (0.14) | 0.08 (0.29) | 0.12 (0.38) | 0.29 (0.83) | 0.51 (0.93) |
 
 As told: calves pass now; hinds still calve too seldom. **Fit for use at 2 to 10, as before.** These herds bite two days' worth a day.
+
+On weald's plants, 18 bodies, 24 years, middle (worst):
+
+| | 2 | 5 | 10 |
+|---|---|---|---|
+| autumns it holds | 1.00 (0.56) | 1.00 (0.12) | 1.00 (0.00) |
+| calves alive over winter; 0.85 | **0.82** (0.78) | 0.85 (0.71) | **0.82** (0.64) |
+| prime hinds alive; 0.95 | 0.99 (0.92) | 0.99 (0.92) | 0.98 (0.92) |
+| hinds with a calf, calving; 0.75 | **0.71** (0.30) | **0.67** (0.33) | **0.61** (0.28) |
+| hinds without, calving; 0.75 | 0.80 (0.11) | 0.82 (0.14) | 0.78 (0.15) |
+| worst usual winter | 0.10 (0.27) | 0.09 (0.49) | 0.11 (0.49) |
+| after a poor year | 0.06 (0.64) | 0.11 (0.69) | 0.22 (0.69) |
+
+Told: calves 0.86 to 0.90, so **wrong here**: up from 0.72 to 0.76 in 74, and still short at 2 and 10. The middle body is well otherwise, but the worst are much worse than in 74: at least one body, old or new, does not hold even 2 to the km2. A run on weald's plants should not rest on one body picked blind.
 
 ## 86. Grass under trees, told to the 1 km2 rule (forecast)
 
@@ -2116,6 +2147,80 @@ Chalk: 1 passes, 2 passes at 5 deer, 3 fails. The hill fails 1, as told, and 2 a
 
 **Looked at after, by the reviewer:** against the middle of mix 0.6 alone (q 0.70), the arms at 2 and 10 are like for like, and the chalk is 1.21 at 2, 1.06 and 1.12 at 5 and 1.08 at 10, inside every mark. The FAIL above stays as written. On that footing the hill is worse: 0.79 at 2, 0.63 and 0.67 at 5, 0.61 at 10, so on poor ground the middle is nearer 1.5 times too low than 1.4. The 1.4 stays: such squares are not known, and `browse.known` says so beside every number. What one deer takes is capped at 750 kg a year, all that ours eat of everything.
 
+## 88. Live grass standing in dead: the bite of the whole stand (forecast)
+
+**What our deer do in January to March** (`scripts/winter_table.py`, one body, Rum's ground, 1974 to 1977, today's rule and with `one_day`): greens carry 230 to 276 kg live and 1,200 to 1,300 dead per ha (Gordon 1989, poorer greens: 270 and 1,660). They may eat dead grass and heath already, and do eat heather, 0.06 of the diet, 0.27 with `one_day`; dead grass 0.00 and 0.01. They are on greens 0.29 and 0.35 of the time, 0.28 of hinds' feeding sightings on Rum. So neither food is shut to them, and the first two guesses fall. What is wrong is the third: **live grass is bitten as if the dead were not there.** With 130 kg live among 920 dead a deer gets 0.12 of a full day's biting.
+
+**The rule** (`Species.sward`, off by default): live grass and its dead are one stand; all that stands sets how fast it is bitten; live is picked w times as readily as its part of the stand. **w = 3**, from the librarian's pairs (live-dead-diet-1.md): sheep in November 2.6, in late October 3.2; red deer stags in May and June 4.4; cattle 1 to 1.4. Tried at 1.5 and 6 beside it. No trial had under 900 kg live per ha, none was in December to March, none had hinds: **on our stands it is a stretch.** Spring, when w is higher (13 for sheep in May), is told too low by one number. Digestibility stays ours: live 0.57 and dead 0.36 in winter, measured 0.60 to 0.65 and 0.35 to 0.40 (Eadie & Black 1968, by way of Sibbald 1979, by the librarian).
+
+**Runs:** Rum's open years to 1985 on weald's plants, 18 bodies, `one_day=1` always; w = 0, 1.5, 3, 6. Short start: one body at w = 0 and 3; if hinds do not end higher at 3 it stops there.
+
+**Marks**, w = 3, the middle body, 81's: (1) a year old, of those born, mean of years within 0.10 of Rum's 0.61; (2) winter alone, first three, within 0.05 of 0.87; (3) deer over a year up by 1985, x1.5 asked; prime hinds' worst winter 0.92, within 0.05. And (4) hinds on greens in January to March 0.28, within 0.10.
+
+*Told:* hinds over ten years x0.47 rises to x0.9 to 1.3 at w = 3; prime hinds' worst winter 0.59 to 0.75 to 0.85: mark 3 fails still. Marks 1, 2 and 4 pass. w = 1.5 gives about half the gain, 6 half as much again. Heather falls below 0.15 of the diet, which is likely too little.
+
+**Which way for Rannoch and the trees:** a deer that gets more from thin grass turns less to twigs, and keeps its place on poor ground. So with this on, more bodies should stand on Rannoch and each deer should browse less there, by a quarter or so; the rule's miss there shrinks. If it is adopted the browsing rule is run again on Breckland and Rannoch.
+
+If it passes 1, 2 and 4 and does no worse than today's default on 3, it goes to the reviewer as a pair with `one_day`; no picking of bodies. A pass at one w only is told as that.
+Cost: rung 3, 25 min on the box in 6 jobs, 0 gpu-min, 0.1 GB, 18 paired bodies. Dropped if the short start fails.
+
+**What happened, 88: PASSES 1 and 2; 3 in part; 4 is still running.** Rum's open years to 1985, 18 bodies, `one_day=1`, middle (range) (`scripts/sward_tell.py`):
+
+| | Rum | today's deer | w = 0 | 1.5 | **3** | 6 |
+|---|---|---|---|---|---|---|
+| a year old, of those born | 0.61 | 0.67 | 0.65 | 0.58 | **0.66** (0.05 to 0.78) | 0.67 |
+| calves' winter, first three | 0.87 | 0.88 | 0.86 | 0.84 | **0.88** (0.38 to 0.99) | 0.89 |
+| prime hinds' worst winter | 0.92 | 0.80 (0.08 to 0.97) | 0.58 (0.00 to 0.94) | 0.79 | **0.92** (0.66 to 0.96) | 0.93 |
+| hinds over ten years | x2.22 | x1.17 | x0.50 | x0.24 | **x1.38** (0.25 to 2.44) | x1.66 |
+| deer over a year per km2, first and last | climbs, x1.5 asked | 17, 18 | 17, 8 | 17, 5 | 17, **20** | 17, 25 |
+| hinds with a calf, calving | | 0.41 | 0.45 | 0.40 | **0.30** | 0.25 |
+| hinds without, calving | | 0.70 | 0.62 | 0.57 | **0.56** | 0.51 |
+
+- At w = 3, 17 of 18 bodies end with more hinds than with one day's biting alone, and prime hinds come through the worst winter as Rum's did. Told 0.75 to 0.85: better than told. Growth falls short, x1.17 in deer for x1.5, but beats today's.
+- **It rests on w:** 1.5 fails, and helps no more than 8 bodies of 18, not the half gain I told; 3 and 6 are near alike. Measured on hill grass in late autumn 2.6 and 3.2 (sheep), 4.4 for deer in spring; cattle 1 to 1.4.
+- What it costs: hinds calve less, 0.30 with a calf at foot, at a number that is higher.
+
+## 89. The same at the limit, before any default is changed (forecast)
+
+A herd left alone, 25 km2, stand-in ground, 18 bodies, two seeds, 50 winters read (`scripts/limit.py`): today's deer, one day's biting alone, with w = 3, and 6. In 82 half or more were lost in 1.4 winters of 100, the worst winter 0.97, 15 deer per km2.
+
+*Told at w = 3:* half or more lost in 0.2 to 0.8 winters of 100; worst winter 0.6 to 0.9; deer 16 to 22 per km2; the yearly change falls by a third. One day alone: 0.8 to 1.5, as in 80. This judges nothing by the number of deer. If heavy losses are more frequent than today's, the pair is not put forward.
+Cost: rung 3, 5 min on the box, 0 gpu-min, 0.1 GB, 18 bodies by 2 seeds.
+
+**Mark 4 of 88** (12 of 18 bodies in at w = 3 when read): hinds on greens in January to March 0.27, middle body, Rum 0.28: passes; with one day's biting alone 0.45. By body 0.08 to 0.49, 5 of 12 within 0.10.
+
+**What happened, 89: FAILED.** Half or more lost in 1.4 winters of 100 now, 1.4 with one day alone, **1.5** at w = 3, 1.6 at 6; worst winter 0.97, 0.93, 0.98, 0.99; deer 15.1, 21.7 (of the few bodies that lived), 16.3, 18.5 per km2; yearly change 0.13, 0.16, 0.12, 0.10. Told 0.2 to 0.8. By the rule written before, the pair is not put forward. **Biting is not why herds crash**, in either form.
+
+**And 88's pass is worth less than it looked: a fault of mine.** Dead was 0.00 of what those deer ate, where every animal measured on such stands ate 5 to 71 % dead. My rule let a deer bite the whole stand and swallow the live part only. So w was not the measured w. In the measured one live and dead come in the same mouthful, and the gut fills with dead. The runs of 88 and 89 are of that easier rule (kept at the commit before this); they show that access to live grass is enough to carry hinds through Rum's worst winter, not that deer have it.
+
+## 90. Live and dead in the same mouthful (forecast)
+
+`Species.sward` now does what was measured: a stand of grass is one food, its mouthful w x live to dead by weight, its worth and its room in the gut that mixture's. With 130 kg live among 920 dead at w = 3, 0.30 live. Deer leave it for heather where that is worth more.
+
+**Runs:** Rum to 1985 as in 88, `one_day=1`, 18 bodies, w = 3 all year (late autumn's) and 10 (between a deer's 4.4 to 7.9 and a sheep's 13 of May). Marks as in 88, for w = 3; (5) dead 0.3 to 0.7 of the grass eaten in January to March.
+
+*Told:* w = 3 FAILS: hinds over ten years x0.2 to 0.7, prime hinds' worst winter 0.55 to 0.75, calves' winter 0.75 to 0.85, since a winter diet of 0.45 to 0.50 digestible does not keep a hind on 55 g a day. Heather rises to 0.3 or more of the diet, hinds on greens fall to 0.15 to 0.25. w = 10: x0.6 to 1.1. If so, what is short is not the bite but the worth or the amount of winter food, or what a hind needs, and today's double biting stands in for it.
+Nothing is changed for a pass. Short start: body 3.
+Cost: rung 3, 15 min on the box in 6 jobs, 0 gpu-min, 0.1 GB, 18 paired bodies.
+
+**What happened, 90: FAILS, worse than told.** Body 3 went from 430 deer to 8 in eight years at w = 3. So only the six bodies that did best in 88 were run (3, 6, 12, 21, 31, 34); if they fail the rest do. Middle (range):
+
+| | Rum | today's deer | one day's biting | w = 3 | w = 10 |
+|---|---|---|---|---|---|
+| hinds over ten years | x2.22 | x1.41 | x0.78 | **x0.00** (0 to 1.15) | x0.94 (0.03 to 2.29) |
+| prime hinds' worst winter | 0.92 | 0.80 | 0.71 | **0.14** | 0.89 |
+| a year old, of those born | 0.61 | 0.67 | 0.66 | **0.27** | 0.67 |
+
+Body 3's winter food at w = 3: 0.60 of the grass eaten was dead, inside mark 5; all food 0.45 digestible, 51 g dry per kg^0.75 a day; no heather, for a gut of it was worth less still. w was held all year, and in summer 3 is too low (deer 4.4 and more). That does not save it: w = 10 all year, more than any deer measured, still fails to hold the number.
+
+**What real hinds must have eaten** (`scripts/winter_budget.py`, a look, no forecast): hinds of 5 to 10 shot by month on Rum (Mitchell 1976) lost, mid November to the end of April, 2.5 kg of carcase with a calf and 11 kg without. Their bodies gave 0.01 to 0.06 MJ per kg^0.75 a day, so **their food gave 0.44 to 0.49**, nearly the whole of our upkeep of 0.50. Our deer at w = 3 got 0.33. At 55 g a day that food was 0.54 to 0.62 digestible; at 65 g, 0.46 to 0.52. Assumed: upkeep and what a body's MJ is worth (ours), fat within at three times the kidney's, and how much of the carcase lost was fat, 0.1 to 0.6. Those shot in spring are those that lived, so the true loss is somewhat more; the calf within is left out, which asks for more food still.
+
+**So Rum's hinds did not live on a mouthful 0.30 live at 0.45.** Either they picked live better than a sheep in November, or ate something better than our heath and greens hold, or ate more. The easier rule of 88 (0.57 digestible, 0.46 MJ) gives them about the right food for a reason not shown. **Nothing is adopted**; `one_day` and `sward` stay 0. What decides it is a measured number: how digestible the winter diet of hinds on such a hill was, and how much of it they ate.
+
+**The hinds' winter food, by its nitrogen** (Staines, Crisp & Parish 1982, by the librarian, hind-winter-diet-1.md; no run). Food of hinds in February held 1.3 to 1.7 % nitrogen, on Rum in the 1970s and in Glenfeshie in 1973 to 1974, up to 2.0 in November and March. Digestibility and grams a day were never measured in wild hinds. Heather in the rumen: 22 % on Rum, 40 to 59 % in Glenfeshie; ours 0.15 to 0.29 with the old bite, none at w = 3.
+
+What w that asks for hangs on the nitrogen of live and dead grass in winter, which is not held. At guesses of 2.0 to 2.5 % live and 0.7 to 1.0 dead, with 0.12 to 0.14 of the stand live, w comes out anywhere from 1.5 to 23. So **it does not yet choose between 3, which starves them, and 10, which nearly does not**. With the two measured, w follows from it and is not fitted to any count of deer. Then one run. Appetite may be part of the gap: captive deer on cut hill grass ate 49 g dry per kg^0.75 in January and 76 in April, 0.30 and 0.48 MJ.
+
 ## 91. Bramble as browse beside the trees (forecast)
 
 weald now grows bramble, 840 to 1,660 kg per ha a year under a closed wood; the 1 km rule was fitted at some 2 to 60 kg of browse. Does `taken` still tell the kg eaten when bramble is counted in `on_offer`? Fine herds as in 87, today's deer with one day's biting, on the Lakes and the chalk box, floor 400, mix 0.6, held at 2 and 5, 18 bodies: bramble 0, 300 and 1,000 kg per ha under crowns, laid as more of the stand-in's browse (so its worth by month is that of twigs, not bramble's own 0.46 to 0.49).
@@ -2182,3 +2287,829 @@ Cost: seconds of weald's year with and without, one thread, turn about, least of
 
 What it does not say: seed of every kind fell everywhere and nothing spread, on landsim's ground at 5 deer per km2, 300 years. Mark 1 is a weak one, for two seeds of `middle` differ by 0.03 to 0.09 while the same seed in two arms shows 0.002; that is why the second mark is told beside it.
 Cost: rung 1, 30 min on two laptop slots, 0 gpu-min, 1 GB, 6 seeds.
+
+## 93. The winter: what hinds eat on heath and dead grass, and what a winter day costs them (forecast)
+
+**What was wrong, in one look** (`scripts/winter_hinds.py`, body 3, one day's biting, live and dead in one mouthful at w = 3): hinds go from 190 to 9 in five years; with winter upkeep cut by 0.3 they go from 190 to 227. The food was not the fault. Penned deer ate 0.24 to 0.31 MJ per kg^0.75 a day of such food in December and January, as much as they wanted (Milne 1978), and ours get the same. **The fault is what ours spend: 0.50 at midwinter.** 90 took that 0.50 as known when it reckoned what real hinds must have eaten, so its 0.44 to 0.49 was the fault given back.
+
+What says less: free deer in winter are 60 % under their summer peak by heart rate, which is 0.30 (Arnold et al. 2004, abstract); 15 hinds of the same place slowed from 65 to 70 beats in May to 40 in winter whatever they were fed, and more when fed less (Turbill et al. 2011, by a news page and the abstract; both copies of the paper refused me); stags held on 0.53 MJ of total energy lost little (Suttie 1983). What says more: 0.45 to 0.57 in chambers and pens. **Nobody has measured it in hinds on a hill, so it is fitted, between 0.30 and 0.57.**
+
+**The rule**, all of it off by default:
+- `one_day=1`; `sward=3` in winter, sliding to `sward_june=8` at midsummer (deer 3.1 to 7.9, sheep 13 in May).
+- `heath_days=1`: on heath days, every day at midwinter and none in June, a deer goes to heath too and eats heather and grass each by what a gut of it is worth. No number is fitted: 1 was tried beside 0.5, and gives heather 0.24 of November to May's food; on Rum 0.22.
+- `keep_least=0.30`: the saving of thin deer takes none under the lowest measured.
+- **`keep_winter_x`, the one fitted number:** each body's own winter upkeep times it, at 0.6, 0.7, 0.8, 0.9.
+
+**Fitted on** hinds shot by month on Rum (Mitchell 1976), what is left in April and May of November's weight: with a calf 0.87 by live weight, 0.96 by carcase and fat; without, 0.84 and 0.84. So 0.915 (0.87 to 0.96) and 0.84 (0.80 to 0.88). Six bodies (3 6 12 21 31 39), the middle one; the value whose two misses are least together, the higher one if they are within 0.01.
+
+**Judged on** Rum's open years to 1985, 18 bodies, no more fitting:
+
+| mark | asked |
+|---|---|
+| 1. a year old, of those born | within 0.10 of 0.61 |
+| 2. calves' winter, first three | within 0.05 of 0.87 |
+| 3. prime hinds' worst winter | 0.87 or more (Rum 0.92) |
+| 4. hinds over ten years, middle body | x1.0 or more (Rum x2.22) |
+| 5. hinds on greens, January to March | 0.18 to 0.38 (0.28) |
+| 6. left alone, `scripts/limit.py` | half or more lost in no more than 1.4 winters of 100, as today |
+
+It holds if 3, 4 and 6 pass. The 18 bodies were picked with twice the biting. If it holds in the middle body and more than 6 of 18 die down to under half, the bodies are picked anew once by the rule in use (hinds when few grow by 0.144 a year, all 40), nothing else read.
+
+*Told:* fitted 0.7, so 0.35 at midwinter. Then 1: 0.62. 2: 0.84. 3: 0.85, just fails. 4: x1.0, on the edge; 6 to 9 bodies die down. 5: passes. 6: fewer heavy losses, 0.5 to 1.4, as upkeep that can fall leaves less to be short of.
+Cost: rung 3, 25 min on the laptop and the box, 0 gpu-min, 0.1 GB, 18 paired bodies, two seeds at the limit.
+
+**What happened, 93: the fit FAILS, and its reason was wrong.** What is left of November's weight, middle of six bodies, one day's biting:
+
+| winter upkeep, times ours | with a calf, 0.915 | without, 0.84 | misses together | hinds after five years, middle body |
+|---|---|---|---|---|
+| 0.6 | 0.966 | 0.917 | 0.128 | x0.89 |
+| 0.7 | 0.955 | 0.899 | 0.099 | x0.71 |
+| 0.8 | 0.942 | 0.882 | 0.069 | x0.38 |
+| 0.9 | 0.931 | 0.873 | **0.049** | x0.07 |
+
+By the rule written before, 0.9 is the fit (told 0.7), and at 0.9 they starve; so the 18 bodies were not run. A cheaper winter day would keep them alive for a reason the shot hinds speak against. Heather 0.22 of November to May's food (Rum 0.22) and hinds on greens 0.20 to 0.25 (0.28) came out right.
+
+**What the shot hinds showed instead.** Rum's hinds without a calf weigh 78 kg in July and **90 in November**, and their kidney fat goes on rising till then; ours are fattest in August, 75 kg in November and falling since. They die in winter of what they did not lay down in autumn.
+
+## 94. Grass at its measured worth, so that hinds fatten in autumn (forecast)
+
+**The fault:** live grass is worth 0.63 from August to December in our table and dead 0.25 to 0.32. The librarian's nine diets of sheep and cattle on Scottish hill from May to November lie on a line from 0.80, all live, to 0.45, all dead (live-dead-diet-1.md); in January to March 0.60 to 0.65 and 0.35 to 0.40 (Eadie & Black 1968). While deer ate live leaves clean out of the dead, too low a worth and too fine a choice made up for each other from month to month but for the autumn.
+
+**The rule** (`Supply.worth=1`, off by default): live 0.80 and dead 0.45 from May to November, 0.625 and 0.375 from January to March, April and December half way, assumed. Each body's own `pick` and `dead` are added as before, and what old leaves lose. With 93's: `one_day=1, sward=3, sward_june=8, heath_days=1, keep_least=0.30`. Sheep and cattle, not deer: deer digested poor grass less well than sheep by 0.06 to 0.09.
+
+**Seen already** (a look, four runs, body 3, 21, 39): with upkeep as it is body 3's hinds go 190 to 229 in five years, 89 kg in November without a calf, 0.84 of it left in May.
+
+**Fitted:** `keep_winter_x` at 0.8, 0.9, 1.0, 1.1, six bodies as in 93, now on the whole year of the shot hinds: weight in July, September to November, February, March and May, with a calf and without, 14 numbers, least squares, middle body. If 1.0 is best or within a tenth of the best it is taken, and then **nothing is fitted.**
+
+**Judged** by 93's six marks as they stand there, same picking clause. Upper marks added, since there is now more food: hinds over ten years no more than x2.7; a hind lives no better than Rum's, prime worst winter no more than 0.97.
+
+*Told:* 1.0 taken. 1: 0.70, passes by little. 2: 0.90, passes. 3: 0.90, passes. 4: x1.6 (0.9 to 2.4), passes; 2 or 3 bodies of 18 die down. 5: 0.25, passes. 6: in doubt: more deer stand at the limit, and heavy losses come in 0.8 to 2 winters of 100. Hinds with a calf are too heavy by some 10 kg in November (78), and that will not be mended here.
+
+**What rests on it:** the browsing rule. A deer that eats better in autumn turns less to twigs. If it holds, Breckland and Rannoch are run again before anything national.
+Cost: rung 3, 25 min on the laptop and the box, 0 gpu-min, 0.1 GB, 18 paired bodies, two seeds at the limit.
+
+**What happened, 94: the fit takes upkeep as it is; the judging FAILS.** Fit, middle of six bodies, 14 weights: 11.3 kg off at 0.8 of our winter upkeep, 9.4 at 0.9, **7.8 at 1.0**, 7.8 at 1.1. Hinds without a calf within 3 kg from September to May, but for July; those with one 11 to 14 kg too heavy till November. Then 18 bodies, Rum to 1985:
+
+| mark | asked | today's deer | one day's biting before | got | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71 | 0.67 | 0.65 | 0.67 | passes |
+| 2. calves' winter, first three | 0.82 to 0.92 | 0.88 | 0.86 | 0.87 | passes |
+| 3. prime hinds' worst winter | 0.87 | 0.80 | 0.58 | **0.69** (0.00 to 0.96) | FAILS |
+| 4. hinds over ten years | x1.0 | x1.17 | x0.50 | **x0.90** (0.00 to 3.54) | FAILS |
+| 5. on greens, January to March (six bodies) | 0.18 to 0.38 | 0.26 | 0.34 | 0.31 | passes |
+| 6. half or more lost at the limit, in 100 | 1.4 | 1.4 | 1.4 | **3.3** | FAILS |
+
+Nine bodies grow, as Rum did, with prime hinds' worst winter 0.89; seven die to under half. As it does not hold in the middle body the bodies are not picked anew under 93's clause.
+
+**A fault of mine in the setup.** What parts them is each body's own offset on dead grass (rank +0.55, the most of 25): +0.08 in those that grow, -0.02 in those that die. It was drawn from -0.08 to 0.11 round the old table; laid on the measured worth it makes winter's dead grass 0.30 to 0.48, where 0.35 to 0.40 was measured. Those that thrive had food no hill was found to have, and so had those that die.
+
+## 95. The offsets within what was measured, and how soon a hind spares herself (forecast)
+
+**1.** With `worth=1` a body's own offsets on live and dead are laid within what was measured, 0.025 either way (`joint.measured`). No choice in it. Alone I expect this to do worse than 94: the middle body loses 0.05 of dead grass.
+
+**2. Two numbers fitted**, both what nobody has measured in hill hinds:
+- `keep_winter_x`, 0.7, 0.8, 0.9, 1.0: as in 93, range 0.30 to 0.57 MJ in all;
+- `thrift_fat`, 0.06 or 0.12: the fat below which a deer spares itself. It was set at "half the fat of a good autumn", assumed, when a good autumn was 12 %; elk spend in full from half condition (Coughenour).
+
+**Fitted on** what is left in February, March and May of November's live weight, hinds shot on Rum: with a calf 0.90, 0.87, 0.87; without 0.86, 0.85, 0.84. Six numbers, least squares, middle of the same six bodies. Weights themselves are not fitted, for hinds with a calf are too heavy and winter cannot mend that. Of pairs within 0.005 (root mean square) of the best, the one nearest today's (1.0, 0.06).
+
+**3. The bodies.** 18 were picked on food that is no longer theirs, so they are picked anew from all 40 by the rule in use (hinds when few grow by 0.144 a year), once, nothing else read.
+
+**Judged** by 93's six marks on those picked; mark 4 as in 94, no more than x2.7. Rum's years have now been looked at with this rule once, in 94: they are building years, not a test.
+
+*Told:* fitted 0.8 and 0.12. Picked 15 to 25 of 40. 1: 0.70. 2: 0.90. 3: 0.88. 4: x1.5. 6: 1.5 to 3, still FAILS: a herd that fattens well overshoots, and in a poor year all are short together.
+Cost: rung 3, 30 min on the laptop and the box, 0 gpu-min, 0.1 GB, 40 bodies.
+
+**What happened, 95: Rum's years PASS; the herd left alone FAILS, worse than before.**
+
+*The fit* (48 runs): 0.9 of our winter upkeep and sparing from 6 % fat as now, 0.023 off (root mean square); next best 0.030. Told 0.8 and 0.12: wrong. So **one number is fitted**, winter upkeep x0.9, 0.45 MJ on the middle body, within the 0.45 to 0.57 of chambers and pens. What is left in February, March and May: with a calf 0.88, 0.84, 0.85 (Rum 0.90, 0.87, 0.87); without 0.90, 0.85, 0.85 (0.86, 0.85, 0.84). Heather 0.18 of November to May's food (Rum 0.22), hinds on greens 0.29 (0.28).
+
+*The bodies:* 14 of 40 pass, 3 8 11 12 13 16 21 25 26 27 31 32 33 39 (told 15 to 25); ten are of the old 18.
+
+| mark | asked | today's deer, 18 bodies | got, 14 bodies | told | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71 | 0.67 | 0.69 (0.52 to 0.82) | 0.70 | passes |
+| 2. calves' winter, first three | 0.82 to 0.92 | 0.88 | 0.90 (0.84 to 0.99) | 0.90 | passes |
+| 3. prime hinds' worst winter | 0.87 | 0.80 | **0.88** (0.43 to 0.97) | 0.88 | passes, by little |
+| 4. hinds over ten years | x1.0 to x2.7; Rum x2.22 | x1.17 | **x1.90** (0.54 to 3.52) | x1.5 | passes |
+| 5. on greens (the six bodies) | 0.18 to 0.38 | 0.26 | 0.29 | | passes |
+| 6. half or more lost at the limit, in 100 | 1.4 | 1.5 on these 14 | **4.3** | 1.5 to 3 | FAILS |
+
+Deer over a year go from 17 to 33 per km2 in Rum's ten years. Of 28 herds left alone 6 end under 50 deer, 14 of today's. What helps against reading too much into the passes: Rum's years were looked at once before with nearly this rule; the bodies were picked for growing when few, which helps mark 4; three bodies of 14 still have a worst winter under 0.70; hinds with a calf are 14 kg too heavy in November.
+
+**Why they crash** (`scripts/limit_trace.py`, a look, three herds): hinds have 13 to 14 % fat in November at 20 deer per km2 and the same at 60 to 80. Nothing tells them that they are many, for all grass, live and dead, is bitten at the full rate until the stand is under some 900 kg/ha, and its mixture stays as good as ever as it is eaten down. The herd climbs for 10 to 20 years, eats into the standing dead that carried it, and when some 350 to 400 kg/ha is left in November and one poor year comes, winter food falls from 55 g to 40 and 0.4 to 0.7 die at once. On Rum and on five other hills hinds grow lighter and calve less with each deer more, long before that.
+
+**So:** with 93 to 95 hinds live through Rum's winters on one day's biting, on food and at a cost within what was measured. **Nothing is adopted**, for mark 6 was asked and fails; `one_day`, `sward`, `heath_days` and `worth` stay 0 and the 18 bodies stay. Next: what makes food worse by degrees as deer grow many, judged on the weight of hinds against number of deer. Not to be told by a wished number of deer.
+
+## 96. Does calving fall before hinds starve, and is it the ground that crashes (a look, then a forecast)
+
+**The look** (`scripts/crowded.py`, the deer of 95, seven bodies, 50 years, the even ground of `scripts/limit.py`):
+
+| deer over a year per km2 | kg in October, with a calf, without | fat % | calve, with a calf at foot, without | calves dead by May | prime hinds |
+|---|---|---|---|---|---|
+| 0 to 10 | 95, 94 | 11.9, 14.1 | 0.60, 0.76 | 0.15 | 0.10 |
+| 20 to 30 | 98, 95 | 11.7, 14.1 | 0.47, 0.70 | 0.19 | 0.11 |
+| 45 to 60 | 99, 95 | 11.0, 14.0 | 0.14, 0.51 | 0.20 | 0.09 |
+| 60 and over | 98, 93 | 10.1, 13.5 | 0.03, 0.27 | 0.24 | 0.11 |
+
+Calving does fall, and hard, but by the count of deer, which is in the conception curve as measured, and not by weight, which stays level.
+
+**Put right:** 95 says hinds on Rum and five other hills grow lighter with each deer more. **Not so in the paper we hold.** Albon et al. 1983: more weight is needed to conceive where deer are many; and hinds on the emptiest hill, 1.6 per km2, had no more kidney fat than on the fullest, 34. So level weight is no proven fault, and hinds' weight against number of deer cannot judge, for we hold no numbers of it.
+
+**The ground.** On the ground made for Rum (weald's plants, greens, heath and wet apart in cells of 100 m) the same seven bodies lose half or more in 1.2 winters of 100, on the even ground in 3.1. There each cell of 250 m holds all three kinds alike, so there is no best patch to go first and no poor one to fall back on, and it all gives out in one year.
+
+**Runs**, the 14 bodies of 95, each against today's deer on the same ground:
+- A: the stand-in's own food, weather and growth, but in patches of 100 m (`patches=1`), 50 years, two seeds. It tells patches from plants.
+- B: Rum's ground, 100 years, one seed.
+
+**Marks.** A: half or more lost no more than half as often as on the even ground (4.3 in 100): then it is the patches. B: no more often than today's deer there, and in no more than 1.4 winters of 100; and no more herds die out than of today's.
+
+*Told:* A 1.5 to 2.5, in doubt; B 1.0 to 1.6 for 0.8 to 1.4 of today's, a tie. Mark 6 of 93 stays failed on the ground it named, whatever comes: palimpsest's cells are even ones, so if it is the patches, what has to be told apart is the grasses within a cell.
+Cost: rung 3, 15 min on the box, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+**What happened, 96: both FAIL.** The 14 bodies of 95, half or more dead, winters in 100:
+
+| ground | the deer of 95 | today's | herds under 2 deer per km2 at the end, 95 and today |
+|---|---|---|---|
+| every cell alike (95) | 4.3 | 1.5 | |
+| A. the same food in patches of 100 m, 50 years | **3.0**, in 26 of 28 herds; asked 2.15 | 2.1 | 0 and 7 of 28 |
+| B. Rum's, 100 years | **1.5**, in 9 of 14 herds; asked 1.4 and today's | 0.7 | 0 and 6 of 14 |
+
+Patches help and are not the cause. Today's deer crash less because they are few: a middle of 11 per km2 against 26, and near half their herds die out slowly instead.
+
+**Which brake is short.** Rum's North Block, 1971 to 1983 (Clutton-Brock et al. 1985), against the 95 runs, straight lines on hinds over a year per km2:
+
+| | Rum, at 7 and 13 hinds | ours |
+|---|---|---|
+| hinds with a calf, calving | 0.82, 0.47 | 0.47, 0.47 |
+| hinds without | 0.91, 0.87 | 0.90, 0.88 |
+| calves dead in winter | 0.08, 0.21 | 0.13, 0.17; and level past that, 0.15 to 0.30 at 30 to 80 deer per km2 |
+| deer over a year per km2, 1974 and 1984 | 17, 26, level from 1979 | 17, 33, still climbing |
+
+## 97. More calves die where hinds are many: the first of two tries at a brake by degrees (forecast)
+
+`frail`, 0.0008 a day from December to April, is what hunger leaves of the winter deaths of Rum's calves born 1971 to 1976 (82). We take it at any crowding. Those calves had 57 to 117 hinds about them, 7.1 per km2 in the mean. **The rule** (`frail_at=7.1`, off by default): the rate goes up and down with the hinds over a year old per km2, counted in the squares of 5 km that conception is counted in, and is `frail` at 7.1. **Nothing is fitted;** that it goes in proportion is assumed, and Rum's 0.08 at 7 and 0.21 at 13 is near it. The paper's cause is late, light calves of crowded mothers, which ours do not have.
+
+**Runs:** the deer of 95 with `frail_at=7.1`, the same 14 bodies, not picked again. Short start: 3, 31 and 39 on Rum; if the middle one ends under x1.0 it stops.
+
+**Marks:** 1 to 4 of 93 on Rum again; (7) calves dead in winter, all bodies and years together, a straight line on hinds: within 0.05 of 0.21 at 13; (8) herds left alone on Rum's ground, 100 years: half or more lost in no more than 1.4 winters of 100, and none under 2 deer per km2. If 1 to 4 and 8 pass I go on to Breckland and Rannoch. Told beside them, on the ground where it has failed: every cell alike, 50 years, today's 1.5.
+
+*Told:* 1: 0.68. 2: 0.89. 3: 0.89. 4: x1.7. 7: 0.24. 8: 0.8, passes; every cell alike 2 to 3, still over today's. Deer over a year on Rum in 1984 some 30 per km2 for 33.
+Cost: rung 3, 45 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+**What happened, 97: the marks that decide PASS, by little; mark 7 FAILS.**
+
+| mark | asked | 95 | got | told | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71; Rum 0.61 | 0.69 | 0.62 (0.49 to 0.82) | 0.68 | passes |
+| 2. calves' winter, first three | 0.82 to 0.92 | 0.90 | 0.89 | 0.89 | passes |
+| 3. prime hinds' worst winter | 0.87; Rum 0.92 | 0.88 | 0.88 (0.47 to 0.98) | 0.89 | **a tie** |
+| 4. hinds over ten years | x1.0 to x2.7; Rum x2.22 | x1.90 | x1.85 (0.56 to 2.86) | x1.7 | passes |
+| 7. calves dead in winter at 13 hinds per km2 | 0.16 to 0.26; Rum 0.21 | 0.20 | **0.29** | 0.24 | FAILS |
+| 8. Rum's ground, 100 years, half or more lost, in 100 | 1.4, none died out | 1.5 | **1.3**, none of 14 died out | 0.8 | passes, by little |
+| told beside: every cell alike, 50 years | today's 1.5 | 4.3 | 2.6 | 2 to 3 | |
+
+The slope of calves' deaths on hinds is now Rum's, 0.023 for each hind per km2 (0.0085 before); the level is too high by 0.07 at both ends, for hunger takes calves too and `frail` was meant to leave room for it only at few deer. On the Rum ground 1.3 for 1.5 is 17 heavy winters for 20: **no sure gain**. Ten of 14 herds still have one or more in 100 years, body 32 five. What is sure is that no herd dies out, where six of today's 14 do, and that deaths now go up by degrees. Deer over a year on Rum in 1984 31.5 per km2, Rum 26.
+
+By the rule written before I go on to Breckland and Rannoch. The second try is not used.
+
+## 98. The browsing rule on Breckland and Rannoch with the deer of 97 (forecast)
+
+Held herds as in 87 (`WINTER=1 scripts/floor.py BOX BODY..`), the 14 bodies of 95, one day's biting in both, made-up woods on real ground, held at 2, 5 and 10; the rule as frozen (`browse.HELD`). Those of 87 stood on 18 bodies and the old food.
+
+**Marks:** (1) Breckland, 5 deer, floors 250 and 800: the rule's middle within 20 % of the fine middle; at 2 and 10 within 25 %; low to high holds 0.65 or more of the herds. If it fails the deer have changed, and by 87's last line the rule may be fitted anew, once, on the five grounds. (2) Rannoch is not fitted to pass: told are how many herds keep half their deer at 5 (87: 8 to 13 of 18) and how far the rule is off there (0.85 and 0.75).
+
+*Told:* deer that eat heath and get more from autumn grass turn less to twigs: 0.6 to 0.9 of today's browse on Breckland, so the rule is 1.1 to 1.6 times too high there and mark 1 FAILS. On Rannoch 12 of 14 or more stand, and the rule, too low for the old deer, comes out near right.
+Cost: rung 2, 20 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 bodies, one seed.
+
+**What happened, 98: mark 1 FAILS, the other way from what was told.** One seed; herds counted over both mixes, those that kept half their deer:
+
+| box; deer, floor | stood | fine: middle (range) | middle over fine | held | 87's deer: fine middle, rule over fine |
+|---|---|---|---|---|---|
+| Breckland; 5, 250 | 28 of 28 | 0.229 (0.099 to 0.469) | **0.62** | **13 of 28** | 0.129, 1.01 |
+| 5, 800 | 28 of 28 | 0.299 (0.164 to 0.514) | **0.75** | **18 of 28** | 0.211, 1.04 |
+| 2, 400 | 14 of 14 | 0.104 (0.053 to 0.170) | **0.68** | **9 of 14** | 0.053, 1.29 |
+| 10, 400 | 14 of 14 | 0.317 (0.199 to 0.489) | 0.95 | 10 of 14 | 0.213, 1.26 |
+| Rannoch; 5, 250 | 22 of 28 | 0.064 (0.028 to 0.174) | 1.27 | 12 of 22 | 0.097, 0.85 |
+| 5, 800 | 24 of 28 | 0.174 (0.087 to 0.290) | 0.92 | 14 of 24 | 0.184, 0.75 |
+| 2, 400 | 12 of 14 | 0.030 (0.014 to 0.057) | 1.53 | 5 of 12 | 0.044, 0.87 |
+| 10, 400 | 9 of 14 | 0.183 (0.087 to 0.238) | 1.17 | 5 of 9 | 0.218, 0.83 |
+
+On Breckland the new deer take half as much browse again to twice as much, on Rannoch as much or less, and more of the herds stand there (46 of 56 at 5 deer for 48 of 72). The bodies are not the same in the two sets.
+
+**Why, looked at after** (the ten bodies in both sets, Breckland, 5 deer, floor 250, mix 0.6; one part of the new winter taken out at a time; the middle of each body's own ratio): new over old 1.81. Without the short-grass bite (`sward`) 0.26 of the new; without heath days 0.90; without the measured worth 0.70, but then only 3.2 deer stand for 5.5; the old upkeep 1.01; without crowding 1.00. So it is the short grass: deer that cannot fill themselves on short turf go to the trees. I had thought of what they eat in winter and not of that.
+
+**Against the diet the browsing was set on** (Poland 1967, building data; four bodies, floor 800, browse 50 to 200, no part of the marks): share of browse at a mix of 0.5 and 0.7, winter 0.28 and 0.35 (0.53 measured), spring 0.33 and 0.37 (0.54), summer 0.29 and 0.33 (0.38), autumn 0.21 and 0.25 (0.22). Off by 0.14 and 0.11 on the mean of the seasons, where the old deer are off by 0.06. In a wood with plenty of grass the new deer eat too little browse in winter and spring.
+
+So the frozen rule does not tell what these deer do. It stays as it is for the deer it was fitted to. By 87's last line it may be fitted anew, once, on the five grounds; that waits until the deer themselves are taken, for a second change would spend it.
+
+**A word on 95:** prime hinds' worst winter, 0.88 for 0.87 asked, is a tie and no pass to lean on.
+
+## 99. Does the squeeze earn its place: more herds of the same (forecast)
+
+**Withdrawn** (see 100), after three herds of seed 2, not looked at: the reviewer asks first for the calves' rate to be worked out again (100), which changes what is compared.
+
+97 lost half in 17 winters over 14 herds, 20 without `frail_at`: a tie. The same 14 bodies on Rum's ground, 100 years, with herd seeds 2 and 3 beside 1, with `frail_at=7.1` and without: 42 pairs. Ground and weather are the body's own at every seed; only the herd's luck is new.
+
+**Mark:** heavy winters (half or more dead) a herd, with less without, bodies drawn anew 10,000 times: the 95 % range must lie under 0. If not, `frail_at` is dropped as a part that earns nothing, stays 0, and the second try goes to calves not born and yearlings held back. **Short start:** seed 2 alone; if with the rule there are as many heavy winters or more over seeds 1 and 2, it stops there.
+
+*Told:* 1.25 against 1.45 winters of 100, range over 0: dropped.
+Cost: rung 3, 28 to 56 herds, 80 to 160 min on the laptop, 3 cores, 0 gpu-min, 0.1 GB. Nothing cheaper tells it: on even ground the rule helped (2.6 for 4.3), which is not the ground asked about.
+
+## 100. Calves' flat death rate worked out again for the deer of 97 (forecast)
+
+The reviewer: `frail` is what was left of Rum's 0.13 after the hunger of the old deer, 0.015; these deer starve more of their calves. The 14 runs of 97 again with deaths told by cause (the same deer to the last one, `out/winter97why`): October to May, on a line at 7.1 hinds per km2, 0.074 die of hunger and 0.021 by accident, 0.083 by `frail`; at 13, 0.087, 0.017 and 0.188.
+
+**The anchor is Guinness's 0.13** at 7.1 hinds, calves born 1971 to 1976. The line of 1971 to 1983 (0.08 at 7, 0.21 at 13) is the judge in mark 7 and so sets nothing; the two do not meet at 7, 0.13 and 0.08, and by the line nothing would be left for `frail` at all. Left over: 1 - 0.87 / (1 - 0.095) = 0.039, for the 0.083 it takes now: **each body's `frail` times 0.46** (`frail_x=0.46`), with `frail_at=7.1`. One pass, no second.
+
+**Marks:** as in 97: 1 to 4 on Rum, (7) 0.16 to 0.26 at 13 hinds, (8) Rum's ground, 100 years, no more than 1.4 winters of 100 and none under 2 per km2. Told beside them: every cell alike, 50 years (2.6; today's 1.5).
+
+*Told:* 1: 0.67. 2: 0.92, at the edge. 3: 0.88. 4: x2.0. 7: 0.17, passes by little. 8: 1.5, FAILS, for fewer calves dying by degrees leaves more to go at once. Every cell alike 3.2, worse.
+Cost: rung 3, 50 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+**What happened, 100: marks 2 and 8 FAIL.** As told but for mark 2, told at the edge.
+
+| mark | asked | 97 | got | told | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71 | 0.62 | 0.71 (0.53 to 0.82) | 0.67 | at the very edge |
+| 2. calves' winter, first three | 0.82 to 0.92; Rum 0.87 | 0.89 | **0.93** | 0.92 | FAILS by 0.01 |
+| 3. prime hinds' worst winter | 0.87 | 0.88 | 0.87 (0.41 to 0.97) | 0.88 | a tie |
+| 4. hinds over ten years | x1.0 to x2.7; Rum x2.22 | x1.85 | x1.93 (0.58 to 3.53) | x2.0 | passes |
+| 7. calves dead at 13 hinds per km2 | 0.16 to 0.26; Rum 0.21 | 0.29 | 0.20 | 0.17 | passes |
+| 8. Rum's ground, 100 years, in 100 | 1.4, none under 2 per km2 | 1.3 | **1.5**, one of 14 under 2 | 1.5 | FAILS |
+| told beside: every cell alike, 50 years | today's 1.5 | 2.6 | **3.4** | 3.2 | worse, by 0.39 winters a herd (0.18 to 0.64) |
+
+**The crashes on Rum's ground are the weather's.** Against the same deer with the full rate at any crowding, both lose half in 20 winters, body by body the same number, and 18 of the 20 are the same winters. How many calves die by degrees does not move them. So `frail_at` earns nothing there once the rate is right, and more herd seeds on the same weather (99) could not have told much: **99 is withdrawn.** On even ground, where the herd grows as it likes, more calves dying does help, and the right rate takes that help away.
+
+**Why mark 2 failed, by the reviewer's question: the line was bent.** In the first three winters with calves (1975 to 1977) our hinds stood at 7.0, 7.2 and 8.5 per km2, so the count was right; but hunger took 0.047, 0.022 and 0.045 of the calves, not the 0.074 the straight line has at 7.1. Two winters, 1981 and 1984, with 0.25 and 0.20 dead of hunger, lift the whole line. By those three winters hunger and accident take some 0.06, and `frail` should be about 0.9 of what it was and not 0.46. **So 0.46 is not to be built on.** It was one pass and is not mended here: the rate is worked out once more when the food is settled, from the years at Rum's counts and not from a line. Mark 2 and the anchor are nearly the same fact, so mark 2 judges little.
+
+**Mark 8's 1.4 is today's deer and nothing measured.** How often real herds lose half in a winter is asked of the librarian; until then 1.4 passes or fails nothing.
+
+**What the bad winters share** (both arms, 40 in 2,681): growth the summer before 0.62 of the mean (others 1.00), deer 1.3 times the herd's own middle, hinds at 7 % fat in October (others 13 %). Winter air was 0.4 degrees under the mean, spring's as in other years. After a summer under 0.7 with many deer, one winter in three is heavy; after one over 0.9, none in 1,894. The spread of growth between years, 0.21, has 0.13 to 0.30 measured, in few years.
+
+## 101. The weight of browse set again on Poland's diet (forecast)
+
+`twig_mix` 0.6 was set on Poland 1967 (winter 0.53, spring 0.54, summer 0.38, autumn 0.22) with the old deer; the new ones are off by 0.11 at 0.7, and by 0.07 at 1.0, the highest looked at (98, four bodies). Again as then: floor 800, browse 50 and 200 kg per ha, held at 5; now all 14 bodies, mixes 0.5, 0.7, 1.0, 1.4, 2.0 and 3.0. **The fit:** the mix with the least mean of the four seasons' misses, the bodies' mean diet, on a line between the mixes in their log. It is one number, fitted, on one diet of a mostly tame hind and a floor that is guessed, as before. The high end stays the mix that gives 0.57 in winter, as 2.0 did, if one does.
+
+**Marks:** (1) off by no more than 0.06, as the old deer at theirs; (2) no season off by more than 0.12. If 1 fails the new deer are the worse browsers whatever the weight, and that is said.
+
+*Told:* 1.2; off by 0.06 to 0.07, 1 in doubt; 2: winter 0.47 and autumn 0.35, 0.13 too much, FAILS.
+Cost: rung 1, 2 min, one core.
+
+**What happened, 101: both marks FAIL.** Mean of 14 bodies, floor 800, share of browse:
+
+| | winter | spring | summer | autumn | off |
+|---|---|---|---|---|---|
+| Poland | 0.53 | 0.54 | 0.38 | 0.22 | |
+| new deer, mix 0.7 | 0.38 | 0.42 | 0.39 | 0.31 | 0.091 |
+| 1.0 | 0.47 | 0.48 | 0.43 | 0.37 | 0.081 |
+| **1.29, the fit** | 0.53 | 0.54 | 0.49 | **0.43** | **0.079** |
+| 2.0 | 0.63 | 0.63 | 0.58 | 0.53 | 0.177 |
+| old deer, 0.5, the same bodies | 0.44 | 0.58 | 0.35 | 0.28 | 0.055 |
+
+Anything from 0.9 to 1.33 is within 0.005 of the best; winter 0.57 comes at 1.54, so the high end would be 1.5 and hardly high. No weight does it, for it is the swing over the year that is short: Poland's deer go from 0.22 in autumn to 0.53, ours from 0.43 to 0.53. The old deer ate no dead grass and no heather at all, and turned to trees when the green gave out; the new fill 0.35 of their winter with those two at 0.7. On the hill that is right (Rum, heather 0.22 of the winter); in the Polish wood it was not, or little of either stood there: the fifth of heath and the 800 kg of grass are guesses of 68. With 300 kg the misses are twice as large.
+
+So the new deer are the worse browsers whatever the weight, as said beforehand.
+
+**Looked at after: the same table's other foods.** The marks above stand; this is no pass. Trees, dwarf shrubs (bilberry, then heather), and grass with herbs, as shares of the three:
+
+| | winter | spring | summer | autumn | off: trees, dwarf shrubs, grass; all |
+|---|---|---|---|---|---|
+| Poland | 0.54, **0.44, 0.02** | 0.60, 0.10, 0.29 | 0.40, 0.02, 0.58 | 0.24, 0.17, 0.59 | |
+| old deer, 0.5 | 0.44, **0.00**, 0.56 | 0.58, 0.00, 0.42 | 0.35, 0.00, 0.65 | 0.28, 0.00, 0.72 | 0.05, 0.18, 0.22; **0.150** |
+| new, 1.0 | 0.47, 0.10, 0.43 | 0.48, 0.03, 0.49 | 0.43, 0.01, 0.55 | 0.37, 0.08, 0.55 | 0.09, 0.13, 0.17; **0.127** |
+| new, 1.4 | 0.55, 0.08, 0.37 | 0.56, 0.02, 0.42 | 0.50, 0.01, 0.49 | 0.44, 0.07, 0.48 | 0.09, 0.13, 0.17; **0.129** |
+
+The old deer did better on trees alone for a wrong reason: they eat no dwarf shrub, so they had nothing but trees to turn to. Real ones in a pine wood took nearly half their winter from bilberry and heather. On the whole diet the new are as good or a little better. Two things in the measuring lean the same way: the winter was read from tracks in snow, when little grass can be had or seen, and we have no snow; and bilberry led the floor of that wood, where ours has heath on a fifth of the ground and none under trees. So Poland cannot set the weight closer than 0.7 to 1.4, and a wood's floor without dwarf shrubs sends too many deer to grass in winter.
+
+## 102. Heather as much as was measured, where it belongs (forecast)
+
+Orch's lead: Poland's deer took near half the winter from dwarf shrubs, ours 0.10; a food that stands till spring also carries a herd through a bad winter. **What ours hold** (Rum's ground, body 3, no deer): on heath 1,070 kg of green heather per ha in August and 590 in March, for it loses 0.077 in every month of the year; with deer some 450 and 240 over all ground. Measured, heather stands: 4,300 to 9,400 (Mac Arthur 2011). In the winter that brought body 3's herd from 1,894 to 336, 149 kg of heather and 207 of dead grass per ha still stood in March, too thin to bite: a deer had 0.78 kg a day for 1.8 the winters before.
+
+47 gave the measured mass to every kind of ground, greens too, where it shaded the grass out and herds fell to 3.5 per km2. **Now** (`stand=1`, off by default): the same mass and loss (0.034 a month) on heath and wet ground, none on greens. Nothing is fitted, nor tuned after. The rest is the deer of 97 with `frail` as in 97, for the rate of 100 is not to be built on.
+
+**Marks**, Rum to 1985, 14 bodies: 1 to 4 of 97 again (a year old 0.51 to 0.71; calves' winter 0.82 to 0.92; prime worst winter 0.87; hinds x1.0 to x2.7); (5) heather in November to May's food 0.15 to 0.32, Rum 0.22. Then on Rum's ground, 100 years, paired: (6) fewer heavy winters than the 17 of 97, the 95 % range over bodies under 0; none dies out. **Short start:** 3, 31, 39 and 8; if the middle one ends under x1.0 it stops.
+
+*Told:* 5: 0.35, too much, FAILS. 1 to 4 pass, 3 at 0.90. 6: 8 to 12 winters for 17, passes. It could go as in 47 again, for grass on heath is still shaded: one chance in three that the short start stops it.
+Cost: rung 3, 5 min for the short start, 60 in all on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+**What happened, 102: the herds hold; mark 3 FAILS by 0.01, the rest pass.**
+
+| mark | asked | 97 | got | told | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71; Rum 0.61 | 0.62 | 0.63 (0.44 to 0.83) | passes | passes |
+| 2. calves' winter, first three | 0.82 to 0.92; Rum 0.87 | 0.89 | 0.88 (0.74 to 0.99) | passes | passes |
+| 3. prime hinds' worst winter | 0.87; Rum 0.92 | 0.88 | **0.86** (0.65 to 0.97) | 0.90 | FAILS by 0.01: by sense a tie, as 97's 0.88 was |
+| 4. hinds over ten years | x1.0 to x2.7; Rum x2.22 | x1.85 | x1.74 (0.54 to 2.77) | passes | passes |
+| 5. heather, November to May | 0.15 to 0.32; Rum 0.22 | | 0.20 (0.17 to 0.25) | 0.35 | passes |
+| 6. Rum's ground, 100 years, heavy winters | fewer than 17, range under 0 | 17 in 1,344 | **4 in 1,344**; 0.93 fewer a herd (0.29 to 1.71) | 8 to 12 | passes |
+
+None of 14 dies out; the least ends at 14 deer per km2. The worst winter a herd meets takes 0.16 to 0.56 of it, for 0.23 to 0.90. So the crashes were mostly a want of food that stands: heather stood at a quarter of what is measured and died back all winter. Shot hinds are still met: with a calf 0.89, 0.85, 0.86 left in February, March and May (Rum 0.90, 0.87, 0.87), without 0.91, 0.87, 0.84 (0.86, 0.85, 0.84), though `keep_winter` was fitted before.
+
+**Against it.** Over ten years on Rum the gain does not show: the worst body's prime hinds are better (0.65 for 0.47), the middle one is not. Herds left alone now stand high, a middle of 28 deer per km2 and four of 14 over 50, where Rum's levelled near 27. Calves dead at 13 hinds per km2 are still 0.28 for 0.21, the rate being 97's. That greens carry no heather is assumed, and the bodies were picked under the old heather. Even ground has the stand-in's food and is not touched by this.
+
+## 103. A bite as thick as the patch, and heather as measured, on even ground (forecast)
+
+Every cell of the even ground holds a third greens, a third heath and a third wet, and a bite is set by each food's mass over the whole cell: three times too thin. That is a fault of reckoning. **Now** (`thick=1`, off by default): mass over the ground it grows on; a food on several grounds by what most of its mass finds round it. How much there is to find stays the cell's own stock. Browse is left out, being told plant by plant. The stand-in's heath had weald's fault too, heather losing 0.08 every month: `stand=1` gives it the growth and loss of 102, 3.4 t per ha in March. Nothing is fitted. In cells of one ground `thick` changes nothing.
+
+**Runs:** the deer of 97, 14 bodies, 2 seeds, 50 years on even ground: `stand`, `thick`, both, beside the 33 heavy winters of 97 (2.58 in 100).
+
+**Marks**, both together: (1) no more than today's deer there, 1.5 in 100; (2) fewer than 97, the 95 % range over bodies under 0; (3) none under 2 deer per km2 at the end. Told apart: each alone. Today's deer are no measured bar; the librarian is asked for one.
+
+*Told:* `stand` 1.5, `thick` 2.0, both 0.7: passes. Deer per km2, middle, from 17 to 28; more than half the herds over 40, which is too many for any hill.
+Cost: rung 3, 30 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 28 paired herds.
+
+**What happened, 103: PASSES, all three marks.** Even ground, 50 years, 28 herds, half or more dead:
+
+| | winters | in 100 | a herd, against 97 | deer per km2, middle of the herds' middles | herds with a middle over 40 | least at the end |
+|---|---|---|---|---|---|---|
+| 97 | 33 of 1,278 | 2.58 | | 18 | 3 | 3.8 |
+| `stand` | 20 of 1,288 | 1.55 | -0.46 (-0.89 to -0.04) | 25 | 7 | 2.4 |
+| `thick` | 26 of 1,288 | 2.02 | -0.25 (-0.61 to 0.07) | 28 | 7 | 8.8 |
+| **both** | **13 of 1,288** | **1.01** | **-0.71 (-1.18 to -0.29)** | 36 | 11 | 15.2 |
+
+Asked 1.5 and none under 2: told 0.7. The bite alone is no sure gain; with the heather it is. So even ground no longer crashes more than today's deer, whose 1.5 is itself no measurement. As told, the herds now stand too thick: 11 of 28 over 40 deer per km2, five over 50, near 27 on Rum. Crowded hinds hardly calve there (milk hinds 0.09 at 45 to 60) and a third of calves die in winter, and still they stand.
+
+## 104. Deer that grow up as slowly as real ones: the second try at a brake by degrees (forecast)
+
+A herd that no longer crashes stands too thick (103: 11 of 28 over 40 deer per km2). What held Rum's was fewer calves born, by its own ages (1974 to 1985): **of hinds of three 0.75 and 0.50 calved at 7 and 9 hinds per km2, and 0.19 in the mean of the ten years after**, at 11 to 17. Ours, with the food of 103: 0.65 at 5 to 8 and 0.40 to 0.46 at 10 and more.
+
+*Looked at first* (four bodies, `scripts/by_age.py`): ours are too heavy, the young most of all. Against 2,091 grown deer shot in autumn at Glen Feshie (Mitchell et al. 1977, table 8): yearling hinds by 27 %, hinds of two to five 6 to 12 %, hinds in milk 17 to 31 %; yearling stags by 66 %, grown stags 23 to 31 % (the 26 % that stood open). `grow` and its kin were fitted to weights when the deer lived on the old thin food; on better food they overshoot. With `grow` at 0.7 hinds came within 10 % and, not asked for, calving at three to 0.16 to 0.22 at 10 to 17 hinds.
+
+**The fit, two numbers, on weights only:** `grow`, times 0.5 to 0.9, to hinds of one to eight without a calf; then `grow_m`, males' rate over that, 0.3 to 1, to stags of one to eight, since real yearling stags weigh hardly more than hinds. Least squares of the log of weight over the ages alike, bodies 3, 12, 21 and 26, Rum's ground, 1979 to 1984. Hinds in milk are told, not fitted. How crowded Glen Feshie was is not in the table. No calving, number or count of deer enters.
+
+**Marks**, 14 bodies, food of 103, the calves' flat rate as in 97:
+1. Rum's 1 to 4 again (a year old 0.51 to 0.71; calves' winter 0.82 to 0.92; prime worst winter 0.87, a tie within 0.01 said as one; hinds x1.0 to x2.7);
+2. hinds of three calving at 10 and more hinds per km2: 0.10 to 0.28; under 9: 0.45 or more;
+3. even ground, 50 years, 28 herds: heavy winters no more than 1.5 in 100, none under 2 deer per km2;
+4. there, fewer herds with a middle over 40 than 11, and a lower middle in the mean of the bodies, 95 % range under 0. The rule is not chosen by this.
+
+*Told:* `grow` x0.7, `grow_m` 0.55. 1 passes but hinds only x1.4. 2: 0.18, and 0.42 under 9, which FAILS. 3: 1.0, passes. 4: 6 herds over 40, passes.
+If it fails, that was the second try: I stop on the brake and write down why.
+Cost: rung 3, 40 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+**Fitted and frozen, 104, before any mark was looked at but calving at three in the fit's own four bodies** (`scripts/age_fit.py`): **`grow` x0.63** (0.59 to 0.67 within 0.005 of the best), **`grow_m` 0.62** (their product 0.39, 0.38 to 0.41). Weight by age, one to eight, off by 0.057 and 0.056 (log, root mean square) for 0.137 and 0.325: hinds from 9 % too light at two to 9 % too heavy at eight, stags within 8 %. Hinds in milk are still some 5 to 22 % too heavy.
+
+**What happened, 104: marks 1, 3 and 4 pass, half of 2 FAILS.** Food of 103, 14 bodies:
+
+| mark | asked | before | got | told | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71; Rum 0.61 | 0.63 | 0.64 (0.50 to 0.81) | passes | passes |
+| calves' winter, first three | 0.82 to 0.92; Rum 0.87 | 0.88 | 0.88 (0.75 to 0.99) | passes | passes |
+| prime hinds' worst winter | 0.87; Rum 0.92 | 0.86 | **0.91** (0.55 to 0.97) | passes | passes |
+| hinds over ten years | x1.0 to x2.7; Rum x2.22 | x1.74 | x1.70 (0.51 to 2.57) | x1.4 | passes |
+| 2. calving at three, 10 and more hinds per km2 | 0.10 to 0.28; Rum 0.19 | 0.40 to 0.46 | 0.11 | 0.18 | passes, at the edge |
+| under 9 | 0.45; Rum 0.75, 0.50 | 0.51 to 0.65 | **0.28** | 0.42 | FAILS |
+| 3. even ground, heavy winters | 1.5 in 100, none under 2 deer | 1.0 | 0.47, least 15 deer | 1.0 | passes |
+| 4. there, herds with a middle over 40 | fewer than 11; range under 0 | 11 | **5**, none over 50; 8.8 fewer deer per km2 (5.7 to 11.8) | 6 | passes |
+
+"Before" is 102 for Rum's marks and 103 for even ground; calving at three from four bodies. Told beside: Rum's ground, 100 years, 2 heavy winters of 1,344 for 4, and 4.8 fewer deer per km2 (2.1 to 7.6); a herd's middle is 25 there, and in Rum's open years 26.7 in October 1984, where Rum had some 26. Four of 14 still have a middle over 40 there.
+
+**What it cannot do:** let hinds of three calve when hinds are few. Rum's first two years stand on few hinds, but 0.28 is too low by any reading: a two-year hind of ours is 10 % too light with that one growth, whatever the room, so real growth must answer to room more than ours does. Hinds over three calve less than Rum's too, without a calf 0.82 for 0.87 and more. Both were the price of right weights in a crowd. **This was the second try; there is no third.** The brake stays as it is.
+
+## 105. Poland's year again, with the shrubs that stood there (forecast)
+
+The floor of a Scots pine wood held 497 kg of bilberry per ha in August, some 375 without its leaves, and 264 of cowberry, which keeps them (Osipov 2023, by the librarian): 761 and 639. Ours held none under trees. **Now** `berry=325` kg per ha of wood a year, lost and digested as heather, stands at 745 in August and 650 in February; the year's growth reckoned from the paper is 332. The fifth of heath has heather as measured (`stand`), bites are as thick as the patch (`thick`). Bilberry's own digestibility, 0.6 for roe, is not used. One Russian wood stands for a Polish one.
+
+**Runs:** as in 101, 14 bodies, floor 800, mixes 0.5, 0.6, 0.7, 1.0, 1.4; the deer of 97.
+
+**Marks**, at the working mix 0.6, trees, dwarf shrubs and grass with herbs as shares of the three: (1) the mean miss over seasons and foods under 0.127, the best the new deer had without the shrubs; (2) dwarf shrubs in winter 0.30 to 0.58 (Poland 0.44); (3) trees in autumn nearer 0.24 than 101's 0.29 to 0.31. No weight is set by this.
+
+*Told:* winter's shrubs 0.30, at the edge; trees fall by a fifth all year, to 0.28 in winter for 0.54, so trees alone are further off than before; the whole 0.12. Grass still far too much in winter, for we have no snow.
+Cost: rung 1, 2 min, one core.
+
+**What happened, 105: marks 1 and 2 FAIL, 3 passes.** Mix 0.6, trees, dwarf shrubs, grass with herbs:
+
+| | winter | spring | summer | autumn | off: trees, shrubs, grass; all |
+|---|---|---|---|---|---|
+| Poland | 0.54, 0.44, 0.02 | 0.60, 0.10, 0.29 | 0.40, 0.02, 0.58 | 0.24, 0.17, 0.59 | |
+| deer of 97, no shrubs under trees | 0.35, 0.12, 0.53 | 0.40, 0.03, 0.57 | 0.37, 0.01, 0.61 | 0.28, 0.09, 0.62 | 0.12, 0.12, 0.21; 0.149 |
+| **with them** | 0.32, **0.19**, 0.49 | 0.38, 0.06, 0.56 | 0.37, 0.02, 0.61 | 0.25, 0.11, 0.64 | 0.12, 0.09, 0.21; **0.139** |
+
+Summer and autumn come within 0.06 in every food. Winter and spring do not, and it is the grass: half of ours in winter, a fiftieth of theirs, under snow and read from tracks in it. Shrubs take from grass and trees alike, trees by a tenth in winter. At 1.0 the whole is 0.115, at 1.4 0.117. So a winter without snow cannot be judged on this one, and the weight of browse stays as open as in 101: 0.6 for summer and autumn, 1.0 to 1.4 if Poland's winter counts. A British wood in most winters is nearer ours; that is said, not measured.
+
+**Said late, of 101 and 105 (the librarian asked):** Poland's shares are of **bites**, three forests together, December to February (Dzieciolowski 1967, table 6); ours are of weight. By tracks in snow alone, November to March, the same author has trees 0.85 and dwarf shrubs some 0.10. So how winter falls between trees and dwarf shrubs is not known from him, and 105's mark 2, on 0.44, judged what cannot be judged. Both ways agree that the two together are 0.95 and grass next to nothing: that is the test to come, under snow.
+
+## 106. How many die in a year, and how alike hinds are: two checks, never tuned to (forecast)
+
+**Deaths.** Red deer of the Oostvaardersplassen, fenced, not hunted, 1994 to 2010, by the librarian: of those over a year old, dead in a year, in the middle 6 %, in the worst of 17 years 22 %. It is richer ground, and 40 to 90 % of the dead were shot when dying. Until now only today's deer were the bar for heavy winters. **Likeness.** Hinds of 5 to 10 shot on Rum before 1976 (Mitchell et al. 1976), sd over mean in autumn: weight 0.10; kidney fat 0.35 without a calf, 0.55 to 0.60 with. Ours is all the body's fat, which must differ less than that of the kidneys: the marks are set lower for that by guess.
+
+**Runs:** the deer of 104, Rum's ground, 100 years, 14 bodies, one row a year; October to October, from the fourth year.
+
+**Marks:** (1) the middle year of the middle herd: 0.03 to 0.10 dead; (2) the worst year in any 17 running, middle of windows and herds: 0.12 to 0.32; (3) weight in November, sd over mean, 0.07 to 0.13 in both sorts; (4) kg of fat, 0.20 to 0.40 without a calf, 0.35 to 0.65 with.
+
+*Told:* 1: 0.08. 2: 0.22, passes; ours of today would have some 0.4. 3: 0.09, passes. 4: 0.18 and 0.30, both FAIL: ours are too alike in fat.
+Cost: rung 3, 15 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 bodies.
+
+**What happened, 106: deaths and weight pass, fat FAILS.** 14 herds, 97 years each:
+
+| mark | real | asked | got: middle herd (least, most) | told | |
+|---|---|---|---|---|---|
+| 1. dead in the middle year, over a year old | 0.06 | 0.03 to 0.10 | 0.071 (0.052 to 0.117) | 0.08 | passes |
+| 2. worst year in 17 running | 0.22 | 0.12 to 0.32 | 0.20 (0.10 to 0.49) | 0.22 | passes |
+| 3. weight, sd over mean, without a calf and with | 0.10 | 0.07 to 0.13 | 0.09, 0.09 | 0.09 | passes |
+| 4. fat, the same | kidney fat 0.35, 0.55 to 0.60 | 0.20 to 0.40, 0.35 to 0.65 | **0.12, 0.16** | 0.18, 0.30 | FAILS |
+
+One herd in 14 (body 11) has a worst year of 0.49, twice the Dutch. Our hinds are too alike in fat by two to four times, which is one way a whole herd may starve at once: all come to the end of their stores together. Kidney fat is not all fat, so how much too alike is not known, only which way. Nothing is changed for it here.
+
+## 107. A mark that counted an empty year, and one fault mended
+
+**"Calves' winter, first three" was wrong in every table from 81 to 104.** The herd is put down in June 1974 with no calves, and the script took that year, with nobody to die, as all alive. The first three winters that had calves are 1975 to 1977. Rum 0.87, asked 0.82 to 0.92:
+
+| | as told | right | |
+|---|---|---|---|
+| today's deer (81, `frail` 0.0008), 18 bodies | 0.88 | 0.83 | passes still |
+| 94 | 0.87 | **0.81** | FAILS, was a pass |
+| 95 | 0.90 | 0.84 | passes still |
+| 97 | 0.89 | 0.83 | passes still |
+| 100, `frail` x0.46 | 0.93 | **0.89** | **passes, was its fail by 0.01** |
+| 102 | 0.88 | **0.81** | FAILS, was a pass |
+| 104 | 0.88 | **0.81** | FAILS, was a pass |
+
+"A year old, of those born", prime hinds and hinds over ten years did not count that year. No verdict that was adopted turns: 81's rate still passes. 100 stays failed by its mark 8; 104, open, now fails mark 1 as well. **And 100's afterthought was wrong too:** it held that `frail` should be 0.9 of what it was. In those three winters it took some 0.11 of the calves, not the 0.083 the line gave.
+
+**Bites on mixed ground, by the reviewer's reading.** With `thick` on weald's plants each kind of grass had its own thickness, and live grass thick on greens was added to dead grass thick on rough as if both stood in one place: 1.5 to 1.8 times too much biting on a cell of both. Now all grass has one. Cells of one ground are the same as before, so 102, 104 and 106 stand; the stand-in's even ground (103) never had the fault.
+
+**104, mark 2, told on the ten bodies that were not in the fit:** 0.103 at 10 and more hinds, asked 0.10 to 0.28: passes by a hair (the fit's own four 0.136); 0.29 under 9, fails as before. How crowded Glen Feshie was is not known, so `grow` x0.63 is for hinds in a crowd, not for few. 106 shows its deaths are not absurd, and no more.
+
+## 108. Frozen once, and put on ground and weather no herd was tuned under (forecast)
+
+By the reviewer's list: the deer of 104 with the bite mended, `frail` worked out once more, the bodies picked anew, then nothing is touched.
+
+**`frail`.** Rum: 0.87 of the calves alive in autumn lived through the winter, those of 1971 to 1976, with 57 to 117 hinds. The 14 runs of 104 in the winters of 1975 to 1977, at 7.3 hinds per km2: 0.056 dead of hunger, 0.021 by accident, 0.108 by `frail`. What is left of 0.13 for it is 0.057: **`frail_x=0.47`** (0.05 to 0.86, bodies drawn anew: loosely known), with `frail_at=7.1`. One pass.
+
+**The bodies:** all 40, by the old rule, hinds when few grow by 0.144 a year; nothing else read. One change, made before looking: until now the picking ran the plain draws, without the working body (conception by crowding, build, the womb's size) that the herds are then run with; now it runs the deer that are put forward. If fewer than 8 pass, I stop there.
+
+**The test:** those bodies, Rum's kind of ground but new, and new weather, both of each body's own (`crowded.py`, seeds 101, 102, 103), 50 years, one row a year from the fourth. **Marks:**
+1. dead of those over a year old in the middle year of the middle herd: 0.03 to 0.10 (Dutch herd 0.06);
+2. the worst year in 17 running, middle: 0.12 to 0.32 (Dutch 0.22). 1 and 2 only say "not absurd";
+3. winters with half or more dead: no more than 1 in 100, all herds together, and no herd under 2 deer per km2 at the end. The 1 is assumed: nobody has counted enough herds.
+
+*Told beside, not judged:* herds with a middle over 40 deer per km2; Rum's open years on the new bodies, looked at five times already: a year old, calves' winter (now the anchor itself), prime hinds' worst winter, hinds over ten years, calves dead at 13 hinds (Rum 0.21).
+
+*Told:* 12 to 20 bodies pass. 1: 0.07. 2: 0.22. 3: 0.5, passes. A quarter of the herds over 40. On Rum: a year old 0.71, over what it should be; calves' winter 0.87; prime 0.90; x1.8; calves at 13 hinds 0.17.
+Cost: rung 3, 70 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 40 bodies then 3 seeds. Nothing shorter tells deaths by decades.
+
+**What happened, 108: STOPPED at the picking, told 12 to 20 bodies and got 4** (25, 26, 31, 32; fewer than 8 was the stop). The middle of all 40 grows 0.056 a year. No new weather was run. The bar is not lowered.
+
+*Why* (the 14 bodies of 95, hinds when few, growth a year; asked 0.144):
+
+| | growth, middle | pass | calving at three | over three | hinds per km2 in the ninth year |
+|---|---|---|---|---|---|
+| as picked in 95 | 0.180 | 14 | 0.72 | 0.74 | 5.1 |
+| **108** | 0.133 | 4 | 0.47 | 0.64 | 3.4 |
+| 108 with the old, quick growth | 0.164 | 12 | 0.61 | 0.65 | 4.2 |
+| 108 without the working body | 0.166 | 9 | 0.66 | 0.74 | 4.6 |
+
+Slow growth takes 0.036 (hinds of three calve too seldom, 104's failed half again) and the working body 0.026 (hinds over three calve less at any number). The picking had never been run on the working body, so it has flattered every set since that body came in.
+
+**Glen Feshie was not crowded as Rum was.** It held 13.1 red deer per km2, all sorts (Mitchell et al. 1977, p. 42, by the librarian, with orch's leave); by our own herds' shares, assumed, some 5 hinds, under Rum's 7. So its light young hinds were not light from a crowd by count: the ground was poorer, or real hinds there simply grow so. I set its weights against our herds at 7 to 16 hinds on Rum's ground, which was not like for like.
+
+**What the rule itself lacks:** 104 lowered the most a hind can grow in a day, which holds however well she is fed. Real growth ought to be held back by food: a most from well-fed hinds, and a share of what is eaten from hinds on poor hills. That needs weights of young hinds with plenty; the librarian is looking. It is not a third try at the brake: it is judged on weight, and on growth when few.
+
+## 109. An oak wood in France, by weight, with little snow (forecast)
+
+Picard et al. 1991, Arc-en-Barrois, red deer 6 to 9 per km2, stomachs by dry weight, by the librarian. The year without acorns, 1983/84, is the common one there. Mast, fallen leaves and wild fruit, half of early winter's food, we do not have, so only this is set side by side: **woody food against grass and sedge**. Real, twigs alone, and with leaf-stalks, ivy and bramble, which our browse may be said to hold: 20 October to 17 December **0.34 and 0.53**; to 20 January **0.29 and 0.41**; after it **0.59 and 0.65**.
+
+**Runs:** the deer of 97 with `stand` and `thick`, 14 bodies, crowns 0.8, the fifth between them grassland, no heath, 7.5 deer per km2; floor 300 and 800, browse 50 and 200 kg per ha of wood, none of them known for that wood; browse weight 0.6 (working), 1.0, 1.4.
+
+**Marks**, at 0.6, mean of the four grounds: each of the three spells within 0.10 of the real pair's span: 0.24 to 0.63, 0.19 to 0.51, 0.49 to 0.75. A pass on so wide a mark says only that the rule is not far out.
+
+*Told:* 0.40, 0.45, 0.45: the last FAILS, for ours do not turn to twigs late in winter as they did, some of it under snow. Nothing is set from this now; if a weight is fitted it is by the one refit that is held.
+Cost: rung 1, 3 min, 4 cores.
+
+**What happened, 109: the first two spells pass, the last FAILS, as told.** Woody food of woody food and grass, mean of four grounds (least to most):
+
+| | real, twigs alone, to all browse | 0.6 | 1.0 | 1.4 |
+|---|---|---|---|---|
+| 20 October to 17 December | 0.34 to 0.53 | 0.31 (0.27 to 0.36) | 0.42 | 0.50 |
+| to 20 January | 0.29 to 0.41 | 0.42 (0.39 to 0.44) | 0.54 | 0.62 |
+| after 20 January | 0.59 to 0.65 | **0.43** (0.40 to 0.47) | 0.56 | 0.63 |
+
+In the common winter with little snow our working deer are about right until January and turn to twigs too little after it. No weight mends the shape: what brings the end right puts January too high. The real turn came late, with snow late in that winter too; what grass was left is not told. So Poland's half of grass was no sign that the weight 0.6 is far out for a milder wood, and nothing here asks for another now.
+
+## 110. Poland and the oak wood again, each under its own snow (forecast)
+
+**The rule** (`engine.under_snow`; nothing given, no snow, and nothing changes). Feeding on what is buried goes at 1 / (1 + 0.034 x cm) of its speed: elk on grass, 0.5 to 23 cm (Robinson & Merrill 2011). Pawing ends between 25 cm (red deer, quoted by Schmidt 1993) and 40 (elk, Sweeney & Sweeney 1984): half given up at 32.5, a tenth left at 40, never none. What stands above the snow is free: heather and bilberry 25 cm tall, assumed. Twigs are never buried. Elk's is speed and not the day's food; ours is a day's biting, taken as the same. Snow lies the same everywhere, under trees too; hard crusts, and what walking in it costs, are left out. All by the librarian, read twice.
+
+**Poland:** the diet of 105 (floor 800, browse 200, berries 325), snow of the four stations by month, November 1964 to March 1966, days spread from the monthly means; December, January and February weighed as he saw them (547, 1,973, 1,599). Jozefow's two stations are a high and a low case, never averaged. **The oak wood:** January under 13 cm (10 to 16 lay), beside bare ground; real woody share of woody and grass, January 1985, 0.87 and in February, thawed, 0.49.
+
+**Marks**, 14 bodies, weight 0.6: (1) grass and herbs in Poland's winter, mean of Pszczyna, Smolniki and the low Jozefow: 0.15 or less (real 0.02, no snow 0.49); (2) least grass where snow lay deepest, the high Jozefow; (3) the oak wood's January, 0.70 or more. Only trees and dwarf shrubs together are judged.
+
+*Told:* 1: 0.32, FAILS: at 10 to 20 cm grass still comes at two thirds of its speed, and a deer has all day. 2 passes, 0.15. 3: 0.50, FAILS. If so, slowing alone is not what turns deer to twigs, and what else does (cold, the cost of digging, grass flattened and dead) is not known from these.
+Cost: rung 1, 5 min, 4 cores.
+
+**What happened, 110: marks 1 and 3 FAIL, 2 passes; told right in kind, and it moved less still than told.** Weight 0.6, 14 bodies:
+
+| Poland's winter | grass and herbs | dwarf shrubs | trees |
+|---|---|---|---|
+| real | 0.02 | trees and dwarf shrubs together 0.96 | |
+| no snow | 0.49 (0.36 to 0.53) | 0.19 | 0.33 |
+| Pszczyna | 0.42 (0.27 to 0.49) | 0.20 | 0.38 |
+| Smolniki | 0.45 (0.29 to 0.53) | 0.21 | 0.34 |
+| Jozefow, low | 0.44 (0.26 to 0.53) | 0.22 | 0.34 |
+| Jozefow, high | **0.27** (0.15 to 0.36) | 0.20 | 0.53 |
+
+Mean of the first three 0.44, asked 0.15. The oak wood's January goes from 0.43 woody to 0.48 under 13 cm, asked 0.70, real 0.87. At weight 1.0 all moves the same way and as little (0.36; 0.60).
+
+**So snow is not why ours eat grass where real deer eat twigs.** Snow of 10 to 25 cm slows grazing by a quarter to a half, and ours have the time: they go on grazing. Real ones changed food under 13 cm and changed back within weeks. They choose, then, by something ours do not weigh: what a mouthful costs to get, with the cold and the digging, or how poor flattened winter grass is. I know no measured number for it and add no rule by guess. The snow rule stays, off, for deep snow, where it does bite. The one refit of the browse weight stays held: no weight answers this.
+
+## 111. Would snow matter to a Highland herd at all? The most it could do, before wold makes any (forecast)
+
+wold's snow on hills lies 3 to 7 cm deep in the middle. Before anybody makes a map of it: the deer of 104 on Rum's ground, 14 bodies, 40 years, with snow on **every day of every January and February**, at 7 cm, wold's upper middle, and at 25, a cruel winter every year; beside the same herds with none. Only what 110's rule holds: slower feeding, no cost of walking, no crust.
+
+**Mark:** if 7 cm every day changes neither the deaths of those over a year old in the middle year by 0.01 nor the deer per km2 by 10 % (bodies drawn anew, 95 % range), snow stays off in today's Britain and wold makes none for us. 25 cm is told, to see whether it waits for the cold centuries.
+
+*Told:* 7 cm: deaths up by 0.003, deer down 3 %: stays off. 25 cm: deaths up by 0.03, deer down a fifth.
+Cost: rung 3, 25 min, 4 cores, 14 paired bodies.
+
+**What happened, 111: the deaths do not care, the numbers a little; the mark is NOT met by its range.** 14 bodies, 37 winters, against the same herds without:
+
+| snow on every day of January and February | dead in the middle year | deer over a year per km2 | winters with half dead |
+|---|---|---|---|
+| 7 cm | +0.001 (-0.001 to 0.003) | **-8 %** (-14 to -3) | 0, as without |
+| 25 cm | +0.002 (0.001 to 0.004) | -13 % (-19 to -8) | 0 |
+
+Asked: under 0.01 and under 10 %, by the range; the 8 passes and the 14 does not. It is the most snow could do: no glen has it on all 59 days. If the loss goes with the days, 15 days of it are some 2 %. So snow stays off in today's Britain, by judgement and not by the mark, and a high hill with snow all winter would be a tenth too full. Told 25 cm would raise deaths by 0.03 and take a fifth: wrong, ours get through, for twigs, heather tops and fat carry them.
+
+## 112. How much grass stands in our woods in January, and how little would turn the deer to twigs (a look)
+
+Orch's question. `scripts/wood_stands.py`, 14 bodies, no deer, kg dry per ha of that ground:
+
+| | live, October | live, January | dead, January | digested in January, live and dead |
+|---|---|---|---|---|
+| under trees, floor 800 | 514 | 217 | 610 | 0.63, 0.39 |
+| under trees, floor 300 | 193 | 81 | 229 | the same |
+| the fifth between the trees | 1,923 | 812 | 2,281 | the same |
+| the whole wood, floor 800 | 796 | 336 | 944 | |
+
+**Three things no count stands behind:** the floor dies back as open hill grass does and is worth as much; its dead stand all winter; and the fifth of open ground is ungrazed grassland, which holds half of the wood's grass. Counted under oak with hornbeam: 200 to 800 at the height of summer. What stands there in winter is asked of the librarian.
+
+**The look**, before that comes: the oak wood of 109 again, floors 50, 200 and 800, crowns 1.0, 0.95 and 0.8, weights 0.6 and 1.0, seven bodies: at what weight of January grass does woody food reach the 0.59 to 0.65 of late winter, and the 0.87 of the snow month? If at none, or only at next to nothing, grass is not the answer either, and it is written down as a gap. Nothing is set from it.
+
+*Told:* late winter's share is reached at some 250 kg of live and dead together at weight 0.6, and 0.87 at none.
+
+**What the look showed: grass may well be the answer.** Weight 0.6, seven bodies, woody food of woody and grass (late October, to 20 January, after it; real 0.34 to 0.53, 0.29 to 0.41, 0.59 to 0.65, and 0.87 in the month of snow and hard frost):
+
+| standing in January, live and dead, kg per ha | crowns | woody |
+|---|---|---|
+| 52 | 1.0 | 0.93, 0.94, 0.95 |
+| 194 | 0.95 | 0.53, 0.53, 0.54 |
+| 206 | 1.0 | 0.62, 0.66, 0.70 |
+| 341 | 0.95 | 0.41, 0.49, 0.55 |
+| 620 to 740 | 0.8 | 0.37, 0.45, 0.46 |
+| 830 and more | all | 0.19 to 0.40 |
+
+With some 200 kg left of it our deer eat as much twig as real ones do late in winter, and with 50 more than in the hard month. No one weight of grass gives the whole winter, but grass that is plenty in October and dies back to a fifth by February would give both ends, and ours dies back by nothing: 918 kg in October and 827 in January. Told 250 kg: right. **Nothing is set** until counts of the winter floor are here.
+
+## 113. Growth set by hinds that had plenty; then the bodies and the new weather of 108 again (forecast)
+
+104 fitted growth to hinds of a poor hill on ground that is not poor. Now by hinds with plenty: Scottish farm hinds each late September (Blaxter et al. 1981, by the librarian; weights only, the paper also holds a check of ours and stays shut). The two best fed year-groups weigh 65.7 kg at 15 months, and by the paper's own yearly gain, 29.65 - 0.328 x weight for one that does not calve, 73.8 at 27 and 79.2 at 39.
+
+*Ours with plenty* (60 calves on grass never short, digested 0.65, none calving; bodies 3, 12, 21, 26): `grow` x0.63 gives 63.0, 70.8, 73.9; x0.75 66.0, 74.8, 78.1; x1 70.9, 81.2, 85.0. **`grow` x0.75**, by reading between them (0.74, 0.72, 0.79). Males keep 104's product, 0.39, so **`grow_m` 0.52**.
+
+**Not fitted, looked at:** on Rum's ground (bodies 3 and 26) such hinds are off Glen Feshie's by +11 % at one year and within 3 % from two to six; x0.63 had them 10 % too light at two, the age that settles calving at three. A smaller share of spare food to growth, the second number 108 foresaw, spoils both farm and hill and is not taken; nor do `lean_taper`, `lean_swing`, `fat_first`, `refill` or `grown_f` move the second year. Yearlings on the hill stay some 6 kg too heavy: ours do not suffer enough in their first winter.
+
+**Then 108 as it was written:** `frail_x=0.47` kept, bodies picked from 40, stop under 8; seeds 101, 102, 103 on ground and weather of each body's own, 50 years; its three marks: middle year 0.03 to 0.10 dead, worst of 17 0.12 to 0.32, no more than 1 in 100 winters with half dead and no herd under 2 deer per km2.
+**And 104's failed mark again**, on Rum's open years, the bodies picked: hinds of three calving at under 9 hinds per km2 0.45 or more, at 10 and more 0.10 to 0.28. Rum's calving by age was seen before, so the second is no fresh test; no number was set by it.
+
+*Told:* 9 bodies of 40 pass. Middle year 0.07; worst of 17 0.22; 0.5 in 100. Calving at three 0.42 where few, FAILS by little, and 0.20 in a crowd.
+Cost: rung 3, 80 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 40 bodies then 3 seeds.
+
+**What happened, 113, the picking: STOPPED again, 7 of 40 pass** (3, 8, 11, 25, 26, 31, 32), told 9, the stop was under 8. The middle body grows 0.085 a year where few, Rum's herd 0.144. No new weather was run. *Looked at:* the hinds conceive as Albon's rule says to within chance, 0.7 to 0.8 of those in milk and over 0.9 of those without, and 0.14 to 0.19 of the pregnant have no calf at foot by August, for it died newborn. So "calving" in 108's table and in `crowded.py` leaves out hinds whose newborn died, and `joint.run`'s, which 108 used, also loses some whose calves fall on either side of 1 June: they are too low, 108's most; the growth rates, the picking and `by_age.py`'s calving at three do not go by them. Whether seven bodies may go on is asked of the reviewer.
+
+## 114. The floor of a wood as counted in winter (forecast)
+
+By the librarian, eight papers: closed broadleaved wood in late winter holds 15 to 100 kg per ha of live grass, sedge and herb, 50 to 100 in late October to mid November; dead grass standing nobody weighed, next to none by the reviews. **Now** (`Supply.bare=1`, off by default) the floor under crowns loses 0.45, 0.60, 0.45 and 0.25 of its green in September to December and 0.9 of its dead each month: at floor 800 137 live at the start of November, 75, 56 in January, 50 in February, 27 dead in January and less after. Set on the counts and on no diet. The open ground between is as before.
+
+**Its worth is left as it is.** By test tube woodland grass is 0.48 digested in November and winter twigs 0.32 to 0.35; ours are 0.63 and 0.45. The two stand to each other as 1.41 to 1 there and 1.40 here, and it is that which a choice goes by.
+
+**Runs:** 109 and 110 again. The oak wood at crowns 0.95 and 0.8, for how much of that forest was open is not known; Poland (crowns 0.8, a fifth of it heath) with and without its snow, and the oak wood's January under 13 cm.
+
+**Marks**, weight 0.6, 14 bodies: (1) the oak wood, each spell within 0.10 of the real span (0.34 to 0.53, 0.29 to 0.41, 0.59 to 0.65) at one or other of the two crowns, the same for all three; (2) its January under snow 0.70 or more (0.87); (3) Poland's grass under its own snow, mean of the three, 0.15 or less (0.02; 0.44 before).
+
+*Told:* 1: at 0.95 0.45, 0.65, 0.68: the middle spell FAILS, too woody. 2: 0.65 at crowns 0.8, FAILS. 3: 0.25, FAILS, but near half of what it was.
+Cost: rung 1, 6 min, 4 cores.
+
+**What happened, 114: Poland PASSES, the oak wood goes from too little twig to too much and FAILS.** Weight 0.6:
+
+| Poland's winter | grass and herbs | dwarf shrubs | trees |
+|---|---|---|---|
+| real | 0.02 | 0.44 | 0.54 |
+| before, own snow, three stations | 0.42 to 0.45 | 0.20 to 0.22 | 0.34 to 0.38 |
+| **the floor as counted**, the same | **0.09, 0.09, 0.10** | 0.39 to 0.43 | 0.47 to 0.51 |
+| the same, no snow | 0.13 | 0.42 | 0.45 |
+
+| the oak wood, woody of woody and grass | to 17 December | to 20 January | after |
+|---|---|---|---|
+| real | 0.34 to 0.53 | 0.29 to 0.41 | 0.59 to 0.65 |
+| before, crowns 0.8 | 0.31 | 0.42 | 0.43 |
+| the floor as counted, crowns 0.8 | 0.58 | **0.80** | **0.88** |
+| crowns 0.95 | 0.71 | 0.90 | 0.95 |
+
+Mark 3 passes, 0.09 for 0.15 asked, told 0.25; the split between shrubs and trees, not a mark, falls on his table too, but his tracks alone give another. Mark 1 fails at both crowns, which were two tries. Mark 2, the snow month, 0.88 for 0.70 asked, real 0.87; but on bare ground it is 0.84 already, so it is no witness for snow. In Poland too the floor does it and the snow hardly.
+
+**So it was the lawn, in Poland.** The French deer ate two parts grass to one of twig at midwinter in a forest with pasture and fields round it, which our made-up wood has not; how much they grazed out there is not told. The two woods now stand on either side, and the weight 0.6 lies between them: it stays. One of 14 herds (body 27) died out on the poorer floor.
+**Not turned on:** it is right by eight counts, but it takes winter food from every wood, and the deer that would live on it are not picked yet.
+
+**The reviewer's ruling on 113:** the stop is a verdict on these deer and not on the count of bodies; the seven are the fast end of forty slow ones, and no new weather is run for them. For next time, written now: eight is both, enough herds and a fifth of the bodies, and is not argued with after. By his plain table of births and deaths a herd with ordinary rates grows 0.149 a year; growth and calving at three, which I have been mending, move it little, hinds' own deaths much.
+
+## 115. Where the growth is lost: births and deaths by age while a herd is few (a look, then one cause)
+
+`scripts/few_rates.py`: the forty bodies of 113 as picked (60 deer, ten years, the first two left out), counted May to May: hinds of three and older with a calf born, those dead newborn counted too; the born alive in October; hinds' first winter, second year, two to eight, nine and over. Beside Rum's open years 1974 to 1976, `checks/data/rum_rates_building.csv`, with 0.87 for the first winter (Guinness). Each of Rum's rates is put into each body's own table in turn, by the ages it would settle at.
+
+**What it may lead to:** one cause, mended on what is measured for that rate, written as its own forecast, and then one more picking. If no single rate closes half of the gap from the middle body to 0.144, there is no one cause and I stop there.
+
+*Told:* deaths of hinds from two to eight, 0.92 for Rum's 0.97, close more than half; then the newborn.
+Cost: rung 2, 10 min, 4 cores, 40 bodies.
+
+**What happened, 115: it is hinds of two to eight dying, as told; and there I stop, for nothing measured is left to mend it with.** Forty bodies; growth seen 0.081 in the middle, by their own rates 0.085, so the count is sound:
+
+| | Rum, 1974 to 1976 | ours, middle (10 to 90 %) | those at 0.144 | growth with Rum's rate put in, middle | bodies then at 0.144 (11 in these runs without) |
+|---|---|---|---|---|---|
+| calve at three | 0.51 | 0.63 (0.00 to 0.83) | 0.69 | 0.077 | 3 |
+| calve later | 0.86 | 0.79 (0.68 to 0.83) | 0.80 | 0.097 | 6 |
+| born, alive in October | 0.79 | 0.82 (0.77 to 0.88) | 0.81 | 0.078 | 3 |
+| first winter | 0.87 | 0.94 (0.26 to 1.00) | 0.95 | 0.087 | 2 |
+| second year | 0.98 | 0.95 (0.33 to 1.00) | 0.97 | 0.089 | 5 |
+| **two to eight** | **0.97** | **0.93** (0.73 to 0.98) | 0.97 | **0.125** | 7 |
+| nine and over | 0.81 | 0.86 (0.36 to 0.92) | 0.91 | 0.086 | 2 |
+
+The last column goes by the settled table; the 11 by hinds counted over eight years from the third, a herd's ages not yet settled: the picking, over the same runs and other years, had 7. So a body near the bar passes or not by luck.
+
+**What kills them** (four bodies): hunger, in March and April, at two to four deer per km2 with food all about them. It is not how much stands but how much of poor food a hind can take in and use: over the forty, living goes with the size of the gut (rank correlation 0.48), the worth of digested food (0.36) and thrift (0.35). Those whose hinds die have 10 % fat in November with a calf, the others 13.
+**Against shot hinds** (16 bodies), left of November's weight in February, March and April: with a calf 0.88, 0.84, 0.82 (Rum 0.90, 0.87, 0.87); without 0.90, 0.84, 0.81 (Rum 0.86, 0.85, 0.84). Three to five points too thin in spring. Winter upkeep, the number that would mend it, already stands at the low end of what chambers and pens measured (95), and was fitted to these very weights. So it is several things a little wrong and no one cause with a number to it. No more picking.
+
+**One thing for the reviewer: the bar itself.** Rum's own rates of 1974 to 1976 give a settled herd 0.120 a year, not 0.144. The 57 to 117 hinds of 1971 to 1976 grew on better years at the start, or on ages not yet settled. At 0.120 fifteen of the forty in 113 would pass. I saw that after the picking, so it is not mine to move.
+
+*(Withdrawn in its figures: run with a fault, see 114 again below.)*
+
+## 114 again, after a fault (forecast)
+
+The reviewer found it: `bare` laid the floor's loss on the whole cell's grass by the floor's share of the *growth*, so in a cell part wood and part open the open ground paid for the floor dying back: at crowns 0.8 it had 115 kg per ha of dead grass left in March for 502. **114's Poland is not a pass; it is open.** Mended: the loss goes by the floor's share of what *stands*, live and dead, the two grounds grown apart; a mixed cell now holds what two whole ones do, within 0.1 % (`test_open_ground_does_not_pay_for_the_floor_beside_it`). Where deer graze the two are taken to be eaten in the shares they stand in: assumed.
+
+The same runs, the same marks: oak wood each spell within 0.10 of the real span at one of the two crowns, the same for all three; its snow month 0.70 or more; Poland's grass 0.15 or less. A second run, and two crowns tried in it.
+
+*Told:* Poland's grass 0.20, FAILS; the oak wood at crowns 0.8 0.45, 0.65, 0.72, the middle spell FAILS; snow month 0.75, passes.
+Cost: rung 1, 6 min, 4 cores.
+
+**What happened, 114 again: Poland passes, barely; the oak wood's middle spell FAILS at both crowns.** Weight 0.6, 14 bodies, none died out:
+
+| Poland's winter | grass and herbs | dwarf shrubs | trees |
+|---|---|---|---|
+| real | 0.02 | 0.44 | 0.54 |
+| before `bare`, the three stations' snow | 0.42 to 0.45 | 0.20 to 0.22 | 0.34 to 0.38 |
+| **mended**, the same | **0.14, 0.13, 0.15** | 0.36 to 0.40 | 0.44 to 0.48 |
+| no snow | 0.19 | 0.37 | 0.42 |
+
+| the oak wood, woody of woody and grass | to 17 December | to 20 January | after |
+|---|---|---|---|
+| real | 0.34 to 0.53 | 0.29 to 0.41 | 0.59 to 0.65 |
+| mended, crowns 0.8 | 0.53 | **0.66** | 0.71 |
+| crowns 0.95 | 0.68 | 0.85 | 0.89 |
+
+Mark 3 passes in the middle, 0.14 for 0.15 allowed; single bodies run from 0.05 to 0.36, and without the snow it would have failed. Mark 1: at crowns 0.8 two spells of three pass, the middle one is 0.15 past its allowance; at 0.95 none. That was two tries. Mark 2: 0.78 under snow passes, but bare ground gives 0.71 already.
+
+The figures of the first run, 0.09 in Poland and 0.80 in the oak wood, are withdrawn. What it said still holds, more weakly: with the floor as counted most of Poland's grass goes, and the French wood goes too woody at midwinter. `bare` stays off.
+
+## 116. What a hind carries into winter and burns there (a look, no forecast)
+
+Orch asked: do grown hinds starve in March because they come to November too thin, burn too much, or get too little? `scripts/hind_winter.py`, 16 bodies where few, as in 115, open-ground plants, hinds of 5 to 10 beside those shot on Rum (Mitchell et al. 1976). Ours at the start of each month; Rum's weights leave out the blood, some kilos.
+
+| | November | February | March | April |
+|---|---|---|---|---|
+| with a calf: ours, kg | **92** | 80 | 75 | 73 |
+| Rum | **78** | 71 | 68 | 68 |
+| ours, all fat, kg | **11.3** | 3.4 | 2.3 | 1.9 |
+| Rum, kidney fat, kg | 0.15 | 0.08 | 0.07 | 0.05 |
+| without: ours, kg | 95 | 84 | 79 | 75 |
+| Rum | 90 | 78 | 77 | 76 |
+| ours, all fat, kg | 13.5 | 5.6 | 3.6 | 2.5 |
+| Rum, kidney fat, kg | 0.87 | 0.49 | 0.32 | 0.07 |
+
+| MJ per kg^0.75 a day | November | December | January | February | March |
+|---|---|---|---|---|---|
+| our herd's food gave | 0.48 | 0.35 | **0.30** | 0.35 | 0.42 |
+| it burned, upkeep and walking | 0.47 | 0.42 | 0.41 | 0.42 | 0.45 |
+| the body gave, hinds with a calf | 0.09 | 0.13 | 0.11 | 0.08 | 0.05 |
+
+- **Not too thin in November.** With a calf they are some 10 kg too heavy and carry 11 kg of fat, where Rum's had next to none at the kidney. Grams at the kidney are not all the fat, so how much too fat is not told; but hers fell by 0.1 kg in the winter and ours by 9.
+- **Not burning too much.** 0.41 in January is under everything measured in pens and chambers (0.45 to 0.57), for thin deer save.
+- **Too little food at midwinter, December to February.** Rum's hinds with a calf lost 2.6 kg without the gut from November to March and gave 0.01 a day of their body (90): they lived on what they ate, 0.4 or more at our own upkeep. Ours get 0.30 to 0.35 and burn autumn fat for the rest, till it is gone in March. The deaths fall in March, the cause lies in December.
+- **Two measured things pull apart here.** Captive deer given cut hill grass took 0.30 in January (90), just what ours do. Rum's hinds cannot have. So they ate better than cut hill grass, or burned less than any penned deer. Which, nothing we hold tells.
+- **Put right:** 115 says our hinds are "too thin in spring". By share of November's weight, yes; in kilos no, they are no lighter in April than Rum's. They are too heavy in autumn. The two errors hang together: a hind that must live on her fat has to be given it.
+
+No rule is made of it. Those shot in spring are the ones that lived, and the years of shooting are not told.
+
+## 117. Midwinter food: does a cap on appetite bind, and which plant gives too little (a look, forecast; nothing adopted)
+
+By the librarian (deer-winter-energy-1.md): nobody measured a free or hill hind in December to February. From two facts, her need is put at 0.50 MJ per kg^0.75 a day (0.44 to 0.57), and winter appetite at two thirds of summer's, whatever the food. **This does not rescue our hinds, it makes them worse off:** ours burn 0.41 in January, thin as they are, and get 0.30 to 0.35; a cap can only lower what they eat. The gap is in the food or its worth. Bodies and ground as in 115 and 116, eight bodies, where few.
+
+*Told, before the run is read:* (1) the cap does not bind: ours already eat less than two thirds of their July grams from December to February, for our own gut falls to 46 from 72 (0.64) and winter food passes slower besides. (2) By plant in January, MJ per kg^0.75 from a day on that plant alone: live grass on greens worth the most but short of mass, so that the bite and not the gut limits it; dead grass the least, a gut of it 0.25; heather 0.34. Furthest under what is counted: dead grass, eaten in too large a part, 0.4 of the diet. No one number stands clearly out of its measured range.
+
+**What happened, 117: the cap does not bind, and no plant gives less than was counted.** (`scripts/midwinter_food.py`, eight bodies, the whole herd.)
+
+(1) *The cap.* Two thirds of what our herd eats from June to August is 68 g dry per kg^0.75 a day. In December, January and February it eats 46, 44 and 49. It would change nothing.
+
+(2) *A day on one plant alone in January,* for a grown deer:
+
+| | grams dry | digested | MJ | counted in January, captive deer eating at will (Milne 1976) |
+|---|---|---|---|---|
+| heather | 37 | 0.45 | **0.24** | 35 g, 0.45, **0.24** |
+| grass, live and dead as they bite it | 50 | 0.48 | **0.35** | cut hill grass: 49 g, 0.40, **0.30** |
+| all live, were there such a mouthful | 59 | 0.61 | 0.52 | not counted |
+| all dead | 45 | 0.39 | 0.27 | not counted |
+
+What they do eat: live grass 0.32, dead 0.36, heather 0.32 (Rum 0.22, Glen Feshie 0.45): 44 g at 0.48. Time and bites do not hold them back: they could bite twice what the gut takes, on greens and heath alike. The gut does, filled with slow food.
+
+Heather agrees with the count, and must, for our gut and its worth come from the same laboratory. Grass stands above it. So the two are no check on each other, and **no one number can be named as too low.** Told right: the cap, dead at 0.36 for 0.4, no number out of range. Told wrong: that live grass is held back by the bite, and that dead grass falls furthest under what is counted; nothing does.
+
+**What is not known, and it matters most:** how much of a hind's January grass is live. Ours take live three times as readily as it stands (0.22 of the stand, 0.46 of the mouthful). The factor is from sheep in late autumn and stags in summer; nobody measured it in winter. By our own sums a hind on grass alone gets 0.44 MJ, the low end of the need, from a mouthful 0.73 live, which asks for a factor near 10; and the middle estimate, 0.50, needs one all but wholly live. Heather in the diet asks for more still. The nitrogen in the rumens of Rum's hinds, 1.7 % of the food in February, says they picked well above the stand, not how far. **Not turned**, for it would be turned to make hinds live.
+
+So three things remain, and nothing held tells them apart: wild hinds pick live far better in winter than we let them, or burn less than the 0.44 to 0.57 put together from other deer, or found green food that our ground lacks.
+
+**The live share of a winter diet: a gap.** By the librarian (live-dead-diet-1.md), nobody measured it from December to February beside what stood, for sheep or deer. Nearest: sheep at Glensaugh in 1982 (Lippert), 5 to 13 % of the stand live, their diet by digestibility nearly all live in late January and a third to three quarters live by 20 February: they pick live, how strongly is not told (5 to no limit). So 3 in winter is an assumption, no more.
+
+## 118. Does our winter hang on how readily hinds take live grass? (forecast)
+
+`sward`, the winter end of it, at 1.5, 5 and 10 beside 3; June stays at 8. The 16 bodies of 116 where few, paired, the count of births and deaths of 115. The factor is not chosen by this: it is asked whether the result hangs on a number nobody measured. **It does if the middle body's growth moves by 0.02 a year or more, or grown hinds' yearly survival by 0.02, between 1.5 and 10.**
+
+*Told:* it does. Growth 0.05, 0.09, 0.11, 0.13; hinds of two to eight 0.90, 0.93, 0.95, 0.96.
+Cost: rung 2, 5 min, 4 cores, 16 bodies x 3.
+
+*By orch's word, written before the first of it is read:* to show how far things hang on it, as a range, and to pick nothing for the deer it saves. So two more seeds of ground, weather and luck for 1.5, 3 and 10 (seeds 200, 300), and **browsing**: kg of twig a deer a year in a wood of crowns 0.8 with heath a fifth, floor 800 and browse 200 kg per ha, five deer per km2, eight bodies, three seeds, weight 0.6. *Told:* browsing falls by a third from 1.5 to 10.
+
+**What happened, 118: it hangs on it, by far more than told. No value is picked.** Middle of 16 bodies, seeds 0, 200, 300 (growth by each body's own rates):
+
+| live grass taken, times as readily as it stands, in winter | 1.5 | 3 | 5 (one seed) | 10 | Rum, 1974 to 1976 |
+|---|---|---|---|---|---|
+| growth a year where few | -0.01, -0.03, -0.00 | 0.10, 0.09, 0.08 | 0.14 | 0.15, 0.14, 0.14 | 0.12 |
+| hinds of two to eight living a year | 0.87, 0.84, 0.85 | 0.94, 0.93, 0.92 | 0.97 | 0.98, 0.97, 0.97 | 0.97 |
+| twig a deer a year, kg | 189, 175, 171 | 175, 153, 171 | | 162, 143, 150 | |
+| twig in the winter diet | 0.35, 0.34, 0.35 | 0.32, 0.31, 0.32 | | 0.27, 0.27, 0.27 | |
+
+From 1.5 to 10 every one of the 16 bodies grows faster, at every seed; the middle one by 0.15 to 0.17 a year. A herd dies out slowly at one end and grows faster than Rum's at the other, and **most of the gap to Rum is closed between 3 and 5.** Browsing hangs on it less: a deer takes 13 to 18 % less twig, told a third. The 16 were taken in 116 from those that hold their own, so growth here is above that of all forty (0.085 at 3).
+
+**So everything 104 to 117 said of hungry hinds rests on one number nobody measured in winter.** 3 is no better founded than 5 or 10: it comes from sheep in November, 2.6 and 3.2.
+**A check of direction, not a rule** (Lippert 1985, sheep at Glensaugh, by the librarian): from a stand 0.05 to 0.13 live they ate a diet 0.86 to 1.00 live in late January and 0.31 to 0.73 in February, by a sum from its digestibility. At 3 ours would take 0.14 to 0.31 from such a stand. Under it both times, so 3 is more likely too low than too high; well-fed sheep on another stand cannot say by how much.
+**Seeing that 5 and 10 look like Rum is no ground to take them.** What could set it without any count of deer is nitrogen (90): the food of Rum's hinds held 1.7 % in February; with the nitrogen of live and of dead hill grass in winter, the factor follows. Asked of the librarian.
+
+## 119. How readily hinds take live grass in winter, by nitrogen: the sum's rules, written before its figures are in hand
+
+food N = heather's share x its N + sedges' x theirs + grass x (live share x live N + the rest x dead N). The live share of the grass comes out, and with the stand's live share L the factor is live / (1 - live) x (1 - L) / L. Orch's five conditions:
+
+1. **Rum's 1.7 % is an upper bound.** It is from the paunch, 2.29 % in whole contents in late February (36 hinds and calves), turned into food by a trial on two captive deer, 0.56 + 0.996 x food. That takes off the nitrogen that spit and gut life add in a deer fed enough; one short of protein sends more back, so hers reads high. The low end is the washed pieces, 1.29. **Range 1.3 to 1.7**, 1.6 for grown hinds alone at the top.
+2. **Heather and the rest as counted, not as ours.** Rum's hinds, winter and spring together: grasses 0.53, heather 0.22, by volume; what the other quarter was is to be asked for. Glen Feshie, January and February, on its own figures: heather 0.45 to 0.48, grass 0.31 to 0.34, sedges and rushes the rest, food 1.6 %. Two places, two sums, not mixed.
+3. **Live grass as bitten is richer than as cut.** Where only cut grass was tested the live share comes out too high, and the factor with it: said so, and tried with live N up to a tenth higher, assumed.
+4. **A range, from the ends of every figure taken together,** the stand's live share among them (Rum's was not counted in winter: ours, 0.20 to 0.25, beside Glensaugh's 0.05 to 0.13). **If it spans 3 to 10 it has settled nothing and the gap stands.** It is used only if it lies wholly on one side of 5, or is no wider than twofold.
+5. **Years.** The paunches of Rum were gathered before 1978 (staines1978), so none of it is from the shut years. But they are the same herd in the same years as the growth and deaths we compare with: a factor set by them makes those **no fresh test**, only a check that the parts hang together. Fresh would be another hill.
+
+**What happened, 119: it settles nothing, by the rule written before. The gap stands, and 3 stays, assumed.** (`scripts/live_by_nitrogen.py`; no herd was run or looked at for it.) Sourhope, Cheviots, December to February (Milner 1963, by the librarian): live bent-fescue 2.1 % N, wavy hair-grass 2.4, mat-grass 1.9, dead 1.1 (1.0 to 1.4). Sedges' own nitrogen is not counted: 1.1 to 1.9, assumed.
+
+| | food N | live share of the grass eaten | factor, stand 0.125 live | factor, stand 0.22 live, as ours |
+|---|---|---|---|---|
+| Rum, low end | 1.3 | none to 0.53 | 0 to 8 | 0 to 4 |
+| Rum, high end | 1.7 | 0.37 to all | 4 to no limit | 2 to no limit |
+| Glen Feshie, low end | 1.56 | 0.44 to all | 5.5 to no limit | 2.8 to no limit |
+| Glen Feshie, high end | 1.6 | 0.51 to all | 7 to no limit | 4 to no limit |
+
+- Rum's own range runs over 3 and 10 both, from the nitrogen of the food alone. Glen Feshie lies mostly above 3, and many of its sums ask for more nitrogen than the best live grass holds, so something in them is off: the paunch adds some, or hinds found richer green than hill grass.
+- **What it does say:** two hills' hinds and Lippert's sheep, three lines that lean on no count of deer, all put 3 at the low end or under it. None gives a number.
+- So any herd of the new winter deer is to be shown at 3 and at 10, both marked assumed, as browsing is shown low and high; neither is adopted.
+
+## 120. What the trees feel: deer and twig per km2 where nobody shoots, at 3 and at 10 (forecast)
+
+Orch: 13 to 18 % less twig is per deer, but the factor also moves how many deer there are. `scripts/settled_twig.py`: the squares of 85, 5 km, each km2 with its own share of wood and young stems, hill and grass between; 45 years unshot, the last 20 read; factor 3 and 10, weight of twig 0.6 and 1.4 (the arms of 101); bodies 3, 12, 26, 33, of the fourteen; seeds 9, 109, 209 of ground, weather and luck. Browse grows the same each year whatever was taken, so a wood that is eaten away is not in it. Nothing is picked.
+
+*Told:* deer per km2 half as many again at 10 as at 3; twig per deer a sixth less; so twig per km2 up by a quarter. The widest pair: 3 with 0.6 against 10 with 1.4, twofold.
+Cost: rung 2, 6 min, 4 cores, 48 runs.
+
+**What happened, 120: told wrong on every count. What the trees feel hardly moves; how hard herds crash does.** Middle of four bodies, seeds 9, 109, 209:
+
+| factor | twig weight | deer per km2 | twig, kg a deer a year | twig, t per km2 a year | of the twig that grows |
+|---|---|---|---|---|---|
+| 3 | 0.6 | 67, 52, 59 | 27, 36, 39 | 1.7, 1.8, 2.2 | 0.71, 0.69, 0.68 |
+| 3 | 1.4 | 67, 50, 61 | 29, 40, 43 | 1.8, 2.0, 2.6 | 0.78, 0.76, 0.80 |
+| 10 | 0.6 | 64, 43, 43 | 28, 37, 44 | 1.7, 1.6, 1.9 | 0.71, 0.62, 0.59 |
+| 10 | 1.4 | 51, 42, 43 | 34, 45, 53 | 1.7, 1.9, 2.3 | 0.74, 0.73, 0.69 |
+
+- **Twig per km2, herd by herd, 10 over 3: x0.98 (0.81 to 1.05)** at weight 0.6, x0.99 (0.79 to 1.16) at 1.4. Widest pair: 3 with 0.6 to 10 with 1.4, x1.10 (0.95 to 1.29); the other way about x0.89.
+- **Why so little:** at 40 to 70 deer per km2 they eat 0.6 to 0.8 of all the twig there is, whoever they are. What is offered sets the total. In a herd held low, that is not so: there 118 stands, 13 to 18 % less a deer at 10.
+- **Unshot herds do not settle higher at 10 but a little lower, x0.93, and swing twice as hard:** the middle herd's worst year keeps 0.37 of its deer for 0.56, its highest count is 5.1 times its lowest for 2.5, over 20 years; years that lose over 40 %, 30 of 456 for 21. They grow fast where few, eat the green away and fall together. So the factor that looks like Rum where deer are few makes the crashes worse where they are many.
+- **Not in it:** a wood eaten away offers less later; here it grows the same each year. Low years after a crash are when young trees get away, and there are more of those at 10; only a run with real trees tells that.
+
+**Before a run leans on 120** (from what is held, nothing run):
+
+1. **The ground, and whether so many deer are to be believed.** Made-up squares of 5 km, closed at the edge, so none can leave: open greens 0.16 to 0.20, wet ground 0.2, heath 0.26, crowns 0.32 to 0.42, twig 2.4 to 3.3 t per km2 a year. No real place. **The only open, unshot red deer we hold counts for are Rum's North Block to 1985: 206 to 341 on some 12 km2, 17 to 28 per km2,** much of it poor heath, and stags could leave. Ours stand at 40 to 70, **1.5 to 4 times that,** calves of the year counted in. On ground laid as Rum's ours have a middle of some 25 (104), so part of it is richer ground and a closed edge; how much, nothing held can say. The Dutch herd, fenced and unshot, reached 2,307 over a year old by 2010 and was still growing, but its area is not in our notes, so it gives no number per km2. No count is held of an unshot herd in a wood.
+   **So these herds are likely too thick, and 0.6 to 0.8 of the twig eaten is a ceiling, not a middle.** With it goes the reason 3 and 10 agree: at fewer deer the twig is not eaten up, and a factor that changes the bite per deer or the count will show.
+2. **What was eaten must come off what grows next.** Here the browse on offer is the same every year, so a low year gives the young trees nothing and a high one takes nothing from the next. **Needed before any joined run with deer is believed:** the twig, the stems and the floor offered each year come from weald's trees after the bite, both for loss and for recovery. That is weald's ground layer and palimpsest-sim's joining, not ours; wights takes a new offer each year already (`Pasture.lay`).
+3. **A look only, not a result** (palimpsest-sim 1172fcc, by orch): it stood on our older eating rule, 1da671a, at middle browsing alone, and counts for nothing until run again at low and high. With regrowth joined, a herd that crashes marks young trees as a steady one at its mean does, 0.87 and 0.87, at about 10 deer per km2. If it holds, the swings at 10 give no reason of their own for a second arm at such numbers. Tree runs keep two arms, low and high browsing; 3 and 10 are shown only where the deer themselves are. Not tried at the 40 to 70 of 120.
+4. **Beside counts of herds nobody shoots** (librarian, unshot-herds-1.md; a check, never a rule). Ours without calves are 0.87 to 0.91 of the figures above (four bodies, seed 9): **some 38 to 60 per km2** by seed and arm.
+
+| | over a year old, per km2 | ground |
+|---|---|---|
+| Oostvaardersplassen, counted autumn 2010 | **128** of dry ground, 57 with the marsh | drained clay grass, fenced; 925 horses and 250 cattle beside them; still rising |
+| Slowinski park, Poland | **26** of forest, 14 of all its land; calves not told, no error given | poor pine, wolves, shot outside its bounds |
+| Rum's North Block to 1985 | 17 to 28 | hill, open |
+
+Not absurd for rich open grass; for a wood or poor ground nothing found bears it out. Our squares are a fifth greens, so they are nearer the second and third. **The ceiling stands as written.** No unshot herd in a wood without wolves was found: that is the gap.

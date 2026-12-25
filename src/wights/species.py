@@ -9,6 +9,7 @@ class Species(NamedTuple):
     keep_winter: float = 0.50
     thrift: float = 0.375  # share of upkeep a deer with no fat does without
     thrift_fat: float = 0.06  # fat share from which it spends in full
+    keep_least: float = 0.0  # MJ; no thinness takes upkeep under this
     gut: float = 59.0  # g organic matter of food with 0.45 digestible, mean over the year
     gut_swing: float = 13.0
     gut_quality: float = 0.58  # how much faster better food passes
@@ -18,6 +19,9 @@ class Species(NamedTuple):
     one_day: int = 0  # 1: two feeding places in a day give half a day's biting each; 0: a whole day's each
     full: float = 920.0  # kg/ha of a food from which there is plenty
     leave: float = 20.0  # kg/ha that cannot be bitten off
+    sward: float = 0.0  # live and dead grass are eaten together, bitten by all that stands, live this many times as readily as its weight; 0: each as if it stood alone
+    sward_june: float = 0.0  # the same at midsummer, when live stands clear of dead; between the two by the sun. 0: as `sward` all year
+    heath_days: float = 0.0  # with `sward`: share of midwinter days on which a deer goes to heath too and eats heather and grass each by its worth; none at midsummer
     twig_half: float = 5.0  # kg/ha of browse within reach at which half as much is bitten as where there is plenty
     twig_mix: float = 0.6  # weight of browse in a mixed diet, beside food of equal worth
     heath_mix: float = 0.0  # the same for heather; 0: only when better food runs out
@@ -40,6 +44,11 @@ class Species(NamedTuple):
     adult_lean_f: float = 85.0  # kg, never short of food
     adult_lean_m: float = 135.0
     grow: float = 0.0045  # share of what is missing, a day
+    snow_slow: float = 0.034  # feeding on the ground takes 1 + this x cm of snow as long: elk on grass, to 23 cm
+    snow_dig: float = 32.5  # cm of snow at which half the pawing is given up, between red deer's 25 and elk's 40
+    snow_soft: float = 3.75  # cm by which that falls away: a tenth left at 40
+    shrub_tall: float = 25.0  # cm, heather and bilberry; what stands out of the snow is free
+    grow_m: float = 1.0  # males' over that: they go on longer, to more
     lean_first: float = 0.95  # share of a calf's spare energy that goes to growth; less with age, and less towards winter from one year on
     fat_first: float = 0.08  # fat share below which an animal past its first year holds back growth
     lean_taper: float = 2.0
@@ -101,6 +110,7 @@ class Species(NamedTuple):
     accident_m: float = 0.0001
     newborn: float = 0.0064  # over the first 30 days, what other summer deaths leave of Rum's 18 % of calves born 1971 to 1976
     frail: float = 0.0008  # first winter, December to April, what hunger leaves of Rum's 13 % of calves alive in autumn, the same years
+    frail_at: float = 0.0  # hinds of a year and over per km2, in squares of crowd_m, at which that holds; it goes up and down with them. 0: the same at any number
     # rut of males
     rut_age: float = 5.0  # years, holding hinds
     rut_from: int = 268

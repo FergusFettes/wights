@@ -8,9 +8,9 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
-| rules | 6 | 3 | 12 | 18 | 6 | 45 |
-| constants | 12 | 33 | 27 | 62 | 22 | 156 |
-| tables | 4 | 6 | 9 | 15 | 12 | 46 |
+| rules | 6 | 3 | 14 | 20 | 6 | 49 |
+| constants | 12 | 33 | 36 | 68 | 22 | 171 |
+| tables | 4 | 6 | 12 | 16 | 12 | 50 |
 
 ## Red deer, `species.py`
 
@@ -20,6 +20,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `keep_winter` | 0.5 |  | adapted, as another quotes it | 0.45 to 0.57 | simpson1978, fennessy1981, arnold2004 | 0.45 to 0.55 in chambers, 0.57 in pens; moved from 0.45 to 0.50 after seeing herds |
 | `thrift` | 0.375 | share of upkeep a deer with no fat does without | adapted, as another quotes it | 0.20 to 0.45 | coughenour | elk in poor condition; added after seeing herds crash |
 | `thrift_fat` | 0.06 | fat share from which it spends in full | assumed |  |  | half the fat of a good autumn |
+| `keep_least` | 0.0 | MJ; no thinness takes upkeep under this | adapted, abstract only | 0, or 0.30 | arnold2004 | off; 0.30 is a free deer at its winter lowest, heart rate 60% under the summer peak, taken off keep_summer |
 | `gut` | 59.0 | g organic matter of food with 0.45 digestible, mean over the year | published, read there | x 0.9 to 1.1 | milne1978 | 38 to 46 in midwinter on hill grass, 82 in July on pellets |
 | `gut_swing` | 13.0 |  | published, read there | x 0.9 to 1.1 | milne1978 | same tables |
 | `gut_quality` | 0.58 | how much faster better food passes | published, read there |  | milne1978 | same tables |
@@ -29,6 +30,9 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `one_day` | 0 | 1: two feeding places in a day give half a day's biting each; 0: a whole day's each | assumed | 0 or 1 |  | a switch: that the day is shared evenly between two places is assumed |
 | `full` | 920.0 | kg/ha of a food from which there is plenty | published, as another quotes it | 600 to 1900 | wickstrom1984, hudson1986, coughenour | elk; farm deer are said to need more |
 | `leave` | 20.0 | kg/ha that cannot be bitten off | assumed |  |  | stubble that cannot be bitten |
+| `sward` | 0.0 | live and dead grass are eaten together, bitten by all that stands, live this many times as readily as its weight; 0: each as if it stood alone | adapted, as another quotes it | 0, or 1 to 13 | grant1985, hodgson1991, fraser1994 | a switch, off; sheep 2.6 and 3.2 in late autumn, 13 in May; red deer stags 3.1 to 7.9, May to September; cattle 1 to 4.8; none under 900 kg live per ha, none in winter. The winter end is assumed 3, between November's sheep; nobody measured it from December to February and the result hangs on it, so it is shown at 3 and at 10, neither adopted (docs/predictions.md 118, 119) |
+| `sward_june` | 0.0 | the same at midsummer, when live stands clear of dead; between the two by the sun. 0: as `sward` all year | adapted, as another quotes it | 0, or 4 to 13 | grant1985, hodgson1991, fraser1994 | off; red deer stags 3.1 to 7.9 from May to September, sheep 13 in May; the slide by the sun is assumed |
+| `heath_days` | 0.0 | with `sward`: share of midwinter days on which a deer goes to heath too and eats heather and grass each by its worth; none at midsummer | assumed | 0 to 1 |  | off; at 1 heather is some 0.24 of what is eaten November to May on the ground made for Rum, 0.22 measured in winter and spring (staines1978) |
 | `twig_half` | 5.0 | kg/ha of browse within reach at which half as much is bitten as where there is plenty | assumed | 1 to 20 |  | a deer walks straight from plant to plant, so twigs run short only at a few kg/ha |
 | `twig_mix` | 0.6 | weight of browse in a mixed diet, beside food of equal worth | fitted, read there | 0.35 to 1.0 | dzieciolowski1967 | 0.5 to 0.7 is nearest to trees and shrubs in the diet by season |
 | `heath_mix` | 0.0 | the same for heather; 0: only when better food runs out | fitted, read there | 0 to 4 | cuartas2000, jayakody2011 | 0, off: with 2 or 4 herds starve; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June |
@@ -50,6 +54,11 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `adult_lean_f` | 85.0 | kg, never short of food | assumed, as another quotes it | 75 to 90 | mitchell1977 | the best-fed hill deer plus some |
 | `adult_lean_m` | 135.0 |  | assumed, as another quotes it | 115 to 150 | mitchell1977 | the best-fed hill deer plus some |
 | `grow` | 0.0045 | share of what is missing, a day | fitted, read there |  | mitchell1977 | until thin herds had weights by season as in table 9 |
+| `snow_slow` | 0.034 | feeding on the ground takes 1 + this x cm of snow as long: elk on grass, to 23 cm | adapted, as another quotes it | 0.026 to 0.045 | robinson2011 | elk cows on grass, 0.5 to 23 cm, by the librarian; used only where snow is given |
+| `snow_dig` | 32.5 | cm of snow at which half the pawing is given up, between red deer's 25 and elk's 40 | assumed, as another quotes it | 25 to 40 | schmidt1993, sweeney1984 | middle of a depth quoted for red deer and one seen in elk |
+| `snow_soft` | 3.75 | cm by which that falls away: a tenth left at 40 | assumed | 1 to 8 |  | so that nine tenths paw at 25 cm and a tenth at 40 |
+| `shrub_tall` | 25.0 | cm, heather and bilberry; what stands out of the snow is free | assumed | 15 to 40 |  | no depth is known for heather or bilberry; their own height, assumed |
+| `grow_m` | 1.0 | males' over that: they go on longer, to more | assumed | 0.3 to 1 |  | off at 1; 0.52, with grow x0.75, fits stags shot at Glen Feshie (docs/predictions.md 104, 113) |
 | `lean_first` | 0.95 | share of a calf's spare energy that goes to growth; less with age, and less towards winter from one year on | fitted, read there |  | mitchell1977 | as grow |
 | `fat_first` | 0.08 | fat share below which an animal past its first year holds back growth | fitted, read there |  | mitchell1977 | as grow |
 | `lean_taper` | 2.0 |  | fitted, read there |  | mitchell1977 | as grow |
@@ -107,6 +116,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `accident_m` | 0.0001 |  | assumed | 2 to 6 % a year |  |  |
 | `newborn` | 0.0064 | over the first 30 days, what other summer deaths leave of Rum's 18 % of calves born 1971 to 1976 | fitted, as another quotes it | 8 to 20 % in all | guinness1978 | 0.18 of calves born 1971 to 1976 dead by the end of September, less 0.007 that die otherwise; 0.004 before (docs/predictions.md 82) |
 | `frail` | 0.0008 | first winter, December to April, what hunger leaves of Rum's 13 % of calves alive in autumn, the same years | fitted, as another quotes it | 0 to 0.0016 | guinness1978 | 0.13 of those alive in autumn dead by the end of April, less 0.015 that die of hunger; 0.0015 before, by a column most likely misread (docs/predictions.md 82) |
+| `frail_at` | 0.0 | hinds of a year and over per km2, in squares of crowd_m, at which that holds; it goes up and down with them. 0: the same at any number | adapted, read there | 0, or 7.1 | guinness1978, cluttonbrock1985 | off; 7.1 is the mean count of hinds, 57 to 117 on some 12 km2, in the years the calves behind frail were born, 1971 to 1976; that deaths go up in proportion is assumed, Rum has 0.08 at 7 and 0.21 at 13 |
 | `rut_age` | 5.0 | years, holding hinds | assumed, as another quotes it |  | mitchell1977 |  |
 | `rut_from` | 268 |  | assumed, as another quotes it |  | mitchell1977 |  |
 | `rut_to` | 298 |  | assumed, as another quotes it |  | mitchell1977 |  |
@@ -171,11 +181,16 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `heath` | (700.0, 1300.0) | grass, heather | adapted, abstract only | 1000 to 3000 | toolbox | the split is assumed |
 | `wet` | (1800.0, 200.0) |  | adapted, abstract only | 2000 to 4000 | toolbox | the split is assumed |
 | `wood` | (800.0, 150.0) | grass, browse | assumed | 300 to 1500 | toolbox | dry pinewood is told at 0.1 to 0.3 t |
+| `berry` | 0.0 | bilberry and cowberry under trees, kg/ha of wood a year, standing, lost and digested as heather | adapted, as another quotes it | 0 or 325 | osipov2023 | off; one pine wood in north-east Russia held 497 kg/ha of bilberry, 375 without leaves, and 264 of cowberry |
 | `cover` | (0.15, 0.45, 0.3, 0.1) |  | assumed | grassland 0.05 to 0.25 |  | a made-up place |
 | `pick` | 0.0 | added to the digestibility of green | assumed | -0.08 to 0.04 |  |  |
 | `dead` | 0.0 | and of dead | assumed | -0.05 to 0.09 |  |  |
 | `diet` | 0.0 | 1: grass is worth what hill sheep's diet was, month by month, not its live blades alone | adapted, as another quotes it | 0 or 1 | wrightnafplio | grass worth what hill sheep picked, month by month (standin.DIET) |
+| `worth` | 0.0 | 1: live and dead grass are worth what WORTH has, before pick and dead are added | adapted, as another quotes it | 0 or 1 | grant1985, hodgson1991, eadie1968 | a switch, off; live and dead grass worth what was measured (standin.WORTH) |
 | `heather` | 0.0 | and of heather | assumed |  |  |  |
+| `bare` | 0.0 | 1: the floor under trees dies back in autumn as counted ones do; 0: as open grass does | adapted, as another quotes it | 0 or 1 | winterfloor | a switch, off; closed broadleaved woods hold 15 to 100 kg/ha of live grass, sedge and herbs in late winter, by the librarian |
+| `thick` | 0.0 | 1: grass and heather are bitten at their thickness on the ground they grow on, not over the whole cell | assumed | 0 or 1 |  | a switch, off; reckoning, not a number: a food's thickness is its mass over the ground it grows on, weighed by mass where it grows on several |
+| `stand` | 0.0 | 1: heather at its measured green mass on heath and wet ground and none on greens | adapted, read there | 0 or 1 | macarthur2011 | a switch, off; HEATHER on heath and wet ground; none on greens is assumed |
 | `life` | 800.0 | degree-days a leaf lives | adapted, as another quotes it | 500 to 1000 | jouven2006 |  |
 | `fresh` | 0.15 | digestibility lost over that life | adapted, as another quotes it |  | jouven2006 |  |
 | `leaf` | 0.02244 | m2 of leaf in a g of green | adapted, as another quotes it |  | jouven2006 | 330 cm2 a g, 68 % leaf |
@@ -213,11 +228,15 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `standin.GROW` | share of the year's growth by month; the shape from the source, the numbers assumed | in the code | adapted, read there | holland2001 |
 | `standin.LOSS` | set to live and dead mass by month, table 5.7 | in the code | adapted, read there | holland2001 |
 | `standin.MIRE` | fig. 5.13 | in the code | adapted, read there | holland2001 |
+| `standin.WORTH` | live and dead hill grass by month: May to November from nine diets of sheep and cattle, January to March as measured, April and December assumed | in the code | adapted, as another quotes it | grant1985, hodgson1991, eadie1968 |
 | `standin.DIET` | worth of grass as hill sheep picked it: February, March and May to July from the text, straight lines between assumed | in the code | adapted, as another quotes it | wrightnafplio |
 | `standin.DIGEST` | grass live and dead, and heather; browse is assumed | in the code | published, as another quotes it | eadie1968, milne1978, milne1974, holland2001 |
 | `standin.AIR` | monthly means 1960 to 1985 | in the code | measured, read there | tiree |
 | `standin.AIR_SD` | their spread | in the code | measured, read there | tiree |
 | `standin.SHELTER` | share of cold kept off by ground | in the code | assumed |  |
+| `standin.FLOOR_LOSS` | the loss follows from what is counted standing in October to November and February to March | in the code | adapted, as another quotes it | winterfloor |
+| `standin.FLOOR_DEAD` | dead grass standing under trees: nobody weighed it; next to none by winter, assumed | 0.9 | assumed |  |
+| `standin.HEATHER` | growth and loss of wealdplants.HEATHER, on the stand-in's heath | in the code | adapted, read there | macarthur2011 |
 | `wealdplants.HEATHER` | measured mass; the loss follows from it; not credited | in the code | adapted, read there | macarthur2011 |
 | `wealdplants.PLACES` | wetness and base status of the three grounds | in the code | assumed |  |
 | `browse.REACH` | m, how high a red deer bites; range 1.6 to 2.0; leaders safe at about 2 m; seldom over 1.6 m by Renaud 2003 | 2.0 | published, as another quotes it | harmergill2000 |
@@ -244,7 +263,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | Rule | As | Numbers | Kind | From | Note | Where |
 |---|---|---|---|---|---|---|
 | chance keyed by animal and day | u = hash(seed, animal, day, use); normal chances by Box and Muller | 30 shift; 27 shift; 31 shift; 11 shift; 10723151780598845931 multiplier; 13787848793156543929 multiplier; 11400714819323198485 golden-ratio step; 15111065706836454659 step by day; 64 uses a day; 9.0072e+15 2 to the 53 | published |  | SplitMix64's finisher and the golden-ratio step, public domain; no result hangs on which hash is used | `engine._mix`, `engine.draw`, `engine._pair`, `passing.child`, `herd.Herd.digest` |
-| uses of chance in a month | use k of draw(seed, animal, day, k) | 32 second place over water; 40 death; 41 young home; 42 young home; 43 rut day; 44 rut day; 45 conceives; 46 day of leaving; 47 how far; 48 which way; 51 far leaver at water; 56 birth weight; 57 birth weight; 58 sex; 60 size and upkeep; 61 size and upkeep; 62 drowns; 64 leaves; 65 dies on the way; 66 how far; 67 which way; 7919 apart for water; 104729 apart for trips | assumed |  | names of draws, no more than labels | `engine.month`, `engine.built`, `engine._trip` |
+| uses of chance in a month | use k of draw(seed, animal, day, k) | 32 second place over water; 33 a day on heath; 40 death; 41 young home; 42 young home; 43 rut day; 44 rut day; 45 conceives; 46 day of leaving; 47 how far; 48 which way; 51 far leaver at water; 56 birth weight; 57 birth weight; 58 sex; 60 size and upkeep; 61 size and upkeep; 62 drowns; 64 leaves; 65 dies on the way; 66 how far; 67 which way; 7919 apart for water; 104729 apart for trips | assumed |  | names of draws, no more than labels | `engine.month`, `engine.built`, `engine._trip` |
 | calendar | sun = cos(2 pi (day - 172) / 365) | 365 days in a year; 172 21 June; 30 days in a month; 30.4 days in a month; 1e-15 guard against rounding up; 1e+300 no place yet | published |  | years of 365 days; midsummer on 21 June | `engine.month`, `engine._trip`, `herd.day_of`, `herd.Herd.years`, `start.founders`, `edge.arrivals`, `passing.up` |
 | size of an animal for life | lean top x exp(build z) |  | measured, read there | albon1983 | spread inferred from milk hinds' weights on four hills; not inherited, which is assumed. Off by default | `engine.built` |
 | water on the way | widest water on the straight way; none if a way round on land is no longer than round_m | 15 place in the store of answers; 16 place in the store; 256 place in the store | measured, read there | norwaygps, n250 | the way the tracks' crossings were counted, so the willingness holds for it | `engine.over`, `engine.nearest`, `engine.width` |
@@ -276,8 +295,9 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | stags from beyond an open edge | as many come in as go out from land like this | 0.06 two-year stags in a herd; 61 half the spread of leaving days and more; 67.0 kg; 0.08 fat share | assumed |  | used by one round of crash tests only | `edge.arrivals` |
 | tolerances by name | low, working or high value of a table |  | assumed |  | the tables carry their own tags | `reluctance.Reluctance.at`, `reluctance.Limit.allows`, `reluctance.Water.month` |
 | fast water | 1 / (1 + (push / half)^tail); drowning by push squared |  | assumed |  | no track or paper found says how red deer meet fast rivers | `reluctance.Fast.chance`, `reluctance.Fast.drowned` |
+| thickness of a food for a bite | mass per ha of cell over the share of the cell it stands on; on several grounds, share = (sum of masses) squared / sum of (mass squared / share of ground) | 1e-30 guard; 1e-06 least share; 1e-09 guard | assumed |  | a deer stands in the patch it eats from; off unless Supply.thick is 1 | `standin.spread`, `standin.Square._over`, `wealdplants.thick` |
 | stand-in's ground | smoothed chance cut into grassland, wet ground, heath and wood | 50 m of its finest map; 500 m over which ground is alike; 300 m over which woods are alike | assumed |  | a made-up place | `standin.smooth`, `standin.Square.__init__` |
-| stand-in's grass | growth x light caught (1 - exp(-0.6 leaf)) over that of ungrazed grass; age in degree-days | 0.6 light caught by a layer of leaf; 72 months until ungrazed grass is steady | adapted, as another quotes it | jouven2006 | from the public code of another's version | `standin.Square._loss`, `standin.Square._ungrazed`, `standin.Square._growth`, `standin.Square._older` |
+| stand-in's grass | growth x light caught (1 - exp(-0.6 leaf)) over that of ungrazed grass; age in degree-days | 0.6 light caught by a layer of leaf; 72 months until ungrazed grass is steady | adapted, as another quotes it | jouven2006 | from the public code of another's version | `standin.Square._loss`, `standin.Square._open_loss`, `standin.Square._floor`, `standin.Square._ungrazed`, `standin.Square._growth`, `standin.Square._older` |
 | stand-in's uneven places | growth x exp(patch z - patch^2 / 2), z smooth over 500 m | 500 m, how far a rich place reaches | assumed |  | False | `standin.Square.rich` |
 | stand-in's weather | growth x exp(vary z); with real weather, warmth over 4 degrees gives its part | 9 September | adapted, as another quotes it | tiree, tiley1986, holland2008 | 4 degrees is the usual base for grass, no source noted | `standin.Square.year`, `standin.Square.air`, `standin.Square.much` |
 | stand-in's food | digestible less with age of leaf; gut room 1, 1, 0.75 and 0.9 of grass, dead, heather and browse | 0.95 most lost in a month; 0.15 least digestible; 0.85 most digestible; 0.75 gut room of heather; 0.9 gut room of browse | assumed, read there | milne1978 | only the table of digestibility has sources; gut room and bounds were written without one | `standin.Square.food`, `standin.Square.standing` |
@@ -287,4 +307,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | food on small trees | BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each |  | adapted, as another quotes it | huber2019 | the leaves are ForClim's, as weald holds them, made on trees and not on saplings; the even crown, the mouth's share and the seedlings are assumed. No kg under 2 m was found for British trees | `browse.within`, `browse.offer` |
 | who is bitten | share bitten = 1 - exp(-choice x pressure), pressure such that it adds up to what was eaten | 60.0 bisections, and the pressure past which nothing is left | assumed |  | the usual form of bites falling at random; what is eaten of browse in all comes from the herd | `browse.split` |
 | what a held herd takes from 1 km2 | eaten = offer x (1 - exp(-q (1 + more x floor x crowns / 1000) x deer (grass + pull) / (grass round about + pull) / (offer + c))) |  | fitted |  | to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch | `browse.taken`, `browse.known`, `browse.counted` |
+| grass and its dead bitten as one stand | bite of the stand = bite x (all that stands - leave) / (full - leave); live part of what is eaten = sward x live / (sward x live + dead) |  | adapted, as another quotes it | grant1985, hodgson1991 | off by default; the form is the librarian's, on nine diets | `engine._sward` |
+| feeding under snow | speed against bare ground = out + (1 - out) / (1 + snow_slow x cm) / (1 + exp((cm - snow_dig) / snow_soft)); out = share of the plant above the snow, none for grass |  | adapted, as another quotes it | robinson2011 | off unless snow is given; slowing measured in elk, the end of pawing and the shrubs' height assumed; walking in snow costs nothing yet | `engine.under_snow` |
+| a day on heath | heather in the gut = h x worth of heather / (h x worth of heather + g x worth of grass), at least 1 - g; h and g the shares of a gut that can be bitten; on heath_days x (1 - sun) / 2 of days |  | assumed |  | off by default; no liking for either beyond what a gut of it is worth | `engine._heath` |
 | what bites do | growth lost = share bitten; killed = KILL x share; seedlings through = exp(-SEEDLING_DEATH x years more) x (1 - KILL x share)^years, years = SEEDLING_YEARS / (1 - share) | 0.98 most by which a seedling is held back in a year | adapted, read there | harmergill2000, kirkland2026, tanentzap2013 | seedlings with every new shoot cut hardly thickened and died 0.03 to 0.05 a year faster; straight lines between none and all are assumed, and so is the wait of a seedling held back | `browse.effect` |

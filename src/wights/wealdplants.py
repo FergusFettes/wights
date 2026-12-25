@@ -12,12 +12,18 @@ from weald.ground.contract import Grid, SiteClass  # noqa: E402
 from weald.ground.synthetic import SyntheticGround  # noqa: E402
 
 from .herd import Food  # noqa: E402
-from .standin import AIR, DIET, DIGEST, Square, Supply  # noqa: E402
+from .standin import AIR, DIET, DIGEST, WORTH, Square, Supply, spread  # noqa: E402
 
 KINDS = ("grass", "dead", "heather", "wet grass")  # dead is that of both grasses; bracken and dead heather are not eaten
 # Heather at the green mass measured on hills, 4.3 t/ha and more (Mac Arthur 2011); growth from a blanket bog's net yearly 1.77 t/ha (1966, abstract only, may count wood); the loss is what follows from the two, not measured.
 HEATHER = {("dwarf_shrub", "g"): 1770.0, ("dwarf_shrub", "loss"): 0.034}
 PLACES = (SiteClass("greens", 0.2, base_status=0.9), SiteClass("heath", 0.2, base_status=0.1), SiteClass("wet", 1.0, base_status=0.1))
+
+
+def thick(pasture, heather, frac):
+    """Food.over by KINDS, from kg/ha of cell by ground. All grass, live and dead, has one: a deer bites it as one sward, so its thicknesses are summed."""
+    grass, heather = spread(pasture, frac), spread(heather, frac)
+    return np.stack([grass, grass, heather, grass], -1)
 
 
 class WealdPlants(Square):
@@ -30,8 +36,9 @@ class WealdPlants(Square):
         ground = SyntheticGround(Grid(*self.land.shape, size), t_mean=AIR.mean() - supply.chill, t_amp=np.ptp(AIR) / 2, precip=rain, site_fraction=self.frac, classes=PLACES)
         self.plants = runner("bins", ground, seed_rain=0.0, ground_layer="simple", ground_step="months")
         model = self.plants.model
-        for (kind, trait), v in (traits or {}).items():  # weald's plant numbers changed by name, for a trial
+        for (kind, trait), v in ((HEATHER if supply.stand else {}) | (traits or {})).items():  # weald's plant numbers changed by name, for a trial
             model.gl[trait] = model.gl[trait].at[list(model.gl_names).index(kind)].set(jnp.asarray(v))
+        self.shrub = list(model.gl_names).index("dwarf_shrub")
         self.place = self.rich() if supply.patch else 1.0
         self.start, self.settle, self.next = start, settle, None  # next: the month the deer ask for next, once they have begun
         self.state = self.plants.init_state()
@@ -44,6 +51,8 @@ class WealdPlants(Square):
         y, m = divmod(t, 12)
         if m == 0 and y > 0:
             self.state = self.plants.run(range(y - 1, y), seed=self.seed, state=self.state)[0]
+        if self.p.stand:
+            self.state = {**self.state, "gl_live": self.state["gl_live"].at[..., 0, self.shrub].set(0.0)}  # greens carry none
         self.state, table = self.plants.ground_month(self.state, m, y, seed=self.seed, tas_m=np.full(self.land.shape, max(air - self.p.chill, 0.0)), much=much * self.place)
         return table
 
@@ -81,12 +90,16 @@ class WealdPlants(Square):
         rotted, had = self._cells(t["decayed"]), dead + gone
         n = (*self.land.shape, len(KINDS))
         growth, loss, digest = np.zeros(n), np.zeros(n), np.zeros(n)
-        pick = self.p.pick + self.p.diet * (DIET - DIGEST[0])[m]
+        pick = self.p.pick + self.p.diet * (DIET - DIGEST[0])[m] + self.p.worth * (WORTH[0] - DIGEST[0])[m]
         for i, k, more in ((0, g, pick), (2, h, self.p.heather), (3, w, pick)):
             growth[..., i] = grow[..., k]
             loss[..., i] = np.minimum(gone[..., k] / np.maximum(live[..., k] + grow[..., k], 1e-30), 0.95)
             digest[..., i] = np.where(dig[..., k] > 0, dig[..., k] + more, 0.45)
         loss[..., 1] = np.minimum((rotted[..., g] + rotted[..., w]) / np.maximum(had[..., g] + had[..., w], 1e-30), 0.95)
         dd = self._cells(np.asarray(t["digest_dead"]) * np.asarray(t["dead"])) / np.maximum(self._cells(t["dead"]), 1e-30)
-        digest[..., 1] = np.where(dd[..., g] > 0, dd[..., g], 0.3) + self.p.dead
-        return Food(KINDS, growth, loss, np.array([1, -1, -1, 1]), np.clip(digest, 0.15, 0.85), np.array([1.0, 1.0, 0.75, 1.0]), air - self.p.chill - self.p.wind, 2)
+        digest[..., 1] = np.where(dd[..., g] > 0, dd[..., g], 0.3) + self.p.dead + self.p.worth * (WORTH[1] - DIGEST[1])[m]
+        over = 1.0
+        if self.p.thick:
+            on, off = (np.asarray(self.state[n]) * self.frac[..., None] for n in ("gl_live", "gl_dead"))
+            over = thick(on[..., g] + on[..., w] + off[..., g] + off[..., w], on[..., h], self.frac)
+        return Food(KINDS, growth, loss, np.array([1, -1, -1, 1]), np.clip(digest, 0.15, 0.85), np.array([1.0, 1.0, 0.75, 1.0]), air - self.p.chill - self.p.wind, 2, over=over)

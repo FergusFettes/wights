@@ -1,4 +1,4 @@
-"""Grass under trees as an input to the 1 km2 browsing rule (docs/predictions.md 86). python scripts/floor.py fit BODY SEED | BOX BODY ... -> out/floor/*.npz"""
+"""Grass under trees as an input to the 1 km2 browsing rule (docs/predictions.md 86). python scripts/floor.py fit BODY SEED | BOX BODY ... -> out/floor/*.npz. WINTER=1 before it: the deer of 97, to out/stood97"""
 
 import os
 import sys
@@ -12,7 +12,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from browse_square import woods
 from crash_rate import WORK
-from joint import build, draws
+from joint import build, draws, winter
 
 from wights import Herd, browse, hold
 from wights.herd import Land
@@ -21,7 +21,8 @@ from wights.standin import smooth
 from wights.start import founders
 
 COLS = ("body", "mix", "deer", "level", "seed", "land", "offer", "crowns", "grass", "floor", "round", "round_floor", "eaten", "stood")
-OUT = Path("out/stood")
+WINTER = bool(os.environ.get("WINTER"))
+OUT = Path("out/stood97" if WINTER else "out/stood")
 SETTLE, READ = 3, 5
 WOODS = dict(humber=99, lakes=98, breckland=97, rannoch=96, chalk=95, hill=94)
 
@@ -41,7 +42,7 @@ def round_about(x, land):
 def held(body, mix, deer, seed, kinds, crowns, on, floor):
     """kg of browse eaten per ha of cell a year, and the deer that stood, per km2 of land, for hold() only takes deer away. floor: kg per ha a year of grass where crowns are, by cell."""
     N = len(crowns)
-    s, supply = build(draws()[body])
+    s, supply = winter(*build(draws()[body])) if WINTER else build(draws()[body])
     land = Land(100.0, np.zeros((N, N)), kinds.sum(-1) > 0.5)
     p = Pasture(land, *np.moveaxis(kinds, -1, 0), seed=seed, supply=supply)
     p.lay(crowns, on.sum(-1))

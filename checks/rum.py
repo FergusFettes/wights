@@ -32,9 +32,9 @@ def path(body, draw):
 
 
 def live(body, draw):
-    """By year from June: deer in October and those lost by the next June (sex; calf, yearling, 2 to 8, older); hinds over a year in June; milk and yeld hinds over three, and of them calving; calves born since the May before, and of them alive at the end of this one."""
+    """By year from June: deer in October and those lost by the next June (sex; calf, yearling, 2 to 8, older); hinds over a year in June; milk and yeld hinds over three, and of them calving; calves born since the May before, and of them alive at the end of this one; calves dead from October to May by cause."""
     sys.path.insert(0, str(ROOT / "scripts"))
-    from joint import build, draws, tiree
+    from joint import build, draws, measured, tiree
 
     from wights import Herd
     from wights.standin import AIR
@@ -44,13 +44,14 @@ def live(body, draw):
     weather = tiree() | {(1986, m): AIR[m] for m in range(12)}
     s, p = build(draws()[draw])
     f = fields(body)
-    s = s._replace(frail=s.frail * f.pop("frail_x", 1.0))
+    s = s._replace(**{k[:-2]: getattr(s, k[:-2]) * f.pop(k) for k in list(f) if k.endswith("_x")})  # frail_x, keep_winter_x: the draw's own, times that
     p = replace(p, **{k: f.pop(k) for k in list(f) if k in vars(p)})  # a field of the supply, patch say, may be named too
+    p = measured(p) if p.worth else p
     sq = WealdPlants(5000.0, 100.0, draw % 5, p, weather)
     h = Herd(sq.land, sq.standing(5), draw % 5, 12 * 1974 + 5, s._replace(**f))
     founders(h, 430, draw % 5, 88 / 206)
     n, lost, hinds, bred = np.zeros((11, 2, 4)), np.zeros((11, 2, 4)), np.zeros(12), np.zeros((11, 4))
-    calves, since = np.zeros((11, 2, 2)), h.next_id
+    calves, why, since = np.zeros((11, 2, 2)), np.zeros((11, 5)), h.next_id
     for y in range(11):
         hinds[y] = ((h.a["sex"] == 0) & (h.years >= 1)).sum()
         for m in range(12):
@@ -63,6 +64,8 @@ def live(body, draw):
             if m == 11:
                 alive, first = a["ident"].copy(), h.next_id
             d = h.step(sq.food(h.month, h.standing)).deaths
+            if m >= 4:
+                np.add.at(why[y], d[np.isin(d[:, 1], who[age == 0]), 2], 1)
             np.add.at(calves[y, 0], d[(d[:, 1] >= since) & (d[:, 1] < (first if m == 11 else np.inf)), 5], 1)
         a = h.a
         young = a["sex"][(a["ident"] >= since) & (a["ident"] < first)]
@@ -75,7 +78,7 @@ def live(body, draw):
             w = w[np.isin(w, alive)]
             bred[y, 2 * k : 2 * k + 2] = len(w), np.isin(w, dams).sum()
     hinds[11] = ((h.a["sex"] == 0) & (h.years >= 1)).sum()
-    return dict(n=n, lost=lost, hinds=hinds, bred=bred, calves=calves)
+    return dict(n=n, lost=lost, hinds=hinds, bred=bred, calves=calves, why=why)
 
 
 def runs(body, draws=DRAWS):

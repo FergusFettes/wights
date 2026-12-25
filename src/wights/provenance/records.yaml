@@ -20,7 +20,7 @@ rules:
     cite: []
     read: none
     how: names of draws, no more than labels
-    numbers: {32: second place over water, 40: death, 41: young home, 42: young home, 43: rut day, 44: rut day, 45: conceives, 46: day of leaving, 47: how far, 48: which way, 51: far leaver at water, 56: birth weight,
+    numbers: {32: second place over water, 33: a day on heath, 40: death, 41: young home, 42: young home, 43: rut day, 44: rut day, 45: conceives, 46: day of leaving, 47: how far, 48: which way, 51: far leaver at water, 56: birth weight,
               57: birth weight, 58: sex, 60: size and upkeep, 61: size and upkeep, 62: drowns, 64: leaves, 65: dies on the way, 66: how far, 67: which way, 7919: apart for water, 104729: apart for trips}
   calendar:
     code: [engine.month, engine._trip, herd.day_of, herd.Herd.years, start.founders, edge.arrivals, passing.up]
@@ -264,6 +264,14 @@ rules:
     cite: []
     read: none
     how: no track or paper found says how red deer meet fast rivers
+  thickness of a food for a bite:
+    code: [standin.spread, standin.Square._over, wealdplants.thick]
+    equation: 'mass per ha of cell over the share of the cell it stands on; on several grounds, share = (sum of masses) squared / sum of (mass squared / share of ground)'
+    status: prior
+    cite: []
+    read: none
+    how: a deer stands in the patch it eats from; off unless Supply.thick is 1
+    numbers: {1.0e-30: guard, 1.0e-6: least share, 1.0e-9: guard}
   stand-in's ground:
     code: [standin.smooth, standin.Square.__init__]
     equation: 'smoothed chance cut into grassland, wet ground, heath and wood'
@@ -273,7 +281,7 @@ rules:
     how: a made-up place
     numbers: {50: m of its finest map, 500: m over which ground is alike, 300: m over which woods are alike}
   stand-in's grass:
-    code: [standin.Square._loss, standin.Square._ungrazed, standin.Square._growth, standin.Square._older]
+    code: [standin.Square._loss, standin.Square._open_loss, standin.Square._floor, standin.Square._ungrazed, standin.Square._growth, standin.Square._older]
     equation: 'growth x light caught (1 - exp(-0.6 leaf)) over that of ungrazed grass; age in degree-days'
     status: adapted
     cite: [jouven2006]
@@ -351,6 +359,27 @@ rules:
     cite: []
     read: none
     how: to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch
+  grass and its dead bitten as one stand:
+    code: [engine._sward]
+    equation: 'bite of the stand = bite x (all that stands - leave) / (full - leave); live part of what is eaten = sward x live / (sward x live + dead)'
+    status: adapted
+    cite: [grant1985, hodgson1991]
+    read: secondhand
+    how: off by default; the form is the librarian's, on nine diets
+  feeding under snow:
+    code: [engine.under_snow]
+    equation: 'speed against bare ground = out + (1 - out) / (1 + snow_slow x cm) / (1 + exp((cm - snow_dig) / snow_soft)); out = share of the plant above the snow, none for grass'
+    status: adapted
+    cite: [robinson2011]
+    read: secondhand
+    how: off unless snow is given; slowing measured in elk, the end of pawing and the shrubs' height assumed; walking in snow costs nothing yet
+  a day on heath:
+    code: [engine._heath]
+    equation: 'heather in the gut = h x worth of heather / (h x worth of heather + g x worth of grass), at least 1 - g; h and g the shares of a gut that can be bitten; on heath_days x (1 - sun) / 2 of days'
+    status: prior
+    cite: []
+    read: none
+    how: off by default; no liking for either beyond what a gut of it is worth
   what bites do:
     code: [browse.effect]
     equation: 'growth lost = share bitten; killed = KILL x share; seedlings through = exp(-SEEDLING_DEATH x years more) x (1 - KILL x share)^years, years = SEEDLING_YEARS / (1 - share)'
@@ -370,6 +399,7 @@ constants:
   default_read: {species.Species: none, coarse.Leaving: none, reluctance.Water: none, standin.Supply: none}
   species.keep_summer: {status: published, read: source, cite: [haggarty1998, fennessy1981], range: '0.63 to 0.80', how: 'five free hinds, doubly labelled water; low end stags fed outdoors'}
   species.keep_winter: {status: adapted, read: secondhand, cite: [simpson1978, fennessy1981, arnold2004], range: '0.45 to 0.57', how: '0.45 to 0.55 in chambers, 0.57 in pens; moved from 0.45 to 0.50 after seeing herds'}
+  species.keep_least: {status: adapted, read: unread, cite: [arnold2004], range: '0, or 0.30', how: 'off; 0.30 is a free deer at its winter lowest, heart rate 60% under the summer peak, taken off keep_summer'}
   species.thrift: {status: adapted, read: secondhand, cite: [coughenour], range: '0.20 to 0.45', how: 'elk in poor condition; added after seeing herds crash'}
   species.thrift_fat: {status: prior, read: none, cite: [], range: '', how: 'half the fat of a good autumn'}
   species.gut: {status: published, read: source, cite: [milne1978], range: 'x 0.9 to 1.1', how: '38 to 46 in midwinter on hill grass, 82 in July on pellets'}
@@ -381,6 +411,9 @@ constants:
   species.one_day: {status: prior, read: none, cite: [], range: '0 or 1', how: 'a switch: that the day is shared evenly between two places is assumed'}
   species.full: {status: published, read: secondhand, cite: [wickstrom1984, hudson1986, coughenour], range: '600 to 1900', how: 'elk; farm deer are said to need more'}
   species.heath_mix: {status: fitted, read: source, cite: [cuartas2000, jayakody2011], range: '0 to 4', how: '0, off: with 2 or 4 herds starve; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June'}
+  species.sward: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, fraser1994], range: '0, or 1 to 13', how: 'a switch, off; sheep 2.6 and 3.2 in late autumn, 13 in May; red deer stags 3.1 to 7.9, May to September; cattle 1 to 4.8; none under 900 kg live per ha, none in winter. The winter end is assumed 3, between November''s sheep; nobody measured it from December to February and the result hangs on it, so it is shown at 3 and at 10, neither adopted (docs/predictions.md 118, 119)'}
+  species.sward_june: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, fraser1994], range: '0, or 4 to 13', how: 'off; red deer stags 3.1 to 7.9 from May to September, sheep 13 in May; the slide by the sun is assumed'}
+  species.heath_days: {status: prior, read: none, cite: [], range: '0 to 1', how: 'off; at 1 heather is some 0.24 of what is eaten November to May on the ground made for Rum, 0.22 measured in winter and spring (staines1978)'}
   species.twig_half: {status: prior, read: none, cite: [], range: '1 to 20', how: 'a deer walks straight from plant to plant, so twigs run short only at a few kg/ha'}
   species.twig_mix: {status: fitted, read: source, cite: [dzieciolowski1967], range: '0.35 to 1.0', how: '0.5 to 0.7 is nearest to trees and shrubs in the diet by season'}
   species.leave: {status: prior, read: none, cite: [], range: '', how: 'stubble that cannot be bitten'}
@@ -402,6 +435,11 @@ constants:
   species.adult_lean_f: {status: prior, read: secondhand, cite: [mitchell1977], range: '75 to 90', how: 'the best-fed hill deer plus some'}
   species.adult_lean_m: {status: prior, read: secondhand, cite: [mitchell1977], range: '115 to 150', how: 'the best-fed hill deer plus some'}
   species.grow: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'until thin herds had weights by season as in table 9'}
+  species.snow_slow: {status: adapted, read: secondhand, cite: [robinson2011], range: '0.026 to 0.045', how: 'elk cows on grass, 0.5 to 23 cm, by the librarian; used only where snow is given'}
+  species.snow_dig: {status: prior, read: secondhand, cite: [schmidt1993, sweeney1984], range: '25 to 40', how: 'middle of a depth quoted for red deer and one seen in elk'}
+  species.snow_soft: {status: prior, read: none, cite: [], range: '1 to 8', how: 'so that nine tenths paw at 25 cm and a tenth at 40'}
+  species.shrub_tall: {status: prior, read: none, cite: [], range: '15 to 40', how: 'no depth is known for heather or bilberry; their own height, assumed'}
+  species.grow_m: {status: prior, read: none, cite: [], range: '0.3 to 1', how: 'off at 1; 0.52, with grow x0.75, fits stags shot at Glen Feshie (docs/predictions.md 104, 113)'}
   species.lean_first: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
   species.fat_first: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
   species.lean_taper: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
@@ -458,6 +496,7 @@ constants:
   species.accident_f: {status: prior, read: none, cite: [], range: '1 to 4 % a year', how: ''}
   species.accident_m: {status: prior, read: none, cite: [], range: '2 to 6 % a year', how: ''}
   species.newborn: {status: fitted, read: secondhand, cite: [guinness1978], range: '8 to 20 % in all', how: '0.18 of calves born 1971 to 1976 dead by the end of September, less 0.007 that die otherwise; 0.004 before (docs/predictions.md 82)'}
+  species.frail_at: {status: adapted, read: source, cite: [guinness1978, cluttonbrock1985], range: '0, or 7.1', how: 'off; 7.1 is the mean count of hinds, 57 to 117 on some 12 km2, in the years the calves behind frail were born, 1971 to 1976; that deaths go up in proportion is assumed, Rum has 0.08 at 7 and 0.21 at 13'}
   species.frail: {status: fitted, read: secondhand, cite: [guinness1978], range: '0 to 0.0016', how: '0.13 of those alive in autumn dead by the end of April, less 0.015 that die of hunger; 0.0015 before, by a column most likely misread (docs/predictions.md 82)'}
   species.rut_age: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}
   species.rut_from: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}
@@ -518,6 +557,11 @@ constants:
   supply.stubble: {status: prior, read: none, cite: [], range: '', how: ''}
   supply.mire: {status: published, read: source, cite: [holland2001], range: '0 or 1', how: 'fig. 5.13'}
   supply.patch: {status: prior, read: none, cite: [], range: '0 to 0.4', how: 'off: at 0.21, the spread between far-off sites, it changed crashes little (docs/predictions.md 72)'}
+  supply.thick: {status: prior, read: none, cite: [], range: '0 or 1', how: 'a switch, off; reckoning, not a number: a food''s thickness is its mass over the ground it grows on, weighed by mass where it grows on several'}
+  supply.berry: {status: adapted, read: secondhand, cite: [osipov2023], range: '0 or 325', how: 'off; one pine wood in north-east Russia held 497 kg/ha of bilberry, 375 without leaves, and 264 of cowberry'}
+  supply.bare: {status: adapted, read: secondhand, cite: [winterfloor], range: '0 or 1', how: 'a switch, off; closed broadleaved woods hold 15 to 100 kg/ha of live grass, sedge and herbs in late winter, by the librarian'}
+  supply.stand: {status: adapted, read: source, cite: [macarthur2011], range: '0 or 1', how: 'a switch, off; HEATHER on heath and wet ground; none on greens is assumed'}
+  supply.worth: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, eadie1968], range: '0 or 1', how: 'a switch, off; live and dead grass worth what was measured (standin.WORTH)'}
   supply.diet: {status: adapted, read: secondhand, cite: [wrightnafplio], range: '0 or 1', how: 'grass worth what hill sheep picked, month by month (standin.DIET)'}
   supply.chill: {status: prior, read: none, cite: [], range: '', how: 'for height'}
   supply.wind: {status: adapted, read: unread, cite: [semiadi1996], range: '0 to 8', how: '11 km/h at a deer''s height, assumed, at the paper''s 2.2 degrees for 6 km/h'}
@@ -547,11 +591,15 @@ tables:
   standin.GROW: {status: adapted, read: source, cite: [holland2001], what: 'share of the year''s growth by month; the shape from the source, the numbers assumed'}
   standin.LOSS: {status: adapted, read: source, cite: [holland2001], what: 'set to live and dead mass by month, table 5.7'}
   standin.MIRE: {status: adapted, read: source, cite: [holland2001], what: 'fig. 5.13'}
+  standin.WORTH: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, eadie1968], what: 'live and dead hill grass by month: May to November from nine diets of sheep and cattle, January to March as measured, April and December assumed'}
   standin.DIET: {status: adapted, read: secondhand, cite: [wrightnafplio], what: 'worth of grass as hill sheep picked it: February, March and May to July from the text, straight lines between assumed'}
   standin.DIGEST: {status: published, read: secondhand, cite: [eadie1968, milne1978, milne1974, holland2001], what: 'grass live and dead, and heather; browse is assumed'}
   standin.AIR: {status: measured, read: source, cite: [tiree], what: 'monthly means 1960 to 1985'}
   standin.AIR_SD: {status: measured, read: source, cite: [tiree], what: 'their spread'}
   standin.SHELTER: {status: prior, read: none, cite: [], what: 'share of cold kept off by ground'}
+  standin.FLOOR_LOSS: {status: adapted, read: secondhand, cite: [winterfloor], what: 'the loss follows from what is counted standing in October to November and February to March'}
+  standin.FLOOR_DEAD: {status: prior, read: none, cite: [], what: 'dead grass standing under trees: nobody weighed it; next to none by winter, assumed'}
+  standin.HEATHER: {status: adapted, read: source, cite: [macarthur2011], what: 'growth and loss of wealdplants.HEATHER, on the stand-in''s heath'}
   wealdplants.HEATHER: {status: adapted, read: source, cite: [macarthur2011], what: 'measured mass; the loss follows from it; not credited'}
   wealdplants.PLACES: {status: prior, read: none, cite: [], what: 'wetness and base status of the three grounds'}
   browse.REACH: {status: published, read: secondhand, cite: [harmergill2000], what: 'm, how high a red deer bites; range 1.6 to 2.0; leaders safe at about 2 m; seldom over 1.6 m by Renaud 2003'}

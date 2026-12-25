@@ -73,13 +73,6 @@ hester1999:
   link: 10.1046/j.1365-2664.1999.00387.x
   read: abstract
   used: deer and sheep eat alike shares of grass and heather, with no great shift as grass runs down
-jayakody2011:
-  authors: Jayakody, S.; Sibbald, A. M.; Mayes, R. W.; Hooper, R. J.; Gordon, I. J.; Lambin, X.
-  year: '2011'
-  title: Effects of human disturbance on the diet composition of wild red deer (Cervus elaphus)
-  link: 10.1007/s10344-011-0508-z
-  read: abstract
-  used: 'test: heather in the dung by season'
 latham1999:
   authors: Latham, J.; Staines, B. W.; Gorman, M. L.
   year: '1999'
@@ -272,6 +265,36 @@ jouven2006:
   link: 10.1111/j.1365-2494.2006.00515.x
   read: secondhand, in the public code of Y. Chemin's version
   used: 'rule: grazed grass stays younger and greener, in the stand-in'
+robinson2011:
+  authors: Robinson, Merrill
+  year: '2011'
+  link: https://doi.org/10.1111/j.1600-0706.2011.19408.x
+  read: as taken out by the librarian (snow-and-grazing-1.md)
+  used: 'constant: speed of feeding against depth of snow (snow_slow)'
+schmidt1993:
+  authors: Schmidt
+  year: '1993'
+  link: https://doi.org/10.1007/bf00323494
+  read: as taken out by the librarian (snow-and-grazing-1.md)
+  used: 'range: depth at which red deer stop digging (snow_dig)'
+sweeney1984:
+  authors: Sweeney, Sweeney
+  year: '1984'
+  link: https://doi.org/10.2307/1381113
+  read: as taken out by the librarian (snow-and-grazing-1.md)
+  used: 'range: depth at which elk stop digging (snow_dig)'
+winterfloor:
+  authors: Pitman, Broadmeadow; Rawlik and others; Jagodzinski and others
+  year: '2013 to 2021'
+  link: https://doi.org/10.1007/s10021-021-00658-0
+  read: as taken out by the librarian (winter-wood-floor-1.md)
+  used: 'constant: how the floor under trees dies back (FLOOR_LOSS)'
+osipov2023:
+  authors: Osipov
+  year: '2023'
+  link: 10.1590/01047760202329013107
+  read: as taken out by the librarian (deer-winter-1.md)
+  used: 'constant: weight of bilberry and cowberry under pine (berry)'
 macarthur2011:
   authors: Mac Arthur, A.
   year: '2011'
@@ -475,7 +498,7 @@ cuartas2000:
   read: source
   used: 'constants: heath_mix; red deer ate 27 % grass on one site, 44 to 48 % on another, June and July, a fifth of the ground grass'
 jayakody2011:
-  authors: Jayakody, S. and others
+  authors: Jayakody, S.; Sibbald, A. M.; Mayes, R. W.; Hooper, R. J.; Gordon, I. J.; Lambin, X.
   year: '2011'
   title: 'Effects of human disturbance on the diet composition of wild red deer (Cervus elaphus)'
   link: 'https://doi.org/10.1007/s10344-011-0508-z'
@@ -561,3 +584,27 @@ heydon1993:
   link: 10.2307/2389890
   read: 'as taken out by the librarian (hinds-short-grass-1.md)'
   used: 'check: what hinds eat in a day on two swards in October'
+fraser1994:
+  authors: Fraser, M. D.
+  year: '1994'
+  link: https://era.ed.ac.uk/handle/1842/14876
+  read: 'as taken out by the librarian (live-dead-diet-1.md)'
+  used: 'constant, off: how readily live grass is picked out of dead (sward), red deer stags'
+grant1985:
+  authors: Grant, S. A.; et al.
+  year: '1985'
+  link: 10.2307/2260163
+  read: 'as taken out by the librarian (live-dead-diet-1.md), off a chart'
+  used: 'constant, off: how readily live grass is picked out of dead (sward), sheep and cattle'
+hodgson1991:
+  authors: Hodgson, J.; et al.
+  year: '1991'
+  link: 10.2307/2404126
+  read: 'as taken out by the librarian (live-dead-diet-1.md)'
+  used: 'constant, off: how readily live grass is picked out of dead (sward), sheep and cattle'
+staines1978:
+  authors: Staines, B. W.; Crisp, J. M.
+  year: '1978'
+  link: 10.1111/j.1469-7998.1978.tb03325.x
+  read: secondhand
+  used: heather in what hinds ate on Rum in winter and spring, against heath_days

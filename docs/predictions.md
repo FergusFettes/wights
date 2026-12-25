@@ -3299,3 +3299,20 @@ Left out of 125's intake: `full`, the kg per ha of a food from which a deer bite
 **How it is read:** `thick` is no number, it is reckoning. If it alone reaches 0.144 and 0.96 on two of three places it carries it, and goes to the reviewer as a change of default with its price on everything else. If it lifts but falls short, it is still a fault to mend, and not the whole cause. If the marks are reached at one end of `full` and not the other, it hangs on a number taken from elk: I say so and stop. **No end is taken because hinds live by it.**
 *Against it:* `thick` made herds on even ground too many (103: 28 per km2 for 17). So unshot numbers must be looked at before any default is asked for.
 Cost: rung 2, 9 jobs of about 3 min on 2 cores, laptop queue.
+
+**What happened, 127: nothing reaches the marks, and what stands largest behind it was never measured. I stop.** Mean of three seeds, hinds' growth a year and prime hinds living:
+
+| | plain | thick | full 600 | full 1900 | thick, full 600 | hunger 0.02 | hunger 0.08 |
+|---|---|---|---|---|---|---|---|
+| Breckland 30 km | 0.045, 0.89 | 0.070, 0.91 | 0.074, 0.91 | **-0.137**, 0.79 | 0.094, 0.92 | 0.053, 0.91 | 0.034, 0.88 |
+| Arran | -0.028, 0.85 | 0.003, 0.87 | -0.008, 0.87 | **-0.140**, 0.80 | 0.017, 0.88 | -0.016, 0.87 | -0.025, 0.84 |
+| Humber | 0.091, 0.91 | 0.095, 0.92 | 0.102, 0.92 | **-0.035**, 0.89 | 0.112, 0.93 | 0.094, 0.92 | 0.081, 0.91 |
+
+- **`thick` is a fault of reckoning and helps, but is not the cause:** growth +0.02 to 0.04 on Breckland and Arran at every seed, nothing sure on the Humber. Told 0.04 to 0.08, and that it might pass on the Humber: both wrong. It waits with the wet-ground fault for the next change of default, unshot numbers first.
+- **`full` moves growth by 0.14 to 0.21 a year from end to end,** more than any other single number of the body in 125 to 127. No end of it reaches the marks, so the letter of the rule (one end passes, the other not) is not met; but nothing else can be judged while it stands so wide.
+- **It is not measured where it matters.** Its range is from elk. Red deer hinds themselves (Heydon 1993, held) were watched at 701 kg per ha and more and ate little over half of what our rule lets them bite there: that speaks for the bad end. Ours live on 60 to 430. Two searches found no red deer on so little.
+- Hunger's ends move prime hinds by 0.02 to 0.03 on Breckland and Arran, told 0.01 or less.
+
+**The chapter, 125 to 127.** A thin herd in wild wood does not reach Rum's growth by food twice over, by the best body measured, by where homes lie, by the bite put right, or by a slower hunger, each alone. Food twice does most (+0.04 to 0.08). On Arran the mark was not fair: unshot herds stand near 1 per km2 there, so 0.7 is not few. And Rum is open hill with lawns; that red deer in a closed wild wood grow as Rum's did is itself assumed, by me.
+**What would open it again:** hinds' intake on 50 to 500 kg per ha of grass; or a count of red deer few in a closed wood with neither guns nor wolves.
+**The wolves are not asked again:** nothing was mended that could change their answer.

@@ -3027,3 +3027,12 @@ Heather agrees with the count, and must, for our gut and its worth come from the
 **What is not known, and it matters most:** how much of a hind's January grass is live. Ours take live three times as readily as it stands (0.22 of the stand, 0.46 of the mouthful). The factor is from sheep in late autumn and stags in summer; nobody measured it in winter. By our own sums a hind on grass alone gets 0.44 MJ, the low end of the need, from a mouthful 0.73 live, which asks for a factor near 10; and the middle estimate, 0.50, needs one all but wholly live. Heather in the diet asks for more still. The nitrogen in the rumens of Rum's hinds, 1.7 % of the food in February, says they picked well above the stand, not how far. **Not turned**, for it would be turned to make hinds live.
 
 So three things remain, and nothing held tells them apart: wild hinds pick live far better in winter than we let them, or burn less than the 0.44 to 0.57 put together from other deer, or found green food that our ground lacks.
+
+**The live share of a winter diet: a gap.** By the librarian (live-dead-diet-1.md), nobody measured it from December to February beside what stood, for sheep or deer. Nearest: sheep at Glensaugh in 1982 (Lippert), 5 to 13 % of the stand live, their diet by digestibility nearly all live in late January and a third to three quarters live by 20 February: they pick live, how strongly is not told (5 to no limit). So 3 in winter is an assumption, no more.
+
+## 118. Does our winter hang on how readily hinds take live grass? (forecast)
+
+`sward`, the winter end of it, at 1.5, 5 and 10 beside 3; June stays at 8. The 16 bodies of 116 where few, paired, the count of births and deaths of 115. The factor is not chosen by this: it is asked whether the result hangs on a number nobody measured. **It does if the middle body's growth moves by 0.02 a year or more, or grown hinds' yearly survival by 0.02, between 1.5 and 10.**
+
+*Told:* it does. Growth 0.05, 0.09, 0.11, 0.13; hinds of two to eight 0.90, 0.93, 0.95, 0.96.
+Cost: rung 2, 5 min, 4 cores, 16 bodies x 3.

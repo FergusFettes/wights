@@ -2606,7 +2606,7 @@ Cost: rung 3, 5 min for the short start, 60 in all on the laptop, 4 cores, 0 gpu
 
 None of 14 dies out; the least ends at 14 deer per km2. The worst winter a herd meets takes 0.16 to 0.56 of it, for 0.23 to 0.90. So the crashes were mostly a want of food that stands: heather stood at a quarter of what is measured and died back all winter. Shot hinds are still met: with a calf 0.89, 0.85, 0.86 left in February, March and May (Rum 0.90, 0.87, 0.87), without 0.91, 0.87, 0.84 (0.86, 0.85, 0.84), though `keep_winter` was fitted before.
 
-**Against it.** Over ten years on Rum the gain does not show: the worst body's prime hinds are better (0.65 for 0.47), the middle one is not. Herds left alone now stand high, a middle of 28 deer per km2 and five of 14 over 50, where Rum's levelled near 27. Calves dead at 13 hinds per km2 are still 0.28 for 0.21, the rate being 97's. That greens carry no heather is assumed, and the bodies were picked under the old heather. Even ground has the stand-in's food and is not touched by this.
+**Against it.** Over ten years on Rum the gain does not show: the worst body's prime hinds are better (0.65 for 0.47), the middle one is not. Herds left alone now stand high, a middle of 28 deer per km2 and four of 14 over 50, where Rum's levelled near 27. Calves dead at 13 hinds per km2 are still 0.28 for 0.21, the rate being 97's. That greens carry no heather is assumed, and the bodies were picked under the old heather. Even ground has the stand-in's food and is not touched by this.
 
 ## 103. A bite as thick as the patch, and heather as measured, on even ground (forecast)
 
@@ -2649,6 +2649,23 @@ If it fails, that was the second try: I stop on the brake and write down why.
 Cost: rung 3, 40 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
 
 **Fitted and frozen, 104, before any mark was looked at but calving at three in the fit's own four bodies** (`scripts/age_fit.py`): **`grow` x0.63** (0.59 to 0.67 within 0.005 of the best), **`grow_m` 0.62** (their product 0.39, 0.38 to 0.41). Weight by age, one to eight, off by 0.057 and 0.056 (log, root mean square) for 0.137 and 0.325: hinds from 9 % too light at two to 9 % too heavy at eight, stags within 8 %. Hinds in milk are still some 5 to 22 % too heavy.
+
+**What happened, 104: marks 1, 3 and 4 pass, half of 2 FAILS.** Food of 103, 14 bodies:
+
+| mark | asked | before | got | told | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71; Rum 0.61 | 0.63 | 0.64 (0.50 to 0.81) | passes | passes |
+| calves' winter, first three | 0.82 to 0.92; Rum 0.87 | 0.88 | 0.88 (0.75 to 0.99) | passes | passes |
+| prime hinds' worst winter | 0.87; Rum 0.92 | 0.86 | **0.91** (0.55 to 0.97) | passes | passes |
+| hinds over ten years | x1.0 to x2.7; Rum x2.22 | x1.74 | x1.70 (0.51 to 2.57) | x1.4 | passes |
+| 2. calving at three, 10 and more hinds per km2 | 0.10 to 0.28; Rum 0.19 | 0.40 to 0.46 | 0.11 | 0.18 | passes, at the edge |
+| under 9 | 0.45; Rum 0.75, 0.50 | 0.51 to 0.65 | **0.28** | 0.42 | FAILS |
+| 3. even ground, heavy winters | 1.5 in 100, none under 2 deer | 1.0 | 0.47, least 15 deer | 1.0 | passes |
+| 4. there, herds with a middle over 40 | fewer than 11; range under 0 | 11 | **5**, none over 50; 8.8 fewer deer per km2 (5.7 to 11.8) | 6 | passes |
+
+"Before" is 102 for Rum's marks and 103 for even ground; calving at three from four bodies. Told beside: Rum's ground, 100 years, 2 heavy winters of 1,344 for 4, and 4.8 fewer deer per km2 (2.1 to 7.6); a herd's middle is 25 there, and in the exam 26.7 in October 1984, where Rum had some 26. Four of 14 still have a middle over 40 there.
+
+**What it cannot do:** let hinds of three calve when hinds are few. Rum's first two years stand on few hinds, but 0.28 is too low by any reading: a two-year hind of ours is 10 % too light with that one growth, whatever the room, so real growth must answer to room more than ours does. Hinds over three calve less than Rum's too, without a calf 0.82 for 0.87 and more. Both were the price of right weights in a crowd. **This was the second try; there is no third.** The brake stays as it is.
 
 ## 105. Poland's year again, with the shrubs that stood there (forecast)
 

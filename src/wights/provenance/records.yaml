@@ -338,6 +338,14 @@ rules:
     read: source
     how: palimpsest's joining of deer, plants and trees, written again here; water and weather are the place's mean of about ten years under its own trees, and years differ by wights' own spreads alone
     numbers: {300.0: least reach of seed in m, 1.5: the same in cells, 72: months until ungrazed twig is steady, 0.9: gut room of twig, 1.0e-12: guard, 1.0e-9: guard, 100.0: cm in a m, 1.0e+4: m2 in a ha}
+  wolves by the pack:
+    code: [wolves.Wolves.__post_init__, wolves.Wolves._spring, wolves.Wolves.month, wolves.Wolves._hunt]
+    equation: 'found = wants x D / (D + half), D deer per km2 of its ground; deer drawn from there one after another by age and thinness until that is eaten; risks of death over how well fed'
+    status: prior
+    cite: [hebblewhite2013, smith2004, nowakmyslajek2016]
+    read: secondhand
+    how: the form of the kill rate is adapted from elk, the rest assumed. Off unless called. Leavers fill empty ground, on the mainland a pair from outside does. No fear, no other prey, no scavengers, no people
+    numbers: {11: key of a draw, 12: key of a draw and months, 50: rounds to even the grounds, 1.0e+6: m2 in a km2, 2.0: reach past its ground in area, 100: ha in a km2}
   a herd held at a number:
     code: [held.hold, held._take, held._lot, held._left]
     equation: 'once a year, at the end of October, animals taken at random, each with the same chance, until the number stands'
@@ -417,11 +425,22 @@ rules:
 
 plumbing: [coarse.Coarse.n, coarse.save, coarse.load, herd.Land.seen, herd.Land.shape, herd.Herd.__init__, herd.Herd.n, herd.Herd.add, herd.Herd.reorder, herd.Herd.kg, herd.Herd.fat_share, herd.Herd.ha, herd.Herd.put_stock,
            herd.Herd.standing, herd.Herd.step, herd.Herd.retell, engine._note, engine._set_out, engine._day_end, herd.Herd.body_joules, herd.Herd.books, herd.Herd.state, herd.Herd.load, standin.Square.state, standin.Square.load, wealdplants.WealdPlants._month,
-           wealdplants.WealdPlants._cells, wealdplants.WealdPlants._held, arena._code, arena._under, arena.Arena.state, arena.Arena.load, arena.arena, arena.make]
+           wealdplants.WealdPlants._cells, wealdplants.WealdPlants._held, arena._code, arena._under, arena.Arena.state, arena.Arena.load, arena.arena, arena.make, wolves.Pack.n, wolves.Wolves.n]
 
 implied: {}
 
 constants:
+  wolf.ground: {status: adapted, read: unread, cite: [jedrzejewski2007], range: '120 to 350', how: 'km2 to a pack: falls with prey and rises northward, 370 at 50 N with 100 kg of prey per km2; ends as told for middle Europe, 100 to 350, by dbb-wolf.de'}
+  wolf.eats: {status: adapted, read: unread, cite: [smith2004], range: '2.4 to 5', how: 'kg per wolf per day of elk in winter, scavengers taken off; ends assumed; the same all year is assumed'}
+  wolf.half: {status: adapted, read: source, cite: [hebblewhite2013], range: '0.2 to 1.5', how: 'wolves of Banff stood at half their most at 0.34 elk per km2 (from a and h); twice that for deer of half the weight, and used for what a wolf finds, which is not the same thing'}
+  wolf.edible: {status: prior, read: none, cite: [], how: 'share of live weight eaten'}
+  wolf.calf: {status: adapted, read: unread, cite: [smith2004], range: '2 to 6', how: 'calves were 0.43 of elk killed in winter; as if about 0.18 of the living, which is assumed'}
+  wolf.old: {status: adapted, read: unread, cite: [smith2004], range: '1.5 to 6', how: 'cows killed were 14 years old on average, those shot 6; the number is assumed'}
+  wolf.thin: {status: prior, read: none, cite: [], range: '1 to 8', how: 'direction only: kills rise as winter goes on'}
+  wolf.litter: {status: published, read: unread, cite: [nowakmyslajek2016], range: '4 to 6', how: 'western Poland, May; ends assumed'}
+  wolf.pups_live: {status: published, read: unread, cite: [nowakmyslajek2016], range: '0.3 to 0.7', how: 'the same, May to the end of November; ends assumed'}
+  wolf.lives: {status: adapted, read: unread, cite: [marucco2009], range: '0.67 to 0.90', how: '0.82 in the western Alps, 0.78 and 0.67 in two studies in Minnesota, met on a search page'}
+  wolf.leaves: {status: prior, read: none, cite: [], range: '0.3 to 0.8', how: 'most have left by two years'}
   default_read: {species.Species: none, coarse.Leaving: none, reluctance.Water: none, standin.Supply: none}
   species.keep_summer: {status: published, read: source, cite: [haggarty1998, fennessy1981], range: '0.63 to 0.80', how: 'five free hinds, doubly labelled water; low end stags fed outdoors'}
   species.keep_winter: {status: adapted, read: secondhand, cite: [simpson1978, fennessy1981, arnold2004], range: '0.45 to 0.57', how: '0.45 to 0.55 in chambers, 0.57 in pens; moved from 0.45 to 0.50 after seeing herds'}
@@ -600,6 +619,14 @@ tables:
   arena.SETTLE: {status: prior, read: none, cite: [], what: 'years of the ground plants alone, and then of each herd, before a place is kept'}
   arena.ROUND_M: {status: prior, read: none, cite: [], what: 'm round water a deer walks sooner than swim, as palimpsest has it'}
   arena.TODAY: {status: prior, read: none, cite: [], what: 'the working body, on or off by name; its numbers are recorded under species'}
+  wolves.LIMITS: {status: prior, read: none, cite: [], what: 'the two ends of each number of a pack; those with a source stand under wolf'}
+  wolves.FEW: {status: prior, read: none, cite: [], what: 'the ends that take fewest deer'}
+  wolves.MANY: {status: prior, read: none, cite: [], what: 'the ends that take most'}
+  wolves.OLD_AT: {status: prior, read: none, cite: [], what: 'years from which a deer is old to a wolf'}
+  wolves.FAT: {status: prior, read: none, cite: [], what: 'fat share of a deer in good order'}
+  wolves.PUP_EATS: {status: prior, read: none, cite: [], what: 'a pup''s wants by month, of a grown wolf''s'}
+  wolves.WORST: {status: prior, read: none, cite: [], what: 'least fed that deaths are reckoned from'}
+  wolves.FOUND: {status: prior, read: none, cite: [], what: 'wolves that make a pack; no kinship or sex told'}
   flock.EWE: {status: prior, read: none, cite: [], what: 'kg dry a day: 65 g per kg^0.75, between 60.5 and 70.0 of ewes on autumn pasture at two heights, from a summary; at 60 kg, assumed'}
   flock.LAMB: {status: prior, read: none, cite: [], what: 'kg dry a day: the same at 25 kg, assumed; milk not taken off'}
   flock.LAMBS: {status: prior, read: none, cite: [], what: 'months with lambs, May to September'}

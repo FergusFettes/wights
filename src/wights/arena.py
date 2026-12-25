@@ -1,5 +1,5 @@
 """Standing places, grown woods and settled herds kept warm: arena("rannoch") is a real 10 km square with weald's trees and ground plants and today's deer, ready to live its next month.
-Places: lakes, humber, breckland, rannoch, arran. Made by scripts/arena_ground.py and `python -m wights.arena PLACE SEED`, kept in ~/.cache/wights/arena; one made by other code is refused.
+Places: lakes, humber, breckland, rannoch, 10 km; arran, the island; breckwide, 30 km about breckland. Made by scripts/arena_ground.py and `python -m wights.arena PLACE SEED`, kept in ~/.cache/wights/arena; one made by other code is refused.
 Every year has the place's mean weather and water but for wights' own spread of warmth and growth between years. Which rules grew the trees stands in `head`; needs weald at `head["versions"]["weald"]`."""
 
 import ast
@@ -26,7 +26,7 @@ from .start import founders
 from .wealdplants import WealdPlants
 
 HOME = Path(os.environ.get("WIGHTS_CACHE", "~/.cache/wights")).expanduser() / "arena"
-PLACES = ("lakes", "humber", "breckland", "rannoch", "arran")
+PLACES = ("lakes", "humber", "breckland", "rannoch", "arran", "breckwide")
 KINDS = (*wealdplants.KINDS, "browse")
 BROWSE = len(KINDS) - 1
 DEER = {"low": 2.0, "high": 10.0}  # per km2 of walkable land, each autumn, of the two settled herds
@@ -224,20 +224,22 @@ class Arena:
             self.took = browse.effect(browse.split(self.eaten, self.offer, self.choice))
             self.came, self.let = keep * self.came + self.wood.live(self.took), keep * self.let + self.took["est_scale"]
 
-    def month(self, held=None):
-        """One month: held is the most deer per km2 left each autumn, None for none taken."""
+    def month(self, held=None, first=None):
+        """One month: held is the most deer per km2 left each autumn, None for none taken. first: called before the deer feed, as Wolves.month."""
         h, m = self.herd, self.herd.month % 12
         if m == 0:
             self.greet()
         if m == NOVEMBER and held is not None:
             self.culled += len(hold(h, held))
+        if first:
+            first()
         out = h.step(self.plants.food(h.month, h.standing))
         self.eaten += out.eaten[..., BROWSE] / h.ha
         if m == DECEMBER:
             self.part()
         return out
 
-    def year(self, held=None) -> dict:
+    def year(self, held=None, first=None) -> dict:
         """Twelve months from January, told in a row: deer per km2 at the end of October and of the year, born, died and taken per km2, the leanest month's fat in %, kg per ha a year of young trees offered and eaten,
         and stems per ha of land by height and kind."""
         if self.herd.month % 12:
@@ -247,7 +249,7 @@ class Arena:
         for m in range(12):
             if m == NOVEMBER:
                 october = self.herd.n
-            out = self.month(held)
+            out = self.month(held, first)
             born, died = born + out.births, died + len(out.deaths)
             fat.append(100 * float(self.herd.fat_share.mean()) if self.herd.n else np.nan)
         stems, _, tall = self.stems

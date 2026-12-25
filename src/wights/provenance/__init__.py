@@ -10,10 +10,11 @@ from ..coarse import Leaving
 from ..reluctance import Water
 from ..species import Species
 from ..standin import Supply
+from ..wolves import Ways
 from .walk import STATUSES, Book
 
 HERE = Path(__file__).parent
-MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants", "browse", "pasture", "held", "flock", "arena")
+MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants", "browse", "pasture", "held", "flock", "arena", "wolves")
 # Names, indices, and copies of recorded numbers.
 NOT_RULES = {
     "engine": {"ACCIDENT", "NEWBORN", "HUNGER", "LEFT", "DROWNED", "CAUSES", "EATEN", "KEEP", "COLD", "WALK", "WOMB_HEAT", "MILK_HEAT", "LAID_HEAT", "DEAD", "BOOK",
@@ -21,11 +22,11 @@ NOT_RULES = {
     "species": {"RED_DEER"},
     "coarse": {"_COMPILED_WITH", "CLASS", "FINE", "PARTS", "LIVE", "CALVE", "SEX", "SHIFT", "SWIM", "SINK", "TAIL", "GO", "HOW_FAR", "ROAD", "LOOK", "RING"},
     "passing": {"BODY"}, "reluctance": {"TAGS", "LEVELS", "GROUPS", "NEVER"}, "herd": {"MONTH_DAYS", "FIRST_DAY", "COLS", "MG", "SEEN"},
-    "standin": {"KINDS", "GROUNDS"}, "wealdplants": {"KINDS"}, "arena": {"HOME", "PLACES", "KINDS", "BROWSE", "EATERS", "NOVEMBER", "DECEMBER", "CODE"},
+    "standin": {"KINDS", "GROUNDS"}, "wealdplants": {"KINDS"}, "arena": {"HOME", "PLACES", "KINDS", "BROWSE", "EATERS", "NOVEMBER", "DECEMBER", "CODE"}, "wolves": {"MAY", "NOVEMBER", "APRIL", "TO_NOVEMBER"},
 }  # fmt: skip
 # Classes whose defaults are numbers of the model: by module, and the name their fields go by in records.yaml.
 FIELDS = {"species.Species": ("species", Species._field_defaults), "coarse.Leaving": ("leaving", Leaving._field_defaults), "reluctance.Water": ("water", Water._field_defaults),
-          "standin.Supply": ("supply", {k: f.default for k, f in Supply.__dataclass_fields__.items()})}  # fmt: skip
+          "wolves.Ways": ("wolf", {k: f.default for k, f in Ways.__dataclass_fields__.items()}), "standin.Supply": ("supply", {k: f.default for k, f in Supply.__dataclass_fields__.items()})}  # fmt: skip
 
 
 def _given():
@@ -53,7 +54,7 @@ def missing() -> dict[str, list]:
             for n in c.body if isinstance(n, ast.AnnAssign) and n.value is not None and any(isinstance(x, ast.Constant) and type(x.value) in (int, float) for x in ast.walk(n.value))]  # fmt: skip
     return BOOK.missing() | {
         "defaults with no record": sorted(f"{short}.{k}" for short, values in FIELDS.values() for k in values if f"{short}.{k}" not in rec["constants"]),
-        "classes with numbers, not in FIELDS": sorted(set(bare) - set(FIELDS) - {"herd.Food", "herd.Land"}),
+        "classes with numbers, not in FIELDS": sorted(set(bare) - set(FIELDS) - {"herd.Food", "herd.Land", "wolves.Pack", "wolves.Wolves"}),
         "cited and not listed": sorted({k for part in ("rules", "constants", "tables") for name, r in rec[part].items() if name != "default_read" for k in r["cite"]} - set(known)),
         "texts broken by a comma, to be quoted": sorted(f"{name}: {n}" for name, r in rec["rules"].items() for n in r.get("numbers", {}) if isinstance(n, str)),
         "read, and no source to read": sorted(name for part in ("rules", "constants", "tables") for name, r in rec[part].items() if name != "default_read" and r["read"] != "none" and not r["cite"]),

@@ -1,5 +1,5 @@
 """Grow and file the ground and wood of a standing place (src/wights/arena.py). Run with palimpsest's own Python, which knows ground, weather and wood; it changes nothing there:
-python scripts/arena_ground.py lakes|humber|breckland|rannoch|arran SEED [YEARS] [CELL]"""
+python scripts/arena_ground.py lakes|humber|breckland|rannoch|arran|breckwide SEED [YEARS] [CELL]"""
 
 import dataclasses
 import json
@@ -16,14 +16,14 @@ from palimpsest.models.ground import TREE_FIELDS
 from scipy import ndimage
 
 BOXES = {"lakes": (327_000, 507_000), "humber": (480_000, 418_000), "breckland": (582_000, 278_000), "rannoch": (253_270, 749_202)}  # as palimpsest's tools/shock.py
-ARRAN = (185_000, 619_000, 207_000, 653_000)  # the whole island, wold's box
+WIDE = {"arran": (185_000, 619_000, 207_000, 653_000), "breckwide": (572_000, 268_000, 602_000, 298_000)}  # the whole island, wold's box; 30 km about Breckland's
 HOME = Path(os.environ.get("WIGHTS_CACHE", "~/.cache/wights")).expanduser() / "arena"
 
 
 def main(place, seed, years=600, cell=250):
     t0, seed, years, cell = time.time(), int(seed), int(years), int(cell)
-    if place == "arran":
-        box = list(ARRAN)
+    if place in WIDE:
+        box = list(WIDE[place])
     else:
         x, y = (round(v / cell) * cell for v in BOXES[place])
         box = [x, y, x + 10_000, y + 10_000]

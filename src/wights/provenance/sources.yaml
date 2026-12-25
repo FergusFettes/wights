@@ -608,3 +608,38 @@ staines1978:
   link: 10.1111/j.1469-7998.1978.tb03325.x
   read: secondhand
   used: heather in what hinds ate on Rum in winter and spring, against heath_days
+hebblewhite2013:
+  authors: Hebblewhite, M.
+  year: '2013'
+  title: Consequences of ratio-dependent predation by wolves for elk population dynamics
+  link: https://www.umt.edu/ungulate-ecology-lab/files/pe_hebblewhite_ratiodependencewolfelk_2013.pdf
+  read: part
+  used: 'rule: how a pack''s finds and number level off as deer thicken (wolves)'
+smith2004:
+  authors: Smith, D. W.; Murphy, K. M.; Guernsey, D. S.; Drummer, T. D.
+  year: '2004'
+  title: Wolf-prey interactions in Yellowstone National Park
+  link: https://arc.lib.montana.edu/ojs/index.php/IJS/article/view/2630/2277
+  read: abstract, all there is
+  used: 'rule: kg a wolf eats a day in winter, calves and old hinds first (wolves)'
+nowakmyslajek2016:
+  authors: Nowak, S.; Mysłajek, R. W.
+  year: '2016'
+  title: Wolf recovery and population dynamics in Western Poland, 2001-2012
+  link: 10.1007/s13364-016-0263-3
+  read: abstract, as a search page gave it
+  used: 'rule: pups in May and those alive in November; test: wolves to a pack'
+marucco2009:
+  authors: Marucco, F.
+  year: '2009'
+  title: Spatial population dynamics of recolonizing wolves in the Western Alps
+  link: https://scholarworks.umt.edu/etd/903
+  read: abstract, its survival figures from a search page
+  used: 'rule: a grown wolf''s chance of a year'
+jedrzejewski2007:
+  authors: Jędrzejewski, W.; Schmidt, K.; Theuerkauf, J.; Jędrzejewska, B.; Kowalczyk, R.
+  year: '2007'
+  title: "Territory size of wolves Canis lupus: linking local (Białowieża Primeval Forest, Poland) and Holarctic-scale patterns"
+  link: 10.1111/j.0906-7590.2007.04826.x
+  read: abstract, as a search page gave it
+  used: 'rule: ground of a pack'

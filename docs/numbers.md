@@ -8,9 +8,9 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
-| rules | 6 | 3 | 15 | 22 | 6 | 52 |
-| constants | 12 | 33 | 36 | 68 | 22 | 171 |
-| tables | 4 | 6 | 15 | 23 | 12 | 60 |
+| rules | 6 | 3 | 15 | 23 | 6 | 53 |
+| constants | 12 | 35 | 42 | 71 | 22 | 182 |
+| tables | 4 | 6 | 15 | 31 | 12 | 68 |
 
 ## Red deer, `species.py`
 
@@ -211,6 +211,14 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `arena.SETTLE` | years of the ground plants alone, and then of each herd, before a place is kept | in the code | assumed |  |
 | `arena.ROUND_M` | m round water a deer walks sooner than swim, as palimpsest has it | in the code | assumed |  |
 | `arena.TODAY` | the working body, on or off by name; its numbers are recorded under species | in the code | assumed |  |
+| `wolves.LIMITS` | the two ends of each number of a pack; those with a source stand under wolf | in the code | assumed |  |
+| `wolves.FEW` | the ends that take fewest deer | in the code | assumed |  |
+| `wolves.MANY` | the ends that take most | in the code | assumed |  |
+| `wolves.OLD_AT` | years from which a deer is old to a wolf | 10 | assumed |  |
+| `wolves.FAT` | fat share of a deer in good order | 0.1 | assumed |  |
+| `wolves.PUP_EATS` | a pup's wants by month, of a grown wolf's | in the code | assumed |  |
+| `wolves.WORST` | least fed that deaths are reckoned from | 0.25 | assumed |  |
+| `wolves.FOUND` | wolves that make a pack; no kinship or sex told | 2 | assumed |  |
 | `flock.EWE` | kg dry a day: 65 g per kg^0.75, between 60.5 and 70.0 of ewes on autumn pasture at two heights, from a summary; at 60 kg, assumed | 1.4 | assumed |  |
 | `flock.LAMB` | kg dry a day: the same at 25 kg, assumed; milk not taken off | 0.73 | assumed |  |
 | `flock.LAMBS` | months with lambs, May to September | in the code | assumed |  |
@@ -314,6 +322,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | stand-in food on other ground | open ground x (1 - crowns) and woodland floor x crowns, each with the growth of its kind; browse as given | 72 months until ungrazed grass is steady | assumed |  | the stand-in's own food, moved to a place given from outside; open grass under light crowns is taken as a wood's | `pasture.Pasture.__init__`, `pasture.Pasture.lay`, `pasture.Pasture._ungrazed`, `pasture.Pasture.air`, `pasture.Pasture.food` |
 | weald's plants as food | weald's ground layer by month; digestible as weald says | 30 years weald's plants grow first; 2000.0 mm of rain; 1e-30 guard; 0.95 most lost in a month; 0.45 digestible where weald has none standing; 0.3 digestible dead where none stands; 0.15 least digestible; 0.85 most digestible; 0.75 gut room of heather | adapted, read there | weald | weald e6bec75; the stand-in's woods count as heath | `wealdplants.WealdPlants.__init__`, `wealdplants.WealdPlants.standing`, `wealdplants.WealdPlants.food` |
 | a real place, its trees, plants and herd lived together | each January the trees tell shade, shelter and browse on offer; twelve months of plants and deer; each December the trees live the year with the share bitten of each kind | 300.0 least reach of seed in m; 1.5 the same in cells; 72 months until ungrazed twig is steady; 0.9 gut room of twig; 1e-12 guard; 1e-09 guard; 100.0 cm in a m; 10000.0 m2 in a ha | adapted, read there | weald | palimpsest's joining of deer, plants and trees, written again here; water and weather are the place's mean of about ten years under its own trees, and years differ by wights' own spreads alone | `arena.Ground.__init__`, `arena.Ground.static`, `arena.Ground.forcing`, `arena.Ground.accept`, `arena.Wood.__init__`, `arena.Wood.live`, `arena.Wood._stems`, `arena.Wood.young`, `arena.Wood.shade`, `arena.Wood.basal`, `arena.Plants.__init__`, `arena.Plants.lay`, `arena.Plants.settled`, `arena.Plants.air`, `arena.Plants.much`, `arena.Plants._month`, `arena.Plants.standing`, `arena.Plants.food`, `arena.Arena.__init__`, `arena.Arena.greet`, `arena.Arena.part`, `arena.Arena.month`, `arena.Arena.year` |
+| wolves by the pack | found = wants x D / (D + half), D deer per km2 of its ground; deer drawn from there one after another by age and thinness until that is eaten; risks of death over how well fed | 11 key of a draw; 12 key of a draw and months; 50 rounds to even the grounds; 1e+06 m2 in a km2; 2.0 reach past its ground in area; 100 ha in a km2 | assumed, as another quotes it | hebblewhite2013, smith2004, nowakmyslajek2016 | the form of the kill rate is adapted from elk, the rest assumed. Off unless called. Leavers fill empty ground, on the mainland a pair from outside does. No fear, no other prey, no scavengers, no people | `wolves.Wolves.__post_init__`, `wolves.Wolves._spring`, `wolves.Wolves.month`, `wolves.Wolves._hunt` |
 | a herd held at a number | once a year, at the end of October, animals taken at random, each with the same chance, until the number stands | 15485863 apart for the taking; 100 ha in a km2 | assumed |  | a stand-in for wolves and hunters; real ones choose by age, sex and place | `held.hold`, `held._take`, `held._lot`, `held._left` |
 | hinds and stags shot each to a number | stags before October and hinds before December, of a year and over, until the number of each stands; the next taken by lot, weight prime for a stag of 5 years or more, 1 for all others; a shot hind's calf of the year goes with chance calf_too | 3.0 times as likely a grown stag is taken; 1.0 chance that the calf goes too; 5 years at which a stag is grown | assumed |  | no bag by sex and age is held. Both numbers left, prime (1 to 10) and calf_too (0 to 1) are settings, to be set on real bags; no place, no choice by weight, no wounding, no fear of the gun | `held.shoot` |
 | sheep as a flock of a given number | each month ewes x days x (EWE + lambs x LAMB) kg, off the ground before the deer choose; heather by HEATHER_PART at the grass standing, the rest live grass, with dead by DEAD_TOO; what one food lacks is sought in the others, down to species.leave | 100 ha in a km2; 1e-09 guard; 1.0 lambs for each ewe | assumed, as another quotes it | armstrong1997, milne1991, milnegrant1987 | off unless called. How many ewes, lambs and where are settings, assumed until counts by place and year are held; spread by live grass is assumed. No browse, no hunger or death, no feed bought, no dung, and deer do not shun them | `flock.graze` |

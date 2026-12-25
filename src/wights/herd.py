@@ -47,12 +47,13 @@ class Land:
             raise ValueError("wet cells must not be walkable")
 
     def seen(self):
-        """Cells to the nearest water, and a table of ways over it asked before; made anew when the water, the size or the way round changes."""
+        """Cells to the nearest water, a table of ways over it asked before, and the piece of ground each cell belongs to; made anew when the water, the size or the way round changes."""
         if self.wet is None:
-            return np.empty(1, np.int64), np.empty(1, np.int64), np.empty(1)
+            return np.empty(1, np.int64), np.empty(1, np.int64), np.empty(1), np.empty(1, np.int64)
         now = (np.asarray(self.wet, float).tobytes(), self.shape, self.size, self.water.round_m)
         if now != getattr(self, "_seen_for", None):
-            self._seen_for, self._seen = now, (engine.nearest(np.asarray(self.wet, float).ravel(), *self.shape), np.full(SEEN, -1, np.int64), np.zeros(SEEN))
+            wet = np.asarray(self.wet, float).ravel()
+            self._seen_for, self._seen = now, (engine.nearest(wet, *self.shape), np.full(SEEN, -1, np.int64), np.zeros(SEEN), engine.banks(wet, *self.shape))
         return self._seen
 
     @property

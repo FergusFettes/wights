@@ -38,9 +38,9 @@ def _pair(u, v):
 
 
 @njit(cache=True)
-def over(wet, ny, nx, size, c0, c, detour):
+def over(wet, ny, nx, size, c0, c, detour, bank):
     """Width, m, of the widest water on the straight way between two dry cells, 0 if there is none or if a way round on land is no longer than
-    `detour`. `wet` is the shortest way across the water at each cell, m, 0 where dry. Of the longest stretch of water met, the middle counts."""
+    `detour`. `wet` is the shortest way across the water at each cell, m, 0 where dry. Of the longest stretch of water met, the middle counts. `bank` as banks() has it: no way round leads from one piece of ground to another."""
     r0, q0, r1, q1 = c0 // nx, c0 % nx, c // nx, c % nx
     n = 4 * max(abs(r1 - r0), abs(q1 - q0))
     if n == 0:
@@ -59,6 +59,8 @@ def over(wet, ny, nx, size, c0, c, detour):
         most = wet[int(np.floor(r0 + 0.5 + (r1 - r0) * k / n)) * nx + int(np.floor(q0 + 0.5 + (q1 - q0) * k / n))]
     if most == 0:
         return 0.0
+    if bank[c0] >= 0 and bank[c] >= 0 and bank[c0] != bank[c]:
+        return most
     # Is there a way round? It would stay within half of `detour` of the middle.
     half = int(detour / 2 / size) + 1
     top, left, m = (r0 + r1) // 2 - half, (q0 + q1) // 2 - half, 2 * half + 1
@@ -106,14 +108,14 @@ def nearest(wet, ny, nx):
 @njit(cache=True, inline="always")
 def width(seen, wet, ny, nx, size, c0, c, detour):
     """over(), but at once where no water is near enough to matter, and looked up if asked before. Each cell's answers lie together, 16 by 16 cells round it."""
-    near, pairs, wide = seen
+    near, pairs, wide, bank = seen
     r, q = c // nx, c % nx
     if max(abs(r - c0 // nx), abs(q - c0 % nx)) < near[c0]:
         return 0.0
     pair = c0 * ny * nx + c
     k = (c0 * 256 + (r & 15) * 16 + (q & 15)) & (len(pairs) - 1)
     if pairs[k] != pair:
-        pairs[k], wide[k] = pair, over(wet, ny, nx, size, c0, c, detour)
+        pairs[k], wide[k] = pair, over(wet, ny, nx, size, c0, c, detour, bank)
     return wide[k]
 
 
@@ -377,7 +379,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     look, toll = np.empty(s.looks + 1, np.int64), np.empty(s.looks + 1)
     fill = np.empty((2, K))
     W, FS, G, chill, milk, base = np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m, np.int64), np.zeros(m)
-    bank = banks(wet, ny, nx) if water else np.zeros(C, np.int64)  # a hind needs a stag on her own piece of ground
+    bank = seen[3] if water else np.zeros(C, np.int64)  # a hind needs a stag on her own piece of ground
     sires = np.zeros(max(bank.max(), 0) + 1, np.int64)
     # who crosses water only with its mother: her place in the columns, or -1
     lead = np.full(m, -1, np.int64)

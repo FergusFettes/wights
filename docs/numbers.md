@@ -10,7 +10,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 |---|---|---|---|---|---|---|
 | rules | 6 | 3 | 15 | 23 | 6 | 53 |
 | constants | 12 | 35 | 42 | 71 | 22 | 182 |
-| tables | 4 | 6 | 15 | 31 | 12 | 68 |
+| tables | 4 | 6 | 15 | 32 | 12 | 69 |
 
 ## Red deer, `species.py`
 
@@ -270,6 +270,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `browse.SEEDLING_DEATH` | a year, over that time; range 0.02 to 0.25; the clipping trial lost 0.01 to 0.05 a year uncut; Creag Meagaidh 0 to 0.25 | 0.1 | assumed |  |
 | `browse.HELD` | a rule for 1 km fitted to the mean of those of our own 18 bodies that kept half their deer or more, on five grounds, by the deer that stood, one day of biting a day. low, middle, high: the 10th, 50th and 90th place of bodies and of twig_mix 0.6 and 2.0 (docs/predictions.md 87) | in the code | fitted |  |
 | `browse.PLENTY` | to our own fine herds with 0, 300 and 1,000 kg per ha of bramble on two boxes (docs/predictions.md 91) | 20.0 | fitted |  |
+| `browse.STEPS` | steps of a sum; six do, past them nothing changes to one part in 1e11 | 8 | assumed |  |
 | `browse.MOST` | the most a deer of ours eats in a year, 380 to 750 kg by body, from the fine model (docs/predictions.md 87) | 7.5 | fitted |  |
 | `browse.POOR` | the grass round about on the grounds where the rule was too low, Rannoch 0.19 and the Ladder hills 0.15, and where it was not, 0.25 and more (docs/predictions.md 87) | in the code | fitted |  |
 | `browse.FLOOR` | the most grass and herbs measured under beech to mixed woods, 137 g per m2 a year (docs/predictions.md 63) | 1370.0 | published, read there | molder2014 |
@@ -329,7 +330,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | food on small trees | BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each |  | adapted, as another quotes it | huber2019 | the leaves are ForClim's, as weald holds them, made on trees and not on saplings; the even crown, the mouth's share and the seedlings are assumed. No kg under 2 m was found for British trees | `browse.within`, `browse.offer` |
 | who is bitten | share bitten = 1 - exp(-choice x pressure), pressure such that it adds up to what was eaten | 60.0 bisections, and the pressure past which nothing is left | assumed |  | the usual form of bites falling at random; what is eaten of browse in all comes from the herd | `browse.split` |
 | what a held herd takes from 1 km2 | eaten = offer x (1 - exp(-q (1 + more x floor x crowns / 1000) x deer (grass + pull) / (grass round about + pull) / (offer + c))) |  | fitted |  | to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch | `browse.taken`, `browse.known`, `browse.counted` |
-| grass and its dead bitten as one stand | bite of the stand = bite x (all that stands - leave) / (full - leave); live part of what is eaten = sward x live / (sward x live + dead) |  | adapted, as another quotes it | grant1985, hodgson1991 | off by default; the form is the librarian's, on nine diets | `engine._sward` |
+| grass and its dead bitten as one stand | bite of the stand = bite x (all that stands - leave) / (full - leave); live part of what is eaten = sward x live / (sward x live + dead) |  | adapted, as another quotes it | grant1985, hodgson1991 | off by default; the form is the librarian's, on nine diets | `engine._sward`, `engine._ranked` |
 | feeding under snow | speed against bare ground = out + (1 - out) / (1 + snow_slow x cm) / (1 + exp((cm - snow_dig) / snow_soft)); out = share of the plant above the snow, none for grass |  | adapted, as another quotes it | robinson2011 | off unless snow is given; slowing measured in elk, the end of pawing and the shrubs' height assumed; walking in snow costs nothing yet | `engine.under_snow` |
 | a day on heath | heather in the gut = h x worth of heather / (h x worth of heather + g x worth of grass), at least 1 - g; h and g the shares of a gut that can be bitten; on heath_days x (1 - sun) / 2 of days |  | assumed |  | off by default; no liking for either beyond what a gut of it is worth | `engine._heath` |
 | what bites do | growth lost = share bitten; killed = KILL x share; seedlings through = exp(-SEEDLING_DEATH x years more) x (1 - KILL x share)^years, years = SEEDLING_YEARS / (1 - share) | 0.98 most by which a seedling is held back in a year | adapted, read there | harmergill2000, kirkland2026, tanentzap2013 | seedlings with every new shoot cut hardly thickened and died 0.03 to 0.05 a year faster; straight lines between none and all are assumed, and so is the wait of a seedling held back | `browse.effect` |

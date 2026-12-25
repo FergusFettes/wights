@@ -272,13 +272,13 @@ def test_reluctance_table_is_whole_and_in_order():
 
 
 def test_water_is_as_wide_as_it_is_and_a_short_way_round_makes_it_nothing():
-    from wights.engine import over
+    from wights.engine import banks, over
 
     n = 80
     at = lambda r, q: r * n + q  # noqa: E731
     wet = np.zeros((n, n))
     wet[:, 40] = 30.0  # a river 30 m wide in cells of 100 m
-    f = lambda w, a, b: over(w.ravel(), n, n, 100.0, a, b, 3000.0)  # noqa: E731
+    f = lambda w, a, b: over(w.ravel(), n, n, 100.0, a, b, 3000.0, banks(w.ravel(), n, n))  # noqa: E731
     assert f(wet, at(40, 35), at(40, 38)) == 0 and f(wet, at(40, 35), at(45, 45)) == 30
     lake = np.zeros((n, n))
     lake[:, 40:46] = 600.0
@@ -423,7 +423,7 @@ def test_the_short_cut_over_water_answers_as_the_full_search_does():
         wet, met = sq.land.wet.ravel(), 0
         for _ in range(2):  # asked, then looked up
             for i, j in zip(a, b):
-                w = engine.over(wet, n, n, 100.0, i, j, round_m)
+                w = engine.over(wet, n, n, 100.0, i, j, round_m, sq.land.seen()[3])
                 assert engine.width(sq.land.seen(), wet, n, n, 100.0, i, j, round_m) == w
                 met += w > 0
         assert met > 1000

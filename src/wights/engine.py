@@ -38,9 +38,9 @@ def _pair(u, v):
 
 
 @njit(cache=True)
-def over(wet, ny, nx, size, c0, c, detour):
+def over(wet, ny, nx, size, c0, c, detour, bank):
     """Width, m, of the widest water on the straight way between two dry cells, 0 if there is none or if a way round on land is no longer than
-    `detour`. `wet` is the shortest way across the water at each cell, m, 0 where dry. Of the longest stretch of water met, the middle counts."""
+    `detour`. `wet` is the shortest way across the water at each cell, m, 0 where dry. Of the longest stretch of water met, the middle counts. `bank` as banks() has it: no way round leads from one piece of ground to another."""
     r0, q0, r1, q1 = c0 // nx, c0 % nx, c // nx, c % nx
     n = 4 * max(abs(r1 - r0), abs(q1 - q0))
     if n == 0:
@@ -59,6 +59,8 @@ def over(wet, ny, nx, size, c0, c, detour):
         most = wet[int(np.floor(r0 + 0.5 + (r1 - r0) * k / n)) * nx + int(np.floor(q0 + 0.5 + (q1 - q0) * k / n))]
     if most == 0:
         return 0.0
+    if bank[c0] >= 0 and bank[c] >= 0 and bank[c0] != bank[c]:
+        return most
     # Is there a way round? It would stay within half of `detour` of the middle.
     half = int(detour / 2 / size) + 1
     top, left, m = (r0 + r1) // 2 - half, (q0 + q1) // 2 - half, 2 * half + 1
@@ -106,14 +108,14 @@ def nearest(wet, ny, nx):
 @njit(cache=True, inline="always")
 def width(seen, wet, ny, nx, size, c0, c, detour):
     """over(), but at once where no water is near enough to matter, and looked up if asked before. Each cell's answers lie together, 16 by 16 cells round it."""
-    near, pairs, wide = seen
+    near, pairs, wide, bank = seen
     r, q = c // nx, c % nx
     if max(abs(r - c0 // nx), abs(q - c0 % nx)) < near[c0]:
         return 0.0
     pair = c0 * ny * nx + c
     k = (c0 * 256 + (r & 15) * 16 + (q & 15)) & (len(pairs) - 1)
     if pairs[k] != pair:
-        pairs[k], wide[k] = pair, over(wet, ny, nx, size, c0, c, detour)
+        pairs[k], wide[k] = pair, over(wet, ny, nx, size, c0, c, detour, bank)
     return wide[k]
 
 
@@ -172,13 +174,27 @@ def _feed(a, b, K, order, share, worth, fill, able):
     return v
 
 
+@njit(cache=True, inline="always")
+def _ranked(order, worth, c, K):
+    """The foods of cell c by worth, best first, equals as they are numbered; np.argsort(-worth[c]) without a new array."""
+    for k in range(K):
+        j = k
+        while j > 0 and worth[c, order[c, j - 1]] < worth[c, k]:
+            order[c, j] = order[c, j - 1]
+            j -= 1
+        order[c, j] = k
+
+
 @njit(cache=True)
 def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, w, over):
     """Grass and the litter it dies into eaten as one food, live and dead in every mouthful: how fast by all that stands, live picked w times as readily as its weight. It takes the place of its first kind, whose number is returned; part is each kind's share of the gut it fills."""
     stand, picked, first = 0.0, 0.0, -1
     for k in range(K):
         part[c, k] = 0.0
-        if k != h and k != twig and (into[k] >= 0 or (into == k).any()):
+        grass = into[k] >= 0
+        for j in range(K):
+            grass |= into[j] == k
+        if grass and k != h and k != twig:
             first = k if first < 0 else first
             x = stock[c, k] * 1e-6 / (ha * over[c, k])
             stand += x
@@ -186,6 +202,7 @@ def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twi
             picked += part[c, k]
             share[c, k] = worth[c, k] = 0.0
     if picked <= 0:
+        _ranked(order, worth, c, K)  # grass is worth nothing here, so it goes behind the rest
         return first
     gut = 0.0
     for k in range(K):
@@ -195,7 +212,7 @@ def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twi
         part[c, k] /= gut
         worth[c, first] += part[c, k] * per_gut[c, k] * digest[c, k] * s.me * 1e-3
     share[c, first] = s.bite * gut * max(0.0, min(1.0, (stand - s.leave) / (s.full - s.leave)))
-    order[c] = np.argsort(-worth[c])
+    _ranked(order, worth, c, K)
     return first
 
 
@@ -376,7 +393,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     look, toll = np.empty(s.looks + 1, np.int64), np.empty(s.looks + 1)
     fill = np.empty((2, K))
     W, FS, G, chill, milk, base = np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m), np.zeros(m, np.int64), np.zeros(m)
-    bank = banks(wet, ny, nx) if water else np.zeros(C, np.int64)  # a hind needs a stag on her own piece of ground
+    bank = seen[3] if water else np.zeros(C, np.int64)  # a hind needs a stag on her own piece of ground
     sires = np.zeros(max(bank.max(), 0) + 1, np.int64)
     # who crosses water only with its mother: her place in the columns, or -1
     lead = np.full(m, -1, np.int64)

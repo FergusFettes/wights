@@ -344,6 +344,14 @@ rules:
     read: none
     how: no bag by sex and age is held. Both numbers left, prime (1 to 10) and calf_too (0 to 1) are settings, to be set on real bags; no place, no choice by weight, no wounding, no fear of the gun
     numbers: {3.0: times as likely a grown stag is taken, 1.0: chance that the calf goes too, 5: years at which a stag is grown}
+  sheep as a flock of a given number:
+    code: [flock.graze]
+    equation: 'each month ewes x days x (EWE + lambs x LAMB) kg, off the ground before the deer choose; heather by HEATHER_PART at the grass standing, the rest live grass, with dead by DEAD_TOO; what one food lacks is sought in the others, down to species.leave'
+    status: prior
+    cite: [armstrong1997, milne1991, milnegrant1987]
+    read: secondhand
+    how: off unless called. How many ewes, lambs and where are settings, assumed until counts by place and year are held; spread by live grass is assumed. No browse, no hunger or death, no feed bought, no dung, and deer do not shun them
+    numbers: {100: ha in a km2, 1.0e-9: guard, 1.0: lambs for each ewe}
   food on small trees:
     code: [browse.within, browse.offer]
     equation: 'BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each'
@@ -578,6 +586,12 @@ constants:
   supply.vary_air: {status: measured, read: source, cite: [tiree], range: '', how: ''}
 
 tables:
+  flock.EWE: {status: prior, read: none, cite: [], what: 'kg dry a day: 65 g per kg^0.75, between 60.5 and 70.0 of ewes on autumn pasture at two heights, from a summary; at 60 kg, assumed'}
+  flock.LAMB: {status: prior, read: none, cite: [], what: 'kg dry a day: the same at 25 kg, assumed; milk not taken off'}
+  flock.LAMBS: {status: prior, read: none, cite: [], what: 'months with lambs, May to September'}
+  flock.DEAD_TOO: {status: adapted, read: source, cite: [armstrong1997], what: 'dead grass beside live by month: none May to September, as it stands November to March; April and October assumed'}
+  flock.HERBAGE: {status: adapted, read: secondhand, cite: [milne1991, milnegrant1987], what: 'kg/ha of grass at which heather parts were read off a figure by eye'}
+  flock.HEATHER_PART: {status: adapted, read: secondhand, cite: [milne1991, milnegrant1987], what: 'part of heather in what sheep ate there'}
   engine.TRIP_MAX: {status: prior, read: none, cite: [norwaygps], what: 'days a trip lasts at most; the tracks'' trips were counted so'}
   coarse.TYPICAL: {status: prior, read: none, cite: [], what: 'a unit: full is 20'}
   coarse.FILL: {status: fitted, read: none, cite: [], what: 'share of room at which a cell is worth half as much'}

@@ -13,7 +13,7 @@ from ..standin import Supply
 from .walk import STATUSES, Book
 
 HERE = Path(__file__).parent
-MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants", "browse", "pasture", "held")
+MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants", "browse", "pasture", "held", "flock")
 # Names, indices, and copies of recorded numbers.
 NOT_RULES = {
     "engine": {"ACCIDENT", "NEWBORN", "HUNGER", "LEFT", "DROWNED", "CAUSES", "EATEN", "KEEP", "COLD", "WALK", "WOMB_HEAT", "MILK_HEAT", "LAID_HEAT", "DEAD", "BOOK",

@@ -19,4 +19,4 @@
 
 **The fifty years are themselves a sheep story.** In the UK: 35.0 million in 1984, 44.7 in 1999, 31.1 in 2010, 30.2 in 2026. A fixed number would be wrong by a third.
 
-**What to build.** Not sheep as individuals: the farmer sets how many, when they come down and when lambs go. A flock of a given number per km2 by month, eating from the same grass and heather before the deer choose, is enough, and small. What it needs that we do not hold: sheep by place and year, where fences are, and what hill sheep eat by month beside deer.
+**What was built** (`graze`, off by default). Not sheep as individuals: the farmer sets how many, when they come down and when lambs go. A flock of a given number per km2 by month, eating from the same grass and heather before the deer choose, is enough, and small. The number is a setting, assumed. Still not held: sheep by place and year, where fences are, and what hill sheep eat by month beside deer.

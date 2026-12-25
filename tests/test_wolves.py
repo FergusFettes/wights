@@ -85,3 +85,12 @@ def test_the_same_seed_the_same_wolves():
             x[2].month()
             x[1].step(x[0].food(x[1].month, x[1].standing))
     assert a[1].digest() == b[1].digest() and a[2].n == b[2].n
+
+
+def test_a_pack_that_kills_all_it_can_reach_and_wants_more_is_not_fed():
+    _, h, w = world(8000, ways=Ways(half=1e-9))  # finds all it wants, while there is a deer
+    h.reorder(np.arange(3))
+    meat = h.kg.sum() * w.ways.edible
+    want = w.n * 31 * w.ways.eats
+    w.month()
+    assert h.n == 0 and w.fed <= 2 * meat / want

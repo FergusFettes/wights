@@ -148,8 +148,8 @@ class Wolves:
                         break
                     gone.append(i)
                     p.owed -= kg[i] * w.edible  # the last one feeds them into the next month
-                p.owed = min(p.owed, finds)  # hunger past a month's finds is not made good later
-            self.each.append(finds / wants if wants else 1.0)
+            p.owed = min(p.owed, finds)  # hunger past a month's finds is not made good later
+            self.each.append((finds - max(p.owed, 0.0)) / wants if wants else 1.0)
         self.fed = float(np.mean(self.each))
         if gone:
             gone = np.sort(np.array(gone))

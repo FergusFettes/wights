@@ -2823,6 +2823,15 @@ wold's snow on hills lies 3 to 7 cm deep in the middle. Before anybody makes a m
 *Told:* 7 cm: deaths up by 0.003, deer down 3 %: stays off. 25 cm: deaths up by 0.03, deer down a fifth.
 Cost: rung 3, 25 min, 4 cores, 14 paired bodies.
 
+**What happened, 111: the deaths do not care, the numbers a little; the mark is NOT met by its range.** 14 bodies, 37 winters, against the same herds without:
+
+| snow on every day of January and February | dead in the middle year | deer over a year per km2 | winters with half dead |
+|---|---|---|---|
+| 7 cm | +0.001 (-0.001 to 0.003) | **-8 %** (-14 to -3) | 0, as without |
+| 25 cm | +0.002 (0.001 to 0.004) | -13 % (-19 to -8) | 0 |
+
+Asked: under 0.01 and under 10 %, by the range; the 8 passes and the 14 does not. It is the most snow could do: no glen has it on all 59 days. If the loss goes with the days, 15 days of it are some 2 %. So snow stays off in today's Britain, by judgement and not by the mark, and a high hill with snow all winter would be a tenth too full. Told 25 cm would raise deaths by 0.03 and take a fifth: wrong, ours get through, for twigs, heather tops and fat carry them.
+
 ## 112. How much grass stands in our woods in January, and how little would turn the deer to twigs (a look)
 
 Orch's question. `scripts/wood_stands.py`, 14 bodies, no deer, kg dry per ha of that ground:

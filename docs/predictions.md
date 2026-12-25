@@ -3038,3 +3038,18 @@ So three things remain, and nothing held tells them apart: wild hinds pick live 
 Cost: rung 2, 5 min, 4 cores, 16 bodies x 3.
 
 *By orch's word, written before the first of it is read:* to show how far things hang on it, as a range, and to pick nothing for the deer it saves. So two more seeds of ground, weather and luck for 1.5, 3 and 10 (seeds 200, 300), and **browsing**: kg of twig a deer a year in a wood of crowns 0.8 with heath a fifth, floor 800 and browse 200 kg per ha, five deer per km2, eight bodies, three seeds, weight 0.6. *Told:* browsing falls by a third from 1.5 to 10.
+
+**What happened, 118: it hangs on it, by far more than told. No value is picked.** Middle of 16 bodies, seeds 0, 200, 300 (growth by each body's own rates):
+
+| live grass taken, times as readily as it stands, in winter | 1.5 | 3 | 5 (one seed) | 10 | Rum, 1974 to 1976 |
+|---|---|---|---|---|---|
+| growth a year where few | -0.01, -0.03, -0.00 | 0.10, 0.09, 0.08 | 0.14 | 0.15, 0.14, 0.14 | 0.12 |
+| hinds of two to eight living a year | 0.87, 0.84, 0.85 | 0.94, 0.93, 0.92 | 0.97 | 0.98, 0.97, 0.97 | 0.97 |
+| twig a deer a year, kg | 189, 175, 171 | 175, 153, 171 | | 162, 143, 150 | |
+| twig in the winter diet | 0.35, 0.34, 0.35 | 0.32, 0.31, 0.32 | | 0.27, 0.27, 0.27 | |
+
+From 1.5 to 10 every one of the 16 bodies grows faster, at every seed; the middle one by 0.15 to 0.17 a year. A herd dies out slowly at one end and grows faster than Rum's at the other, and **most of the gap to Rum is closed between 3 and 5.** Browsing hangs on it less: a deer takes 13 to 18 % less twig, told a third. The 16 were taken in 116 from those that hold their own, so growth here is above that of all forty (0.085 at 3).
+
+**So everything 104 to 117 said of hungry hinds rests on one number nobody measured in winter.** 3 is no better founded than 5 or 10: it comes from sheep in November, 2.6 and 3.2.
+**A check of direction, not a rule** (Lippert 1985, sheep at Glensaugh, by the librarian): from a stand 0.05 to 0.13 live they ate a diet 0.86 to 1.00 live in late January and 0.31 to 0.73 in February, by a sum from its digestibility. At 3 ours would take 0.14 to 0.31 from such a stand. Under it both times, so 3 is more likely too low than too high; well-fed sheep on another stand cannot say by how much.
+**Seeing that 5 and 10 look like Rum is no ground to take them.** What could set it without any count of deer is nitrogen (90): the food of Rum's hinds held 1.7 % in February; with the nitrogen of live and of dead hill grass in winter, the factor follows. Asked of the librarian.

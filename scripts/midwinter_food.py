@@ -9,7 +9,7 @@ from joint import build, draws, winter
 from rum import BODY
 from wights import Herd
 from wights.start import founders
-from wights.wealdplants import WealdPlants, KINDS
+from wights.wealdplants import WealdPlants
 
 b = int(sys.argv[1])
 s, p = winter(*build(draws()[b]))

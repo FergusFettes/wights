@@ -2911,3 +2911,14 @@ Mark 3 passes, 0.09 for 0.15 asked, told 0.25; the split between shrubs and tree
 
 **So it was the lawn, in Poland.** The French deer ate two parts grass to one of twig at midwinter in a forest with pasture and fields round it, which our made-up wood has not; how much they grazed out there is not told. The two woods now stand on either side, and the weight 0.6 lies between them: it stays. One of 14 herds (body 27) died out on the poorer floor.
 **Not turned on:** it is right by eight counts, but it takes winter food from every wood, and the deer that would live on it are not picked yet.
+
+**The reviewer's ruling on 113:** the stop is a verdict on these deer and not on the count of bodies; the seven are the fast end of forty slow ones, and no new weather is run for them. For next time, written now: eight is both, enough herds and a fifth of the bodies, and is not argued with after. By his plain table of births and deaths a herd with ordinary rates grows 0.149 a year; growth and calving at three, which I have been mending, move it little, hinds' own deaths much.
+
+## 115. Where the growth is lost: births and deaths by age while a herd is few (a look, then one cause)
+
+`scripts/few_rates.py`: the forty bodies of 113 as picked (60 deer, ten years, the first two left out), counted May to May: hinds of three and older with a calf born, those dead newborn counted too; the born alive in October; hinds' first winter, second year, two to eight, nine and over. Beside Rum's open years 1974 to 1976, `checks/data/rum_rates_building.csv`, with 0.87 for the first winter (Guinness). Each of Rum's rates is put into each body's own table in turn, by the ages it would settle at.
+
+**What it may lead to:** one cause, mended on what is measured for that rate, written as its own forecast, and then one more picking. If no single rate closes half of the gap from the middle body to 0.144, there is no one cause and I stop there.
+
+*Told:* deaths of hinds from two to eight, 0.92 for Rum's 0.97, close more than half; then the newborn.
+Cost: rung 2, 10 min, 4 cores, 40 bodies.

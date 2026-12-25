@@ -73,13 +73,6 @@ hester1999:
   link: 10.1046/j.1365-2664.1999.00387.x
   read: abstract
   used: deer and sheep eat alike shares of grass and heather, with no great shift as grass runs down
-jayakody2011:
-  authors: Jayakody, S.; Sibbald, A. M.; Mayes, R. W.; Hooper, R. J.; Gordon, I. J.; Lambin, X.
-  year: '2011'
-  title: Effects of human disturbance on the diet composition of wild red deer (Cervus elaphus)
-  link: 10.1007/s10344-011-0508-z
-  read: abstract
-  used: 'test: heather in the dung by season'
 latham1999:
   authors: Latham, J.; Staines, B. W.; Gorman, M. L.
   year: '1999'
@@ -505,7 +498,7 @@ cuartas2000:
   read: source
   used: 'constants: heath_mix; red deer ate 27 % grass on one site, 44 to 48 % on another, June and July, a fifth of the ground grass'
 jayakody2011:
-  authors: Jayakody, S. and others
+  authors: Jayakody, S.; Sibbald, A. M.; Mayes, R. W.; Hooper, R. J.; Gordon, I. J.; Lambin, X.
   year: '2011'
   title: 'Effects of human disturbance on the diet composition of wild red deer (Cervus elaphus)'
   link: 'https://doi.org/10.1007/s10344-011-0508-z'
@@ -615,39 +608,3 @@ staines1978:
   link: 10.1111/j.1469-7998.1978.tb03325.x
   read: secondhand
   used: heather in what hinds ate on Rum in winter and spring, against heath_days
-heydon1993:
-  authors: Heydon, M. J.; et al.
-  year: '1993'
-  link: 10.2307/2389890
-  read: 'as taken out by the librarian (hinds-short-grass-1.md)'
-  used: 'check: what hinds eat in a day on two swards in October'
-heydon1993:
-  authors: Heydon, M. J.; et al.
-  year: '1993'
-  link: 10.2307/2389890
-  read: 'as taken out by the librarian (hinds-short-grass-1.md)'
-  used: 'check: what hinds eat in a day on two swards in October'
-heydon1993:
-  authors: Heydon, M. J.; et al.
-  year: '1993'
-  link: 10.2307/2389890
-  read: 'as taken out by the librarian (hinds-short-grass-1.md)'
-  used: 'check: what hinds eat in a day on two swards in October'
-heydon1993:
-  authors: Heydon, M. J.; et al.
-  year: '1993'
-  link: 10.2307/2389890
-  read: 'as taken out by the librarian (hinds-short-grass-1.md)'
-  used: 'check: what hinds eat in a day on two swards in October'
-heydon1993:
-  authors: Heydon, M. J.; et al.
-  year: '1993'
-  link: 10.2307/2389890
-  read: 'as taken out by the librarian (hinds-short-grass-1.md)'
-  used: 'check: what hinds eat in a day on two swards in October'
-heydon1993:
-  authors: Heydon, M. J.; et al.
-  year: '1993'
-  link: 10.2307/2389890
-  read: 'as taken out by the librarian (hinds-short-grass-1.md)'
-  used: 'check: what hinds eat in a day on two swards in October'

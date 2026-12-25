@@ -3083,3 +3083,17 @@ Orch: 13 to 18 % less twig is per deer, but the factor also moves how many deer 
 
 *Told:* deer per km2 half as many again at 10 as at 3; twig per deer a sixth less; so twig per km2 up by a quarter. The widest pair: 3 with 0.6 against 10 with 1.4, twofold.
 Cost: rung 2, 6 min, 4 cores, 48 runs.
+
+**What happened, 120: told wrong on every count. What the trees feel hardly moves; how hard herds crash does.** Middle of four bodies, seeds 9, 109, 209:
+
+| factor | twig weight | deer per km2 | twig, kg a deer a year | twig, t per km2 a year | of the twig that grows |
+|---|---|---|---|---|---|
+| 3 | 0.6 | 67, 52, 59 | 27, 36, 39 | 1.7, 1.8, 2.2 | 0.71, 0.69, 0.68 |
+| 3 | 1.4 | 67, 50, 61 | 29, 40, 43 | 1.8, 2.0, 2.6 | 0.78, 0.76, 0.80 |
+| 10 | 0.6 | 64, 43, 43 | 28, 37, 44 | 1.7, 1.6, 1.9 | 0.71, 0.62, 0.59 |
+| 10 | 1.4 | 51, 42, 43 | 34, 45, 53 | 1.7, 1.9, 2.3 | 0.74, 0.73, 0.69 |
+
+- **Twig per km2, herd by herd, 10 over 3: x0.98 (0.81 to 1.05)** at weight 0.6, x0.99 (0.79 to 1.16) at 1.4. Widest pair: 3 with 0.6 to 10 with 1.4, x1.10 (0.95 to 1.29); the other way about x0.89.
+- **Why so little:** at 40 to 70 deer per km2 they eat 0.6 to 0.8 of all the twig there is, whoever they are. What is offered sets the total. In a herd held low, that is not so: there 118 stands, 13 to 18 % less a deer at 10.
+- **Unshot herds do not settle higher at 10 but a little lower, x0.93, and swing twice as hard:** the middle herd's worst year keeps 0.37 of its deer for 0.56, its highest count is 5.1 times its lowest for 2.5, over 20 years; years that lose over 40 %, 30 of 456 for 21. They grow fast where few, eat the green away and fall together. So the factor that looks like Rum where deer are few makes the crashes worse where they are many.
+- **Not in it:** a wood eaten away offers less later; here it grows the same each year. Low years after a crash are when young trees get away, and there are more of those at 10; only a run with real trees tells that.

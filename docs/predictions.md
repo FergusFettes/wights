@@ -2766,3 +2766,14 @@ Slow growth takes 0.036 (hinds of three calve too seldom, 104's failed half agai
 **Glen Feshie was not crowded as Rum was.** It held 13.1 red deer per km2, all sorts (Mitchell et al. 1977, p. 42, by the librarian, with orch's leave); by our own herds' shares, assumed, some 5 hinds, under Rum's 7. So its light young hinds were not light from a crowd by count: the ground was poorer, or real hinds there simply grow so. I set its weights against our herds at 7 to 16 hinds on Rum's ground, which was not like for like.
 
 **What the rule itself lacks:** 104 lowered the most a hind can grow in a day, which holds however well she is fed. Real growth ought to be held back by food: a most from well-fed hinds, and a share of what is eaten from hinds on poor hills. That needs weights of young hinds with plenty; the librarian is looking. It is not a third try at the brake: it is judged on weight, and on growth when few.
+
+## 109. An oak wood in France, by weight, with little snow (forecast)
+
+Picard et al. 1991, Arc-en-Barrois, red deer 6 to 9 per km2, stomachs by dry weight, by the librarian. The year without acorns, 1983/84, is the common one there. Mast, fallen leaves and wild fruit, half of early winter's food, we do not have, so only this is set side by side: **woody food against grass and sedge**. Real, twigs alone, and with leaf-stalks, ivy and bramble, which our browse may be said to hold: 20 October to 17 December **0.34 and 0.53**; to 20 January **0.29 and 0.41**; after it **0.59 and 0.65**.
+
+**Runs:** the deer of 97 with `stand` and `thick`, 14 bodies, crowns 0.8, the fifth between them grassland, no heath, 7.5 deer per km2; floor 300 and 800, browse 50 and 200 kg per ha of wood, none of them known for that wood; browse weight 0.6 (working), 1.0, 1.4.
+
+**Marks**, at 0.6, mean of the four grounds: each of the three spells within 0.10 of the real pair's span: 0.24 to 0.63, 0.19 to 0.51, 0.49 to 0.75. A pass on so wide a mark says only that the rule is not far out.
+
+*Told:* 0.40, 0.45, 0.45: the last FAILS, for ours do not turn to twigs late in winter as they did, some of it under snow. Nothing is set from this now; if a weight is fitted it is by the one refit that is held.
+Cost: rung 1, 3 min, 4 cores.

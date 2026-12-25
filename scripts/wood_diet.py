@@ -24,8 +24,15 @@ VELUWE = (0.075, 0.125, 0.165, 0.09)  # pine and broadleaved, volume in the rume
 JUTLAND = (0.13, 0.16, 0.09, 0.05)  # the same, Ho Bugt (Jensen 1968, secondhand)
 
 
-def diet(body, floor, browse, heath=0.2, crowns=0.8, per_km2=5, mix=1.0, half=5.0, years=(0, 2)):
-    """Share of each food by season, (4, 4), in a wood all alike: floor and browse in kg/ha of wood a year, the rest of it heath."""
+def diet(*a, **k):
+    """Share of each food by season, (4, 4), and deer per km2: months() summed."""
+    ate, n = months(*a, **k)
+    s = np.array([ate[list(m)].sum(0) for m in SEASONS.values()])
+    return s / s.sum(1, keepdims=True), n
+
+
+def months(body, floor, browse, heath=0.2, crowns=0.8, per_km2=5, mix=1.0, half=5.0, years=(0, 2)):
+    """Each food eaten by month, (12, 4), in a wood all alike: floor and browse in kg/ha of wood a year, the rest of it heath and grassland."""
     s, supply = winter(*build(draws()[body])) if os.environ.get("WINTER") else build(draws()[body])
     supply = supply.__class__(**(vars(supply) | {"wood": (floor, browse)} | json.loads(os.environ.get("SUPPLY", "{}"))))
     land = Land(100.0, np.zeros((N, N)), np.ones((N, N), bool))
@@ -39,8 +46,7 @@ def diet(body, floor, browse, heath=0.2, crowns=0.8, per_km2=5, mix=1.0, half=5.
         m = h.step(p.food(h.month, h.standing))
         if t >= 12 * years[0]:
             ate[t % 12] += m.eaten.sum((0, 1))
-    s = np.array([ate[list(m)].sum(0) for m in SEASONS.values()])
-    return s / s.sum(1, keepdims=True), h.n / 9
+    return ate, h.n / 9
 
 
 def one(job):

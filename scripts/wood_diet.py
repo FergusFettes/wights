@@ -1,5 +1,6 @@
-"""What deer eat in a wood by season, share of dry weight, against the diets dealt to build on (docs/predictions.md 68). Usage: [WINTER=1] wood_diet.py [out.npy MIX,MIX.. BODY,BODY..]; WINTER=1: the deer of 97"""
+"""What deer eat in a wood by season, share of dry weight, against the diets dealt to build on (docs/predictions.md 68). Usage: [WINTER=1] wood_diet.py [out.npy MIX,MIX.. BODY,BODY..]; WINTER=1: the deer of 97; SUPPLY={"stand": 1}: fields of the supply"""
 
+import json
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -26,7 +27,7 @@ JUTLAND = (0.13, 0.16, 0.09, 0.05)  # the same, Ho Bugt (Jensen 1968, secondhand
 def diet(body, floor, browse, heath=0.2, crowns=0.8, per_km2=5, mix=1.0, half=5.0, years=(0, 2)):
     """Share of each food by season, (4, 4), in a wood all alike: floor and browse in kg/ha of wood a year, the rest of it heath."""
     s, supply = winter(*build(draws()[body])) if os.environ.get("WINTER") else build(draws()[body])
-    supply = supply.__class__(**(vars(supply) | {"wood": (floor, browse)}))
+    supply = supply.__class__(**(vars(supply) | {"wood": (floor, browse)} | json.loads(os.environ.get("SUPPLY", "{}"))))
     land = Land(100.0, np.zeros((N, N)), np.ones((N, N), bool))
     p = Pasture(land, 1 - heath, heath, 0.0, seed=body, supply=supply)
     p.open[...] = (0.0, 1.0, 0.0)

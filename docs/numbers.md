@@ -9,7 +9,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
 | rules | 6 | 3 | 13 | 20 | 6 | 48 |
-| constants | 12 | 33 | 33 | 65 | 22 | 165 |
+| constants | 12 | 33 | 34 | 65 | 22 | 166 |
 | tables | 4 | 6 | 11 | 15 | 12 | 48 |
 
 ## Red deer, `species.py`
@@ -177,6 +177,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `heath` | (700.0, 1300.0) | grass, heather | adapted, abstract only | 1000 to 3000 | toolbox | the split is assumed |
 | `wet` | (1800.0, 200.0) |  | adapted, abstract only | 2000 to 4000 | toolbox | the split is assumed |
 | `wood` | (800.0, 150.0) | grass, browse | assumed | 300 to 1500 | toolbox | dry pinewood is told at 0.1 to 0.3 t |
+| `berry` | 0.0 | bilberry and cowberry under trees, kg/ha of wood a year, standing, lost and digested as heather | adapted, as another quotes it | 0 or 325 | osipov2023 | off; one pine wood in north-east Russia held 497 kg/ha of bilberry, 375 without leaves, and 264 of cowberry |
 | `cover` | (0.15, 0.45, 0.3, 0.1) |  | assumed | grassland 0.05 to 0.25 |  | a made-up place |
 | `pick` | 0.0 | added to the digestibility of green | assumed | -0.08 to 0.04 |  |  |
 | `dead` | 0.0 | and of dead | assumed | -0.05 to 0.09 |  |  |

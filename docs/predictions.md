@@ -2647,3 +2647,14 @@ A herd that no longer crashes stands too thick (103: 11 of 28 over 40 deer per k
 *Told:* `grow` x0.7, `grow_m` 0.55. 1 passes but hinds only x1.4. 2: 0.18, and 0.42 under 9, which FAILS. 3: 1.0, passes. 4: 6 herds over 40, passes.
 If it fails, that was the second try: I stop on the brake and write down why.
 Cost: rung 3, 40 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+## 105. Poland's year again, with the shrubs that stood there (forecast)
+
+The floor of a Scots pine wood held 497 kg of bilberry per ha in August, some 375 without its leaves, and 264 of cowberry, which keeps them (Osipov 2023, by the librarian): 761 and 639. Ours held none under trees. **Now** `berry=325` kg per ha of wood a year, lost and digested as heather, stands at 745 in August and 650 in February; the year's growth reckoned from the paper is 332. The fifth of heath has heather as measured (`stand`), bites are as thick as the patch (`thick`). Bilberry's own digestibility, 0.6 for roe, is not used. One Russian wood stands for a Polish one.
+
+**Runs:** as in 101, 14 bodies, floor 800, mixes 0.5, 0.6, 0.7, 1.0, 1.4; the deer of 97.
+
+**Marks**, at the working mix 0.6, trees, dwarf shrubs and grass with herbs as shares of the three: (1) the mean miss over seasons and foods under 0.127, the best the new deer had without the shrubs; (2) dwarf shrubs in winter 0.30 to 0.58 (Poland 0.44); (3) trees in autumn nearer 0.24 than 101's 0.29 to 0.31. No weight is set by this.
+
+*Told:* winter's shrubs 0.30, at the edge; trees fall by a fifth all year, to 0.28 in winter for 0.54, so trees alone are further off than before; the whole 0.12. Grass still far too much in winter, for we have no snow.
+Cost: rung 1, 2 min, one core.

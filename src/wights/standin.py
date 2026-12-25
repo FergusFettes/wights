@@ -40,6 +40,7 @@ class Supply:
     heath: tuple = (700.0, 1300.0)  # grass, heather
     wet: tuple = (1800.0, 200.0)
     wood: tuple = (800.0, 150.0)  # grass, browse
+    berry: float = 0.0  # bilberry and cowberry under trees, kg/ha of wood a year, standing, lost and digested as heather
     cover: tuple = (0.15, 0.45, 0.30, 0.10)
     pick: float = 0.0  # added to the digestibility of green
     dead: float = 0.0  # and of dead
@@ -102,6 +103,7 @@ class Square:
         yearly[1, 2] *= HEATHER[0] if supply.stand else 1.0
         yearly[2, 0], yearly[2, 2] = supply.wet
         yearly[3, 0], yearly[3, 3] = supply.wood
+        yearly[3, 2] = supply.berry
         self.yearly, self.over = self.cover @ yearly, self._over(yearly)
         if supply.patch:
             self.yearly *= self.rich()[..., None]

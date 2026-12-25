@@ -2922,3 +2922,22 @@ Mark 3 passes, 0.09 for 0.15 asked, told 0.25; the split between shrubs and tree
 
 *Told:* deaths of hinds from two to eight, 0.92 for Rum's 0.97, close more than half; then the newborn.
 Cost: rung 2, 10 min, 4 cores, 40 bodies.
+
+**What happened, 115: it is hinds of two to eight dying, as told; and there I stop, for nothing measured is left to mend it with.** Forty bodies; growth seen 0.081 in the middle, by their own rates 0.085, so the count is sound:
+
+| | Rum, 1974 to 1976 | ours, middle (10 to 90 %) | those at 0.144 | growth with Rum's rate put in, middle | bodies then at 0.144 (11 in these runs without) |
+|---|---|---|---|---|---|
+| calve at three | 0.51 | 0.63 (0.00 to 0.83) | 0.69 | 0.077 | 3 |
+| calve later | 0.86 | 0.79 (0.68 to 0.83) | 0.80 | 0.097 | 6 |
+| born, alive in October | 0.79 | 0.82 (0.77 to 0.88) | 0.81 | 0.078 | 3 |
+| first winter | 0.87 | 0.94 (0.26 to 1.00) | 0.95 | 0.087 | 2 |
+| second year | 0.98 | 0.95 (0.33 to 1.00) | 0.97 | 0.089 | 5 |
+| **two to eight** | **0.97** | **0.93** (0.73 to 0.98) | 0.97 | **0.125** | 7 |
+| nine and over | 0.81 | 0.86 (0.36 to 0.92) | 0.91 | 0.086 | 2 |
+
+The last column goes by the settled table; the 11 by hinds counted over eight years from the third, a herd's ages not yet settled: the picking, over the same runs and other years, had 7. So a body near the bar passes or not by luck.
+
+**What kills them** (four bodies): hunger, in March and April, at two to four deer per km2 with food all about them. It is not how much stands but how much of poor food a hind can take in and use: over the forty, living goes with the size of the gut (rank correlation 0.48), the worth of digested food (0.36) and thrift (0.35). Those whose hinds die have 10 % fat in November with a calf, the others 13.
+**Against shot hinds** (16 bodies), left of November's weight in February, March and April: with a calf 0.88, 0.84, 0.82 (Rum 0.90, 0.87, 0.87); without 0.90, 0.84, 0.81 (Rum 0.86, 0.85, 0.84). Three to five points too thin in spring. Winter upkeep, the number that would mend it, already stands at the low end of what chambers and pens measured (95), and was fitted to these very weights. So it is several things a little wrong and no one cause with a number to it. No more picking.
+
+**One thing for the reviewer: the bar itself.** Rum's own rates of 1974 to 1976 give a settled herd 0.120 a year, not 0.144. The 57 to 117 hinds of 1971 to 1976 grew on better years at the start, or on ages not yet settled. At 0.120 fifteen of the forty in 113 would pass. I saw that after the picking, so it is not mine to move.

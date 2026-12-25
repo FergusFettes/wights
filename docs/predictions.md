@@ -3385,3 +3385,16 @@ Fergus, 25 December. Treeless Arran (130) feeds deer well; there the trees were 
 *What would undo it:* an island eaten bare, and a crash to so few that the wood gets away; seed too thin for any wood in 100 years.
 Not checked on any real island; the peak is a herd without shooting, and says nothing of how many should live there.
 Cost: rung 2, 11 jobs, guessed 4 to 10 min each on 2 cores.
+
+**What happened, 132: deer that nobody holds keep the island open for a hundred years, from few as well as from many; what they pay is hunger, not wood.** Old crowns. Three seeds, low picks; high picks, seed 1, the same within the spread.
+
+| | land under wood, year 50 | year 100 | stems over 2 m per ha, year 100 | deer per km2, mean of years 51 to 100 | prime hinds through a year, from year 40 |
+|---|---|---|---|---|---|
+| no deer | 0.70 (0.63 to 0.78) | 0.92 | 804 (750 to 846) | | |
+| from 0.9 a km2 | 0.00 | 0.01 | 14 (12 to 17) | 18.6 to 20.7 | 0.88 |
+| from 5 a km2 | 0.00 | 0.00 | 3 (2 to 3) | 19.3 to 21.8 | 0.88 |
+
+- The herd grows to a top of 34 to 42 a km2 between years 16 and 34, then swings between 11 and about 35. Hinds live at 0.97 to 0.98 while it grows and 0.88 on average after; in 19 to 26 years of the hundred under 0.85, in the worst 0.42 to 0.58.
+- **Beside the wild wood of the same island** (130), where few deer grow by 0.05 to 0.07 a year and lose 0.10 to 0.12 of prime hinds before they are many: the open island feeds some 20 a km2. One island, two states, and which it is hangs on who is there first. That the wood holds against deer from its side is not shown: 130's trees stood still.
+- Told right: no deer, wooded; from 5, held open; hunger the price. **Told wrong:** from 0.9 no wave of trees gets away (told a third to two thirds wooded): seedlings pass 2 m slowly, 5 stems a ha by year 10 without any deer, and deer are 5 a km2 by then and 24 by year 20. The top is higher than told (10 to 20).
+- **What it leans on:** seed from outside the island alone, a thin even rain with no standing trees; with old trees on it the first wave would be greater. Grass does not hold seedlings back. Deer bite two days' worth (`one_day=0`). No shooting, no snow, one air for the island. The number of deer is not a claim about Arran.

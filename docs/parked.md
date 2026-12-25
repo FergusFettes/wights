@@ -28,4 +28,4 @@ One chapter is open at a time. A new question comes here first.
 | A hind that rears no calf grows hardly fatter than one that does (75) | calving | comes after the two above |
 | Conception by crowding counts sea and lake as ground (`breed`, squares of 5 km) | whether hinds on coasts calve too often; calves' deaths already go by land | a coast is run for a result, or the default is next changed |
 | Hinds of one herd are two to four times too alike in fat (106) | whether herds starve all at once | total fat, not kidney fat, is known for a real herd, or the snow is settled |
-| Hinds of three calve too seldom where hinds are few: 0.28 for Rum's 0.50 and more (104) | how fast a thin herd grows | both tries at the brake are spent; only on new data of growth by room |
+| Hinds of three calve too seldom where hinds are few: 0.28 for Rum's 0.50 and more (104) | how fast a thin herd grows | weights of well-fed young hinds are here (108) |

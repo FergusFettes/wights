@@ -2749,3 +2749,20 @@ By the reviewer's list: the deer of 104 with the bite mended, `frail` worked out
 
 *Told:* 12 to 20 bodies pass. 1: 0.07. 2: 0.22. 3: 0.5, passes. A quarter of the herds over 40. On Rum: a year old 0.71, over what it should be; calves' winter 0.87; prime 0.90; x1.8; calves at 13 hinds 0.17.
 Cost: rung 3, 70 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 40 bodies then 3 seeds. Nothing shorter tells deaths by decades.
+
+**What happened, 108: STOPPED at the picking, told 12 to 20 bodies and got 4** (25, 26, 31, 32; fewer than 8 was the stop). The middle of all 40 grows 0.056 a year. No new weather was run. The bar is not lowered.
+
+*Why* (the 14 bodies of 95, hinds when few, growth a year; asked 0.144):
+
+| | growth, middle | pass | calving at three | over three | hinds per km2 in the ninth year |
+|---|---|---|---|---|---|
+| as picked in 95 | 0.180 | 14 | 0.72 | 0.74 | 5.1 |
+| **108** | 0.133 | 4 | 0.47 | 0.64 | 3.4 |
+| 108 with the old, quick growth | 0.164 | 12 | 0.61 | 0.65 | 4.2 |
+| 108 without the working body | 0.166 | 9 | 0.66 | 0.74 | 4.6 |
+
+Slow growth takes 0.036 (hinds of three calve too seldom, 104's failed half again) and the working body 0.026 (hinds over three calve less at any number). The picking had never been run on the working body, so it has flattered every set since that body came in.
+
+**Glen Feshie was not crowded as Rum was.** It held 13.1 red deer per km2, all sorts (Mitchell et al. 1977, p. 42, by the librarian, with orch's leave); by our own herds' shares, assumed, some 5 hinds, under Rum's 7. So its light young hinds were not light from a crowd by count: the ground was poorer, or real hinds there simply grow so. I set its weights against our herds at 7 to 16 hinds on Rum's ground, which was not like for like.
+
+**What the rule itself lacks:** 104 lowered the most a hind can grow in a day, which holds however well she is fed. Real growth ought to be held back by food: a most from well-fed hinds, and a share of what is eaten from hinds on poor hills. That needs weights of young hinds with plenty; the librarian is looking. It is not a third try at the brake: it is judged on weight, and on growth when few.

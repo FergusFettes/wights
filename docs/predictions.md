@@ -2507,7 +2507,7 @@ So the frozen rule does not tell what these deer do. It stays as it is for the d
 
 ## 99. Does the squeeze earn its place: more herds of the same (forecast)
 
-**Put off** after three herds of seed 2, not looked at: the reviewer asks first for the calves' rate to be worked out again (100), which changes what is compared.
+**Withdrawn** (see 100), after three herds of seed 2, not looked at: the reviewer asks first for the calves' rate to be worked out again (100), which changes what is compared.
 
 97 lost half in 17 winters over 14 herds, 20 without `frail_at`: a tie. The same 14 bodies on Rum's ground, 100 years, with herd seeds 2 and 3 beside 1, with `frail_at=7.1` and without: 42 pairs. Ground and weather are the body's own at every seed; only the herd's luck is new.
 
@@ -2526,6 +2526,20 @@ The reviewer: `frail` is what was left of Rum's 0.13 after the hunger of the old
 
 *Told:* 1: 0.67. 2: 0.92, at the edge. 3: 0.88. 4: x2.0. 7: 0.17, passes by little. 8: 1.5, FAILS, for fewer calves dying by degrees leaves more to go at once. Every cell alike 3.2, worse.
 Cost: rung 3, 50 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+**What happened, 100: marks 2 and 8 FAIL.** As told but for mark 2, told at the edge.
+
+| mark | asked | 97 | got | told | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71 | 0.62 | 0.71 (0.53 to 0.82) | 0.67 | at the very edge |
+| 2. calves' winter, first three | 0.82 to 0.92; Rum 0.87 | 0.89 | **0.93** | 0.92 | FAILS by 0.01 |
+| 3. prime hinds' worst winter | 0.87 | 0.88 | 0.87 (0.41 to 0.97) | 0.88 | a tie |
+| 4. hinds over ten years | x1.0 to x2.7; Rum x2.22 | x1.85 | x1.93 (0.58 to 3.53) | x2.0 | passes |
+| 7. calves dead at 13 hinds per km2 | 0.16 to 0.26; Rum 0.21 | 0.29 | 0.20 | 0.17 | passes |
+| 8. Rum's ground, 100 years, in 100 | 1.4, none under 2 per km2 | 1.3 | **1.5**, one of 14 under 2 | 1.5 | FAILS |
+| told beside: every cell alike, 50 years | today's 1.5 | 2.6 | **3.4** | 3.2 | worse, by 0.39 winters a herd (0.18 to 0.64) |
+
+**The crashes on Rum's ground are the weather's.** Against the same deer with the full rate at any crowding, both lose half in 20 winters, body by body the same number, and 18 of the 20 are the same winters. How many calves die by degrees does not move them. So `frail_at` earns nothing there once the rate is right, and more herd seeds on the same weather (99) could not have told much: **99 is withdrawn.** On even ground, where the herd grows as it likes, more calves dying does help, and the right rate takes that help away.
 
 ## 101. The weight of browse set again on Poland's diet (forecast)
 

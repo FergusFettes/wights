@@ -23,6 +23,7 @@ HELD = {"low": (0.547, 4.74, 21.0, 0.191, 1.0), "middle": (0.853, 4.74, 21.0, 0.
 POOR = (0.20, 0.25)  # share of open grass round about: poor ground up to the first, none past the second; on poor ground most of our bodies cannot keep 5 per km2, and what deer do there is not known
 MOST = 7.5  # kg per ha a year for each deer per km2: 750 kg a deer, all that the largest eaters among ours eat of everything
 PLENTY = 20.0  # kg per ha of browse past which more bramble does not make our deer eat more browse (docs/predictions.md 91)
+STEPS = 8  # of Newton in split()
 FLOOR = 1370.0  # kg per ha a year: the most grass measured under trees; past it the straight line above is not to be trusted
 
 
@@ -64,12 +65,16 @@ def split(eaten, on_offer, choice, xp=np):
     """Share bitten of what each tree offers, (..., tree), when `eaten` in all was taken: 1 - exp(-choice x), x such that it adds up. Told for trees that offer nothing too: what one would lose if it stood there."""
     on_offer, choice = 1.0 * xp.asarray(on_offer), 1.0 * xp.asarray(choice)
     want = 1.0 * xp.asarray(eaten)[..., None]
-    lo, hi = xp.zeros(want.shape), xp.full(want.shape, 60.0) / choice.min()
-    for _ in range(60):
-        x = 0.5 * (lo + hi)
-        short = (on_offer * -xp.expm1(-choice * x)).sum(-1, keepdims=True) < want
-        lo, hi = xp.where(short, x, lo), xp.where(short, hi, x)
-    return -xp.expm1(-choice * hi) * (want > 0)
+    most, left = 60.0 / choice.min(), on_offer.sum(-1, keepdims=True) - want
+    some = left > 0
+    x, left = xp.zeros(want.shape), xp.where(some, left, 1.0)
+    for _ in range(STEPS):  # Newton on the log of what is left uneaten, which bends one way only: it comes up to the answer and never passes it
+        e = -xp.expm1(-choice * x)
+        missing = want - (on_offer * e).sum(-1, keepdims=True)
+        slope = (on_offer * choice * (1 - e)).sum(-1, keepdims=True)
+        rest = left + missing  # what stands uneaten at x
+        x = xp.where(some, x + rest / xp.where(slope > 0, slope, 1.0) * xp.log1p(xp.maximum(missing, 0.0) / left), x)
+    return -xp.expm1(-choice * xp.where(some, xp.minimum(x, most), most)) * (want > 0)
 
 
 def effect(bitten, xp=np):

@@ -1,9 +1,10 @@
 """What was made faster answers as the old way did."""
 
 import numpy as np
-from old_ways import old_over, old_sward
+import pytest
+from old_ways import old_over, old_split, old_sward
 
-from wights import RED_DEER, engine
+from wights import RED_DEER, browse, engine
 from wights.engine import _sward
 
 
@@ -40,3 +41,13 @@ def test_grass_as_one_sward_is_the_same_as_before():
         first = [rule(c, K, stock, share, w, order, per_gut, digest, part, into, 2, 4, s, 6.25, 3.0, over) for c in range(C)]
         got.append((np.array(first), share, w, order, part))
     assert all((a == b).all() for a, b in zip(*got)) and (stock[:, [0, 1, 3]].sum(1) == 0).any()
+
+
+@pytest.mark.parametrize("choice", [browse.SCOTTISH, browse.HAINICH])
+def test_bites_are_shared_out_as_sixty_halvings_did(choice):
+    rng, n = np.random.default_rng(5), 20000
+    choice = np.array(list(choice.values()))
+    offer = 50 * rng.random((n, 16)) ** 3 * (rng.random((n, 16)) < 0.35)
+    part = np.concatenate([10 ** rng.uniform(-9, 0, n // 2), 1 - 10 ** rng.uniform(-6, 0, n // 2 - 3), [0.0, 1.0, 1.2]])
+    want = part * offer.sum(-1)
+    assert np.abs(browse.split(want, offer, choice) - old_split(want, offer, choice)).max() < 1e-10

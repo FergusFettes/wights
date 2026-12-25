@@ -20,17 +20,20 @@ class Grazed(NamedTuple):
     short: float  # kg the flock wanted and did not find: hay, or hunger; nobody here is thinner for it
 
 
-def graze(herd: Herd, ewes, lambs: float = 1.0, names: tuple = KINDS) -> Grazed:
+def graze(herd: Herd, ewes, lambs: float = 1.0, names: tuple = KINDS, twig: float = 0.0) -> Grazed:
     """Let a flock eat for the month about to be lived; call it before the grower is asked for that month's food and before herd.step.
     ewes: grown sheep per km2 of walkable land, spread by the live grass that stands; or (ny, nx), per km2 of each cell, where they are known to be. Call it with 0, or not at all, in months they are off the hill.
-    lambs: for each ewe, May to September. names: the grower's kinds, in order. Browse is left alone, which real sheep do not do."""
+    lambs: for each ewe, May to September. names: the grower's kinds, in order.
+    twig: how readily browse is taken beside live grass, by the weight that stands; 0 leaves it alone, which real sheep do not do, and no measure is held."""
     m, (ny, nx) = herd.month % 12, herd.land.shape
     stock, walk = herd.standing, np.asarray(herd.land.walkable, bool)
     ewes = np.asarray(ewes, float)
     if (ewes < 0).any() or lambs < 0:
         raise ValueError("fewer than no sheep")
     live, dead, heath = ([k for k, w in enumerate(names) if w in of] for of in (("green", "grass", "wet grass"), ("dead",), ("heather",)))
+    browse = [k for k, w in enumerate(names) if w == "browse"] if twig else []
     free = np.maximum(stock - herd.s.leave, 0) * walk[..., None]  # kg per ha that can be bitten off
+    free[..., browse] = stock[..., browse] * walk[..., None]
     want = ewes * herd.ha / 100 * MONTH_DAYS[m] * (EWE + LAMB * lambs * (m in LAMBS))  # kg a cell
     if ewes.ndim == 0:
         by = free[..., live].sum(-1)
@@ -40,6 +43,7 @@ def graze(herd: Herd, ewes, lambs: float = 1.0, names: tuple = KINDS) -> Grazed:
     likes = np.zeros_like(stock)
     likes[..., live] = free[..., live]
     likes[..., dead] = free[..., dead] * DEAD_TOO[m]
+    likes[..., browse] = twig * free[..., browse]
     grass = likes.sum(-1)
     part = np.interp(stock[..., live + dead].sum(-1), HERBAGE, HEATHER_PART) * (free[..., heath].sum(-1) > 0)
     part = np.where(grass > 0, part, 1.0)

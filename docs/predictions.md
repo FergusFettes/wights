@@ -3316,3 +3316,22 @@ Cost: rung 2, 9 jobs of about 3 min on 2 cores, laptop queue.
 **The chapter, 125 to 127.** A thin herd in wild wood does not reach Rum's growth by food twice over, by the best body measured, by where homes lie, by the bite put right, or by a slower hunger, each alone. Food twice does most (+0.04 to 0.08). On Arran the mark was not fair: unshot herds stand near 1 per km2 there, so 0.7 is not few. And Rum is open hill with lawns; that red deer in a closed wild wood grow as Rum's did is itself assumed, by me.
 **What would open it again:** hinds' intake on 50 to 500 kg per ha of grass; or a count of red deer few in a closed wood with neither guns nor wolves.
 **The wolves are not asked again:** nothing was mended that could change their answer.
+
+## 128. Britain now: young trees on open hill under red deer and sheep (forecast)
+
+Orch, 25 December: how many young trees pass 2 m in fifty years at 0, 5, 10 and 20 red deer per km2, and what do sheep change beside them? `scripts/open_hill.py`, Rannoch and Lakes, 10 km at 250 m.
+
+**What is real and what is assumed.** Relief, soils, water and weather are wold's cut. **That the hill is open is assumed, for no map of today's plants is held in any of our packages:** the kept wild wood is cleared but for a tenth of the dry land, whole cells of the warmer half by lot, and seed from outside is cut to a tenth. Soil water stays what it was under wood. No fence, fire, planting, drain or cutting. Grass and heather are weald's, 30 years settled in the open. No count of trees at Rannoch was looked at, and none of the nine pinewoods.
+**Grass does not hold back seedlings in this weald:** so counts without mouths are too high, and what grazing does for seedlings by opening the sward is missing. The numbers stand for one another, not for a hill.
+**Deer:** today's, `thick=1` by name; ten years on the ground with the trees still, then fifty; shot down to the number each autumn, none brought in where they fall short. **Sheep:** 20 and 150 ewes per km2 all year with a lamb each in summer: about North Highland in 2008 (0.18 a ha) and what is discussed for hill farms in Cumbria (1.5 a ha), both secondhand from search summaries. No measure of the twig they eat is held, so two ends: none, or as readily as live grass by the weight that stands.
+
+**Ground skipped: none.** Hinds' eating was measured down to 701 kg per ha (Heydon). With no mouths grass thinner than that is under 0.01 of the whole in October at both, by weight, and 0.07 in March at Rannoch. It is told again for every arm, and an arm with more than half its grass thinner is marked as past what was measured.
+
+*Told, stems per ha of open land past 2 m after 50 years, against no mouths on the same seed.*
+(a) Deer alone, low picks: 5 leave 0.4 to 0.7, 10 leave 0.2 to 0.4, 20 under 0.15. High picks the same sum within a quarter, with less oak and more pine and birch.
+(b) Sheep that leave twigs alone: 20 change nothing I can tell from the seeds; 150 make deer take more twig, and cost a further tenth to a third of the trees that deer would leave.
+(c) Sheep that take twigs: 20 ewes alone leave 0.6 to 0.9; 150 alone under 0.2, about what 10 to 20 deer do.
+(d) So what sheep change hangs on that one unmeasured thing at 150, more than on how many deer there are.
+(e) Deer hold 5 and 10 everywhere, 20 in the Lakes; at Rannoch with 150 ewes they fall short of 20. Thin grass passes half only with 150 ewes.
+*What would undo it:* the twigs on offer are a guess by weight; seed; sward and seedlings.
+Cost: rung 2, 12 jobs on 2 cores through the laptop queue; short start one job of five years.

@@ -3076,3 +3076,10 @@ food N = heather's share x its N + sedges' x theirs + grass x (live share x live
 - Rum's own range runs over 3 and 10 both, from the nitrogen of the food alone. Glen Feshie lies mostly above 3, and many of its sums ask for more nitrogen than the best live grass holds, so something in them is off: the paunch adds some, or hinds found richer green than hill grass.
 - **What it does say:** two hills' hinds and Lippert's sheep, three lines that lean on no count of deer, all put 3 at the low end or under it. None gives a number.
 - So any herd of the new winter deer is to be shown at 3 and at 10, both marked assumed, as browsing is shown low and high; neither is adopted.
+
+## 120. What the trees feel: deer and twig per km2 where nobody shoots, at 3 and at 10 (forecast)
+
+Orch: 13 to 18 % less twig is per deer, but the factor also moves how many deer there are. `scripts/settled_twig.py`: the squares of 85, 5 km, each km2 with its own share of wood and young stems, hill and grass between; 45 years unshot, the last 20 read; factor 3 and 10, weight of twig 0.6 and 1.4 (the arms of 101); bodies 3, 12, 26, 33, of the fourteen; seeds 9, 109, 209 of ground, weather and luck. Browse grows the same each year whatever was taken, so a wood that is eaten away is not in it. Nothing is picked.
+
+*Told:* deer per km2 half as many again at 10 as at 3; twig per deer a sixth less; so twig per km2 up by a quarter. The widest pair: 3 with 0.6 against 10 with 1.4, twofold.
+Cost: rung 2, 6 min, 4 cores, 48 runs.

@@ -2504,3 +2504,12 @@ On Breckland the new deer take half as much browse again to twice as much, on Ra
 So the frozen rule does not tell what these deer do. It stays as it is for the deer it was fitted to. By 87's last line it may be fitted anew, once, on the five grounds; that waits until the deer themselves are taken, for a second change would spend it.
 
 **A word on 95:** prime hinds' worst winter, 0.88 for 0.87 asked, is a tie and no pass to lean on.
+
+## 99. Does the squeeze earn its place: more herds of the same (forecast)
+
+97 lost half in 17 winters over 14 herds, 20 without `frail_at`: a tie. The same 14 bodies on Rum's ground, 100 years, with herd seeds 2 and 3 beside 1, with `frail_at=7.1` and without: 42 pairs. Ground and weather are the body's own at every seed; only the herd's luck is new.
+
+**Mark:** heavy winters (half or more dead) a herd, with less without, bodies drawn anew 10,000 times: the 95 % range must lie under 0. If not, `frail_at` is dropped as a part that earns nothing, stays 0, and the second try goes to calves not born and yearlings held back. **Short start:** seed 2 alone; if with the rule there are as many heavy winters or more over seeds 1 and 2, it stops there.
+
+*Told:* 1.25 against 1.45 winters of 100, range over 0: dropped.
+Cost: rung 3, 28 to 56 herds, 80 to 160 min on the laptop, 3 cores, 0 gpu-min, 0.1 GB. Nothing cheaper tells it: on even ground the rule helped (2.6 for 4.3), which is not the ground asked about.

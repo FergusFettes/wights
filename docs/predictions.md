@@ -2777,3 +2777,13 @@ Picard et al. 1991, Arc-en-Barrois, red deer 6 to 9 per km2, stomachs by dry wei
 
 *Told:* 0.40, 0.45, 0.45: the last FAILS, for ours do not turn to twigs late in winter as they did, some of it under snow. Nothing is set from this now; if a weight is fitted it is by the one refit that is held.
 Cost: rung 1, 3 min, 4 cores.
+
+**What happened, 109: the first two spells pass, the last FAILS, as told.** Woody food of woody food and grass, mean of four grounds (least to most):
+
+| | real, twigs alone, to all browse | 0.6 | 1.0 | 1.4 |
+|---|---|---|---|---|
+| 20 October to 17 December | 0.34 to 0.53 | 0.31 (0.27 to 0.36) | 0.42 | 0.50 |
+| to 20 January | 0.29 to 0.41 | 0.42 (0.39 to 0.44) | 0.54 | 0.62 |
+| after 20 January | 0.59 to 0.65 | **0.43** (0.40 to 0.47) | 0.56 | 0.63 |
+
+In the common winter with little snow our working deer are about right until January and turn to twigs too little after it. No weight mends the shape: what brings the end right puts January too high. The real turn came late, with snow late in that winter too; what grass was left is not told. So Poland's half of grass was no sign that the weight 0.6 is far out for a milder wood, and nothing here asks for another now.

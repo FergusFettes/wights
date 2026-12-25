@@ -42,6 +42,11 @@ def measured(p):
     return replace(p, worth=1.0, pick=lay(p.pick, "pick"), dead=lay(p.dead, "dead"))
 
 
+def winter(s, p):
+    """A draw's deer and supply with the winter of docs/predictions.md 97."""
+    return s._replace(one_day=1, sward=3.0, sward_june=8.0, heath_days=1.0, keep_least=0.30, keep_winter=0.9 * s.keep_winter, frail_at=7.1), measured(p)
+
+
 def tiree():
     t = np.loadtxt("data/tiree_monthly_1960_1985.csv", delimiter=",", skiprows=1)
     return {(int(r[0]), int(r[1]) - 1): (r[2] + r[3]) / 2 for r in t}

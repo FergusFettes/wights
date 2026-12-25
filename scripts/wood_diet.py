@@ -1,5 +1,6 @@
-"""What deer eat in a wood by season, share of dry weight, against the diets dealt to build on (docs/predictions.md 68). Usage: wood_diet.py"""
+"""What deer eat in a wood by season, share of dry weight, against the diets dealt to build on (docs/predictions.md 68). Usage: [WINTER=1] wood_diet.py; WINTER=1: the deer of 97"""
 
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
@@ -8,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from joint import build, draws
+from joint import build, draws, winter
 
 from wights import Herd
 from wights.herd import Land
@@ -24,7 +25,7 @@ JUTLAND = (0.13, 0.16, 0.09, 0.05)  # the same, Ho Bugt (Jensen 1968, secondhand
 
 def diet(body, floor, browse, heath=0.2, crowns=0.8, per_km2=5, mix=1.0, half=5.0, years=(0, 2)):
     """Share of each food by season, (4, 4), in a wood all alike: floor and browse in kg/ha of wood a year, the rest of it heath."""
-    s, supply = build(draws()[body])
+    s, supply = winter(*build(draws()[body])) if os.environ.get("WINTER") else build(draws()[body])
     supply = supply.__class__(**(vars(supply) | {"wood": (floor, browse)}))
     land = Land(100.0, np.zeros((N, N)), np.ones((N, N), bool))
     p = Pasture(land, 1 - heath, heath, 0.0, seed=body, supply=supply)
@@ -50,7 +51,7 @@ def one(job):
 if __name__ == "__main__":
     mixes, grounds = (0.25, 0.35, 0.5, 0.7, 1.0), ((300, 50), (300, 200), (800, 50), (800, 200), (800, 2), (800, 8))
     with ProcessPoolExecutor(4) as pool:
-        got = list(pool.map(one, product((3, 8, 22, 31), mixes, grounds)))
+        got = list(pool.map(one, product((3, 8, 21, 31) if os.environ.get("WINTER") else (3, 8, 22, 31), mixes, grounds)))
     for name, v in (("Poland", POLAND), ("Veluwe", VELUWE), ("Jutland", JUTLAND)):
         print(f"{name}: " + ", ".join(f"{k} {x:.2f}" for k, x in zip(SEASONS, v)))
     print("| mix | floor, browse kg/ha | " + " | ".join(SEASONS) + " | off Poland | off Veluwe |\n|" + "---|" * 8)

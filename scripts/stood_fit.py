@@ -6,14 +6,14 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
-from floor import COLS
+from floor import COLS, OUT
 from scipy.optimize import minimize
 
 BOXES = ("humber", "lakes", "breckland", "rannoch")
 
 
 def load(pattern):
-    R = np.concatenate([np.load(f)["rows"] for f in sorted(Path("out/stood").glob(pattern))])
+    R = np.concatenate([np.load(f)["rows"] for f in sorted(OUT.glob(pattern))])
     z = {k: R[:, i] for i, k in enumerate(COLS)}
     return pick(z, z["seed"] != 8)
 

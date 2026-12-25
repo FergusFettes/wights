@@ -12,7 +12,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from browse_square import woods
 from crash_rate import WORK
-from joint import build, draws, measured
+from joint import build, draws, winter
 
 from wights import Herd, browse, hold
 from wights.herd import Land
@@ -42,9 +42,7 @@ def round_about(x, land):
 def held(body, mix, deer, seed, kinds, crowns, on, floor):
     """kg of browse eaten per ha of cell a year, and the deer that stood, per km2 of land, for hold() only takes deer away. floor: kg per ha a year of grass where crowns are, by cell."""
     N = len(crowns)
-    s, supply = build(draws()[body])
-    if WINTER:
-        s, supply = s._replace(sward=3.0, sward_june=8.0, heath_days=1.0, keep_least=0.30, keep_winter=0.9 * s.keep_winter, frail_at=7.1), measured(supply)
+    s, supply = winter(*build(draws()[body])) if WINTER else build(draws()[body])
     land = Land(100.0, np.zeros((N, N)), kinds.sum(-1) > 0.5)
     p = Pasture(land, *np.moveaxis(kinds, -1, 0), seed=seed, supply=supply)
     p.lay(crowns, on.sum(-1))

@@ -2481,3 +2481,26 @@ Held herds as in 87 (`WINTER=1 scripts/floor.py BOX BODY..`), the 14 bodies of 9
 
 *Told:* deer that eat heath and get more from autumn grass turn less to twigs: 0.6 to 0.9 of today's browse on Breckland, so the rule is 1.1 to 1.6 times too high there and mark 1 FAILS. On Rannoch 12 of 14 or more stand, and the rule, too low for the old deer, comes out near right.
 Cost: rung 2, 20 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 bodies, one seed.
+
+**What happened, 98: mark 1 FAILS, the other way from what was told.** One seed; herds counted over both mixes, those that kept half their deer:
+
+| box; deer, floor | stood | fine: middle (range) | middle over fine | held | 87's deer: fine middle, rule over fine |
+|---|---|---|---|---|---|
+| Breckland; 5, 250 | 28 of 28 | 0.229 (0.099 to 0.469) | **0.62** | **13 of 28** | 0.129, 1.01 |
+| 5, 800 | 28 of 28 | 0.299 (0.164 to 0.514) | **0.75** | **18 of 28** | 0.211, 1.04 |
+| 2, 400 | 14 of 14 | 0.104 (0.053 to 0.170) | **0.68** | **9 of 14** | 0.053, 1.29 |
+| 10, 400 | 14 of 14 | 0.317 (0.199 to 0.489) | 0.95 | 10 of 14 | 0.213, 1.26 |
+| Rannoch; 5, 250 | 22 of 28 | 0.064 (0.028 to 0.174) | 1.27 | 12 of 22 | 0.097, 0.85 |
+| 5, 800 | 24 of 28 | 0.174 (0.087 to 0.290) | 0.92 | 14 of 24 | 0.184, 0.75 |
+| 2, 400 | 12 of 14 | 0.030 (0.014 to 0.057) | 1.53 | 5 of 12 | 0.044, 0.87 |
+| 10, 400 | 9 of 14 | 0.183 (0.087 to 0.238) | 1.17 | 5 of 9 | 0.218, 0.83 |
+
+On Breckland the new deer take half as much browse again to twice as much, on Rannoch as much or less, and more of the herds stand there (46 of 56 at 5 deer for 48 of 72). The bodies are not the same in the two sets.
+
+**Why, looked at after** (the ten bodies in both sets, Breckland, 5 deer, floor 250, mix 0.6; one part of the new winter taken out at a time; the middle of each body's own ratio): new over old 1.81. Without the short-grass bite (`sward`) 0.26 of the new; without heath days 0.90; without the measured worth 0.70, but then only 3.2 deer stand for 5.5; the old upkeep 1.01; without crowding 1.00. So it is the short grass: deer that cannot fill themselves on short turf go to the trees. I had thought of what they eat in winter and not of that.
+
+**Against the diet the browsing was set on** (Poland 1967, building data; four bodies, floor 800, browse 50 to 200, no part of the marks): share of browse at a mix of 0.5 and 0.7, winter 0.28 and 0.35 (0.53 measured), spring 0.33 and 0.37 (0.54), summer 0.29 and 0.33 (0.38), autumn 0.21 and 0.25 (0.22). Off by 0.14 and 0.11 on the mean of the seasons, where the old deer are off by 0.06. In a wood with plenty of grass the new deer eat too little browse in winter and spring.
+
+So the frozen rule does not tell what these deer do. It stays as it is for the deer it was fitted to. By 87's last line it may be fitted anew, once, on the five grounds; that waits until the deer themselves are taken, for a second change would spend it.
+
+**A word on 95:** prime hinds' worst winter, 0.88 for 0.87 asked, is a tie and no pass to lean on.

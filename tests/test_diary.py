@@ -1,5 +1,7 @@
 """One animal's days written down: the herd does the same, the energy closes, and the places tell why it went there."""
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
@@ -84,3 +86,23 @@ def test_a_month_lived_over_is_the_same_month():
         np.testing.assert_array_equal(getattr(again.diary, k), getattr(o.diary, k))
     np.testing.assert_array_equal(again.eaten, o.eaten)
     assert h.digest() == now and (sq.land.swims == swims).all()
+
+
+def test_a_month_on_other_paths_is_refused_unless_its_own_land_is_given():
+    sq, h = made()
+    y, x = np.divmod(np.arange(1600), 40)
+    straight = 100 * np.hypot(y[:, None] - y, x[:, None] - x)
+    sq.land.path, sq.land.trips = straight, np.zeros((1600, 1600), np.int64)
+    lived(sq, h, 3)
+    state, food, who = {k: np.array(v) for k, v in h.state().items()}, sq.food(h.month, h.standing), int(h.a["ident"][7])
+    then = replace(h.land)
+    o = h.step(food, tell=who)
+    after = h.digest()
+    h.land.path = 3 * straight
+    with pytest.raises(ValueError, match="not the month that was lived"):
+        h.retell(state, food, who, after=after)
+    trips = then.trips.copy()
+    again = h.retell(state, food, who, land=then, after=after)
+    np.testing.assert_array_equal(again.diary.days, o.diary.days)
+    np.testing.assert_array_equal(again.diary.places, o.diary.places)
+    assert (then.trips == trips).all()

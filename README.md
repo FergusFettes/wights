@@ -20,7 +20,7 @@ A grower of real plants takes the place of `Square`: it gives a `Food` each mont
 uv run --with "weald @ git+ssh://git@github.com/FergusFettes/weald@e6bec75" python scripts/rum_weald.py 0 1
 ```
 
-Why a deer went where it did: `herd.step(food, tell=ident).diary` has each day the places it thought of, what each scored or why it was dropped, and its energy in and out; `diary.on(3)` gives the fourth day in words and numbers. To ask afterwards, keep a copy of `herd.state()` from the start of a month and that month's food, and call `herd.retell(state, food, ident)`. The herd does the same whether asked or not.
+Why a deer went where it did: `herd.step(food, tell=ident).diary` has each day the places it thought of, what each scored or why it was dropped, and its energy in and out; `diary.on(3)` gives the fourth day in words and numbers. To ask afterwards, keep a copy of `herd.state()` from the start of a month and that month's food, and call `herd.retell(state, food, ident, land, after)`: `land` as it was that month if its paths, water or ground change, and `after` the `herd.digest()` taken right after the month, by which a month that comes out otherwise is refused. The herd does the same whether asked or not.
 
 Numbers of the animal are fields of `Species`, changed by name: `RED_DEER._replace(breed=1.0, build=0.08, womb_size=0.75)`. What is unproven is off by default.
 

@@ -15,6 +15,7 @@ DAY = ("start", "first", "second", "how", "mother", "kg", "fat_share", "eaten", 
 @dataclass
 class Diary:
     """places: (day, first or second choice, place thought of, PLACE); the place it woke at comes first, staying the whole day at its first place last.
+    On a trip the scores are what it would have gone by; none of them decided. Nor does a score decide where it went for heather.
     days: (day, DAY). Energy in MJ. Not a number where nothing was thought of, or on days it was not alive."""
 
     ident: int

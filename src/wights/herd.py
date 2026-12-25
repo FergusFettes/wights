@@ -197,12 +197,18 @@ class Herd:
             raise ArithmeticError("head count")
         return Month(self.month - 1, eaten.reshape(ny, nx, K) / MG, presence.reshape(ny, nx) / 2, log[:dead].copy(), births, told)
 
-    def retell(self, state, food: Food, ident: int) -> Month:
-        """Live a month over from a copy of `state()` kept at its start and that month's food, with one animal's days written down. This herd and its land stay as they are."""
-        kept = {k: None if v is None else v.copy() for k, v in (("trips", self.land.trips), ("swims", self.land.swims))}
-        old = Herd(replace(self.land, **kept), np.zeros((*self.land.shape, self.stock.shape[1])), species=self.s)
+    def retell(self, state, food: Food, ident: int, land: Land | None = None, after: str | None = None) -> Month:
+        """Live a month over from a copy of `state()` kept at its start and that month's food, with one animal's days written down. This herd and its land stay as they are.
+        land: as it was that month, wherever paths, water, shelter or walkable ground have changed since; none given, today's.
+        after: `digest()` as it was when the month had been lived; a month that comes out otherwise is refused, for it would give reasons the animal never had."""
+        land = self.land if land is None else land
+        kept = {k: None if v is None else v.copy() for k, v in (("trips", land.trips), ("swims", land.swims))}
+        old = Herd(replace(land, **kept), np.zeros((*land.shape, self.stock.shape[1])), species=self.s)
         old.load(state)
-        return old.step(food, ident)
+        month = old.step(food, ident)
+        if after is not None and old.digest() != after:
+            raise ValueError("the month told over is not the month that was lived: its land, food, state or species is another")
+        return month
 
     # ---- books and state
 

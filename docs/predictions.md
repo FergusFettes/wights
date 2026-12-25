@@ -2379,3 +2379,25 @@ Nine bodies grow, as Rum did, with prime hinds' worst winter 0.89; seven die to 
 
 *Told:* fitted 0.8 and 0.12. Picked 15 to 25 of 40. 1: 0.70. 2: 0.90. 3: 0.88. 4: x1.5. 6: 1.5 to 3, still FAILS: a herd that fattens well overshoots, and in a poor year all are short together.
 Cost: rung 3, 30 min on the laptop and the box, 0 gpu-min, 0.1 GB, 40 bodies.
+
+**What happened, 95: Rum's years PASS; the herd left alone FAILS, worse than before.**
+
+*The fit* (48 runs): 0.9 of our winter upkeep and sparing from 6 % fat as now, 0.023 off (root mean square); next best 0.030. Told 0.8 and 0.12: wrong. So **one number is fitted**, winter upkeep x0.9, 0.45 MJ on the middle body, within the 0.45 to 0.57 of chambers and pens. What is left in February, March and May: with a calf 0.88, 0.84, 0.85 (Rum 0.90, 0.87, 0.87); without 0.90, 0.85, 0.85 (0.86, 0.85, 0.84). Heather 0.18 of November to May's food (Rum 0.22), hinds on greens 0.29 (0.28).
+
+*The bodies:* 14 of 40 pass, 3 8 11 12 13 16 21 25 26 27 31 32 33 39 (told 15 to 25); ten are of the old 18.
+
+| mark | asked | today's deer, 18 bodies | got, 14 bodies | told | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71 | 0.67 | 0.69 (0.52 to 0.82) | 0.70 | passes |
+| 2. calves' winter, first three | 0.82 to 0.92 | 0.88 | 0.90 (0.84 to 0.99) | 0.90 | passes |
+| 3. prime hinds' worst winter | 0.87 | 0.80 | **0.88** (0.43 to 0.97) | 0.88 | passes, by little |
+| 4. hinds over ten years | x1.0 to x2.7; Rum x2.22 | x1.17 | **x1.90** (0.54 to 3.52) | x1.5 | passes |
+| 5. on greens (the six bodies) | 0.18 to 0.38 | 0.26 | 0.29 | | passes |
+| 6. half or more lost at the limit, in 100 | 1.4 | 1.5 on these 14 | **4.3** | 1.5 to 3 | FAILS |
+
+Deer over a year go from 17 to 33 per km2 in Rum's ten years. Of 28 herds left alone 6 end under 50 deer, 14 of today's. What helps against reading too much into the passes: Rum's years were looked at once before with nearly this rule; the bodies were picked for growing when few, which helps mark 4; three bodies of 14 still have a worst winter under 0.70; hinds with a calf are 14 kg too heavy in November.
+
+**Why they crash** (`scripts/limit_trace.py`, a look, three herds): hinds have 13 to 14 % fat in November at 20 deer per km2 and the same at 60 to 80. Nothing tells them that they are many, for all grass, live and dead, is bitten at the full rate until the stand is under some 900 kg/ha, and its mixture stays as good as ever as it is eaten down. The herd climbs for 10 to 20 years, eats into the standing dead that carried it, and when some 350 to 400 kg/ha is left in November and one poor year comes, winter food falls from 55 g to 40 and 0.4 to 0.7 die at once. On Rum and on five other hills hinds grow lighter and calve less with each deer more, long before that.
+
+**So:** with 93 to 95 hinds live through Rum's winters on one day's biting, on food and at a cost within what was measured. **Nothing is adopted**, for mark 6 was asked and fails; `one_day`, `sward`, `heath_days` and `worth` stay 0 and the 18 bodies stay. Next: what makes food worse by degrees as deer grow many, judged on the weight of hinds against number of deer. Not to be told by a wished number of deer.
+

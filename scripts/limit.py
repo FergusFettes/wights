@@ -1,4 +1,4 @@
-"""A herd left alone at its limit, 25 km2, 50 years after 20: heavy losses, calves, and fat of prime hinds, as the deer are now, with one day's biting, and with the winter of 94 (docs/predictions.md 94). Those of 81, 82 and 89 had their own arms, at 9c85ad5, 06de72e and 8f69f16. uv run python scripts/limit.py PROCESSES KEEP_WINTER_X DRAW..."""
+"""A herd left alone at its limit, 25 km2, 50 years after 20: heavy losses, calves, and fat of prime hinds, as the deer are now, with one day's biting, and with the winter of 95 (docs/predictions.md 95). Those of 81, 82 and 89 had their own arms, at 9c85ad5, 06de72e and 8f69f16. uv run python scripts/limit.py PROCESSES KEEP_WINTER_X DRAW..."""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -39,7 +39,7 @@ def one(job):
 
 if __name__ == "__main__":
     procs, x = int(sys.argv.pop(1)), float(sys.argv.pop(1))
-    arms = {"now": (), "the winter of 94": tuple(dict(one_day=1, sward=3.0, sward_june=8.0, heath_days=1.0, keep_least=0.30, worth=1.0, keep_winter=x).items())}
+    arms = {"now": (), "the winter of 95": tuple(dict(one_day=1, sward=3.0, sward_june=8.0, heath_days=1.0, keep_least=0.30, worth=1.0, keep_winter=x).items())}
     with ProcessPoolExecutor(procs) as pool:
         got = dict(pool.map(one, product(arms.values(), map(int, sys.argv[1:]), (1, 2))))
     for name, arm in arms.items():

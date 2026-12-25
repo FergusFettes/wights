@@ -327,7 +327,7 @@ rules:
     cite: [weald]
     read: source
     how: weald e6bec75; the stand-in's woods count as heath
-    numbers: {30: years weald's plants grow first, 2000.0: mm of rain, 1.0e-30: guard, 0.95: most lost in a month, 0.45: digestible where weald has none standing, 0.3: digestible dead where none stands, 0.15: least digestible, 0.85: most digestible, 0.75: gut room of heather}
+    numbers: {30: years weald's plants grow first, 2000.0: mm of rain, 1.0e-30: guard, 0.95: most lost in a month, 0.45: digestible where weald has none standing, 0.48: the same for bramble, 0.3: digestible dead where none stands, 0.15: least digestible, 0.85: most digestible, 0.75: gut room of heather}
   a real place, its trees, plants and herd lived together:
     code: [arena.Ground.__init__, arena.Ground.static, arena.Ground.forcing, arena.Ground.accept, arena.Wood.__init__, arena.Wood.live, arena.Wood._stems, arena.Wood.young, arena.Wood.shade, arena.Wood.basal,
            arena.Plants.__init__, arena.Plants.lay, arena.Plants.settled, arena.Plants.air, arena.Plants.much, arena.Plants._month, arena.Plants.standing, arena.Plants.food,
@@ -338,6 +338,14 @@ rules:
     read: source
     how: palimpsest's joining of deer, plants and trees, written again here; water and weather are the place's mean of about ten years under its own trees, and years differ by wights' own spreads alone
     numbers: {300.0: least reach of seed in m, 1.5: the same in cells, 72: months until ungrazed twig is steady, 0.9: gut room of twig, 1.0e-12: guard, 1.0e-9: guard, 100.0: cm in a m, 1.0e+4: m2 in a ha}
+  bramble as a food:
+    code: [bramble.Thicket.standing, bramble.Thicket.bitten, bramble.Thicket.month, bramble.ready]
+    equation: 'leaf = (leaf + LEAF x growth) (1 - share lost); live mass left = live - leaf eaten; December to April as readily as twig, or part = B / (B + G worth_grass / worth_bramble) of bramble B and live grass G'
+    status: adapted
+    cite: [weald, dumont2005]
+    read: secondhand
+    how: off by default; canes are never eaten; winter dung of wild red deer in Slovakia held 17 % of it, February to April (Smolko 2025)
+    numbers: {0.95: most lost in a month, 1.0e-30: guard, 1.0: as in winter}
   wolves by the pack:
     code: [wolves.Wolves.__post_init__, wolves.Wolves._spring, wolves.Wolves.month, wolves.Wolves._hunt]
     equation: 'found = wants x D / (D + half), D deer per km2 of its ground; deer drawn from there one after another by age and thinness until that is eaten; risks of death over how well fed'
@@ -461,6 +469,7 @@ constants:
   species.gut_size: {status: published, read: unread, cite: [webster2000], range: '-0.1 to 0.15', how: 'calves ate no less for their size than adults'}
   species.young_gut: {status: adapted, read: unread, cite: [webster2000, milne1978], range: '1.0 to 1.4', how: 'two papers'' intakes set against each other; added after the first herd lost every calf; the fade to two years is assumed'}
   species.bite: {status: published, read: secondhand, cite: [watkins1991, coughenour], range: '95 to 125', how: 'elk, 2.7 to 3.1 % of weight a day; made a cap of its own after seeing herds'}
+  species.bramble: {status: adapted, read: secondhand, cite: [dumont2005], range: '1 or 2', how: 'a switch, off; as grass is three tame hinds on one day of February, 0.7 to 1.1 of grass; as twig is the low end, assumed'}
   species.thin: {status: published, read: secondhand, cite: [hudson1986, freer1997, heydon1993], range: '1 to 3', how: 'elk, then sheep with longer grazing as a stand-in, then red deer by a line drawn on below the thinnest measured; taken by the librarian; off'}
   species.half_live: {status: published, read: secondhand, cite: [hudson1986], range: '', how: 'elk on green grass grazed down from 3000 to 200 kg/ha'}
   species.half_dead: {status: published, read: secondhand, cite: [hudson1986], range: '', how: 'elk on cured autumn grass'}
@@ -616,6 +625,7 @@ constants:
   supply.thick: {status: prior, read: none, cite: [], range: '0 or 1', how: 'a switch, off; reckoning, not a number: a food''s thickness is its mass over the ground it grows on, weighed by mass where it grows on several'}
   supply.berry: {status: adapted, read: secondhand, cite: [osipov2023], range: '0 or 325', how: 'off; one pine wood in north-east Russia held 497 kg/ha of bilberry, 375 without leaves, and 264 of cowberry'}
   supply.bare: {status: adapted, read: secondhand, cite: [winterfloor], range: '0 or 1', how: 'a switch, off; closed broadleaved woods hold 15 to 100 kg/ha of live grass, sedge and herbs in late winter, by the librarian'}
+  supply.bramble: {status: adapted, read: source, cite: [weald], range: '0 or 1', how: 'a switch, off; weald''s ground5'}
   supply.stand: {status: adapted, read: source, cite: [macarthur2011], range: '0 or 1', how: 'a switch, off; HEATHER on heath and wet ground; none on greens is assumed'}
   supply.worth: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, eadie1968], range: '0 or 1', how: 'a switch, off; live and dead grass worth what was measured (standin.WORTH)'}
   supply.diet: {status: adapted, read: secondhand, cite: [wrightnafplio], range: '0 or 1', how: 'grass worth what hill sheep picked, month by month (standin.DIET)'}
@@ -638,6 +648,9 @@ tables:
   wolves.PUP_EATS: {status: prior, read: none, cite: [], what: 'a pup''s wants by month, of a grown wolf''s'}
   wolves.WORST: {status: prior, read: none, cite: [], what: 'least fed that deaths are reckoned from'}
   wolves.FOUND: {status: prior, read: none, cite: [], what: 'wolves that make a pack; no kinship or sex told'}
+  bramble.LEAF: {status: adapted, read: secondhand, cite: [taylor1980, taylor2005], what: 'share of a year''s growth: 27 g a m2 of leaf in July against 40 to 52 grown, two better soils at Meathop; ours'}
+  bramble.GUT: {status: prior, read: none, cite: [], what: 'as grass, assumed'}
+  bramble.ELSE: {status: adapted, read: secondhand, cite: [dumont2005], what: '0.16, 0.01 and 0.16 of its share of what stood in spring, summer and autumn, 1.7 in winter'}
   flock.EWE: {status: prior, read: none, cite: [], what: 'kg dry a day: 65 g per kg^0.75, between 60.5 and 70.0 of ewes on autumn pasture at two heights, from a summary; at 60 kg, assumed'}
   flock.LAMB: {status: prior, read: none, cite: [], what: 'kg dry a day: the same at 25 kg, assumed; milk not taken off'}
   flock.LAMBS: {status: prior, read: none, cite: [], what: 'months with lambs, May to September'}

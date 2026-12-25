@@ -29,6 +29,8 @@ def thick(pasture, heather, frac):
 class WealdPlants(Square):
     """The stand-in's map of grounds and its weather, weald's plants. settle: years weald's plants have had before the deer come, in `start`, a month from 0."""
 
+    thicket = None  # bramble.Thicket, where bramble is a food
+
     def __init__(self, side=10000.0, size=100.0, seed=0, supply=Supply(), weather=None, settle=30, rain=2000.0, start=5, traits=None):
         super().__init__(side, size, seed, supply, weather)
         c = self.cover
@@ -79,6 +81,8 @@ class WealdPlants(Square):
         g, h, _, w = self.k
         live, dead = self._held()
         both = np.maximum(dead[..., g] + dead[..., w], 1e-30)
+        if self.thicket:
+            live[..., self.thorn] = self.thicket.bitten(live[..., self.thorn], self.leaf_left)
         live[..., g], live[..., h], live[..., w] = stock[..., 0], stock[..., 2], stock[..., 3]
         dead[..., g], dead[..., w] = stock[..., 1] * dead[..., g] / both, stock[..., 1] * dead[..., w] / both
         self.state = self.plants.set_ground(self.state, live, dead)
@@ -88,6 +92,9 @@ class WealdPlants(Square):
         grow, gone, offered = self._cells(t["growth"]), self._cells(t["to_dead"]), np.asarray(t["live"]) + np.asarray(t["to_dead"])
         dig = self._cells(t["digest_live"] * offered) / np.maximum(self._cells(offered), 1e-30)
         rotted, had = self._cells(t["decayed"]), dead + gone
+        if self.thicket:
+            k = self.thorn
+            self.thorns = (*self.thicket.month(live[..., k], grow[..., k], gone[..., k]), np.where(dig[..., k] > 0, dig[..., k], 0.48))
         n = (*self.land.shape, len(KINDS))
         growth, loss, digest = np.zeros(n), np.zeros(n), np.zeros(n)
         pick = self.p.pick + self.p.diet * (DIET - DIGEST[0])[m] + self.p.worth * (WORTH[0] - DIGEST[0])[m]

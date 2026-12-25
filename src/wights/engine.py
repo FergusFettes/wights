@@ -408,7 +408,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive, owed = A
     ny, nx, size, shelter, walkable, path, trips, wet, swim, swims, seen = land  # path: metres of walking each trip is worth, from cell to cell, or empty
     paths, water = path.size > 0, wet.size > 0  # swim: willingness at 200 m, its fall with width, stags over hinds, the month's part, drowned a km, way round m
-    growth, loss, into, digest, gutf, air, h, twig, over, snow = food
+    growth, loss, into, digest, gutf, air, h, twig, over, snow, thorn, ready = food
     C, K = stock.shape
     ha = size * size / 1e4
     J = 1e6
@@ -481,6 +481,9 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 share[c, k] = s.bite / per_gut[c, k] * max(0.0, min(1.0, (stock[c, k] * 1e-6 / (ha * over[c, k]) - s.leave) / (s.full - s.leave)))
                 if k == twig:
                     share[c, k] = s.bite / per_gut[c, k] * stock[c, k] * 1e-6 / (stock[c, k] * 1e-6 + s.twig_half * ha)
+                if k == thorn:
+                    kg = stock[c, k] * 1e-6 / ha
+                    share[c, k] = 0.0 if s.bramble == 0 else ready * s.bite / per_gut[c, k] * (kg / (kg + s.twig_half) if s.bramble == 1 else _bitten(s, kg, s.half_live))
                 asked[c, k] = 0
             if s.thin > 0:
                 _thin(c, K, stock, share, per_gut, into, h, twig, s, ha, over)
@@ -689,6 +692,16 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             who = i if mother[i] < 0 else mother[i]  # young go with her
             if first >= 0 and h >= 0 and draw(seed, ident[who], day, 33) < s.heath_days * (0.5 - 0.5 * sun):
                 _heath(a, b, share, worth, fill, able, first, h)
+            if thorn >= 0 and s.bramble > 0:
+                mix = s.twig_mix
+                if s.bramble == 2:
+                    c = a if share[a, thorn] >= share[b, thorn] else b
+                    green = 0
+                    for k in range(K):
+                        if into[k] >= 0:
+                            green += stock[c, k]
+                    mix = stock[c, thorn] / max(green, 1)
+                _browse(a, b, K, share, worth, fill, able, mix * ready, thorn)
             if twig >= 0:
                 _browse(a, b, K, share, worth, fill, able, s.twig_mix, twig)
             if first >= 0:  # the stand's mouthfuls, by kind

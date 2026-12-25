@@ -59,6 +59,7 @@ class Supply:
     stubble: float = 0.2  # layers of leaf that always remain, assumed
     mire: bool = True  # grass of wet ground dies back in November, as on Holland's rush mire (fig. 5.13)
     patch: float = 0.0  # spread of growth between places about 1 km across
+    bramble: float = 0.0  # 1: weald's bramble grows among its ground plants, and its leaf is on offer; wealdplants' real places alone
     chill: float = 1.0  # degrees taken off for height
     wind: float = 4.0  # and for wind at a deer's height
     vary_growth: float = 0.21  # spread between years: 0.22 and about 0.21 near Kirkton

@@ -648,3 +648,18 @@ freer1997:
   year: '1997'
   title: GRAZPLAN decision support systems, the animal biology model, in the technical paper as revised in 2012
   link: https://grazplan.csiro.au/wp-content/uploads/2007/08/TechPaperMay12.pdf
+dumont2005:
+  authors: Dumont, B.; and others
+  year: '2005'
+  title: 'diet of red deer hinds by season at a forest edge, central France'
+  link: https://doi.org/10.1051/animres:2005030
+taylor1980:
+  authors: Taylor, K.
+  year: '1980'
+  title: 'growth of bramble and its leaves at Meathop Wood'
+  link: https://doi.org/10.2307/2259243
+taylor2005:
+  authors: Taylor, K.
+  year: '2005'
+  title: 'flora account of bramble'
+  link: https://doi.org/10.1111/j.1365-2745.2005.01076.x

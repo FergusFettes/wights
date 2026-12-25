@@ -16,7 +16,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from . import browse, wealdplants
+from . import bramble, browse, wealdplants
 from .held import hold
 from .herd import Herd, Land
 from .reluctance import WATER
@@ -141,9 +141,12 @@ class Plants(WealdPlants):
         b, of = np.clip(fields["base_status"], 0, 1), self.frac * tree
         self.open = np.stack([(of * v).sum(-1) for v in ((1 - w) * b, (1 - w) * (1 - b), w)], -1)
         self.plants = make(recipe.load("forclim-like"), Ground(grid, classes, fields), seed_rain=0.0, dispersal="two_dt", support_m=max(300.0, 1.5 * grid.cell_m), disturbance="reset", n_bins=10, bin_move="mean",
-                           wet_rule="limits", ground_layer="simple", ground_step="months", ground_fields=("live", "growth", "cover"))
+                           wet_rule="limits", ground_layer="simple", ground_step="months", ground_fields=("live", "growth", "cover"), **({"ground_kinds": "ground5"} if supply.bramble else {}))
         names = list(self.plants.model.gl_names)
         self.shrub, self.k = names.index("dwarf_shrub"), [names.index(n) for n in ("grass", "dwarf_shrub", "bracken", "wet_grass")]
+        self.names = KINDS
+        if supply.bramble:
+            self.names, self.thicket, self.thorn = (*KINDS, "bramble"), bramble.Thicket(), names.index("bramble")
         self.state = self.plants.init_state(0) | {"frac": jnp.asarray(self.frac)}
         s, self.stood_twig = 0.0, {}
         for t in range(72):
@@ -172,13 +175,21 @@ class Plants(WealdPlants):
         return table
 
     def standing(self, month=0):
-        return np.concatenate([super().standing(month), (self.offer * self.stood_twig[month % 12])[..., None]], -1)
+        s = np.concatenate([super().standing(month), (self.offer * self.stood_twig[month % 12])[..., None]], -1)
+        return np.concatenate([s, self.thicket.standing(self._held()[0][..., self.thorn])[..., None]], -1) if self.thicket else s
 
     def food(self, month, stock):
+        if self.thicket:
+            self.leaf_left = stock[..., BROWSE + 1]
         f, m = super().food(month, stock[..., :BROWSE]), month % 12
         add = lambda v, x: np.concatenate([v, np.broadcast_to(np.asarray(x, float)[..., None], (*self.land.shape, 1))], -1)  # noqa: E731
-        return replace(f, names=KINDS, growth=add(f.growth, self.offer * GROW[m]), loss=add(f.loss, LOSS[3, m]), digest=add(f.digest, DIGEST[3, m]), into=np.append(f.into, -1), gut=np.append(f.gut, 0.9),
+        f = replace(f, names=KINDS, growth=add(f.growth, self.offer * GROW[m]), loss=add(f.loss, LOSS[3, m]), digest=add(f.digest, DIGEST[3, m]), into=np.append(f.into, -1), gut=np.append(f.gut, 0.9),
                        over=f.over if np.ndim(f.over) == 0 else add(f.over, 1.0), twig=BROWSE)
+        if not self.thicket:
+            return f
+        grown, loss, dig = self.thorns
+        return replace(f, names=self.names, growth=add(f.growth, grown), loss=add(f.loss, loss), digest=add(f.digest, dig), into=np.append(f.into, -1), gut=np.append(f.gut, bramble.GUT),
+                       over=f.over if np.ndim(f.over) == 0 else add(f.over, 1.0), bramble=BROWSE + 1, ready=bramble.ready(m))
 
 
 class Arena:
@@ -283,7 +294,17 @@ def arena(place, deer="high", seed=1, **more) -> Arena:
     with np.load(path) as z:
         if str(z["code"]) != _code() or str(z["made"]) != a.made:
             raise ValueError(f"{path.name} was made by other code or on another wood: make it again with python -m wights.arena {place} {seed}")
-        a.load({k: z[k] for k in z.files if k not in ("code", "made")})
+        kept = {k: z[k] for k in z.files if k not in ("code", "made")}
+    if a.plants.thicket:  # the herd was settled without it: the plants have their years again with it, before the herd comes
+        fresh = a.plants.state
+        a.load(kept)
+        a.plants.state = fresh
+        a.greet()
+        a.plants.settled()
+        a.herd.put_stock(a.plants.standing(a.herd.month))
+        a.herd.food_book = np.zeros((3, len(a.plants.names)), np.int64)
+    else:
+        a.load(kept)
     a.culled = 0
     return a
 

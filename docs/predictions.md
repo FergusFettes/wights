@@ -3383,3 +3383,21 @@ Fergus, 25 December: find a reasonable number. The librarian's page (deer-thin-g
 *Told.* Middle within 0.03 of plain's growth, a little up on Breckland and Arran where grass is thinnest, prime hinds up by 0.01 to 0.03; short of the marks. High lifts growth by 0.03 to 0.06 and may pass on the Humber. Low: herds shrink by a tenth or more a year. Two days' biting on the middle: growth up by 0.06 to 0.1.
 **How it is read:** if the middle passes, it goes to the reviewer as the next default with `thick` and one day's biting, unshot numbers and open hill first, and the wolves are asked again. If only the high passes, the winter hangs on whether deer do as sheep do, and that is said. If neither, thin grass is not what kills our hinds, and what grows under our wild wood is next: a third to a half of its cells hold no grass at all.
 Cost: rung 2, 9 jobs of about 3 min on 2 cores.
+
+## 131. Bramble as deer food: do hinds live through March where they may eat what shades their grass? (forecast)
+
+Orch, 25 December. weald's bramble takes the light from the grass and our deer could not eat it: in palimpsest's Humber box (5 km at 100 m, a fifth felled, held at 5 a km2) 101 deer were gone by year 60, while 121 lived on the same ground without it.
+
+**Rule, off (`Supply.bramble`, `Species.bramble`).** weald's own bramble as the sixth food of the real places. What is eaten comes off weald's live mass, so it shades less and grows from less.
+- **On offer:** its leaf, half of a year's growth (Meathop: 27 g a m2 of leaf in July against 40 to 52 grown; ours), cane never. Worth 0.46 to 0.49 digested, weald's from Tassone 2025: goat's rumen, not deer. Half July's leaf stands in March (Taylor 1980).
+- **When:** December to April; the rest of the year a tenth as readily (Dumont 2005: 0.16, 0.01, 0.16 of its share of what stood).
+- **How readily, two ends:** as twig, the same rule and weight as young trees; or beside live grass by how much there is of each (0.7 to 1.1 of grass in three tame hinds on one day of one winter: Dumont 2005).
+- Not known: how fast a deer bites it (as twig, or as grass by its weight a ha), how far thick stands keep deer out, how it grows in full light. Growth is weald's, 2,950 kg a ha, the most measured in a wood; other woods gave 100 to 2,260.
+
+**Arms:** no bramble; bramble not eaten; as twig; as grass. Today's deer. **Places:** that box, 60 years, trees alive, seeds 1 to 3 (its woods grown for 2 and 3 as for 1); Breckland's closed wood, 10 km, held at 5, trees still, 30 years, seeds 1 to 3. **Asked:** October deer in the first ten years and the last; prime hinds alive from one year to the next; their deaths in March; bramble in the winter diet; bramble and grass left.
+**Passes** if with either end the box holds 5 a km2 in its last ten years within a tenth, at all seeds; that is a pass of this fault alone and says nothing of the winter deaths of 125 to 127.
+*Told.* Not eaten: the box's herd gone or under 2 a km2 by the end; Breckland's falls too, by less. As twig: bramble a fifth to a third of the winter diet, herd held at 3 to 5. As grass: a third to two thirds, held at 5. Prime hinds up by 0.03 to 0.08 against not eaten and no better than with no bramble at all, for what it gives in winter it took in summer's grass. Left of the bramble in January: nine tenths as twig, a half to three quarters as grass.
+*What would undo it:* the deaths come from a summer without grass, when bramble is left alone; then eating it in winter does not save them, and the summer's tenth is the next number to look at.
+Cost: rung 2; box 12 jobs of about 2 min and two woods to grow; Breckland 3 jobs of about 4 min; laptop queue.
+
+*Short start, seen after the lines above were written:* three years, seed 1. Breckland, prime hinds through a year: 0.85 no bramble, 0.50 not eaten, 0.80 as twig, 0.72 as grass. Box, as grass: 98 deer after three winters, bramble 0.67 of the winter diet. So bramble in the diet is told too low above; the lines stay as told.

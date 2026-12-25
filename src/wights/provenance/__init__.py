@@ -14,7 +14,7 @@ from ..wolves import Ways
 from .walk import STATUSES, Book
 
 HERE = Path(__file__).parent
-MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants", "browse", "pasture", "held", "flock", "arena", "wolves")
+MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants", "browse", "pasture", "held", "flock", "arena", "wolves", "bramble")
 # Names, indices, and copies of recorded numbers.
 NOT_RULES = {
     "engine": {"ACCIDENT", "NEWBORN", "HUNGER", "LEFT", "DROWNED", "CAUSES", "EATEN", "KEEP", "COLD", "WALK", "WOMB_HEAT", "MILK_HEAT", "LAID_HEAT", "DEAD", "BOOK",
@@ -22,7 +22,7 @@ NOT_RULES = {
     "species": {"RED_DEER"},
     "coarse": {"_COMPILED_WITH", "CLASS", "FINE", "PARTS", "LIVE", "CALVE", "SEX", "SHIFT", "SWIM", "SINK", "TAIL", "GO", "HOW_FAR", "ROAD", "LOOK", "RING"},
     "passing": {"BODY"}, "reluctance": {"TAGS", "LEVELS", "GROUPS", "NEVER"}, "herd": {"MONTH_DAYS", "FIRST_DAY", "COLS", "MG", "SEEN"},
-    "standin": {"KINDS", "GROUNDS"}, "wealdplants": {"KINDS"}, "arena": {"HOME", "PLACES", "KINDS", "BROWSE", "EATERS", "NOVEMBER", "DECEMBER", "CODE"}, "wolves": {"MAY", "NOVEMBER", "APRIL", "TO_NOVEMBER"},
+    "standin": {"KINDS", "GROUNDS"}, "wealdplants": {"KINDS"}, "arena": {"HOME", "PLACES", "KINDS", "BROWSE", "EATERS", "NOVEMBER", "DECEMBER", "CODE"}, "bramble": {"WINTER"}, "wolves": {"MAY", "NOVEMBER", "APRIL", "TO_NOVEMBER"},
 }  # fmt: skip
 # Classes whose defaults are numbers of the model: by module, and the name their fields go by in records.yaml.
 FIELDS = {"species.Species": ("species", Species._field_defaults), "coarse.Leaving": ("leaving", Leaving._field_defaults), "reluctance.Water": ("water", Water._field_defaults),

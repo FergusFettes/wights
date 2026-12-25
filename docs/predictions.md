@@ -2848,3 +2848,16 @@ Orch's question. `scripts/wood_stands.py`, 14 bodies, no deer, kg dry per ha of 
 **The look**, before that comes: the oak wood of 109 again, floors 50, 200 and 800, crowns 1.0, 0.95 and 0.8, weights 0.6 and 1.0, seven bodies: at what weight of January grass does woody food reach the 0.59 to 0.65 of late winter, and the 0.87 of the snow month? If at none, or only at next to nothing, grass is not the answer either, and it is written down as a gap. Nothing is set from it.
 
 *Told:* late winter's share is reached at some 250 kg of live and dead together at weight 0.6, and 0.87 at none.
+
+**What the look showed: grass may well be the answer.** Weight 0.6, seven bodies, woody food of woody and grass (late October, to 20 January, after it; real 0.34 to 0.53, 0.29 to 0.41, 0.59 to 0.65, and 0.87 in the month of snow and hard frost):
+
+| standing in January, live and dead, kg per ha | crowns | woody |
+|---|---|---|
+| 52 | 1.0 | 0.93, 0.94, 0.95 |
+| 194 | 0.95 | 0.53, 0.53, 0.54 |
+| 206 | 1.0 | 0.62, 0.66, 0.70 |
+| 341 | 0.95 | 0.41, 0.49, 0.55 |
+| 620 to 740 | 0.8 | 0.37, 0.45, 0.46 |
+| 830 and more | all | 0.19 to 0.40 |
+
+With some 200 kg left of it our deer eat as much twig as real ones do late in winter, and with 50 more than in the hard month. No one weight of grass gives the whole winter, but grass that is plenty in October and dies back to a fifth by February would give both ends, and ours dies back by nothing: 918 kg in October and 827 in January. Told 250 kg: right. **Nothing is set** until counts of the winter floor are here.

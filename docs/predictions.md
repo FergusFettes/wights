@@ -2526,3 +2526,12 @@ The reviewer: `frail` is what was left of Rum's 0.13 after the hunger of the old
 
 *Told:* 1: 0.67. 2: 0.92, at the edge. 3: 0.88. 4: x2.0. 7: 0.17, passes by little. 8: 1.5, FAILS, for fewer calves dying by degrees leaves more to go at once. Every cell alike 3.2, worse.
 Cost: rung 3, 50 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+## 101. The weight of browse set again on Poland's diet (forecast)
+
+`twig_mix` 0.6 was set on Poland 1967 (winter 0.53, spring 0.54, summer 0.38, autumn 0.22) with the old deer; the new ones are off by 0.11 at 0.7, and by 0.07 at 1.0, the highest looked at (98, four bodies). Again as then: floor 800, browse 50 and 200 kg per ha, held at 5; now all 14 bodies, mixes 0.5, 0.7, 1.0, 1.4, 2.0 and 3.0. **The fit:** the mix with the least mean of the four seasons' misses, the bodies' mean diet, on a line between the mixes in their log. It is one number, fitted, on one diet of a mostly tame hind and a floor that is guessed, as before. The high end stays the mix that gives 0.57 in winter, as 2.0 did, if one does.
+
+**Marks:** (1) off by no more than 0.06, as the old deer at theirs; (2) no season off by more than 0.12. If 1 fails the new deer are the worse browsers whatever the weight, and that is said.
+
+*Told:* 1.2; off by 0.06 to 0.07, 1 in doubt; 2: winter 0.47 and autumn 0.35, 0.13 too much, FAILS.
+Cost: rung 1, 2 min, one core.

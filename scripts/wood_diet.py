@@ -1,4 +1,4 @@
-"""What deer eat in a wood by season, share of dry weight, against the diets dealt to build on (docs/predictions.md 68). Usage: [WINTER=1] wood_diet.py; WINTER=1: the deer of 97"""
+"""What deer eat in a wood by season, share of dry weight, against the diets dealt to build on (docs/predictions.md 68). Usage: [WINTER=1] wood_diet.py [out.npy MIX,MIX.. BODY,BODY..]; WINTER=1: the deer of 97"""
 
 import os
 import sys
@@ -48,7 +48,10 @@ def one(job):
     return job, d, n
 
 
-if __name__ == "__main__":
+if len(sys.argv) > 1 and __name__ == "__main__":  # one process: every body, mix and ground, shares by season and food
+    ways = list(product(map(int, sys.argv[3].split(",")), map(float, sys.argv[2].split(",")), ((300, 50), (300, 200), (800, 50), (800, 200))))
+    np.save(sys.argv[1], np.array([[b, m, *g, *d.ravel(), n] for (b, m, g), d, n in map(one, ways)]))
+elif __name__ == "__main__":
     mixes, grounds = (0.25, 0.35, 0.5, 0.7, 1.0), ((300, 50), (300, 200), (800, 50), (800, 200), (800, 2), (800, 8))
     with ProcessPoolExecutor(4) as pool:
         got = list(pool.map(one, product((3, 8, 21, 31) if os.environ.get("WINTER") else (3, 8, 22, 31), mixes, grounds)))

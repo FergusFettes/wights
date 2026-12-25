@@ -30,7 +30,7 @@ MANY = {"ground": 120.0, "eats": 5.0, "half": 0.2}
 OLD_AT, FAT = 10, 0.10  # years; fat share of a deer in good order
 MAY, NOVEMBER, APRIL = 4, 10, 3
 TO_NOVEMBER = 6  # months from a pup's first to the end of November
-PUP_EATS = np.array([0, 0, 0, 0, 0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.0, 1.0])  # of a grown wolf's wants, by month
+PUP_EATS = np.array([1.0, 1.0, 1.0, 1.0, 0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.0, 1.0])  # of a grown wolf's wants, by month; those of last May are pups till April
 WORST = 0.25  # least fed that deaths are reckoned from
 FOUND = 2  # wolves that make a new pack
 

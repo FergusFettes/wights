@@ -94,3 +94,15 @@ def test_a_pack_that_kills_all_it_can_reach_and_wants_more_is_not_fed():
     want = w.n * 31 * w.ways.eats
     w.month()
     assert h.n == 0 and w.fed <= 2 * meat / want
+
+
+def test_nearly_grown_pups_want_as_much_in_january_as_in_december():
+    got = []
+    for m in (11, 0, 2):
+        _, h, w = world(8000, ways=Ways(half=1e-9))
+        for p in w.packs:
+            p.pups = 4
+        h.month, kg = m, h.kg.sum()
+        w.month()
+        got.append(kg - h.kg.sum())
+    assert max(got) - min(got) < 0.1 * got[0]

@@ -3221,6 +3221,8 @@ Cost: rung 2, about 12 min of 2 cores in all.
 
 **A fault in the wolves, found by neon after 124:** a pack that had killed every deer in its reach and was still short was counted as fed, for `fed` followed how thick deer stood and not what was killed. Mended: what it could not get is taken off. It made hunger too mild where deer were nearly gone, so 124 stays failed; it is asked again with the mend.
 
+**Another, found by palimpsest-viewer:** from January to March the pups of last May asked for no meat, so a pack of two grown and three pups wanted two fifths of December's. Mended: they want what a grown wolf does till they are counted as one in April. In 124 the wolves so took too little in winter, and with it right they press the deer harder; 124 stays failed.
+
 ## 125. Why grown hinds die where deer are few in a wild wood: food or body? (forecast)
 
 Orch's one chapter, opened 25 December. No new rule here: a split, on the standing places, with thin herds and the trees held still.

@@ -328,6 +328,16 @@ rules:
     read: source
     how: weald e6bec75; the stand-in's woods count as heath
     numbers: {30: years weald's plants grow first, 2000.0: mm of rain, 1.0e-30: guard, 0.95: most lost in a month, 0.45: digestible where weald has none standing, 0.3: digestible dead where none stands, 0.15: least digestible, 0.85: most digestible, 0.75: gut room of heather}
+  a real place, its trees, plants and herd lived together:
+    code: [arena.Ground.__init__, arena.Ground.static, arena.Ground.forcing, arena.Ground.accept, arena.Wood.__init__, arena.Wood.live, arena.Wood._stems, arena.Wood.young, arena.Wood.shade, arena.Wood.basal,
+           arena.Plants.__init__, arena.Plants.lay, arena.Plants.settled, arena.Plants.air, arena.Plants.much, arena.Plants._month, arena.Plants.standing, arena.Plants.food,
+           arena.Arena.__init__, arena.Arena.greet, arena.Arena.part, arena.Arena.month, arena.Arena.year]
+    equation: 'each January the trees tell shade, shelter and browse on offer; twelve months of plants and deer; each December the trees live the year with the share bitten of each kind'
+    status: adapted
+    cite: [weald]
+    read: source
+    how: palimpsest's joining of deer, plants and trees, written again here; water and weather are the place's mean of about ten years under its own trees, and years differ by wights' own spreads alone
+    numbers: {300.0: least reach of seed in m, 1.5: the same in cells, 72: months until ungrazed twig is steady, 0.9: gut room of twig, 1.0e-12: guard, 1.0e-9: guard, 100.0: cm in a m, 1.0e+4: m2 in a ha}
   a herd held at a number:
     code: [held.hold, held._take, held._lot, held._left]
     equation: 'once a year, at the end of October, animals taken at random, each with the same chance, until the number stands'
@@ -407,7 +417,7 @@ rules:
 
 plumbing: [coarse.Coarse.n, coarse.save, coarse.load, herd.Land.seen, herd.Land.shape, herd.Herd.__init__, herd.Herd.n, herd.Herd.add, herd.Herd.reorder, herd.Herd.kg, herd.Herd.fat_share, herd.Herd.ha, herd.Herd.put_stock,
            herd.Herd.standing, herd.Herd.step, herd.Herd.retell, engine._note, engine._set_out, engine._day_end, herd.Herd.body_joules, herd.Herd.books, herd.Herd.state, herd.Herd.load, standin.Square.state, standin.Square.load, wealdplants.WealdPlants._month,
-           wealdplants.WealdPlants._cells, wealdplants.WealdPlants._held]
+           wealdplants.WealdPlants._cells, wealdplants.WealdPlants._held, arena._code, arena._under, arena.Arena.state, arena.Arena.load, arena.arena, arena.make]
 
 implied: {}
 
@@ -586,6 +596,10 @@ constants:
   supply.vary_air: {status: measured, read: source, cite: [tiree], range: '', how: ''}
 
 tables:
+  arena.DEER: {status: prior, read: none, cite: [], what: 'deer per km2 the two settled herds are held at; where the ground feeds fewer, fewer stand'}
+  arena.SETTLE: {status: prior, read: none, cite: [], what: 'years of the ground plants alone, and then of each herd, before a place is kept'}
+  arena.ROUND_M: {status: prior, read: none, cite: [], what: 'm round water a deer walks sooner than swim, as palimpsest has it'}
+  arena.TODAY: {status: prior, read: none, cite: [], what: 'the working body, on or off by name; its numbers are recorded under species'}
   flock.EWE: {status: prior, read: none, cite: [], what: 'kg dry a day: 65 g per kg^0.75, between 60.5 and 70.0 of ewes on autumn pasture at two heights, from a summary; at 60 kg, assumed'}
   flock.LAMB: {status: prior, read: none, cite: [], what: 'kg dry a day: the same at 25 kg, assumed; milk not taken off'}
   flock.LAMBS: {status: prior, read: none, cite: [], what: 'months with lambs, May to September'}

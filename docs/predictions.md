@@ -3173,3 +3173,11 @@ Cost: rung 1, under 3 min, 3 cores.
 
 (a) held on the mean; single years were not printed. (b) right, within 2 %; at 3 and 1 a deer takes 4 to 5 % less. (c) right or low: 1.5 to 1.9 times as many. (d) too strong: an eighth to a fifth fewer, not a third. (e) did not arise.
 **What this cannot tell:** whether a real hill gives such a bag. Here a tenth of the herd or more dies unshot each year at only 5 per km2, and some 0.55 of hinds with a calf calve again; both hang on the winter that is not solved, so **say nothing yet of how many could be shot.**
+
+## 123. Today's deer on four real grounds, held at five numbers for a hundred years (forecast)
+
+First use of the standing places (`arena`, docs/arena.md): Lakes, Humber, Breckland, Rannoch, 10 km at 250 m, wild wood grown 600 years by weald 4bd8eb6, **old crowns**, living under the deer. None, 2, 5, 10, 20 per km2 and unshot, low and high picking among young trees, three seeds, 100 years. Seen before this was written: the herds settling with the trees held still, seed 1, and ten years of Rannoch.
+
+*Told.* (a) The wood feeds few deer: unshot they stand at 1 to 3 per km2 at Rannoch, 3 to 5 in Breckland and the Lakes, 4 to 6 on the Humber. So 5, 10, 20 and unshot are nearly the same everywhere. (b) At 2, no winter takes a quarter of the herd but at Rannoch; unshot, a tenth or more dies in most years. (c) Young stems under 3 m against no deer: 0.6 to 0.85 at 2; 0.3 to 0.6 unshot. High picking takes oak and elm and leaves the sum within a tenth of low's. (d) Trunk area moves under 5 % in the hundred years. (e) As young trees thin, unshot herds end a tenth or two lower than they begin.
+*What would undo it:* the wood floor. It is open (short grass, bramble as twig, two days' biting), and a floor that feeds twice as much moves every number here. Low picking may not be low enough where bramble stands.
+Cost: rung 2, 12 jobs of 8 min on 2 cores through the laptop queue; short start: seed 1 of each place read first.

@@ -1,0 +1,312 @@
+"""Standing places, grown woods and settled herds kept warm: arena("rannoch") is a real 10 km square with weald's trees and ground plants and today's deer, ready to live its next month.
+Places: lakes, humber, breckland, rannoch, arran. Made by scripts/arena_ground.py and `python -m wights.arena PLACE SEED`, kept in ~/.cache/wights/arena; one made by other code is refused.
+Every year has the place's mean weather and water but for wights' own spread of warmth and growth between years. Which rules grew the trees stands in `head`; needs weald at `head["versions"]["weald"]`."""
+
+import ast
+import hashlib
+import json
+import os
+import sys
+import time
+from dataclasses import replace
+from importlib.metadata import distribution
+from pathlib import Path
+
+import jax
+import jax.numpy as jnp
+import numpy as np
+
+from . import browse, wealdplants
+from .held import hold
+from .herd import Herd, Land
+from .reluctance import WATER
+from .species import RED_DEER
+from .standin import AIR_SD, DIGEST, GROW, LOSS, SHELTER, Square, Supply
+from .start import founders
+from .wealdplants import WealdPlants
+
+HOME = Path(os.environ.get("WIGHTS_CACHE", "~/.cache/wights")).expanduser() / "arena"
+PLACES = ("lakes", "humber", "breckland", "rannoch", "arran")
+KINDS = (*wealdplants.KINDS, "browse")
+BROWSE = len(KINDS) - 1
+DEER = {"low": 2.0, "high": 10.0}  # per km2 of walkable land, each autumn, of the two settled herds
+SETTLE = 30  # years, of the ground plants before any deer, and then of each herd
+ROUND_M = 3000.0  # how far round water a deer walks sooner than swim
+TODAY = dict(breed=1.0, build=0.08, womb_size=0.75)  # today's deer: the working body
+EATERS = {"low": browse.SCOTTISH, "high": browse.HAINICH}
+NOVEMBER, DECEMBER = 10, 11
+CODE = ("arena", "wealdplants", "standin", "herd", "engine", "species", "held", "start", "browse", "reluctance")
+
+
+def _code() -> str:
+    """The code a settled herd rests on, comments left out."""
+    here = Path(__file__).parent
+    return hashlib.sha256("".join(ast.unparse(ast.parse((here / f"{n}.py").read_text())) for n in CODE).encode()).hexdigest()
+
+
+def _under(z, head: str) -> dict:
+    """The arrays kept under one name."""
+    return {k.removeprefix(head + "/"): z[k] for k in z if k.startswith(head + "/")}
+
+
+class Ground:
+    """weald's Ground from a kept place: every year its usual one, with what browsers took of the trees."""
+
+    yearly = False
+
+    def __init__(self, grid, classes, fields):
+        self.grid, self.classes, self.now = grid, classes, fields
+
+    def static(self):
+        return {}
+
+    def forcing(self, years):
+        return {k: np.broadcast_to(v, (len(years), *v.shape)) for k, v in self.now.items()}
+
+    def accept(self, year, fields):
+        pass
+
+
+class Wood:
+    """The trees, a year at a time."""
+
+    def __init__(self, z, head, grid, classes, fields):
+        from weald.core.model import RAW
+        from weald.run import recipe
+        from weald.run.runner import make
+
+        self.raw = {k: i for i, k in enumerate(RAW)}
+        self.ground, self.seed, self.year = Ground(grid, classes, fields | {"seed_in": z["seed_in"]}), head["seed"], 0
+        self.runner = make(recipe.load("forclim-like"), self.ground, dtype="float32", observe="stand", seed_rain=0.0, chunk=1, dispersal="two_dt", support_m=max(300.0, 1.5 * grid.cell_m), disturbance="reset",
+                           n_bins=10, bin_move="mean", wet_rule="limits")
+        cfg = {k: str(getattr(self.runner.model.cfg, k, None)) for k in head["rules"]}
+        if odd := {k: (v, cfg[k]) for k, v in head["rules"].items() if cfg[k] != v}:
+            raise ValueError(f"weald here has other rules than grew this wood: {odd}")
+        self.taxa, self.ha = list(self.runner.lib.names), grid.cell_m**2 / 1e4
+        self.state = {k: jnp.asarray(v) for k, v in _under(z, "trees").items()}
+
+    def live(self, took):
+        """One year; took: browse.effect(), by cell and tree. Returns the young that came through, per ha of cell by tree."""
+        each = (*self.ground.grid.shape, len(self.ground.classes), len(self.taxa))
+        self.ground.now |= {k: np.broadcast_to(v[:, :, None], each).astype("f4") for k, v in took.items()}
+        self.state, raw, _ = self.runner.run(range(self.year, self.year + 1), seed=self.seed, state=self.state)
+        self.year += 1
+        return np.asarray(raw[0][..., self.raw["recruits"]].sum(2, dtype=float)) / self.ha
+
+    def _stems(self):
+        m = self.runner.model
+        with jax.enable_x64(False):
+            h, n, pe, _ = m._elements(self.state, m.live(self.runner.params))
+        return h, n, pe
+
+    def young(self):
+        """Stems per ha of cell, trunk and height, by tree and size."""
+        h, n, d = (np.asarray(v, float) for v in (*self._stems()[:2], self.state["d"]))
+        stems, d = n.sum(2), np.broadcast_to(d, n.shape)
+        mean = lambda v: np.where(stems > 0, (n * v).sum(2) / np.maximum(stems, 1e-12), v.mean(2))  # noqa: E731
+        return stems / self.ha, mean(d), mean(h)
+
+    def shade(self):
+        """Share of light on the floor of each kind of ground, and of each cell under crowns."""
+        from weald.processes.registry import get
+
+        m, (h, n, pe) = self.runner.model, self._stems()
+        with jax.enable_x64(False):
+            area = self.state["frac"] * m.cell_area
+            floor = get("light", "layered_beer_lambert").fn(m._tau(self.state, h, n, pe, area))[1]
+            raw, area = m.observe(self.state, self.runner.params, (none := jnp.zeros((*area.shape, m.T))), {"deaths": none}, area)
+        crowns = np.asarray(raw, float)[..., self.raw["ca"]].sum((2, 3)) / np.maximum(np.asarray(area, float).sum(-1), 1e-9)
+        return np.asarray(floor, float), np.minimum(crowns, 1.0)
+
+    def basal(self):
+        """m2 per ha of cell, by tree."""
+        h, n, d = (np.asarray(v, float) for v in (*self._stems()[:2], self.state["d"]))
+        return (n * np.pi / 4 * (np.broadcast_to(d, n.shape) / 100) ** 2).sum((2, 4)) / self.ha
+
+
+class Plants(WealdPlants):
+    """weald's ground plants under a real place's trees, and the young trees a deer can reach, as the fifth food."""
+
+    def __init__(self, z, head, grid, classes, fields, seed, supply):
+        from weald.run import recipe
+        from weald.run.runner import make
+
+        self.p, self.seed, self.weather, self.settle, self.start, self.next, self.place = supply, seed, None, SETTLE, 0, None, 1.0
+        self.frac, self.tas = fields["site_fraction"].astype(float), fields["tas"].astype(float)
+        dry = z["dry"]
+        self.mean_air = self.tas[dry].mean(0)
+        self.land = Land(head["cell"], np.zeros(dry.shape), dry, wet=z["width"], water=WATER._replace(round_m=ROUND_M))
+        w = np.array([c.wetness for c in classes])
+        tree = np.array([not c.treeless for c in classes])
+        b, of = np.clip(fields["base_status"], 0, 1), self.frac * tree
+        self.open = np.stack([(of * v).sum(-1) for v in ((1 - w) * b, (1 - w) * (1 - b), w)], -1)
+        self.plants = make(recipe.load("forclim-like"), Ground(grid, classes, fields), seed_rain=0.0, dispersal="two_dt", support_m=max(300.0, 1.5 * grid.cell_m), disturbance="reset", n_bins=10, bin_move="mean",
+                           wet_rule="limits", ground_layer="simple", ground_step="months", ground_fields=("live", "growth", "cover"))
+        names = list(self.plants.model.gl_names)
+        self.shrub, self.k = names.index("dwarf_shrub"), [names.index(n) for n in ("grass", "dwarf_shrub", "bracken", "wet_grass")]
+        self.state = self.plants.init_state(0) | {"frac": jnp.asarray(self.frac)}
+        s, self.stood_twig = 0.0, {}
+        for t in range(72):
+            self.stood_twig[t % 12] = s
+            s = (s + GROW[t % 12]) * (1 - LOSS[3, t % 12])
+
+    def lay(self, floor, crowns, offer):
+        """The light and shelter of the trees, and kg per ha of cell a year of theirs within reach."""
+        c = crowns[..., None]
+        self.state = self.state | {"gl_floor": jnp.asarray(floor)}
+        self.land.shelter, self.offer = np.concatenate([self.open * (1 - c), self.open.sum(-1, keepdims=True) * c], -1) @ SHELTER, offer
+
+    def settled(self):
+        for t in range(12 * self.settle):
+            self._month(t, self.mean_air[t % 12])
+
+    def air(self, month):
+        return self.mean_air[month % 12] + self.p.vary_air * AIR_SD[month % 12] * np.random.default_rng([self.seed, 3, month]).standard_normal()
+
+    def much(self, y):
+        return self.year(y)
+
+    def _month(self, t, air, much=1.0):
+        y, m = divmod(t, 12)
+        self.state, table = self.plants.ground_month(self.state, m, y, seed=self.seed, tas_m=self.tas[..., m] + air - self.mean_air[m], much=much)
+        return table
+
+    def standing(self, month=0):
+        return np.concatenate([super().standing(month), (self.offer * self.stood_twig[month % 12])[..., None]], -1)
+
+    def food(self, month, stock):
+        f, m = super().food(month, stock[..., :BROWSE]), month % 12
+        add = lambda v, x: np.concatenate([v, np.broadcast_to(np.asarray(x, float)[..., None], (*self.land.shape, 1))], -1)  # noqa: E731
+        return replace(f, names=KINDS, growth=add(f.growth, self.offer * GROW[m]), loss=add(f.loss, LOSS[3, m]), digest=add(f.digest, DIGEST[3, m]), into=np.append(f.into, -1), gut=np.append(f.gut, 0.9),
+                       over=f.over if np.ndim(f.over) == 0 else add(f.over, 1.0), twig=BROWSE)
+
+
+class Arena:
+    """A place, its wood, its plants and a herd. `year()` or `month()` live them together; or take `plants` and `herd` and write the loop yourself, with the wood standing still."""
+
+    def __init__(self, place, seed=1, browsing="low", wood=True, supply=None, body=None):
+        """browsing: which of the two studies says what deer pick among young trees. wood: False holds the trees as they stand, so nothing the deer do reaches them."""
+        from weald.ground.contract import Grid, SiteClass
+
+        path = HOME / f"{place}-{seed}-ground.npz"
+        if not path.exists():
+            raise FileNotFoundError(f"{path}: make it with palimpsest's Python and scripts/arena_ground.py {place} {seed}")
+        self.made = hashlib.sha256(path.read_bytes()).hexdigest()
+        z = np.load(path)
+        self.head = head = json.loads(str(z["head"]))
+        have = json.loads(distribution("weald").read_text("direct_url.json") or "{}").get("vcs_info", {}).get("commit_id", "unknown")
+        if have != head["versions"]["weald"]:
+            raise ValueError(f"{place} was grown by weald {head['versions']['weald']} and this is {have}: run with that one, or grow the place again")
+        self.name, self.seed, self.browsing, self.living = place, seed, browsing, wood
+        fields = _under(z, "now")
+        grid, classes = Grid(*z["land"].shape, head["cell"], land=z["land"]), tuple(SiteClass(**c) for c in head["classes"])
+        self.wood = Wood(z, head, grid, classes, dict(fields))
+        self.plants = Plants(z, head, grid, classes, dict(fields), seed, replace(supply or Supply(), chill=0.0))
+        self.dry, self.km2 = z["dry"], float(z["dry"].sum()) * head["cell"] ** 2 / 1e6
+        self.choice = np.array([EATERS[browsing][t] for t in self.wood.taxa])
+        self.body = RED_DEER._replace(**(TODAY | (body or {})))
+        n = (*z["land"].shape, len(self.wood.taxa))
+        self.came, self.let, self.took, self.eaten = np.zeros(n), np.full(n, browse.SEEDLING_YEARS), browse.effect(np.zeros(n)), np.zeros(n[:2])
+        self.herd, self.culled = None, 0
+
+    def greet(self):
+        """The first of January: what the trees shade and offer this year."""
+        seedlings = browse.SEEDLING_YEARS * self.came / np.maximum(self.let, 1e-12)
+        self.stems = self.wood.young()
+        self.offer = browse.offer(*self.stems, seedlings)
+        self.plants.lay(*self.wood.shade(), self.offer.sum(-1))
+        self.eaten = np.zeros(self.dry.shape)
+
+    def part(self):
+        """The last of December: the trees live the year they were bitten in."""
+        if self.living:
+            keep = 1 - 1 / browse.SEEDLING_YEARS
+            self.took = browse.effect(browse.split(self.eaten, self.offer, self.choice))
+            self.came, self.let = keep * self.came + self.wood.live(self.took), keep * self.let + self.took["est_scale"]
+
+    def month(self, held=None):
+        """One month: held is the most deer per km2 left each autumn, None for none taken."""
+        h, m = self.herd, self.herd.month % 12
+        if m == 0:
+            self.greet()
+        if m == NOVEMBER and held is not None:
+            self.culled += len(hold(h, held))
+        out = h.step(self.plants.food(h.month, h.standing))
+        self.eaten += out.eaten[..., BROWSE] / h.ha
+        if m == DECEMBER:
+            self.part()
+        return out
+
+    def year(self, held=None) -> dict:
+        """Twelve months from January, told in a row: deer per km2 at the end of October and of the year, born, died and taken per km2, the leanest month's fat in %, kg per ha a year of young trees offered and eaten,
+        and stems per ha of land by height and kind."""
+        if self.herd.month % 12:
+            raise ValueError("a year begins in January")
+        born = died = 0
+        fat, october, taken = [], 0, self.culled
+        for m in range(12):
+            if m == NOVEMBER:
+                october = self.herd.n
+            out = self.month(held)
+            born, died = born + out.births, died + len(out.deaths)
+            fat.append(100 * float(self.herd.fat_share.mean()) if self.herd.n else np.nan)
+        stems, _, tall = self.stems
+        band = lambda a, b: np.where((tall >= a) & (tall < b), stems, 0).sum(-1)[self.dry].mean(0)  # noqa: E731
+        return dict(october=october / self.km2, deer=self.herd.n / self.km2, born=born / self.km2, died=died / self.km2, taken=(self.culled - taken) / self.km2, fat=min(fat), offer=float(self.offer.sum(-1)[self.dry].mean()),
+                    eaten=float(self.eaten[self.dry].mean()), young=band(0, 3), poles=band(3, 10), basal=self.wood.basal()[self.dry].mean(0))
+
+    # ---- keeping
+
+    def state(self) -> dict:
+        p = self.plants
+        out = {f"herd/{k}": np.asarray(v) for k, v in self.herd.state().items()} | {f"plants/{k}": np.asarray(v) for k, v in p.state.items()} | {f"wood/{k}": np.asarray(v) for k, v in self.wood.state.items()}
+        return out | {f"took/{k}": v for k, v in self.took.items()} | {"came": self.came, "let": self.let, "eaten": self.eaten, "at": np.array([p.next, p.zero, self.wood.year, self.culled])}
+
+    def load(self, state):
+        """Go on from `state()`, taken at the end of a year."""
+        self.plants.state = {k: jnp.asarray(v) for k, v in _under(state, "plants").items()}
+        self.wood.state = {k: jnp.asarray(v) for k, v in _under(state, "wood").items()}
+        self.took, self.came, self.let, self.eaten = _under(state, "took"), *(np.array(state[k]) for k in ("came", "let", "eaten"))
+        self.plants.next, self.plants.zero, self.wood.year, self.culled = (int(v) for v in state["at"])
+        self.greet()
+        self.herd = Herd(self.plants.land, np.zeros((*self.dry.shape, len(KINDS))), self.seed, species=self.body)
+        self.herd.load(_under(state, "herd"))
+
+
+def arena(place, deer="high", seed=1, **more) -> Arena:
+    """A kept place with its settled herd: deer "low" or "high", see DEER. more: Arena's own."""
+    a, path = Arena(place, seed, **more), HOME / f"{place}-{seed}-{deer}.npz"
+    if not path.exists():
+        raise FileNotFoundError(f"{path}: make it with python -m wights.arena {place} {seed}")
+    with np.load(path) as z:
+        if str(z["code"]) != _code() or str(z["made"]) != a.made:
+            raise ValueError(f"{path.name} was made by other code or on another wood: make it again with python -m wights.arena {place} {seed}")
+        a.load({k: z[k] for k in z.files if k not in ("code", "made")})
+    a.culled = 0
+    return a
+
+
+def make(place, seed=1):
+    """Settle the plants, count the young that come through where nothing bites, and settle the two herds, the high one grown up from the low, with the trees standing still."""
+    t0 = time.time()
+    a = Arena(place, seed, wood=False)
+    kept = a.wood.state, a.wood.year
+    for _ in range(SETTLE // 3):
+        a.came = a.came + a.wood.live(a.took) * browse.SEEDLING_YEARS / (SETTLE // 3)
+    a.wood.state, a.wood.year = kept
+    a.greet()
+    a.plants.settled()
+    print(f"{place} {seed}: plants settled, {time.time() - t0:.0f} s, offer {a.offer.sum(-1)[a.dry].mean():.1f} kg/ha, standing {np.round(a.plants.standing()[a.dry].mean(0))}", flush=True)
+    a.herd = Herd(a.plants.land, a.plants.standing(), seed, species=a.body)
+    founders(a.herd, round(1.3 * DEER["low"] * a.km2), seed=seed)
+    for name, held in DEER.items():
+        rows = [a.year(held) for _ in range(SETTLE)]
+        path = HOME / f"{place}-{seed}-{name}.npz"
+        part = path.with_name(f".{path.name}")
+        np.savez_compressed(part, code=_code(), made=a.made, **a.state())
+        part.rename(path)
+        print(f"{place} {seed} {name}: October " + " ".join(f"{r['october']:.1f}" for r in rows[::3]) + f"; eaten {rows[-1]['eaten']:.2f} of {rows[-1]['offer']:.1f} kg/ha, fat {rows[-1]['fat']:.1f} %, {time.time() - t0:.0f} s", flush=True)
+
+
+if __name__ == "__main__":
+    make(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1)

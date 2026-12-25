@@ -3063,3 +3063,16 @@ food N = heather's share x its N + sedges' x theirs + grass x (live share x live
 3. **Live grass as bitten is richer than as cut.** Where only cut grass was tested the live share comes out too high, and the factor with it: said so, and tried with live N up to a tenth higher, assumed.
 4. **A range, from the ends of every figure taken together,** the stand's live share among them (Rum's was not counted in winter: ours, 0.20 to 0.25, beside Glensaugh's 0.05 to 0.13). **If it spans 3 to 10 it has settled nothing and the gap stands.** It is used only if it lies wholly on one side of 5, or is no wider than twofold.
 5. **Years.** The paunches of Rum were gathered before 1978 (staines1978), so none of it is from the shut years. But they are the same herd in the same years as the growth and deaths we compare with: a factor set by them makes those **no fresh test**, only a check that the parts hang together. Fresh would be another hill.
+
+**What happened, 119: it settles nothing, by the rule written before. The gap stands, and 3 stays, assumed.** (`scripts/live_by_nitrogen.py`; no herd was run or looked at for it.) Sourhope, Cheviots, December to February (Milner 1963, by the librarian): live bent-fescue 2.1 % N, wavy hair-grass 2.4, mat-grass 1.9, dead 1.1 (1.0 to 1.4). Sedges' own nitrogen is not counted: 1.1 to 1.9, assumed.
+
+| | food N | live share of the grass eaten | factor, stand 0.125 live | factor, stand 0.22 live, as ours |
+|---|---|---|---|---|
+| Rum, low end | 1.3 | none to 0.53 | 0 to 8 | 0 to 4 |
+| Rum, high end | 1.7 | 0.37 to all | 4 to no limit | 2 to no limit |
+| Glen Feshie, low end | 1.56 | 0.44 to all | 5.5 to no limit | 2.8 to no limit |
+| Glen Feshie, high end | 1.6 | 0.51 to all | 7 to no limit | 4 to no limit |
+
+- Rum's own range runs over 3 and 10 both, from the nitrogen of the food alone. Glen Feshie lies mostly above 3, and many of its sums ask for more nitrogen than the best live grass holds, so something in them is off: the paunch adds some, or hinds found richer green than hill grass.
+- **What it does say:** two hills' hinds and Lippert's sheep, three lines that lean on no count of deer, all put 3 at the low end or under it. None gives a number.
+- So any herd of the new winter deer is to be shown at 3 and at 10, both marked assumed, as browsing is shown low and high; neither is adopted.

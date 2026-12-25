@@ -131,15 +131,31 @@ class Square:
         loss = np.empty(self.yearly.shape)
         loss[:] = LOSS[:, m]
         loss[..., 0] += self.wet * (MIRE[m] - LOSS[0, m])
-        if self.p.bare:  # by the part of the cell's grass that grows under trees
-            loss[..., 0] += self.under * (FLOOR_LOSS[m] - LOSS[0, m])
-            loss[..., 1] += self.under * (FLOOR_DEAD - LOSS[1, m])
+        if self.p.bare:  # by the part of what stands that is under trees; the open ground's grass keeps its own
+            live, dead = self.floor[m]
+            loss[..., 0] = live * FLOOR_LOSS[m] + (1 - live) * self._open_loss(m)
+            loss[..., 1] = dead * FLOOR_DEAD + (1 - dead) * LOSS[1, m]
         if self.p.stand:
             loss[..., 2] = HEATHER[1]
         return loss
 
+    def _open_loss(self, m):
+        return LOSS[0, m] + self.wet / np.maximum(1 - self.under, 1e-9) * (MIRE[m] - LOSS[0, m])
+
+    def _floor(self):
+        """Share under trees of the cell's live grass, with the month's growth, and of its dead, by month: the two grounds grown apart where nothing grazes."""
+        grown, live, dead, out = np.stack([self.under, 1 - self.under]), 0.0, 0.0, {}
+        for t in range(72):
+            m = t % 12
+            live = live + grown * GROW[m]
+            out[m] = tuple(v[0] / np.maximum(v.sum(0), 1e-12) for v in (live, dead + 0 * live))
+            gone = live * np.stack([np.full_like(self.under, FLOOR_LOSS[m]), self._open_loss(m)])
+            live, dead = live - gone, dead * (1 - np.array([FLOOR_DEAD, LOSS[1, m]])).reshape(2, *[1] * self.under.ndim) + gone
+        return out
+
     def _ungrazed(self):
         """Stock and grass age by month where nothing grazes, in the mean year."""
+        self.floor = self._floor() if self.p.bare else None
         s, age, self.old, self.stood = np.zeros_like(self.yearly), np.zeros(self.land.shape), np.zeros((12, *self.land.shape)), {}
         for t in range(72):
             m = t % 12

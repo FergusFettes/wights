@@ -74,3 +74,14 @@ def test_the_floor_under_trees_is_nearly_bare_in_january():
         stood.append(p.standing(0)[0, 0, :2])
     assert stood[0][0] > 150 and 15 < stood[1][0] < 100 and stood[1][1] < 50
     assert (stood[2] == stood[3]).all()
+
+
+@pytest.mark.parametrize("crowns", [0.95, 0.8, 0.5])
+def test_open_ground_does_not_pay_for_the_floor_beside_it(crowns):
+    def stood(c, m):
+        p = Pasture(Land(100.0, np.zeros((2, 2)), np.ones((2, 2), bool)), 1.0, 0.0, 0.0, supply=Supply(bare=1.0, wood=(800.0, 200.0)))
+        p.lay(np.full((2, 2), c))
+        return p.standing(m)[0, 0, :2]
+
+    for m in range(12):
+        assert stood(crowns, m) == pytest.approx(crowns * stood(1.0, m) + (1 - crowns) * stood(0.0, m), rel=1e-3)

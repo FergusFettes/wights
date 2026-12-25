@@ -38,6 +38,7 @@ class Pasture(Square):
         self.age, self.last = kept
 
     def _ungrazed(self):
+        self.floor = self._floor() if self.p.bare else None
         s, age, self.old, self.stood = np.zeros_like(self.yearly), np.zeros(self.land.shape), np.zeros((12, *self.land.shape)), {}
         for t in range(72):
             m = t % 12

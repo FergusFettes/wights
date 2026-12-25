@@ -281,7 +281,7 @@ rules:
     how: a made-up place
     numbers: {50: m of its finest map, 500: m over which ground is alike, 300: m over which woods are alike}
   stand-in's grass:
-    code: [standin.Square._loss, standin.Square._ungrazed, standin.Square._growth, standin.Square._older]
+    code: [standin.Square._loss, standin.Square._open_loss, standin.Square._floor, standin.Square._ungrazed, standin.Square._growth, standin.Square._older]
     equation: 'growth x light caught (1 - exp(-0.6 leaf)) over that of ungrazed grass; age in degree-days'
     status: adapted
     cite: [jouven2006]

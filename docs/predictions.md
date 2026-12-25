@@ -2941,3 +2941,12 @@ The last column goes by the settled table; the 11 by hinds counted over eight ye
 **Against shot hinds** (16 bodies), left of November's weight in February, March and April: with a calf 0.88, 0.84, 0.82 (Rum 0.90, 0.87, 0.87); without 0.90, 0.84, 0.81 (Rum 0.86, 0.85, 0.84). Three to five points too thin in spring. Winter upkeep, the number that would mend it, already stands at the low end of what chambers and pens measured (95), and was fitted to these very weights. So it is several things a little wrong and no one cause with a number to it. No more picking.
 
 **One thing for the reviewer: the bar itself.** Rum's own rates of 1974 to 1976 give a settled herd 0.120 a year, not 0.144. The 57 to 117 hinds of 1971 to 1976 grew on better years at the start, or on ages not yet settled. At 0.120 fifteen of the forty in 113 would pass. I saw that after the picking, so it is not mine to move.
+
+## 114 again, after a fault (forecast)
+
+The reviewer found it: `bare` laid the floor's loss on the whole cell's grass by the floor's share of the *growth*, so in a cell part wood and part open the open ground paid for the floor dying back: at crowns 0.8 it had 115 kg per ha of dead grass left in March for 502. **114's Poland is not a pass; it is open.** Mended: the loss goes by the floor's share of what *stands*, live and dead, the two grounds grown apart; a mixed cell now holds what two whole ones do, within 0.1 % (`test_open_ground_does_not_pay_for_the_floor_beside_it`). Where deer graze the two are taken to be eaten in the shares they stand in: assumed.
+
+The same runs, the same marks: oak wood each spell within 0.10 of the real span at one of the two crowns, the same for all three; its snow month 0.70 or more; Poland's grass 0.15 or less. A second run, and two crowns tried in it.
+
+*Told:* Poland's grass 0.20, FAILS; the oak wood at crowns 0.8 0.45, 0.65, 0.72, the middle spell FAILS; snow month 0.75, passes.
+Cost: rung 1, 6 min, 4 cores.

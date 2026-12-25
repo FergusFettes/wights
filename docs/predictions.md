@@ -3386,6 +3386,8 @@ Cost: rung 2, 9 jobs of about 3 min on 2 cores.
 
 ## 131. Bramble as deer food: do hinds live through March where they may eat what shades their grass? (forecast)
 
+**Old crowns:** Breckland's wood by weald 4bd8eb6, the box's by 7e4414a, both before weald's crowns were mended.
+
 Orch, 25 December. weald's bramble takes the light from the grass and our deer could not eat it: in palimpsest's Humber box (5 km at 100 m, a fifth felled, held at 5 a km2) 101 deer were gone by year 60, while 121 lived on the same ground without it.
 
 **Rule, off (`Supply.bramble`, `Species.bramble`).** weald's own bramble as the sixth food of the real places. What is eaten comes off weald's live mass, so it shades less and grows from less.

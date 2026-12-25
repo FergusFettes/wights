@@ -2729,3 +2729,21 @@ One herd in 14 (body 11) has a worst year of 0.49, twice the Dutch. Our hinds ar
 **Bites on mixed ground, by the reviewer's reading.** With `thick` on weald's plants each kind of grass had its own thickness, and live grass thick on greens was added to dead grass thick on rough as if both stood in one place: 1.5 to 1.8 times too much biting on a cell of both. Now all grass has one. Cells of one ground are the same as before, so 102, 104 and 106 stand; the stand-in's even ground (103) never had the fault.
 
 **104, mark 2, told on the ten bodies that were not in the fit:** 0.103 at 10 and more hinds, asked 0.10 to 0.28: passes by a hair (the fit's own four 0.136); 0.29 under 9, fails as before. How crowded Glen Feshie was is not known, so `grow` x0.63 is for hinds in a crowd, not for few. 106 shows its deaths are not absurd, and no more.
+
+## 108. Frozen once, and put on ground and weather no herd was tuned under (forecast)
+
+By the reviewer's list: the deer of 104 with the bite mended, `frail` worked out once more, the bodies picked anew, then nothing is touched.
+
+**`frail`.** Rum: 0.87 of the calves alive in autumn lived through the winter, those of 1971 to 1976, with 57 to 117 hinds. The 14 runs of 104 in the winters of 1975 to 1977, at 7.3 hinds per km2: 0.056 dead of hunger, 0.021 by accident, 0.108 by `frail`. What is left of 0.13 for it is 0.057: **`frail_x=0.47`** (0.05 to 0.86, bodies drawn anew: loosely known), with `frail_at=7.1`. One pass.
+
+**The bodies:** all 40, by the old rule, hinds when few grow by 0.144 a year; nothing else read. One change, made before looking: until now the picking ran the plain draws, without the working body (conception by crowding, build, the womb's size) that the herds are then run with; now it runs the deer that are put forward. If fewer than 8 pass, I stop there.
+
+**The test:** those bodies, Rum's kind of ground but new, and new weather, both of each body's own (`crowded.py`, seeds 101, 102, 103), 50 years, one row a year from the fourth. **Marks:**
+1. dead of those over a year old in the middle year of the middle herd: 0.03 to 0.10 (Dutch herd 0.06);
+2. the worst year in 17 running, middle: 0.12 to 0.32 (Dutch 0.22). 1 and 2 only say "not absurd";
+3. winters with half or more dead: no more than 1 in 100, all herds together, and no herd under 2 deer per km2 at the end. The 1 is assumed: nobody has counted enough herds.
+
+*Told beside, not judged:* herds with a middle over 40 deer per km2; Rum's open years on the new bodies, looked at five times already: a year old, calves' winter (now the anchor itself), prime hinds' worst winter, hinds over ten years, calves dead at 13 hinds (Rum 0.21).
+
+*Told:* 12 to 20 bodies pass. 1: 0.07. 2: 0.22. 3: 0.5, passes. A quarter of the herds over 40. On Rum: a year old 0.71, over what it should be; calves' winter 0.87; prime 0.90; x1.8; calves at 13 hinds 0.17.
+Cost: rung 3, 70 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 40 bodies then 3 seeds. Nothing shorter tells deaths by decades.

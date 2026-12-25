@@ -2456,3 +2456,19 @@ Patches help and are not the cause. Today's deer crash less because they are few
 
 *Told:* 1: 0.68. 2: 0.89. 3: 0.89. 4: x1.7. 7: 0.24. 8: 0.8, passes; every cell alike 2 to 3, still over today's. Deer over a year on Rum in 1984 some 30 per km2 for 33.
 Cost: rung 3, 45 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+**What happened, 97: the marks that decide PASS, by little; mark 7 FAILS.**
+
+| mark | asked | 95 | got | told | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71; Rum 0.61 | 0.69 | 0.62 (0.49 to 0.82) | 0.68 | passes |
+| 2. calves' winter, first three | 0.82 to 0.92 | 0.90 | 0.89 | 0.89 | passes |
+| 3. prime hinds' worst winter | 0.87; Rum 0.92 | 0.88 | 0.88 (0.47 to 0.98) | 0.89 | **a tie** |
+| 4. hinds over ten years | x1.0 to x2.7; Rum x2.22 | x1.90 | x1.85 (0.56 to 2.86) | x1.7 | passes |
+| 7. calves dead in winter at 13 hinds per km2 | 0.16 to 0.26; Rum 0.21 | 0.20 | **0.29** | 0.24 | FAILS |
+| 8. Rum's ground, 100 years, half or more lost, in 100 | 1.4, none died out | 1.5 | **1.3**, none of 14 died out | 0.8 | passes, by little |
+| told beside: every cell alike, 50 years | today's 1.5 | 4.3 | 2.6 | 2 to 3 | |
+
+The slope of calves' deaths on hinds is now Rum's, 0.023 for each hind per km2 (0.0085 before); the level is too high by 0.07 at both ends, for hunger takes calves too and `frail` was meant to leave room for it only at few deer. On the Rum ground 1.3 for 1.5 is 17 heavy winters for 20: **no sure gain**. Ten of 14 herds still have one or more in 100 years, body 32 five. What is sure is that no herd dies out, where six of today's 14 do, and that deaths now go up by degrees. Deer over a year on Rum in 1984 31.5 per km2, Rum 26.
+
+By the rule written before I go on to Breckland and Rannoch. The second try is not used.

@@ -3355,3 +3355,16 @@ Cost: rung 2, 12 jobs on 2 cores through the laptop queue; short start one job o
 
 Told right: 20 deer; high picks within a quarter; 20 and 150 ewes alone; that twigs decide for sheep alone; 20 deer not held at Rannoch. **Told wrong:** 5 deer leave 0.17 to 0.25, told 0.4 to 0.7; 10 leave 0.02 to 0.05, told 0.2 to 0.4; that 20 ewes which leave twigs change nothing beside deer.
 **Not checked against any real hill.** The numbers of trees are too high (grass does not hold seedlings back here) and the open ground is assumed; what may be used is one arm against another.
+
+## 129. Rannoch as it is covered today: young trees on the open ground, and where the deer spend their time (forecast)
+
+Orch, 25 December. wold's map of today's cover at the arena's own grid (`cover-today/rannoch.npz`, wold fda9f82; Scotland Habitat and Land Cover Map 2024): of dry land 0.39 wood, 0.08 felled or very young, 0.41 heather and bog, 0.11 grass. 128 left a tenth under wood, by lot. No map of the Lakes is opened: 128's stays as it was.
+
+**Ground.** Water on the map and ours agree in 0.997 of cells. A quarter of the cells are part wood; here a cell is wood or open whole, those with most wood first till the map's area is met. **Wood** keeps the wild wood our own model grew there: the map tells no kinds, and much of the real wood is likely planted, so its trees, its shade and its grass are assumed. Elsewhere bare of trees. Seed comes from the standing wood by weald's own spread, and from beyond the square at the wood's share, 0.39, for a tenth. **Open ground**, where trees are counted: neither wood nor half felled. Grass and heather in the open stay what weald grows on that soil; the map's are told beside them, not forced. No fence: in truth much young wood is fenced.
+
+**Runs:** deer 0, 5, 10 per km2 of all walkable land, no ewes, both picks, three seeds, ten years with the trees still and fifty living, `thick=1`; else as 128.
+**Time:** deer-days in wood over all, whole year, November to April, and May to October, last 25 years; beside the wood's share of walkable land.
+
+*Told.* Without mouths 900 to 1,300 stems per ha past 2 m (658), for more seed. 5 deer leave 0.10 to 0.20 of them on the open ground (0.17 in 128), 10 leave 0.01 to 0.03 (0.02): wood feeds deer little, so the hill bears nearly all of them on less land, and that outweighs the seed. Deer spend 0.15 to 0.25 of their time in wood, on 0.39 of the land; more in winter, for the shelter, by 0.05 or so. 10 deer hold.
+*What would undo it:* what grows under the real wood; heather, if our open ground is much grassier than the map.
+Cost: rung 2, 6 jobs of about 4 min on 2 cores, laptop queue; short start one job of ten years.

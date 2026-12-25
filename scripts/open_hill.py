@@ -1,7 +1,8 @@
 """Young trees on open hill under red deer and sheep, Rannoch and the Lakes (docs/predictions.md 128). The ground is wold's; that it is open is assumed: the kept wild wood is cleared but for scattered pieces.
 scripts/arena.sh scripts/open_hill.py grass PLACE SEED             how thick the grass stands, before any mouth
 scripts/arena.sh scripts/open_hill.py run PLACE SEED PICKS [YEARS] to out/hill/PLACE-SEED-PICKS.json; PICKS low or high, which study says what is picked among young trees
-uv run python scripts/open_hill.py tell"""
+uv run python scripts/open_hill.py tell
+COVER=today: Rannoch alone, wood where wold's map of today's cover has it (129), to out/cover"""
 
 import itertools
 import json
@@ -12,11 +13,15 @@ from pathlib import Path
 
 import numpy as np
 
-OUT = Path(os.environ.get("WIGHTS_OUT", Path(__file__).parents[1] / "out")) / "hill"
+OUT = Path(os.environ.get("WIGHTS_OUT", Path(__file__).parents[1] / "out")) / ("cover" if os.environ.get("COVER") == "today" else "hill")
 WOOD = 0.10  # share of the dry land still under its old trees, whole cells of the warmer half by lot; assumed. Seed from outside is cut to the same share
 MEASURED = 701.0  # kg dry per ha: the thinnest grass on which red deer hinds' eating was measured (Heydon 1993)
 DEER = (0, 5, 10, 20)  # per km2 left each autumn
 SHEEP = {"none": (0, 0.0), "20": (20, 0.0), "20 twig": (20, 1.0), "50": (50, 0.0), "50 twig": (50, 1.0), "150": (150, 0.0), "150 twig": (150, 1.0)}  # ewes per km2 all year, each with a lamb from May to September; and whether they take twig as readily as live grass
+TODAY = OUT.name == "cover"
+MAP = Path("rannoch.npz").expanduser()
+if TODAY:
+    DEER, SHEEP = (0, 5, 10), {"none": (0, 0.0)}
 WARM, OCTOBER, MARCH, BROWSE = 10, 9, 2, 4
 
 
@@ -29,13 +34,26 @@ def open_hill(place, seed, picks):
     low = a.dry & (warm >= np.median(warm[a.dry]))
     kept = np.zeros(a.dry.shape, bool)
     kept.flat[np.random.default_rng([seed, 8]).choice(np.flatnonzero(low), round(WOOD * a.dry.sum()), replace=False)] = True
+    share, out = WOOD, np.zeros(a.dry.shape, bool)
+    if TODAY:
+        if place != "rannoch":
+            raise ValueError("a map of today's cover is open for Rannoch alone")
+        with np.load(MAP) as z:
+            if json.loads(str(z["head"]))["box"] != a.head["box"]:
+                raise ValueError("the map is of another square")
+            wood, felled, land = z["wood"].astype(float), z["felled"].astype(float), 1 - z["water"].astype(float)
+        share = float((wood * a.dry).sum() / (land * a.dry).sum())
+        kept = np.zeros(a.dry.shape, bool)
+        kept.flat[np.argsort(-np.where(a.dry, wood, -1.0), axis=None, kind="stable")[: round(share * a.dry.sum())]] = True
+        out = felled >= 0.5
+    a.woods = kept
     s = a.wood.state
     gone = lambda v: v * kept.reshape(kept.shape + (1,) * (v.ndim - 2)).astype(v.dtype)  # noqa: E731
     a.wood.state = s | {k: gone(s[k]) for k in ("n", "slow")}
-    a.wood.ground.now["seed_in"] = a.wood.ground.now["seed_in"] * WOOD
+    a.wood.ground.now["seed_in"] = a.wood.ground.now["seed_in"] * share
     a.greet()
     a.plants.settled()
-    return a, a.dry & ~kept
+    return a, a.dry & ~kept & ~out
 
 
 def swards(a, where):
@@ -66,6 +84,9 @@ def grass(place, seed):
         a.plants._month(t, a.plants.mean_air[t % 12])
         if t % 12 in (MARCH, OCTOBER):
             kg, ha = swards(a, where)
+            live = np.asarray(a.plants.state["gl_live"], float)
+            q = [((live[..., k] * a.plants.frac).sum(-1)[w]).mean() for w in (where, a.woods) for k in a.plants.k]
+            print(f"  live kg per ha, open then wood: grass, heather, bracken, wet grass {np.round(q)}")
             print(f"  end of month {t % 12 + 1}: thinner {thin(a, where):.2f} by weight, {(ha * (kg < MEASURED)).sum() / ha.sum():.2f} by ground; by ground " + ", ".join(f"{n} {(kg * ha)[..., i].sum() / max(ha[..., i].sum(), 1e-9):.0f} ({ha[..., i].sum() / ha.sum():.2f})" for i, n in enumerate(names)), flush=True)
 
 
@@ -94,6 +115,7 @@ def one(a, where, start, deer, ewes, twig, years):
             for i, v in enumerate((g.eaten[..., BROWSE].sum(), g.short, g.eaten.sum())):
                 sheep[i] += v
 
+    days = np.zeros((12, 2))  # deer-days by month in wood and in all, late years
     rows, thinness, twigs, offers, dead = [], [], [], [], []
     for y in range(WARM + years):
         a.living = y >= WARM  # ten years for deer and grass to come to terms, the trees standing still
@@ -103,7 +125,10 @@ def one(a, where, start, deer, ewes, twig, years):
         for m in range(12):
             if m == 10:
                 october = h.n / a.km2
-            died += len(a.month(deer, flock).deaths)
+            told = a.month(deer, flock)
+            died += len(told.deaths)
+            if y >= WARM + years // 2:
+                days[m] += told.presence[a.woods].sum(), told.presence.sum()
             if m == OCTOBER and a.living:
                 thinness.append(thin(a, where))
         if a.living:
@@ -111,7 +136,8 @@ def one(a, where, start, deer, ewes, twig, years):
             if (y - WARM + 1) % 10 == 0:
                 rows.append(dict(year=y - WARM + 1, tall=tall(a, where).round(3).tolist(), small=float(tall(a, where, 0).sum() - tall(a, where).sum()), deer=october))
     late = slice(years // 2, None)
-    return dict(rows=rows, thin=float(np.mean(thinness[late])), twig=float(np.mean(twigs[late])), offer=float(np.mean(offers[late])), dead=float(np.mean(dead)), sheep_twig=sheep[0], sheep_short=sheep[1] / max(sheep[1] + sheep[2], 1e-9))
+    part = lambda ms: float(days[ms, 0].sum() / max(days[ms, 1].sum(), 1e-9))  # noqa: E731
+    return dict(rows=rows, in_wood=part(list(range(12))), in_wood_winter=part([10, 11, 0, 1, 2, 3]), in_wood_summer=part([4, 5, 6, 7, 8, 9]), by_month=(days[:, 0] / np.maximum(days[:, 1], 1e-9)).round(3).tolist(), thin=float(np.mean(thinness[late])), twig=float(np.mean(twigs[late])), offer=float(np.mean(offers[late])), dead=float(np.mean(dead)), sheep_twig=sheep[0], sheep_short=sheep[1] / max(sheep[1] + sheep[2], 1e-9))
 
 
 def run(place, seed, picks, years=50):
@@ -119,11 +145,11 @@ def run(place, seed, picks, years=50):
     t0, out = time.time(), {}
     a, where = open_hill(place, int(seed), picks)
     start = dict(a.wood.state), dict(a.plants.state)
-    out = dict(taxa=a.wood.taxa, versions=a.head["versions"], open=int(where.sum()), runs={})
+    out = dict(taxa=a.wood.taxa, versions=a.head["versions"], open=int(where.sum()), wood=float(a.woods.sum() / a.dry.sum()), runs={})
     for deer, (name, (ewes, twig)) in itertools.product(DEER, SHEEP.items()):
         r = out["runs"][f"{deer} {name}"] = one(a, where, start, deer, ewes, twig, int(years))
         z = r["rows"][-1]
-        print(f"{place} {seed} {picks}: deer {deer}, sheep {name}: {sum(z['tall']):.1f} per ha past 2 m, {z['small']:.0f} under, deer {z['deer']:.1f}, dead {100 * r['dead']:.0f} %, twig {r['twig']:.2f} of {r['offer']:.2f}, thin {r['thin']:.2f}, sheep short {r['sheep_short']:.2f}, {time.time() - t0:.0f} s", flush=True)
+        print(f"{place} {seed} {picks}: deer {deer}, sheep {name}: {sum(z['tall']):.1f} per ha past 2 m, {z['small']:.0f} under, deer {z['deer']:.1f}, dead {100 * r['dead']:.0f} %, twig {r['twig']:.2f} of {r['offer']:.2f}, thin {r['thin']:.2f}, sheep short {r['sheep_short']:.2f}, in wood {r['in_wood']:.2f}, winter {r['in_wood_winter']:.2f}, {time.time() - t0:.0f} s", flush=True)
     (OUT / f"{place}-{seed}-{picks}.json").write_text(json.dumps(out))
 
 
@@ -142,5 +168,17 @@ def tell():
             print(f"| {deer} | " + " | ".join(cells) + " |")
 
 
+def tell_today():
+    print("| picks | deer held | stood | stems past 2 m per ha of open ground | of no deer, same seed | time in wood, year | November to April | May to October | twigs eaten of offer | dead a year |\n|" + "---|" * 10)
+    for picks, deer in itertools.product(("low", "high"), DEER):
+        runs = [json.loads(p.read_text()) for p in sorted(OUT.glob(f"rannoch-[0-9]-{picks}.json"))]
+        r = [x["runs"][f"{deer} none"] for x in runs]
+        t = np.array([sum(x["rows"][-1]["tall"]) for x in r])
+        none = np.array([sum(x["runs"]["0 none"]["rows"][-1]["tall"]) for x in runs])
+        say = lambda v, d: f"{np.mean(v):.{d}f} ({np.min(v):.{d}f} to {np.max(v):.{d}f})"  # noqa: E731
+        print(f"| {picks} | {deer} | {say([x['rows'][-1]['deer'] for x in r], 1)} | {say(t, 0)} | {say(t / none, 3)} | " + " | ".join(say([x[k] for x in r], 2) for k in ("in_wood", "in_wood_winter", "in_wood_summer")) + f" | {say([x['twig'] / x['offer'] for x in r], 2)} | {say([x['dead'] for x in r], 2)} |")
+        print(f"  {deer} {picks}: " + ", ".join(f"{runs[0]['taxa'][i]} {v:.1f}" for i, v in sorted(enumerate(np.mean([x['rows'][-1]['tall'] for x in r], 0)), key=lambda z: -z[1])[:5]) + f"; wood {runs[0]['wood']:.2f} of the land, {runs[0]['open']} open cells; by month {np.mean([x['by_month'] for x in r], 0).round(2).tolist()}", file=sys.stderr)
+
+
 if __name__ == "__main__":
-    {"grass": grass, "run": run, "tell": tell}[sys.argv[1]](*sys.argv[2:])
+    {"grass": grass, "run": run, "tell": tell_today if TODAY else tell}[sys.argv[1]](*sys.argv[2:])

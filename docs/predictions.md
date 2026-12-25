@@ -3160,3 +3160,16 @@ A look at what it changes, not a test against anything real: the stand-in's made
 
 *Told.* (a) Every arm stands at its number each December in nine years of ten. (b) Twig eaten per deer is within a tenth of by-lot's at 2 and 2: so for the trees the count matters and not who is shot. (c) 3 and 1 gives about half as much again to shoot as 2 and 2, for hinds make the calves. (d) Prime 3 leaves fewer grown stags than prime 1, by a third or so. (e) If a herd falls below its number for want of calves, the setting is too low a herd to shoot at all, and is said.
 Cost: rung 1, under 3 min, 3 cores.
+
+**What happened, 122: for the trees the number standing counts, and hardly who is shot.** Three seeds; ranges over them.
+
+| | by lot at 5 | 2 and 2, prime 3 | 2 and 2, prime 1 | 3 hinds, 1 stag |
+|---|---|---|---|---|
+| hinds, stags over a year, December | 2.2 to 2.3, 1.8 to 1.9 | 2.0, 2.0 | 2.0, 2.0 | 3.0, 1.0 |
+| twig, kg per deer a year | 165 to 167 | 166 to 167 | 163 to 169 | 156 to 161 |
+| shot per km2 a year | 0.69 to 0.79 | 0.70 to 0.73 | 0.61 to 0.71 | 1.06 to 1.33 |
+| stags of 5 and over, of those standing | 0.39 to 0.45 | 0.36 to 0.40 | 0.44 to 0.49 | 0.04 to 0.07 |
+| found dead, share of the herd a year | 0.12 to 0.13 | 0.11 | 0.10 to 0.12 | 0.10 to 0.13 |
+
+(a) held on the mean; single years were not printed. (b) right, within 2 %; at 3 and 1 a deer takes 4 to 5 % less. (c) right or low: 1.5 to 1.9 times as many. (d) too strong: an eighth to a fifth fewer, not a third. (e) did not arise.
+**What this cannot tell:** whether a real hill gives such a bag. Here a tenth of the herd or more dies unshot each year at only 5 per km2, and some 0.55 of hinds with a calf calve again; both hang on the winter that is not solved, so **say nothing yet of how many could be shot.**

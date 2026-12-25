@@ -3370,3 +3370,12 @@ Orch, 25 December. wold's map of today's cover at the arena's own grid (`cover-t
 *Told.* Without mouths 900 to 1,300 stems per ha past 2 m (658), for more seed. 5 deer leave 0.10 to 0.20 of them on the open ground (0.17 in 128), 10 leave 0.01 to 0.03 (0.02): wood feeds deer little, so the hill bears nearly all of them on less land, and that outweighs the seed. Deer spend 0.15 to 0.25 of their time in wood, on 0.39 of the land; more in winter, for the shelter, by 0.05 or so. 10 deer hold.
 *What would undo it:* what grows under the real wood; heather, if our open ground is much grassier than the map.
 Cost: rung 2, 6 jobs of about 4 min on 2 cores, laptop queue; short start one job of ten years.
+
+## 132. Bare Arran, seed blowing in, and deer that nobody holds: do they keep the wood down, and live well by it? (forecast)
+
+Fergus, 25 December. Treeless Arran (130) feeds deer well; there the trees were not let back. Here they are. Every tree gone in January of year 1; seed from outside as in the wild run, none standing on the island; 100 years; no cull, no wolves, no sheep. **Arms:** no deer; 0.9 a km2 let loose; 5 a km2 let loose. Picks low, three seeds; picks high, seed 1. Today's deer, who bite two days' worth; `thick` off.
+
+*Told.* Without deer the island is wood (crowns over half the cell) on three quarters or more by year 60. **From 0.9** the herd grows by a fifth a year and passes 5 only about year 10, so a first wave of trees is over 2 m by then: wood on a third to two thirds of the land by year 100, and deer falling back after a top of 10 to 20 about year 20. **From 5** the trees are held: under a fifth of the land wooded at year 100, deer swinging between 5 and 20, prime hinds living at 0.88 to 0.95, below the 0.98 of the first years, for they come to the end of their own grass. So: they keep the wood down if they are there first, and hunger, not wood, is then what they die of.
+*What would undo it:* an island eaten bare, and a crash to so few that the wood gets away; seed too thin for any wood in 100 years.
+Not checked on any real island; the peak is a herd without shooting, and says nothing of how many should live there.
+Cost: rung 2, 11 jobs, guessed 4 to 10 min each on 2 cores.

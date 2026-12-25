@@ -1,4 +1,4 @@
-"""A herd left alone at its limit, 25 km2, 50 years after 20: heavy losses, calves, and fat of prime hinds, as the deer are now, with one day's biting, and with the winter of 93 (docs/predictions.md 93). Those of 81, 82 and 89 had their own arms, at 9c85ad5, 06de72e and 8f69f16. uv run python scripts/limit.py PROCESSES KEEP_WINTER_X DRAW..."""
+"""A herd left alone at its limit, 25 km2, 50 years after 20: heavy losses, calves, and fat of prime hinds, as the deer are now, with one day's biting, and with the winter of 94 (docs/predictions.md 94). Those of 81, 82 and 89 had their own arms, at 9c85ad5, 06de72e and 8f69f16. uv run python scripts/limit.py PROCESSES KEEP_WINTER_X DRAW..."""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -7,7 +7,7 @@ from itertools import product
 
 import numpy as np
 from crash_rate import KM2, WORK, N
-from joint import build, draws
+from joint import build, draws, measured
 
 from wights import Herd
 from wights.herd import Land
@@ -19,6 +19,7 @@ def one(job):
     more, d, seed = job
     more = dict(more)
     s, supply = build(draws()[d])
+    supply = measured(supply) if more.pop("worth", 0) else supply
     p = Pasture(Land(250.0, np.zeros((N, N)), np.ones((N, N), bool)), 0.34, 0.33, 0.33, seed=seed, supply=replace(supply, chill=0.0))
     p.lay(np.random.default_rng([seed, 8]).uniform(0.2, 0.8, (N, N)))
     h = Herd(p.land, p.standing(0), seed, species=s._replace(**WORK, **{k: v * s.keep_winter if k == "keep_winter" else v for k, v in more.items()}))
@@ -38,7 +39,7 @@ def one(job):
 
 if __name__ == "__main__":
     procs, x = int(sys.argv.pop(1)), float(sys.argv.pop(1))
-    arms = {"now": (), "the winter of 93": tuple(dict(one_day=1, sward=3.0, sward_june=8.0, heath_days=1.0, keep_least=0.30, keep_winter=x).items())}
+    arms = {"now": (), "the winter of 94": tuple(dict(one_day=1, sward=3.0, sward_june=8.0, heath_days=1.0, keep_least=0.30, worth=1.0, keep_winter=x).items())}
     with ProcessPoolExecutor(procs) as pool:
         got = dict(pool.map(one, product(arms.values(), map(int, sys.argv[1:]), (1, 2))))
     for name, arm in arms.items():

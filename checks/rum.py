@@ -34,7 +34,7 @@ def path(body, draw):
 def live(body, draw):
     """By year from June: deer in October and those lost by the next June (sex; calf, yearling, 2 to 8, older); hinds over a year in June; milk and yeld hinds over three, and of them calving; calves born since the May before, and of them alive at the end of this one."""
     sys.path.insert(0, str(ROOT / "scripts"))
-    from joint import build, draws, tiree
+    from joint import build, draws, measured, tiree
 
     from wights import Herd
     from wights.standin import AIR
@@ -46,6 +46,7 @@ def live(body, draw):
     f = fields(body)
     s = s._replace(**{k[:-2]: getattr(s, k[:-2]) * f.pop(k) for k in list(f) if k.endswith("_x")})  # frail_x, keep_winter_x: the draw's own, times that
     p = replace(p, **{k: f.pop(k) for k in list(f) if k in vars(p)})  # a field of the supply, patch say, may be named too
+    p = measured(p) if p.worth else p
     sq = WealdPlants(5000.0, 100.0, draw % 5, p, weather)
     h = Herd(sq.land, sq.standing(5), draw % 5, 12 * 1974 + 5, s._replace(**f))
     founders(h, 430, draw % 5, 88 / 206)

@@ -2347,3 +2347,35 @@ By the rule written before, 0.9 is the fit (told 0.7), and at 0.9 they starve; s
 
 **What rests on it:** the browsing rule. A deer that eats better in autumn turns less to twigs. If it holds, Breckland and Rannoch are run again before anything national.
 Cost: rung 3, 25 min on the laptop and the box, 0 gpu-min, 0.1 GB, 18 paired bodies, two seeds at the limit.
+
+**What happened, 94: the fit takes upkeep as it is; the judging FAILS.** Fit, middle of six bodies, 14 weights: 11.3 kg off at 0.8 of our winter upkeep, 9.4 at 0.9, **7.8 at 1.0**, 7.8 at 1.1. Hinds without a calf within 3 kg from September to May, but for July; those with one 11 to 14 kg too heavy till November. Then 18 bodies, Rum to 1985:
+
+| mark | asked | today's deer | one day's biting before | got | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71 | 0.67 | 0.65 | 0.67 | passes |
+| 2. calves' winter, first three | 0.82 to 0.92 | 0.88 | 0.86 | 0.87 | passes |
+| 3. prime hinds' worst winter | 0.87 | 0.80 | 0.58 | **0.69** (0.00 to 0.96) | FAILS |
+| 4. hinds over ten years | x1.0 | x1.17 | x0.50 | **x0.90** (0.00 to 3.54) | FAILS |
+| 5. on greens, January to March (six bodies) | 0.18 to 0.38 | 0.26 | 0.34 | 0.31 | passes |
+| 6. half or more lost at the limit, in 100 | 1.4 | 1.4 | 1.4 | **3.3** | FAILS |
+
+Nine bodies grow, as Rum did, with prime hinds' worst winter 0.89; seven die to under half. As it does not hold in the middle body the bodies are not picked anew under 93's clause.
+
+**A fault of mine in the setup.** What parts them is each body's own offset on dead grass (rank +0.55, the most of 25): +0.08 in those that grow, -0.02 in those that die. It was drawn from -0.08 to 0.11 round the old table; laid on the measured worth it makes winter's dead grass 0.30 to 0.48, where 0.35 to 0.40 was measured. Those that thrive had food no hill was found to have, and so had those that die.
+
+## 95. The offsets within what was measured, and how soon a hind spares herself (forecast)
+
+**1.** With `worth=1` a body's own offsets on live and dead are laid within what was measured, 0.025 either way (`joint.measured`). No choice in it. Alone I expect this to do worse than 94: the middle body loses 0.05 of dead grass.
+
+**2. Two numbers fitted**, both what nobody has measured in hill hinds:
+- `keep_winter_x`, 0.7, 0.8, 0.9, 1.0: as in 93, range 0.30 to 0.57 MJ in all;
+- `thrift_fat`, 0.06 or 0.12: the fat below which a deer spares itself. It was set at "half the fat of a good autumn", assumed, when a good autumn was 12 %; elk spend in full from half condition (Coughenour).
+
+**Fitted on** what is left in February, March and May of November's live weight, hinds shot on Rum: with a calf 0.90, 0.87, 0.87; without 0.86, 0.85, 0.84. Six numbers, least squares, middle of the same six bodies. Weights themselves are not fitted, for hinds with a calf are too heavy and winter cannot mend that. Of pairs within 0.005 (root mean square) of the best, the one nearest today's (1.0, 0.06).
+
+**3. The bodies.** 18 were picked on food that is no longer theirs, so they are picked anew from all 40 by the rule in use (hinds when few grow by 0.144 a year), once, nothing else read.
+
+**Judged** by 93's six marks on those picked; mark 4 as in 94, no more than x2.7. Rum's years have now been looked at with this rule once, in 94: they are building years, not a test.
+
+*Told:* fitted 0.8 and 0.12. Picked 15 to 25 of 40. 1: 0.70. 2: 0.90. 3: 0.88. 4: x1.5. 6: 1.5 to 3, still FAILS: a herd that fattens well overshoots, and in a poor year all are short together.
+Cost: rung 3, 30 min on the laptop and the box, 0 gpu-min, 0.1 GB, 40 bodies.

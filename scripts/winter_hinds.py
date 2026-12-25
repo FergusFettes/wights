@@ -8,7 +8,7 @@ from dataclasses import replace
 import numpy as np
 
 sys.path[:0] = ["checks", "scripts"]
-from joint import build, draws, tiree
+from joint import build, draws, measured, tiree
 from rum import BODY
 
 from wights import Herd
@@ -20,6 +20,7 @@ more = {k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])}
 s, p = build(draws()[draw])
 s = s._replace(**BODY["working"])
 p = replace(p, **{k: more.pop(k) for k in list(more) if k in vars(p)})
+p = measured(p) if p.worth else p
 s = s._replace(**{k[:-2]: v * getattr(s, k[:-2]) if k.endswith("_x") else v for k, v in more.items() if k.endswith("_x")}, **{k: v for k, v in more.items() if not k.endswith("_x")})
 sq = WealdPlants(5000.0, 100.0, draw % 5, p, tiree())
 h = Herd(sq.land, sq.standing(5), draw % 5, 12 * 1974 + 5, s)

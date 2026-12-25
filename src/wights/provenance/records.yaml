@@ -264,6 +264,14 @@ rules:
     cite: []
     read: none
     how: no track or paper found says how red deer meet fast rivers
+  thickness of a food for a bite:
+    code: [standin.spread, standin.Square._over]
+    equation: 'mass per ha of cell over the share of the cell it stands on; on several grounds, share = (sum of masses) squared / sum of (mass squared / share of ground)'
+    status: prior
+    cite: []
+    read: none
+    how: a deer stands in the patch it eats from; off unless Supply.thick is 1
+    numbers: {1.0e-30: guard, 1.0e-6: least share, 1.0e-9: guard}
   stand-in's ground:
     code: [standin.smooth, standin.Square.__init__]
     equation: 'smoothed chance cut into grassland, wet ground, heath and wood'
@@ -537,6 +545,7 @@ constants:
   supply.stubble: {status: prior, read: none, cite: [], range: '', how: ''}
   supply.mire: {status: published, read: source, cite: [holland2001], range: '0 or 1', how: 'fig. 5.13'}
   supply.patch: {status: prior, read: none, cite: [], range: '0 to 0.4', how: 'off: at 0.21, the spread between far-off sites, it changed crashes little (docs/predictions.md 72)'}
+  supply.thick: {status: prior, read: none, cite: [], range: '0 or 1', how: 'a switch, off; reckoning, not a number: a food''s thickness is its mass over the ground it grows on, weighed by mass where it grows on several'}
   supply.stand: {status: adapted, read: source, cite: [macarthur2011], range: '0 or 1', how: 'a switch, off; HEATHER on heath and wet ground; none on greens is assumed'}
   supply.worth: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, eadie1968], range: '0 or 1', how: 'a switch, off; live and dead grass worth what was measured (standin.WORTH)'}
   supply.diet: {status: adapted, read: secondhand, cite: [wrightnafplio], range: '0 or 1', how: 'grass worth what hill sheep picked, month by month (standin.DIET)'}
@@ -574,6 +583,7 @@ tables:
   standin.AIR: {status: measured, read: source, cite: [tiree], what: 'monthly means 1960 to 1985'}
   standin.AIR_SD: {status: measured, read: source, cite: [tiree], what: 'their spread'}
   standin.SHELTER: {status: prior, read: none, cite: [], what: 'share of cold kept off by ground'}
+  standin.HEATHER: {status: adapted, read: source, cite: [macarthur2011], what: 'growth and loss of wealdplants.HEATHER, on the stand-in''s heath'}
   wealdplants.HEATHER: {status: adapted, read: source, cite: [macarthur2011], what: 'measured mass; the loss follows from it; not credited'}
   wealdplants.PLACES: {status: prior, read: none, cite: [], what: 'wetness and base status of the three grounds'}
   browse.REACH: {status: published, read: secondhand, cite: [harmergill2000], what: 'm, how high a red deer bites; range 1.6 to 2.0; leaders safe at about 2 m; seldom over 1.6 m by Renaud 2003'}

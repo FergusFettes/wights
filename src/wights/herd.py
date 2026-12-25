@@ -72,6 +72,7 @@ class Food:
     air: float  # degrees C as a deer feels it in the open, wind counted
     shrub: int = -1  # the kind taken early if Species.early; any other that dies into litter, and that litter, are then the pasture
     twig: int = -1  # the kind on shrubs and trees, bitten plant by plant and mixed into the diet
+    over: np.ndarray = 1.0  # share of the cell each kind stands on, (ny, nx, kind) or 1, by which its thickness for a bite is told
 
 
 @dataclass
@@ -176,7 +177,7 @@ class Herd:
             (ny, nx, float(self.land.size), f(self.land.shelter).ravel(), f(self.land.walkable, bool).ravel(),
              np.empty((0, 0)) if self.land.path is None else f(self.land.path), np.empty((0, 0), np.int64) if self.land.path is None else self.land.trips,
              np.empty(0) if self.land.wet is None else f(self.land.wet).ravel(), self.land.water.month(m), self.land.swims, self.land.seen()),
-            (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub, food.twig),
+            (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub, food.twig, wide(food.over)),
             self.stock, eaten, presence, self.book, self.food_book, log,
         )  # fmt: skip
         if n < 0:

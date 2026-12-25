@@ -15,7 +15,7 @@ def stand(live, dead, sward=3.0):
     share, worth, order, part = np.ones((1, K)), np.ones((1, K)), np.zeros((1, K), np.int64), np.zeros((1, K))
     per_gut, digest = np.array([[60.0, 50.0, 55.0]]), np.array([[0.6, 0.38, 0.45]])
     s = RED_DEER._replace(sward=sward)
-    first = _sward(0, K, (np.array([[live, dead, 500.0]]) * 1e6).astype(np.int64), share, worth, order, per_gut, digest, part, np.array([1, -1, -1]), 2, -1, s, 1.0, sward)
+    first = _sward(0, K, (np.array([[live, dead, 500.0]]) * 1e6).astype(np.int64), share, worth, order, per_gut, digest, part, np.array([1, -1, -1]), 2, -1, s, 1.0, sward, np.ones((1, K)))
     return first, share[0], worth[0], part[0], per_gut[0], digest[0]
 
 

@@ -17,6 +17,7 @@ LOSS = np.array([
     [0.08] * 12,
     [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.10, 0.30, 0.20, 0.05],
 ])  # fmt: skip
+HEATHER = (1770.0 / 1300.0, 0.034)  # with Supply.stand: growth on heath over that of Supply.heath, and share lost a month, so that heath holds some 4 t/ha
 MIRE = np.array([0, 0, 0, 0.05, 0.08, 0.10, 0.12, 0.15, 0.20, 0.30, 0.67, 0])  # same, green on wet ground
 DIGEST = np.array([
     [0.63, 0.64, 0.63, 0.63, 0.69, 0.69, 0.69, 0.63, 0.63, 0.63, 0.63, 0.63],
@@ -45,7 +46,8 @@ class Supply:
     diet: float = 0.0  # 1: grass is worth what hill sheep's diet was, month by month, not its live blades alone
     worth: float = 0.0  # 1: live and dead grass are worth what WORTH has, before pick and dead are added
     heather: float = 0.0  # and of heather
-    stand: float = 0.0  # 1: heather at its measured green mass on heath and wet ground and none on greens; weald's plants only
+    thick: float = 0.0  # 1: grass and heather are bitten at their thickness on the ground they grow on, not over the whole cell
+    stand: float = 0.0  # 1: heather at its measured green mass on heath and wet ground and none on greens
     life: float = 800.0  # degree-days a leaf lives
     fresh: float = 0.15  # digestibility lost over that life
     leaf: float = 0.033 * 0.68  # m2 of leaf in a g of green
@@ -65,6 +67,13 @@ def smooth(rng, n, width):
     ky, kx = np.fft.fftfreq(n[0])[:, None], np.fft.rfftfreq(n[1])[None]
     v = np.fft.irfftn(f * np.exp(-2 * (np.pi * width) ** 2 * (kx**2 + ky**2)), n, axes=(0, 1))
     return (v - v.mean()) / v.std()
+
+
+def spread(mass, ground):
+    """Share of a cell that a food stands on, told by what a mouthful of it finds round it: mass of it by kind of ground, kg/ha of cell, and the share of each ground, both (..., ground)."""
+    mass, ground = np.asarray(mass, float), np.maximum(ground, 1e-9)
+    dense = (mass**2 / ground).sum(-1)
+    return np.where(dense > 0, np.clip(mass.sum(-1) ** 2 / np.maximum(dense, 1e-30), 1e-6, 1.0), 1.0)
 
 
 class Square:
@@ -90,9 +99,10 @@ class Square:
         yearly = np.zeros((4, 4))
         yearly[0, 0] = supply.grassland
         yearly[1, 0], yearly[1, 2] = supply.heath
+        yearly[1, 2] *= HEATHER[0] if supply.stand else 1.0
         yearly[2, 0], yearly[2, 2] = supply.wet
         yearly[3, 0], yearly[3, 3] = supply.wood
-        self.yearly = self.cover @ yearly
+        self.yearly, self.over = self.cover @ yearly, self._over(yearly)
         if supply.patch:
             self.yearly *= self.rich()[..., None]
         self.wet = self.cover[..., 2] * yearly[2, 0] / np.maximum((self.cover @ yearly)[..., 0], 1e-9) * supply.mire
@@ -103,10 +113,19 @@ class Square:
         z = smooth(np.random.default_rng([self.seed, 4]), self.land.shape, 500 / self.land.size)
         return np.exp(self.p.patch * z - self.p.patch**2 / 2)
 
+    def _over(self, yearly):
+        """What spread() has of green, dead and heather; browse is told plant by plant."""
+        if not self.p.thick:
+            return 1.0
+        grass, heather = (spread(self.cover * yearly[:, k], self.cover) for k in (0, 2))
+        return np.stack([grass, grass, heather, np.ones_like(grass)], -1)
+
     def _loss(self, m):
         loss = np.empty(self.yearly.shape)
         loss[:] = LOSS[:, m]
         loss[..., 0] += self.wet * (MIRE[m] - LOSS[0, m])
+        if self.p.stand:
+            loss[..., 2] = HEATHER[1]
         return loss
 
     def _ungrazed(self):
@@ -170,7 +189,7 @@ class Square:
         loss[..., 0] *= stage(self.age) / stage(self.old[m])
         digest[..., 0] += self.p.fresh * (np.minimum(self.old[m], self.p.life) - np.minimum(self.age, self.p.life)) / self.p.life
         return Food(KINDS, grow, np.minimum(loss, 0.95), np.array([1, -1, -1, -1]), np.clip(digest, 0.15, 0.85),
-                    np.array([1.0, 1.0, 0.75, 0.9]), air - self.p.chill - self.p.wind, KINDS.index("heather"))  # fmt: skip
+                    np.array([1.0, 1.0, 0.75, 0.9]), air - self.p.chill - self.p.wind, KINDS.index("heather"), over=self.over)  # fmt: skip
 
     def standing(self, month=0):
         """Food standing at the start of a month if nothing had grazed it."""

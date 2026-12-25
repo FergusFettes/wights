@@ -2608,3 +2608,13 @@ None of 14 dies out; the least ends at 14 deer per km2. The worst winter a herd 
 
 **Against it.** Over ten years on Rum the gain does not show: the worst body's prime hinds are better (0.65 for 0.47), the middle one is not. Herds left alone now stand high, a middle of 28 deer per km2 and five of 14 over 50, where Rum's levelled near 27. Calves dead at 13 hinds per km2 are still 0.28 for 0.21, the rate being 97's. That greens carry no heather is assumed, and the bodies were picked under the old heather. Even ground has the stand-in's food and is not touched by this.
 
+## 103. A bite as thick as the patch, and heather as measured, on even ground (forecast)
+
+Every cell of the even ground holds a third greens, a third heath and a third wet, and a bite is set by each food's mass over the whole cell: three times too thin. That is a fault of reckoning. **Now** (`thick=1`, off by default): mass over the ground it grows on; a food on several grounds by what most of its mass finds round it. How much there is to find stays the cell's own stock. Browse is left out, being told plant by plant. The stand-in's heath had weald's fault too, heather losing 0.08 every month: `stand=1` gives it the growth and loss of 102, 3.4 t per ha in March. Nothing is fitted. In cells of one ground `thick` changes nothing.
+
+**Runs:** the deer of 97, 14 bodies, 2 seeds, 50 years on even ground: `stand`, `thick`, both, beside the 33 heavy winters of 97 (2.58 in 100).
+
+**Marks**, both together: (1) no more than today's deer there, 1.5 in 100; (2) fewer than 97, the 95 % range over bodies under 0; (3) none under 2 deer per km2 at the end. Told apart: each alone. Today's deer are no measured bar; the librarian is asked for one.
+
+*Told:* `stand` 1.5, `thick` 2.0, both 0.7: passes. Deer per km2, middle, from 17 to 28; more than half the herds over 40, which is too many for any hill.
+Cost: rung 3, 30 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 28 paired herds.

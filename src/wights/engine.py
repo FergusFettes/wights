@@ -171,14 +171,14 @@ def _feed(a, b, K, order, share, worth, fill, able):
 
 
 @njit(cache=True)
-def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, w):
+def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, w, over):
     """Grass and the litter it dies into eaten as one food, live and dead in every mouthful: how fast by all that stands, live picked w times as readily as its weight. It takes the place of its first kind, whose number is returned; part is each kind's share of the gut it fills."""
     stand, picked, first = 0.0, 0.0, -1
     for k in range(K):
         part[c, k] = 0.0
         if k != h and k != twig and (into[k] >= 0 or (into == k).any()):
             first = k if first < 0 else first
-            x = stock[c, k] * 1e-6 / ha
+            x = stock[c, k] * 1e-6 / (ha * over[c, k])
             stand += x
             part[c, k] = x * (w if into[k] >= 0 else 1.0)
             picked += part[c, k]
@@ -323,7 +323,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive, owed = A
     ny, nx, size, shelter, walkable, path, trips, wet, swim, swims, seen = land  # path: metres of walking each trip is worth, from cell to cell, or empty
     paths, water = path.size > 0, wet.size > 0  # swim: willingness at 200 m, its fall with width, stags over hinds, the month's part, drowned a km, way round m
-    growth, loss, into, digest, gutf, air, h, twig = food
+    growth, loss, into, digest, gutf, air, h, twig, over = food
     C, K = stock.shape
     ha = size * size / 1e4
     J = 1e6
@@ -393,12 +393,12 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     stock[c, into[k]] += gone
                     food_book[0, into[k]] += gone
             for k in range(K):
-                share[c, k] = s.bite / per_gut[c, k] * max(0.0, min(1.0, (stock[c, k] * 1e-6 / ha - s.leave) / (s.full - s.leave)))
+                share[c, k] = s.bite / per_gut[c, k] * max(0.0, min(1.0, (stock[c, k] * 1e-6 / (ha * over[c, k]) - s.leave) / (s.full - s.leave)))
                 if k == twig:
                     share[c, k] = s.bite / per_gut[c, k] * stock[c, k] * 1e-6 / (stock[c, k] * 1e-6 + s.twig_half * ha)
                 asked[c, k] = 0
             if s.sward > 0:
-                first = _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, s.sward * ((s.sward_june or s.sward) / s.sward) ** (0.5 + 0.5 * sun))
+                first = _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, s.sward * ((s.sward_june or s.sward) / s.sward) ** (0.5 + 0.5 * sun), over)
         # bodies as they stand this morning
         sires[:] = 0
         for i in range(n):

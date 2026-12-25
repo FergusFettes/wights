@@ -8,9 +8,9 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
-| rules | 6 | 3 | 13 | 19 | 6 | 47 |
-| constants | 12 | 33 | 33 | 63 | 22 | 163 |
-| tables | 4 | 6 | 10 | 15 | 12 | 47 |
+| rules | 6 | 3 | 13 | 20 | 6 | 48 |
+| constants | 12 | 33 | 33 | 64 | 22 | 164 |
+| tables | 4 | 6 | 11 | 15 | 12 | 48 |
 
 ## Red deer, `species.py`
 
@@ -182,7 +182,8 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `diet` | 0.0 | 1: grass is worth what hill sheep's diet was, month by month, not its live blades alone | adapted, as another quotes it | 0 or 1 | wrightnafplio | grass worth what hill sheep picked, month by month (standin.DIET) |
 | `worth` | 0.0 | 1: live and dead grass are worth what WORTH has, before pick and dead are added | adapted, as another quotes it | 0 or 1 | grant1985, hodgson1991, eadie1968 | a switch, off; live and dead grass worth what was measured (standin.WORTH) |
 | `heather` | 0.0 | and of heather | assumed |  |  |  |
-| `stand` | 0.0 | 1: heather at its measured green mass on heath and wet ground and none on greens; weald's plants only | adapted, read there | 0 or 1 | macarthur2011 | a switch, off; HEATHER on heath and wet ground; none on greens is assumed |
+| `thick` | 0.0 | 1: grass and heather are bitten at their thickness on the ground they grow on, not over the whole cell | assumed | 0 or 1 |  | a switch, off; reckoning, not a number: a food's thickness is its mass over the ground it grows on, weighed by mass where it grows on several |
+| `stand` | 0.0 | 1: heather at its measured green mass on heath and wet ground and none on greens | adapted, read there | 0 or 1 | macarthur2011 | a switch, off; HEATHER on heath and wet ground; none on greens is assumed |
 | `life` | 800.0 | degree-days a leaf lives | adapted, as another quotes it | 500 to 1000 | jouven2006 |  |
 | `fresh` | 0.15 | digestibility lost over that life | adapted, as another quotes it |  | jouven2006 |  |
 | `leaf` | 0.02244 | m2 of leaf in a g of green | adapted, as another quotes it |  | jouven2006 | 330 cm2 a g, 68 % leaf |
@@ -226,6 +227,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `standin.AIR` | monthly means 1960 to 1985 | in the code | measured, read there | tiree |
 | `standin.AIR_SD` | their spread | in the code | measured, read there | tiree |
 | `standin.SHELTER` | share of cold kept off by ground | in the code | assumed |  |
+| `standin.HEATHER` | growth and loss of wealdplants.HEATHER, on the stand-in's heath | in the code | adapted, read there | macarthur2011 |
 | `wealdplants.HEATHER` | measured mass; the loss follows from it; not credited | in the code | adapted, read there | macarthur2011 |
 | `wealdplants.PLACES` | wetness and base status of the three grounds | in the code | assumed |  |
 | `browse.REACH` | m, how high a red deer bites; range 1.6 to 2.0; leaders safe at about 2 m; seldom over 1.6 m by Renaud 2003 | 2.0 | published, as another quotes it | harmergill2000 |
@@ -284,6 +286,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | stags from beyond an open edge | as many come in as go out from land like this | 0.06 two-year stags in a herd; 61 half the spread of leaving days and more; 67.0 kg; 0.08 fat share | assumed |  | used by one round of crash tests only | `edge.arrivals` |
 | tolerances by name | low, working or high value of a table |  | assumed |  | the tables carry their own tags | `reluctance.Reluctance.at`, `reluctance.Limit.allows`, `reluctance.Water.month` |
 | fast water | 1 / (1 + (push / half)^tail); drowning by push squared |  | assumed |  | no track or paper found says how red deer meet fast rivers | `reluctance.Fast.chance`, `reluctance.Fast.drowned` |
+| thickness of a food for a bite | mass per ha of cell over the share of the cell it stands on; on several grounds, share = (sum of masses) squared / sum of (mass squared / share of ground) | 1e-30 guard; 1e-06 least share; 1e-09 guard | assumed |  | a deer stands in the patch it eats from; off unless Supply.thick is 1 | `standin.spread`, `standin.Square._over` |
 | stand-in's ground | smoothed chance cut into grassland, wet ground, heath and wood | 50 m of its finest map; 500 m over which ground is alike; 300 m over which woods are alike | assumed |  | a made-up place | `standin.smooth`, `standin.Square.__init__` |
 | stand-in's grass | growth x light caught (1 - exp(-0.6 leaf)) over that of ungrazed grass; age in degree-days | 0.6 light caught by a layer of leaf; 72 months until ungrazed grass is steady | adapted, as another quotes it | jouven2006 | from the public code of another's version | `standin.Square._loss`, `standin.Square._ungrazed`, `standin.Square._growth`, `standin.Square._older` |
 | stand-in's uneven places | growth x exp(patch z - patch^2 / 2), z smooth over 500 m | 500 m, how far a rich place reaches | assumed |  | False | `standin.Square.rich` |

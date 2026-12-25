@@ -12,7 +12,7 @@ from weald.ground.contract import Grid, SiteClass  # noqa: E402
 from weald.ground.synthetic import SyntheticGround  # noqa: E402
 
 from .herd import Food  # noqa: E402
-from .standin import AIR, DIET, DIGEST, WORTH, Square, Supply  # noqa: E402
+from .standin import AIR, DIET, DIGEST, WORTH, Square, Supply, spread  # noqa: E402
 
 KINDS = ("grass", "dead", "heather", "wet grass")  # dead is that of both grasses; bracken and dead heather are not eaten
 # Heather at the green mass measured on hills, 4.3 t/ha and more (Mac Arthur 2011); growth from a blanket bog's net yearly 1.77 t/ha (1966, abstract only, may count wood); the loss is what follows from the two, not measured.
@@ -92,4 +92,8 @@ class WealdPlants(Square):
         loss[..., 1] = np.minimum((rotted[..., g] + rotted[..., w]) / np.maximum(had[..., g] + had[..., w], 1e-30), 0.95)
         dd = self._cells(np.asarray(t["digest_dead"]) * np.asarray(t["dead"])) / np.maximum(self._cells(t["dead"]), 1e-30)
         digest[..., 1] = np.where(dd[..., g] > 0, dd[..., g], 0.3) + self.p.dead + self.p.worth * (WORTH[1] - DIGEST[1])[m]
-        return Food(KINDS, growth, loss, np.array([1, -1, -1, 1]), np.clip(digest, 0.15, 0.85), np.array([1.0, 1.0, 0.75, 1.0]), air - self.p.chill - self.p.wind, 2)
+        over = 1.0
+        if self.p.thick:
+            on, off = (np.asarray(self.state[n]) * self.frac[..., None] for n in ("gl_live", "gl_dead"))
+            over = np.stack([spread(x, self.frac) for x in (on[..., g], off[..., g] + off[..., w], on[..., h], on[..., w])], -1)
+        return Food(KINDS, growth, loss, np.array([1, -1, -1, 1]), np.clip(digest, 0.15, 0.85), np.array([1.0, 1.0, 0.75, 1.0]), air - self.p.chill - self.p.wind, 2, over=over)

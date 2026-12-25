@@ -2581,3 +2581,14 @@ So the new deer are the worse browsers whatever the weight, as said beforehand.
 | new, 1.4 | 0.55, 0.08, 0.37 | 0.56, 0.02, 0.42 | 0.50, 0.01, 0.49 | 0.44, 0.07, 0.48 | 0.09, 0.13, 0.17; **0.129** |
 
 The old deer did better on trees alone for a wrong reason: they eat no dwarf shrub, so they had nothing but trees to turn to. Real ones in a pine wood took nearly half their winter from bilberry and heather. On the whole diet the new are as good or a little better. Two things in the measuring lean the same way: the winter was read from tracks in snow, when little grass can be had or seen, and we have no snow; and bilberry led the floor of that wood, where ours has heath on a fifth of the ground and none under trees. So Poland cannot set the weight closer than 0.7 to 1.4, and a wood's floor without dwarf shrubs sends too many deer to grass in winter.
+
+## 102. Heather as much as was measured, where it belongs (forecast)
+
+Orch's lead: Poland's deer took near half the winter from dwarf shrubs, ours 0.10; a food that stands till spring also carries a herd through a bad winter. **What ours hold** (Rum's ground, body 3, no deer): on heath 1,070 kg of green heather per ha in August and 590 in March, for it loses 0.077 in every month of the year; with deer some 450 and 240 over all ground. Measured, heather stands: 4,300 to 9,400 (Mac Arthur 2011). In the winter that brought body 3's herd from 1,894 to 336, 149 kg of heather and 207 of dead grass per ha still stood in March, too thin to bite: a deer had 0.78 kg a day for 1.8 the winters before.
+
+47 gave the measured mass to every kind of ground, greens too, where it shaded the grass out and herds fell to 3.5 per km2. **Now** (`stand=1`, off by default): the same mass and loss (0.034 a month) on heath and wet ground, none on greens. Nothing is fitted, nor tuned after. The rest is the deer of 97 with `frail` as in 97, for the rate of 100 is not to be built on.
+
+**Marks**, Rum to 1985, 14 bodies: 1 to 4 of 97 again (a year old 0.51 to 0.71; calves' winter 0.82 to 0.92; prime worst winter 0.87; hinds x1.0 to x2.7); (5) heather in November to May's food 0.15 to 0.32, Rum 0.22. Then on Rum's ground, 100 years, paired: (6) fewer heavy winters than the 17 of 97, the 95 % range over bodies under 0; none dies out. **Short start:** 3, 31, 39 and 8; if the middle one ends under x1.0 it stops.
+
+*Told:* 5: 0.35, too much, FAILS. 1 to 4 pass, 3 at 0.90. 6: 8 to 12 winters for 17, passes. It could go as in 47 again, for grass on heath is still shaded: one chance in three that the short start stops it.
+Cost: rung 3, 5 min for the short start, 60 in all on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.

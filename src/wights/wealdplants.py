@@ -30,8 +30,9 @@ class WealdPlants(Square):
         ground = SyntheticGround(Grid(*self.land.shape, size), t_mean=AIR.mean() - supply.chill, t_amp=np.ptp(AIR) / 2, precip=rain, site_fraction=self.frac, classes=PLACES)
         self.plants = runner("bins", ground, seed_rain=0.0, ground_layer="simple", ground_step="months")
         model = self.plants.model
-        for (kind, trait), v in (traits or {}).items():  # weald's plant numbers changed by name, for a trial
+        for (kind, trait), v in ((HEATHER if supply.stand else {}) | (traits or {})).items():  # weald's plant numbers changed by name, for a trial
             model.gl[trait] = model.gl[trait].at[list(model.gl_names).index(kind)].set(jnp.asarray(v))
+        self.shrub = list(model.gl_names).index("dwarf_shrub")
         self.place = self.rich() if supply.patch else 1.0
         self.start, self.settle, self.next = start, settle, None  # next: the month the deer ask for next, once they have begun
         self.state = self.plants.init_state()
@@ -44,6 +45,8 @@ class WealdPlants(Square):
         y, m = divmod(t, 12)
         if m == 0 and y > 0:
             self.state = self.plants.run(range(y - 1, y), seed=self.seed, state=self.state)[0]
+        if self.p.stand:
+            self.state = {**self.state, "gl_live": self.state["gl_live"].at[..., 0, self.shrub].set(0.0)}  # greens carry none
         self.state, table = self.plants.ground_month(self.state, m, y, seed=self.seed, tas_m=np.full(self.land.shape, max(air - self.p.chill, 0.0)), much=much * self.place)
         return table
 

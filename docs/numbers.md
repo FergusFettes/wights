@@ -9,7 +9,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
 | rules | 6 | 3 | 13 | 19 | 6 | 47 |
-| constants | 12 | 33 | 32 | 63 | 22 | 162 |
+| constants | 12 | 33 | 33 | 63 | 22 | 163 |
 | tables | 4 | 6 | 10 | 15 | 12 | 47 |
 
 ## Red deer, `species.py`
@@ -182,6 +182,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `diet` | 0.0 | 1: grass is worth what hill sheep's diet was, month by month, not its live blades alone | adapted, as another quotes it | 0 or 1 | wrightnafplio | grass worth what hill sheep picked, month by month (standin.DIET) |
 | `worth` | 0.0 | 1: live and dead grass are worth what WORTH has, before pick and dead are added | adapted, as another quotes it | 0 or 1 | grant1985, hodgson1991, eadie1968 | a switch, off; live and dead grass worth what was measured (standin.WORTH) |
 | `heather` | 0.0 | and of heather | assumed |  |  |  |
+| `stand` | 0.0 | 1: heather at its measured green mass on heath and wet ground and none on greens; weald's plants only | adapted, read there | 0 or 1 | macarthur2011 | a switch, off; HEATHER on heath and wet ground; none on greens is assumed |
 | `life` | 800.0 | degree-days a leaf lives | adapted, as another quotes it | 500 to 1000 | jouven2006 |  |
 | `fresh` | 0.15 | digestibility lost over that life | adapted, as another quotes it |  | jouven2006 |  |
 | `leaf` | 0.02244 | m2 of leaf in a g of green | adapted, as another quotes it |  | jouven2006 | 330 cm2 a g, 68 % leaf |

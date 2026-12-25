@@ -48,3 +48,13 @@ def test_a_poor_year_grows_less():
 def test_a_plant_number_changed_by_name_reaches_the_ground():
     plain, more = (WealdPlants(**PLACE, weather=MEAN, traits=t).standing(5).mean((0, 1)) for t in (None, HEATHER))
     assert more[2] > 1.5 * plain[2] and plain[0] > 0
+
+
+def test_measured_heather_stands_on_heath_and_not_on_greens():
+    on = []
+    for stand in (0.0, 1.0):
+        sq = WealdPlants(**PLACE, weather=MEAN, supply=Supply(stand=stand))
+        on.append(np.asarray(sq.state["gl_live"])[..., sq.shrub].mean((0, 1)))
+    print(np.round(on), sq.frac.mean((0, 1)))
+    assert on[1][1] > 2 * on[0][1]
+    assert on[1][0] < 0.15 * on[0][0]

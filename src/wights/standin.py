@@ -45,6 +45,7 @@ class Supply:
     diet: float = 0.0  # 1: grass is worth what hill sheep's diet was, month by month, not its live blades alone
     worth: float = 0.0  # 1: live and dead grass are worth what WORTH has, before pick and dead are added
     heather: float = 0.0  # and of heather
+    stand: float = 0.0  # 1: heather at its measured green mass on heath and wet ground and none on greens; weald's plants only
     life: float = 800.0  # degree-days a leaf lives
     fresh: float = 0.15  # digestibility lost over that life
     leaf: float = 0.033 * 0.68  # m2 of leaf in a g of green

@@ -537,6 +537,7 @@ constants:
   supply.stubble: {status: prior, read: none, cite: [], range: '', how: ''}
   supply.mire: {status: published, read: source, cite: [holland2001], range: '0 or 1', how: 'fig. 5.13'}
   supply.patch: {status: prior, read: none, cite: [], range: '0 to 0.4', how: 'off: at 0.21, the spread between far-off sites, it changed crashes little (docs/predictions.md 72)'}
+  supply.stand: {status: adapted, read: source, cite: [macarthur2011], range: '0 or 1', how: 'a switch, off; HEATHER on heath and wet ground; none on greens is assumed'}
   supply.worth: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, eadie1968], range: '0 or 1', how: 'a switch, off; live and dead grass worth what was measured (standin.WORTH)'}
   supply.diet: {status: adapted, read: secondhand, cite: [wrightnafplio], range: '0 or 1', how: 'grass worth what hill sheep picked, month by month (standin.DIET)'}
   supply.chill: {status: prior, read: none, cite: [], range: '', how: 'for height'}

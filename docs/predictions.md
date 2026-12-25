@@ -2787,3 +2787,14 @@ Cost: rung 1, 3 min, 4 cores.
 | after 20 January | 0.59 to 0.65 | **0.43** (0.40 to 0.47) | 0.56 | 0.63 |
 
 In the common winter with little snow our working deer are about right until January and turn to twigs too little after it. No weight mends the shape: what brings the end right puts January too high. The real turn came late, with snow late in that winter too; what grass was left is not told. So Poland's half of grass was no sign that the weight 0.6 is far out for a milder wood, and nothing here asks for another now.
+
+## 110. Poland and the oak wood again, each under its own snow (forecast)
+
+**The rule** (`engine.under_snow`; nothing given, no snow, and nothing changes). Feeding on what is buried goes at 1 / (1 + 0.034 x cm) of its speed: elk on grass, 0.5 to 23 cm (Robinson & Merrill 2011). Pawing ends between 25 cm (red deer, quoted by Schmidt 1993) and 40 (elk, Sweeney & Sweeney 1984): half given up at 32.5, a tenth left at 40, never none. What stands above the snow is free: heather and bilberry 25 cm tall, assumed. Twigs are never buried. Elk's is speed and not the day's food; ours is a day's biting, taken as the same. Snow lies the same everywhere, under trees too; hard crusts, and what walking in it costs, are left out. All by the librarian, read twice.
+
+**Poland:** the diet of 105 (floor 800, browse 200, berries 325), snow of the four stations by month, November 1964 to March 1966, days spread from the monthly means; December, January and February weighed as he saw them (547, 1,973, 1,599). Jozefow's two stations are a high and a low case, never averaged. **The oak wood:** January under 13 cm (10 to 16 lay), beside bare ground; real woody share of woody and grass, January 1985, 0.87 and in February, thawed, 0.49.
+
+**Marks**, 14 bodies, weight 0.6: (1) grass and herbs in Poland's winter, mean of Pszczyna, Smolniki and the low Jozefow: 0.15 or less (real 0.02, no snow 0.49); (2) least grass where snow lay deepest, the high Jozefow; (3) the oak wood's January, 0.70 or more. Only trees and dwarf shrubs together are judged.
+
+*Told:* 1: 0.32, FAILS: at 10 to 20 cm grass still comes at two thirds of its speed, and a deer has all day. 2 passes, 0.15. 3: 0.50, FAILS. If so, slowing alone is not what turns deer to twigs, and what else does (cold, the cost of digging, grass flattened and dead) is not known from these.
+Cost: rung 1, 5 min, 4 cores.

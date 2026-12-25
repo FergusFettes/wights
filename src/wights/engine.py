@@ -198,6 +198,16 @@ def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twi
 
 
 @njit(cache=True)
+def under_snow(s, deep, tall):
+    """How fast a deer feeds on a plant `tall` cm high under `deep` cm of snow, against bare ground: what stands out is free, the rest is pawed for, slower with each cm and hardly at all past snow_dig."""
+    if deep <= 0:
+        return 1.0
+    pawed = 1 / (1 + s.snow_slow * deep) / (1 + np.exp((deep - s.snow_dig) / s.snow_soft))
+    out = max(0.0, 1 - deep / tall) if tall > 0 else 0.0
+    return out + (1 - out) * pawed
+
+
+@njit(cache=True)
 def _heath(a, b, share, worth, fill, able, g, h):
     """A day on heath: grass g and heather h, each from the better of the two places, by what a gut of it is worth and how much of a gut can be bitten."""
     y, z = 0 if share[a, g] >= share[b, g] else 1, 0 if share[a, h] >= share[b, h] else 1
@@ -323,7 +333,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
     ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive, owed = A
     ny, nx, size, shelter, walkable, path, trips, wet, swim, swims, seen = land  # path: metres of walking each trip is worth, from cell to cell, or empty
     paths, water = path.size > 0, wet.size > 0  # swim: willingness at 200 m, its fall with width, stags over hinds, the month's part, drowned a km, way round m
-    growth, loss, into, digest, gutf, air, h, twig, over = food
+    growth, loss, into, digest, gutf, air, h, twig, over, snow = food
     C, K = stock.shape
     ha = size * size / 1e4
     J = 1e6
@@ -399,6 +409,10 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 asked[c, k] = 0
             if s.sward > 0:
                 first = _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, s.sward * ((s.sward_june or s.sward) / s.sward) ** (0.5 + 0.5 * sun), over)
+            if snow[d] > 0:
+                for k in range(K):
+                    if k != twig:
+                        share[c, k] *= under_snow(s, snow[d], s.shrub_tall if k == h else 0.0)
         # bodies as they stand this morning
         sires[:] = 0
         for i in range(n):

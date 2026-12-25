@@ -272,6 +272,24 @@ jouven2006:
   link: 10.1111/j.1365-2494.2006.00515.x
   read: secondhand, in the public code of Y. Chemin's version
   used: 'rule: grazed grass stays younger and greener, in the stand-in'
+robinson2011:
+  authors: Robinson, Merrill
+  year: '2011'
+  link: https://doi.org/10.1111/j.1600-0706.2011.19408.x
+  read: as taken out by the librarian (snow-and-grazing-1.md)
+  used: 'constant: speed of feeding against depth of snow (snow_slow)'
+schmidt1993:
+  authors: Schmidt
+  year: '1993'
+  link: https://doi.org/10.1007/bf00323494
+  read: as taken out by the librarian (snow-and-grazing-1.md)
+  used: 'range: depth at which red deer stop digging (snow_dig)'
+sweeney1984:
+  authors: Sweeney, Sweeney
+  year: '1984'
+  link: https://doi.org/10.2307/1381113
+  read: as taken out by the librarian (snow-and-grazing-1.md)
+  used: 'range: depth at which elk stop digging (snow_dig)'
 osipov2023:
   authors: Osipov
   year: '2023'

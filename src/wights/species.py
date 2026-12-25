@@ -44,6 +44,10 @@ class Species(NamedTuple):
     adult_lean_f: float = 85.0  # kg, never short of food
     adult_lean_m: float = 135.0
     grow: float = 0.0045  # share of what is missing, a day
+    snow_slow: float = 0.034  # feeding on the ground takes 1 + this x cm of snow as long: elk on grass, to 23 cm
+    snow_dig: float = 32.5  # cm of snow at which half the pawing is given up, between red deer's 25 and elk's 40
+    snow_soft: float = 3.75  # cm by which that falls away: a tenth left at 40
+    shrub_tall: float = 25.0  # cm, heather and bilberry; what stands out of the snow is free
     grow_m: float = 1.0  # males' over that: they go on longer, to more
     lean_first: float = 0.95  # share of a calf's spare energy that goes to growth; less with age, and less towards winter from one year on
     fat_first: float = 0.08  # fat share below which an animal past its first year holds back growth

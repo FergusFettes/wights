@@ -8,8 +8,8 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
-| rules | 6 | 3 | 13 | 20 | 6 | 48 |
-| constants | 12 | 33 | 34 | 65 | 22 | 166 |
+| rules | 6 | 3 | 14 | 20 | 6 | 49 |
+| constants | 12 | 33 | 35 | 68 | 22 | 170 |
 | tables | 4 | 6 | 11 | 15 | 12 | 48 |
 
 ## Red deer, `species.py`
@@ -54,6 +54,10 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `adult_lean_f` | 85.0 | kg, never short of food | assumed, as another quotes it | 75 to 90 | mitchell1977 | the best-fed hill deer plus some |
 | `adult_lean_m` | 135.0 |  | assumed, as another quotes it | 115 to 150 | mitchell1977 | the best-fed hill deer plus some |
 | `grow` | 0.0045 | share of what is missing, a day | fitted, read there |  | mitchell1977 | until thin herds had weights by season as in table 9 |
+| `snow_slow` | 0.034 | feeding on the ground takes 1 + this x cm of snow as long: elk on grass, to 23 cm | adapted, as another quotes it | 0.026 to 0.045 | robinson2011 | elk cows on grass, 0.5 to 23 cm, by the librarian; used only where snow is given |
+| `snow_dig` | 32.5 | cm of snow at which half the pawing is given up, between red deer's 25 and elk's 40 | assumed, as another quotes it | 25 to 40 | schmidt1993, sweeney1984 | middle of a depth quoted for red deer and one seen in elk |
+| `snow_soft` | 3.75 | cm by which that falls away: a tenth left at 40 | assumed | 1 to 8 |  | so that nine tenths paw at 25 cm and a tenth at 40 |
+| `shrub_tall` | 25.0 | cm, heather and bilberry; what stands out of the snow is free | assumed | 15 to 40 |  | no depth is known for heather or bilberry; their own height, assumed |
 | `grow_m` | 1.0 | males' over that: they go on longer, to more | assumed | 0.3 to 1 |  | off at 1; 0.62, with grow x0.63, fits stags shot at Glen Feshie (docs/predictions.md 104) |
 | `lean_first` | 0.95 | share of a calf's spare energy that goes to growth; less with age, and less towards winter from one year on | fitted, read there |  | mitchell1977 | as grow |
 | `fat_first` | 0.08 | fat share below which an animal past its first year holds back growth | fitted, read there |  | mitchell1977 | as grow |
@@ -301,5 +305,6 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | who is bitten | share bitten = 1 - exp(-choice x pressure), pressure such that it adds up to what was eaten | 60.0 bisections, and the pressure past which nothing is left | assumed |  | the usual form of bites falling at random; what is eaten of browse in all comes from the herd | `browse.split` |
 | what a held herd takes from 1 km2 | eaten = offer x (1 - exp(-q (1 + more x floor x crowns / 1000) x deer (grass + pull) / (grass round about + pull) / (offer + c))) |  | fitted |  | to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch | `browse.taken`, `browse.known`, `browse.counted` |
 | grass and its dead bitten as one stand | bite of the stand = bite x (all that stands - leave) / (full - leave); live part of what is eaten = sward x live / (sward x live + dead) |  | adapted, as another quotes it | grant1985, hodgson1991 | off by default; the form is the librarian's, on nine diets | `engine._sward` |
+| feeding under snow | speed against bare ground = out + (1 - out) / (1 + snow_slow x cm) / (1 + exp((cm - snow_dig) / snow_soft)); out = share of the plant above the snow, none for grass |  | adapted, as another quotes it | robinson2011 | off unless snow is given; slowing measured in elk, the end of pawing and the shrubs' height assumed; walking in snow costs nothing yet | `engine.under_snow` |
 | a day on heath | heather in the gut = h x worth of heather / (h x worth of heather + g x worth of grass), at least 1 - g; h and g the shares of a gut that can be bitten; on heath_days x (1 - sun) / 2 of days |  | assumed |  | off by default; no liking for either beyond what a gut of it is worth | `engine._heath` |
 | what bites do | growth lost = share bitten; killed = KILL x share; seedlings through = exp(-SEEDLING_DEATH x years more) x (1 - KILL x share)^years, years = SEEDLING_YEARS / (1 - share) | 0.98 most by which a seedling is held back in a year | adapted, read there | harmergill2000, kirkland2026, tanentzap2013 | seedlings with every new shoot cut hardly thickened and died 0.03 to 0.05 a year faster; straight lines between none and all are assumed, and so is the wait of a seedling held back | `browse.effect` |

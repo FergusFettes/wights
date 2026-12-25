@@ -4,6 +4,7 @@ import json
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 from itertools import product
 from pathlib import Path
 
@@ -31,8 +32,8 @@ def diet(*a, **k):
     return s / s.sum(1, keepdims=True), n
 
 
-def months(body, floor, browse, heath=0.2, crowns=0.8, per_km2=5, mix=1.0, half=5.0, years=(0, 2)):
-    """Each food eaten by month, (12, 4), in a wood all alike: floor and browse in kg/ha of wood a year, the rest of it heath and grassland."""
+def months(body, floor, browse, heath=0.2, crowns=0.8, per_km2=5, mix=1.0, half=5.0, years=(0, 2), snow=lambda month: ()):
+    """Each food eaten by month, (12, 4), in a wood all alike: floor and browse in kg/ha of wood a year, the rest of it heath and grassland. snow: cm by day of a month from 0."""
     s, supply = winter(*build(draws()[body])) if os.environ.get("WINTER") else build(draws()[body])
     supply = supply.__class__(**(vars(supply) | {"wood": (floor, browse)} | json.loads(os.environ.get("SUPPLY", "{}"))))
     land = Land(100.0, np.zeros((N, N)), np.ones((N, N), bool))
@@ -43,7 +44,7 @@ def months(body, floor, browse, heath=0.2, crowns=0.8, per_km2=5, mix=1.0, half=
     founders(h, round(per_km2 * 9), seed=body)
     ate = np.zeros((12, 4))
     for t in range(12 * sum(years)):
-        m = h.step(p.food(h.month, h.standing))
+        m = h.step(replace(p.food(h.month, h.standing), snow=snow(t)))
         if t >= 12 * years[0]:
             ate[t % 12] += m.eaten.sum((0, 1))
     return ate, h.n / 9

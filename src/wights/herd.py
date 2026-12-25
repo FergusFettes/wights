@@ -73,6 +73,7 @@ class Food:
     shrub: int = -1  # the kind taken early if Species.early; any other that dies into litter, and that litter, are then the pasture
     twig: int = -1  # the kind on shrubs and trees, bitten plant by plant and mixed into the diet
     over: np.ndarray = 1.0  # share of the cell each kind stands on, (ny, nx, kind) or 1, by which its thickness for a bite is told
+    snow: np.ndarray = ()  # cm lying on each day of the month, the same everywhere; none given, none lies
 
 
 @dataclass
@@ -172,12 +173,14 @@ class Herd:
         f = lambda v, t=float: np.ascontiguousarray(np.asarray(v, t))  # noqa: E731
         wide = lambda x: np.ascontiguousarray(np.broadcast_to(np.asarray(x, float), (ny, nx, K)).reshape(-1, K))
         grow = np.round(f(food.growth).reshape(-1, K) * self.ha * MG).astype(np.int64)
+        snow = np.zeros(31)
+        snow[: len(food.snow)] = food.snow
         n, next_id, dead = engine.month(
             self.s, self.seed, day_of(self.month), int(FIRST_DAY[m]), MONTH_DAYS[m], tuple(cols), n0, self.next_id,
             (ny, nx, float(self.land.size), f(self.land.shelter).ravel(), f(self.land.walkable, bool).ravel(),
              np.empty((0, 0)) if self.land.path is None else f(self.land.path), np.empty((0, 0), np.int64) if self.land.path is None else self.land.trips,
              np.empty(0) if self.land.wet is None else f(self.land.wet).ravel(), self.land.water.month(m), self.land.swims, self.land.seen()),
-            (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub, food.twig, wide(food.over)),
+            (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub, food.twig, wide(food.over), snow),
             self.stock, eaten, presence, self.book, self.food_book, log,
         )  # fmt: skip
         if n < 0:

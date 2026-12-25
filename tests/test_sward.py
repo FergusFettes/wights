@@ -1,10 +1,12 @@
 """Live and dead grass eaten as one stand."""
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
 from wights import RED_DEER, Herd
-from wights.engine import _heath, _sward
+from wights.engine import _heath, _sward, under_snow
 from wights.standin import Square
 from wights.start import founders
 
@@ -109,3 +111,28 @@ def test_males_may_grow_more_slowly():
 
     a, b = grown(1.0), grown(0.5)
     assert b[1] < a[1] - 2 and abs(b[0] - a[0]) < 1
+
+
+def test_snow_slows_grazing_and_leaves_shrub_tops():
+    s = RED_DEER
+    assert under_snow(s, 0.0, 0.0) == 1.0
+    assert under_snow(s, 10.0, 0.0) == pytest.approx(0.74, abs=0.01) and under_snow(s, 20.0, 0.0) == pytest.approx(0.60, abs=0.03)
+    assert 0 < under_snow(s, 60.0, 0.0) < 0.01
+    assert under_snow(s, 10.0, 0.0) < under_snow(s, 10.0, 25.0) < 1.0
+    assert under_snow(s, 60.0, 25.0) == under_snow(s, 60.0, 0.0)
+
+
+@pytest.mark.parametrize("deep", [0.0, 60.0])
+def test_deep_snow_shuts_the_grass(deep):
+    sq = Square(1000.0, 100.0, 1)
+    h = Herd(sq.land, sq.standing(1), 1, 1, RED_DEER)
+    founders(h, 10, 1)
+    food = sq.food(1, h.standing)
+    bare = h.step(food).eaten.sum((0, 1))
+    h = Herd(sq.land, sq.standing(1), 1, 1, RED_DEER)
+    founders(h, 10, 1)
+    ate = h.step(replace(food, snow=np.full(28, deep))).eaten.sum((0, 1))
+    if deep == 0:
+        assert (ate == bare).all()
+    else:
+        assert ate[0] + ate[1] < 0.05 * (bare[0] + bare[1])

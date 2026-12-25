@@ -12,6 +12,8 @@ CAUSES = ("accident", "newborn", "hunger", "left", "drowned")
 # energy book, J
 EATEN, KEEP, COLD, WALK, WOMB_HEAT, MILK_HEAT, LAID_HEAT, DEAD = range(8)
 BOOK = ("eaten", "keep", "cold", "walk", "womb_heat", "milk_heat", "laid_heat", "dead")
+WEIGHED, OFF_MAP, NOT_WALKABLE, NO_WAY, REFUSED, BOUND, SAME = range(7)  # diary.WHY
+STAYED, TOPPED, HEATHER, TRIP, FOLLOWED = range(5)  # diary.SECOND
 
 
 @njit(cache=True, inline="always")
@@ -326,10 +328,29 @@ def banks(wet, ny, nx):
     return bank
 
 
+@njit(cache=True, inline="always")
+def _note(row, c, why, food, cold, walk, luck, score, water):
+    row[0], row[1], row[2], row[3], row[4], row[5], row[6], row[7] = c, why, food, cold, walk, luck, score, water
+
+
+@njit(cache=True, inline="always")
+def _set_out(row, start, how, walk):
+    row[0], row[3], row[11] = start, how, walk
+
+
+@njit(cache=True, inline="always")
+def _day_end(row, first, second, mother, kg, fat_share, eaten, milk, upkeep, cold, womb, suckling, net, laid):
+    """Closes the day's account: what the body lost or gained but for walking, `laid`, against the energy left over, `net`."""
+    row[1], row[2], row[4], row[5], row[6], row[7], row[8], row[9], row[10] = first, second, mother, kg, fat_share, eaten, milk, upkeep, cold
+    row[12], row[13], row[14], row[15] = womb, suckling, net - laid, laid - row[11]
+
+
 @njit(cache=True, nogil=True)
-def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, presence, book, food_book, log):
+def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, presence, book, food_book, log, tell):
     """All days of one month, in place. A holds the animal columns in the order of herd.COLS, with room for births.
-    Returns (n, next_id, number of deaths written to log), or n = -1 if the room ran out."""
+    Returns (n, next_id, number of deaths written to log), or n = -1 if the room ran out.
+    tell: the animal whose days are written down, or -1, and where to (diary.Diary)."""
+    told, told_places, told_days = tell
     ident, dam, mother, group, sex, born, lean, fat, frame, conceived, womb, calf, hx, hy, cell, alive, owed = A
     ny, nx, size, shelter, walkable, path, trips, wet, swim, swims, seen = land  # path: metres of walking each trip is worth, from cell to cell, or empty
     paths, water = path.size > 0, wet.size > 0  # swim: willingness at 200 m, its fall with width, stags over hinds, the month's part, drowned a km, way round m
@@ -472,6 +493,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 continue
             sd = (s.range_m if sex[i] == 1 else s.range_f) / 2.4477
             c0 = cell[i]
+            telling, none = ident[i] == told, np.nan
             x0, y0 = (c0 % nx + 0.5) * size, (c0 // nx + 0.5) * size
             best, bc, bq = -1e300, c0, 0
             able = W[i] ** 0.75 / max(G[i], 1e-9)
@@ -483,21 +505,34 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     jx, jy = int(np.floor((hx[i] + sd * a) / size)), int(np.floor((hy[i] + sd * b) / size))
                     if jx < 0 or jy < 0 or jx >= nx or jy >= ny:
                         away[i] |= s.open >= 2 and FS[i] < s.leave_fat and day - born[i] > s.follow_days
+                        if telling:
+                            _note(told_places[d, 0, q], -1, OFF_MAP, none, none, none, none, none, none)
                         continue
                     if not walkable[jy * nx + jx]:
+                        if telling:
+                            _note(told_places[d, 0, q], jy * nx + jx, NOT_WALKABLE, none, none, none, none, none, none)
                         continue
                     c = jy * nx + jx
                     dist = path[c0, c] if paths else np.hypot((jx + 0.5) * size - x0, (jy + 0.5) * size - y0)
                     if not np.isfinite(dist):
+                        if telling:
+                            _note(told_places[d, 0, q], c, NO_WAY, none, none, none, none, none, none)
                         continue
                     if water:
                         wide = width(seen, wet, ny, nx, size, c0, c, swim[5])
                         if wide > 0 and ((lead[i] >= 0 and bank[c] != bank[c0]) or draw(seed + 7919, ident[i], day, q) > _willing(wide, swim, sex[i])):
+                            if telling:
+                                _note(told_places[d, 0, q], c, BOUND if lead[i] >= 0 and bank[c] != bank[c0] else REFUSED, none, none, none, none, none, wide)
                             continue
                 u = draw(seed, ident[i], day, 3 * q + 2)
                 look[q] = c
                 toll[q] = chill[i] * (1 - shelter[c]) + s.fickle * np.log(-np.log(u))
-                score = _feed(c, c, K, order, share, worth, fill, able) * G[i] - toll[q] - s.walk * W[i] * dist
+                gets = _feed(c, c, K, order, share, worth, fill, able) * G[i]
+                score = gets - toll[q] - s.walk * W[i] * dist
+                if telling:
+                    cold = chill[i] * (1 - shelter[c])
+                    wide = width(seen, wet, ny, nx, size, c0, c, swim[5]) if water and c != c0 else 0.0
+                    _note(told_places[d, 0, q], c, WEIGHED, gets, -cold, -s.walk * W[i] * dist, cold - toll[q], score, wide)
                 if score > best:
                     best, bc, bq = score, c, q
             away_at = -1
@@ -509,20 +544,34 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     bc = away_at
             # a second place that day, if topping up there pays
             x1, y1 = (bc % nx + 0.5) * size, (bc // nx + 0.5) * size
-            alone = _feed(bc, bc, K, order, share, worth, fill, able) * G[i] - toll[bq]
+            gets = _feed(bc, bc, K, order, share, worth, fill, able) * G[i]
+            alone = gets - toll[bq]
             c2 = bc
+            if telling and away_at < 0:
+                cold = chill[i] * (1 - shelter[bc])
+                _note(told_places[d, 1, s.looks + 1], bc, WEIGHED, gets, -cold, 0.0, cold - toll[bq], alone, 0.0)
             for q in range(s.looks + 1):
                 c = look[q]
                 if away_at >= 0 or c < 0 or c == bc:
+                    if telling and away_at < 0 and c >= 0:
+                        _note(told_places[d, 1, q], c, SAME, none, none, none, none, none, 0.0)
                     continue
                 if water:
                     wide = width(seen, wet, ny, nx, size, bc, c, swim[5])
                     if wide > 0 and ((lead[i] >= 0 and bank[c] != bank[bc]) or draw(seed + 7919, ident[i], day, 32 + q) > _willing(wide, swim, sex[i])):
+                        if telling:
+                            _note(told_places[d, 1, q], c, BOUND if lead[i] >= 0 and bank[c] != bank[bc] else REFUSED, none, none, none, none, none, wide)
                         continue
                 dist = path[bc, c] if paths else np.hypot((c % nx + 0.5) * size - x1, (c // nx + 0.5) * size - y1)
-                score = _feed(bc, c, K, order, share, worth, fill, able * half) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
+                gets = _feed(bc, c, K, order, share, worth, fill, able * half) * G[i]
+                score = gets - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
+                if telling:
+                    cold = chill[i] * (1 - 0.5 * (shelter[bc] + shelter[c]))
+                    wide = width(seen, wet, ny, nx, size, bc, c, swim[5]) if water else 0.0
+                    _note(told_places[d, 1, q], c, WEIGHED, gets, -cold, -s.walk * W[i] * dist, cold - 0.5 * (toll[bq] + toll[q]), score, wide)
                 if score > alone:
                     alone, c2 = score, c
+            how = TRIP if away_at >= 0 else TOPPED if c2 != bc else STAYED
             heath = first >= 0 and h >= 0 and draw(seed, ident[i], day, 33) < s.heath_days * (0.5 - 0.5 * sun)
             if (s.heath_mix > 0 or heath) and h >= 0 and away_at < 0:  # a mixed diet: the second place is the best heather it thought of
                 for q in range(s.looks + 1):
@@ -534,7 +583,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                         if wide > 0 and ((lead[i] >= 0 and bank[c] != bank[bc]) or draw(seed + 7919, ident[i], day, 32 + q) > _willing(wide, swim, sex[i])):
                             continue
                     if not paths or np.isfinite(path[bc, c]):
-                        c2 = c
+                        c2, how = c, HEATHER
             last = spots[i, 1]
             cell[i], spots[i, 0], spots[i, 1] = bc, bc, c2
             if water:
@@ -552,6 +601,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             cost = min(np.int64(s.walk * W[i] * gone * J), fat[i])
             fat[i] -= cost
             book[WALK] += cost
+            if telling:
+                _set_out(told_days[d], c0, how, cost / J)
             if away_at < 0:
                 hx[i] += s.drift * (x1 - hx[i])
                 hy[i] += s.drift * (y1 - hy[i])
@@ -561,6 +612,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 continue
             if mother[i] >= 0:
                 j = mother[i]
+                if ident[i] == told:
+                    _set_out(told_days[d], cell[i], FOLLOWED, 0.0)
                 cell[i], hx[i], hy[i], spots[i, 0], spots[i, 1] = cell[j], hx[j], hy[j], spots[j, 0], spots[j, 1]
             if mother[i] >= 0:
                 swam[i] = swam[mother[i]]
@@ -614,6 +667,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             book[KEEP] += k1
             book[COLD] += k2
             net = gain - k1 - k2 + milk[i]
+            grown, given, body = np.int64(0), np.int64(0), lean[i] + fat[i]
             if conceived[i] >= 0:
                 bulk = (W[i] / 70) ** s.womb_size if s.womb_size > 0 else 1.0
                 cost = np.int64(s.womb_end * bulk * np.exp(s.womb_rate * (day - conceived[i] - s.gestation)) * J)
@@ -621,11 +675,16 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 womb[i] += kept
                 book[WOMB_HEAT] += cost - kept
                 net -= cost
+                grown = cost
             if calf[i] >= 0:
                 cost = np.int64(milk[calf[i]] / s.milk_eff)
                 book[MILK_HEAT] += cost - milk[calf[i]]
                 net -= cost
+                given = cost
             _lay(s, i, net, sex, lean, fat, frame, FS[i], years, sun, book, built(s, seed, ident[i]))
+            if ident[i] == told:
+                _day_end(told_days[d], spots[i, 0], spots[i, 1], ident[mother[i]] if mother[i] >= 0 else -1, W[i], FS[i], gain / J, milk[i] / J, k1 / J, k2 / J, grown / J,
+                         given / J, net / J, (lean[i] + fat[i] - body) / J)  # fmt: skip
         for i in range(n):
             if alive[i]:
                 for q in range(2):

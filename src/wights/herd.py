@@ -1,11 +1,11 @@
 """The herd between months: columns, books, save and load."""
 
 import hashlib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
-from . import engine
+from . import diary, engine
 from .reluctance import WATER, Water
 from .species import RED_DEER, Species
 
@@ -85,6 +85,7 @@ class Month:
     presence: np.ndarray
     deaths: np.ndarray  # rows of day, ident, cause, cell, age in days, sex, J left in the body, dam
     births: int
+    diary: diary.Diary | None = None  # of the animal asked about
 
 
 class Herd:
@@ -157,8 +158,8 @@ class Herd:
 
     # ---- time
 
-    def step(self, food: Food) -> Month:
-        """Live through one month."""
+    def step(self, food: Food, tell: int = -1) -> Month:
+        """Live through one month. tell: the ident of an animal whose days are to be written down."""
         m = self.month % 12
         n0, K = self.n, self.stock.shape[1]
         room = 2 * n0 + 1
@@ -173,6 +174,7 @@ class Herd:
         f = lambda v, t=float: np.ascontiguousarray(np.asarray(v, t))  # noqa: E731
         wide = lambda x: np.ascontiguousarray(np.broadcast_to(np.asarray(x, float), (ny, nx, K)).reshape(-1, K))
         grow = np.round(f(food.growth).reshape(-1, K) * self.ha * MG).astype(np.int64)
+        told = diary.Diary.blank(int(tell), day_of(self.month), MONTH_DAYS[m], self.s.looks) if tell >= 0 else None
         snow = np.zeros(31)
         snow[: len(food.snow)] = food.snow
         n, next_id, dead = engine.month(
@@ -181,7 +183,7 @@ class Herd:
              np.empty((0, 0)) if self.land.path is None else f(self.land.path), np.empty((0, 0), np.int64) if self.land.path is None else self.land.trips,
              np.empty(0) if self.land.wet is None else f(self.land.wet).ravel(), self.land.water.month(m), self.land.swims, self.land.seen()),
             (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub, food.twig, wide(food.over), snow),
-            self.stock, eaten, presence, self.book, self.food_book, log,
+            self.stock, eaten, presence, self.book, self.food_book, log, (told.ident, told.places, told.days) if told else diary.OFF,
         )  # fmt: skip
         if n < 0:
             raise RuntimeError("more births than room")
@@ -193,7 +195,14 @@ class Herd:
         self.reorder(np.flatnonzero(self.a["alive"]))
         if self.n != n0 + births - dead:
             raise ArithmeticError("head count")
-        return Month(self.month - 1, eaten.reshape(ny, nx, K) / MG, presence.reshape(ny, nx) / 2, log[:dead].copy(), births)
+        return Month(self.month - 1, eaten.reshape(ny, nx, K) / MG, presence.reshape(ny, nx) / 2, log[:dead].copy(), births, told)
+
+    def retell(self, state, food: Food, ident: int) -> Month:
+        """Live a month over from a copy of `state()` kept at its start and that month's food, with one animal's days written down. This herd and its land stay as they are."""
+        kept = {k: None if v is None else v.copy() for k, v in (("trips", self.land.trips), ("swims", self.land.swims))}
+        old = Herd(replace(self.land, **kept), np.zeros((*self.land.shape, self.stock.shape[1])), species=self.s)
+        old.load(state)
+        return old.step(food, ident)
 
     # ---- books and state
 

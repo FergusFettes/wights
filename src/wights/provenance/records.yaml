@@ -390,7 +390,7 @@ rules:
     numbers: {0.98: most by which a seedling is held back in a year}
 
 plumbing: [coarse.Coarse.n, coarse.save, coarse.load, herd.Land.seen, herd.Land.shape, herd.Herd.__init__, herd.Herd.n, herd.Herd.add, herd.Herd.reorder, herd.Herd.kg, herd.Herd.fat_share, herd.Herd.ha, herd.Herd.put_stock,
-           herd.Herd.standing, herd.Herd.step, herd.Herd.body_joules, herd.Herd.books, herd.Herd.state, herd.Herd.load, standin.Square.state, standin.Square.load, wealdplants.WealdPlants._month,
+           herd.Herd.standing, herd.Herd.step, herd.Herd.retell, engine._note, engine._set_out, engine._day_end, herd.Herd.body_joules, herd.Herd.books, herd.Herd.state, herd.Herd.load, standin.Square.state, standin.Square.load, wealdplants.WealdPlants._month,
            wealdplants.WealdPlants._cells, wealdplants.WealdPlants._held]
 
 implied: {}

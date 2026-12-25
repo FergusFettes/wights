@@ -16,7 +16,8 @@ HERE = Path(__file__).parent
 MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants", "browse", "pasture", "held")
 # Names, indices, and copies of recorded numbers.
 NOT_RULES = {
-    "engine": {"ACCIDENT", "NEWBORN", "HUNGER", "LEFT", "DROWNED", "CAUSES", "EATEN", "KEEP", "COLD", "WALK", "WOMB_HEAT", "MILK_HEAT", "LAID_HEAT", "DEAD", "BOOK"},
+    "engine": {"ACCIDENT", "NEWBORN", "HUNGER", "LEFT", "DROWNED", "CAUSES", "EATEN", "KEEP", "COLD", "WALK", "WOMB_HEAT", "MILK_HEAT", "LAID_HEAT", "DEAD", "BOOK",
+               "WEIGHED", "OFF_MAP", "NOT_WALKABLE", "NO_WAY", "REFUSED", "BOUND", "SAME", "STAYED", "TOPPED", "HEATHER", "TRIP", "FOLLOWED"},
     "species": {"RED_DEER"},
     "coarse": {"CLASS", "FINE", "PARTS", "LIVE", "CALVE", "SEX", "SHIFT", "SWIM", "SINK", "TAIL", "GO", "HOW_FAR", "ROAD", "LOOK", "RING"},
     "passing": {"BODY"}, "reluctance": {"TAGS", "LEVELS", "GROUPS", "NEVER"}, "herd": {"MONTH_DAYS", "FIRST_DAY", "COLS", "MG", "SEEN"},

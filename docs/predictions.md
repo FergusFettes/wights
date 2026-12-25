@@ -2426,3 +2426,33 @@ Calving does fall, and hard, but by the count of deer, which is in the conceptio
 
 *Told:* A 1.5 to 2.5, in doubt; B 1.0 to 1.6 for 0.8 to 1.4 of today's, a tie. Mark 6 of 93 stays failed on the ground it named, whatever comes: palimpsest's cells are even ones, so if it is the patches, what has to be told apart is the grasses within a cell.
 Cost: rung 3, 15 min on the box, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+**What happened, 96: both FAIL.** The 14 bodies of 95, half or more dead, winters in 100:
+
+| ground | the deer of 95 | today's | herds under 2 deer per km2 at the end, 95 and today |
+|---|---|---|---|
+| every cell alike (95) | 4.3 | 1.5 | |
+| A. the same food in patches of 100 m, 50 years | **3.0**, in 26 of 28 herds; asked 2.15 | 2.1 | 0 and 7 of 28 |
+| B. Rum's, 100 years | **1.5**, in 9 of 14 herds; asked 1.4 and today's | 0.7 | 0 and 6 of 14 |
+
+Patches help and are not the cause. Today's deer crash less because they are few: a middle of 11 per km2 against 26, and near half their herds die out slowly instead.
+
+**Which brake is short.** Rum's North Block, 1971 to 1983 (Clutton-Brock et al. 1985), against the 95 runs, straight lines on hinds over a year per km2:
+
+| | Rum, at 7 and 13 hinds | ours |
+|---|---|---|
+| hinds with a calf, calving | 0.82, 0.47 | 0.47, 0.47 |
+| hinds without | 0.91, 0.87 | 0.90, 0.88 |
+| calves dead in winter | 0.08, 0.21 | 0.13, 0.17; and level past that, 0.15 to 0.30 at 30 to 80 deer per km2 |
+| deer over a year per km2, 1974 and 1984 | 17, 26, level from 1979 | 17, 33, still climbing |
+
+## 97. More calves die where hinds are many: the first of two tries at a brake by degrees (forecast)
+
+`frail`, 0.0008 a day from December to April, is what hunger leaves of the winter deaths of Rum's calves born 1971 to 1976 (82). We take it at any crowding. Those calves had 57 to 117 hinds about them, 7.1 per km2 in the mean. **The rule** (`frail_at=7.1`, off by default): the rate goes up and down with the hinds over a year old per km2, counted in the squares of 5 km that conception is counted in, and is `frail` at 7.1. **Nothing is fitted;** that it goes in proportion is assumed, and Rum's 0.08 at 7 and 0.21 at 13 is near it. The paper's cause is late, light calves of crowded mothers, which ours do not have.
+
+**Runs:** the deer of 95 with `frail_at=7.1`, the same 14 bodies, not picked again. Short start: 3, 31 and 39 on Rum; if the middle one ends under x1.0 it stops.
+
+**Marks:** 1 to 4 of 93 on Rum again; (7) calves dead in winter, all bodies and years together, a straight line on hinds: within 0.05 of 0.21 at 13; (8) herds left alone on Rum's ground, 100 years: half or more lost in no more than 1.4 winters of 100, and none under 2 deer per km2. If 1 to 4 and 8 pass I go on to Breckland and Rannoch. Told beside them, on the ground where it has failed: every cell alike, 50 years, today's 1.5.
+
+*Told:* 1: 0.68. 2: 0.89. 3: 0.89. 4: x1.7. 7: 0.24. 8: 0.8, passes; every cell alike 2 to 3, still over today's. Deer over a year on Rum in 1984 some 30 per km2 for 33.
+Cost: rung 3, 45 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.

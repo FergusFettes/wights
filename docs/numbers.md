@@ -9,7 +9,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
 | rules | 6 | 3 | 13 | 19 | 6 | 47 |
-| constants | 12 | 33 | 31 | 63 | 22 | 161 |
+| constants | 12 | 33 | 32 | 63 | 22 | 162 |
 | tables | 4 | 6 | 10 | 15 | 12 | 47 |
 
 ## Red deer, `species.py`
@@ -111,6 +111,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `accident_m` | 0.0001 |  | assumed | 2 to 6 % a year |  |  |
 | `newborn` | 0.0064 | over the first 30 days, what other summer deaths leave of Rum's 18 % of calves born 1971 to 1976 | fitted, as another quotes it | 8 to 20 % in all | guinness1978 | 0.18 of calves born 1971 to 1976 dead by the end of September, less 0.007 that die otherwise; 0.004 before (docs/predictions.md 82) |
 | `frail` | 0.0008 | first winter, December to April, what hunger leaves of Rum's 13 % of calves alive in autumn, the same years | fitted, as another quotes it | 0 to 0.0016 | guinness1978 | 0.13 of those alive in autumn dead by the end of April, less 0.015 that die of hunger; 0.0015 before, by a column most likely misread (docs/predictions.md 82) |
+| `frail_at` | 0.0 | hinds of a year and over per km2, in squares of crowd_m, at which that holds; it goes up and down with them. 0: the same at any number | adapted, read there | 0, or 7.1 | guinness1978, cluttonbrock1985 | off; 7.1 is the mean count of hinds, 57 to 117 on some 12 km2, in the years the calves behind frail were born, 1971 to 1976; that deaths go up in proportion is assumed, Rum has 0.08 at 7 and 0.21 at 13 |
 | `rut_age` | 5.0 | years, holding hinds | assumed, as another quotes it |  | mitchell1977 |  |
 | `rut_from` | 268 |  | assumed, as another quotes it |  | mitchell1977 |  |
 | `rut_to` | 298 |  | assumed, as another quotes it |  | mitchell1977 |  |

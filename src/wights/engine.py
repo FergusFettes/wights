@@ -356,6 +356,14 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 k = np.searchsorted(ident[:n][by], dam[i])
                 if k < n and ident[by[k]] == dam[i]:
                     lead[i] = by[k]
+    # hinds a year old and over per km2 about each square this month, over the number at which calves die at `frail`
+    block, hinds = max(1, int(s.crowd_m / size)), np.ones(1)
+    if s.frail_at > 0:
+        hinds = np.zeros(((ny + block - 1) // block) * ((nx + block - 1) // block))
+        for i in range(n):
+            if alive[i] and sex[i] == 0 and day0 - born[i] >= 365:
+                r, c = cell[i] // nx // block, cell[i] % nx // block
+                hinds[r * ((nx + block - 1) // block) + c] += 1e6 / (size * size * min(block, ny - r * block) * min(block, nx - c * block)) / s.frail_at
     due = np.empty(m, np.int64)
     dead = 0
     away = owed < 0
@@ -619,6 +627,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             p = 1.0 if low < s.least_lean else s.hunger / (1 + np.exp(min(x, 50.0)))
             a = s.accident_m if sex[i] == 1 else s.accident_f
             b = s.newborn if age < 30 else (s.frail if age < 365 and (doy >= 334 or doy < 120) else 0.0)
+            if s.frail_at > 0 and age >= 30:
+                b *= hinds[cell[i] // nx // block * ((nx + block - 1) // block) + cell[i] % nx // block]
             u = draw(seed, ident[i], day, 40)
             if mother[i] >= 0:
                 away[i] = away[mother[i]]

@@ -80,3 +80,19 @@ def test_heather_is_eaten_in_winter_and_not_in_june():
     e = [h.step(sq.food(h.month, h.standing)).eaten.sum((0, 1)) for _ in range(7)]
     heather = [x[2] / x.sum() for x in e]
     assert heather[0] > 0.2 and heather[6] < 0.1
+
+
+def test_more_calves_die_where_hinds_are_many():
+    def lost(at, n):
+        sq = Square(3000.0, 100.0, 1)
+        h = Herd(sq.land, sq.standing(5), 1, 5, RED_DEER._replace(frail=0.002, frail_at=at, breed=0.0))
+        founders(h, n, 1, 0.9)
+        for _ in range(18):  # to the December of the first calves
+            h.step(sq.food(h.month, h.standing))
+        young = h.a["ident"][h.years < 1]
+        for _ in range(5):
+            h.step(sq.food(h.month, h.standing))
+        return 1 - np.isin(young, h.a["ident"]).mean()
+
+    few, many = lost(10.0, 40), lost(10.0, 160)
+    assert many > 1.5 * few and many > lost(0.0, 160)

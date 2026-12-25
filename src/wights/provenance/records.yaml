@@ -476,6 +476,7 @@ constants:
   species.accident_f: {status: prior, read: none, cite: [], range: '1 to 4 % a year', how: ''}
   species.accident_m: {status: prior, read: none, cite: [], range: '2 to 6 % a year', how: ''}
   species.newborn: {status: fitted, read: secondhand, cite: [guinness1978], range: '8 to 20 % in all', how: '0.18 of calves born 1971 to 1976 dead by the end of September, less 0.007 that die otherwise; 0.004 before (docs/predictions.md 82)'}
+  species.frail_at: {status: adapted, read: source, cite: [guinness1978, cluttonbrock1985], range: '0, or 7.1', how: 'off; 7.1 is the mean count of hinds, 57 to 117 on some 12 km2, in the years the calves behind frail were born, 1971 to 1976; that deaths go up in proportion is assumed, Rum has 0.08 at 7 and 0.21 at 13'}
   species.frail: {status: fitted, read: secondhand, cite: [guinness1978], range: '0 to 0.0016', how: '0.13 of those alive in autumn dead by the end of April, less 0.015 that die of hunger; 0.0015 before, by a column most likely misread (docs/predictions.md 82)'}
   species.rut_age: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}
   species.rut_from: {status: prior, read: secondhand, cite: [mitchell1977], range: '', how: ''}

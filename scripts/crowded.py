@@ -2,6 +2,7 @@
 uv run python scripts/crowded.py PROCESSES YEARS DRAW,DRAW... [today=1] [patches=1 | rum=1] [field=value ...]; today=1 is the deer as they are; patches=1 the stand-in's food in patches of 100 m, rum=1 puts them on the ground made for Rum, weald's plants, greens, heath and wet ground apart, and needs weald as checks/rum.py does"""
 
 import sys
+from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 
@@ -42,6 +43,16 @@ def one(job):
     return follow(h, p, years, 0, seed)
 
 
+def kept(job):
+    """one(), once: its rows are kept in out/crowded."""
+    d, seed, years, more = job
+    to = Path("out/crowded") / ("_".join([str(d), str(seed), str(years), *(f"{k}={v:g}" for k, v in more)]) + ".npy")
+    if not to.exists():
+        to.parent.mkdir(parents=True, exist_ok=True)
+        np.save(to, one(job))
+    return np.load(to)
+
+
 def follow(h, p, years, start, seed=1):
     founders(h, 100, seed=seed)
     rows, row, first = [], None, 0
@@ -69,7 +80,7 @@ if __name__ == "__main__":
     procs, years = int(sys.argv[1]), int(sys.argv[2])
     more = tuple((k, float(v)) for k, v in (a.split("=") for a in sys.argv[4:]))
     with ProcessPoolExecutor(procs) as pool:
-        got = list(pool.map(one, [(int(d), seed, years, more) for d in sys.argv[3].split(",") for seed in ((1,) if dict(more).get("rum") else (1, 2))]))
+        got = list(pool.map(kept, [(int(d), seed, years, more) for d in sys.argv[3].split(",") for seed in ((1,) if dict(more).get("rum") else (1, 2))]))
     r = np.concatenate([g[3:] for g in got if len(g) > 3])
     r = r[r[:, 0] * KM2 >= 25]
     print("| deer over a year per km2 | winters | kg with a calf, without | fat % | calve, with a calf at foot, without | calves dead by May | prime hinds | all |\n" + "|---" * 8 + "|")

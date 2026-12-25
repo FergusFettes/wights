@@ -105,6 +105,7 @@ class Species(NamedTuple):
     accident_m: float = 0.0001
     newborn: float = 0.0064  # over the first 30 days, what other summer deaths leave of Rum's 18 % of calves born 1971 to 1976
     frail: float = 0.0008  # first winter, December to April, what hunger leaves of Rum's 13 % of calves alive in autumn, the same years
+    frail_at: float = 0.0  # hinds of a year and over per km2, in squares of crowd_m, at which that holds; it goes up and down with them. 0: the same at any number
     # rut of males
     rut_age: float = 5.0  # years, holding hinds
     rut_from: int = 268

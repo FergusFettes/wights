@@ -19,6 +19,9 @@ class Species(NamedTuple):
     one_day: int = 0  # 1: two feeding places in a day give half a day's biting each; 0: a whole day's each
     full: float = 920.0  # kg/ha of a food from which there is plenty
     leave: float = 20.0  # kg/ha that cannot be bitten off
+    thin: int = 0  # what a day's biting gives on thin grass, as a share of `bite`: 0 the straight line from `leave` to `full`; 1 elk's eating rate; 2 sheep's, longer grazing counted; 3 a line from nothing through what red deer hinds ate on 701 kg/ha. 1 to 3 are of all the grass that stands, live and dead, and leave heather to the line
+    half_live: float = 385.0  # kg/ha of green grass at which elk ate at half their most (thin=1)
+    half_dead: float = 533.0  # the same for cured grass in autumn
     sward: float = 0.0  # live and dead grass are eaten together, bitten by all that stands, live this many times as readily as its weight; 0: each as if it stood alone
     sward_june: float = 0.0  # the same at midsummer, when live stands clear of dead; between the two by the sun. 0: as `sward` all year
     heath_days: float = 0.0  # with `sward`: share of midwinter days on which a deer goes to heath too and eats heather and grass each by its worth; none at midsummer

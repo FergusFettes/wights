@@ -394,7 +394,7 @@ rules:
     read: none
     how: to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch
   grass and its dead bitten as one stand:
-    code: [engine._sward, engine._ranked]
+    code: [engine._sward, engine._ranked, engine._bitten, engine._thin]
     equation: 'bite of the stand = bite x (all that stands - leave) / (full - leave); live part of what is eaten = sward x live / (sward x live + dead)'
     status: adapted
     cite: [grant1985, hodgson1991]
@@ -453,6 +453,9 @@ constants:
   species.gut_size: {status: published, read: unread, cite: [webster2000], range: '-0.1 to 0.15', how: 'calves ate no less for their size than adults'}
   species.young_gut: {status: adapted, read: unread, cite: [webster2000, milne1978], range: '1.0 to 1.4', how: 'two papers'' intakes set against each other; added after the first herd lost every calf; the fade to two years is assumed'}
   species.bite: {status: published, read: secondhand, cite: [watkins1991, coughenour], range: '95 to 125', how: 'elk, 2.7 to 3.1 % of weight a day; made a cap of its own after seeing herds'}
+  species.thin: {status: published, read: secondhand, cite: [hudson1986, freer1997, heydon1993], range: '1 to 3', how: 'elk, then sheep with longer grazing as a stand-in, then red deer by a line drawn on below the thinnest measured; taken by the librarian; off'}
+  species.half_live: {status: published, read: secondhand, cite: [hudson1986], range: '', how: 'elk on green grass grazed down from 3000 to 200 kg/ha'}
+  species.half_dead: {status: published, read: secondhand, cite: [hudson1986], range: '', how: 'elk on cured autumn grass'}
   species.one_day: {status: prior, read: none, cite: [], range: '0 or 1', how: 'a switch: that the day is shared evenly between two places is assumed'}
   species.full: {status: published, read: secondhand, cite: [wickstrom1984, hudson1986, coughenour], range: '600 to 1900', how: 'elk; farm deer are said to need more'}
   species.heath_mix: {status: fitted, read: source, cite: [cuartas2000, jayakody2011], range: '0 to 4', how: '0, off: with 2 or 4 herds starve; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June'}

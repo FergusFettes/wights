@@ -175,6 +175,43 @@ def _feed(a, b, K, order, share, worth, fill, able):
 
 
 @njit(cache=True, inline="always")
+def _bitten(s, stand, half):
+    """Share of a full day's biting that `stand` kg per ha of grass gives."""
+    if s.thin == 1:
+        return stand / (stand + half)
+    if s.thin == 2:  # GrazFeed's relative eating rate times relative grazing time, sheep
+        return min(1.0, (1 - np.exp(-0.00151 * stand)) * (1 + 0.6 * np.exp(-1.35 * (0.00112 * stand) ** 2)))
+    if s.thin == 3:
+        return min(1.0, stand / 1577.0)
+    return max(0.0, min(1.0, (stand - s.leave) / (s.full - s.leave)))
+
+
+@njit(cache=True)
+def _thin(c, K, stock, share, per_gut, into, h, twig, s, ha, over):
+    """Grass bitten by Species.thin: each kind as it stands alone, but all of it together no more than so much grass gives in a day."""
+    stand, green, each = 0.0, 0.0, 0.0
+    for k in range(K):
+        grass = into[k] >= 0
+        for j in range(K):
+            grass |= into[j] == k
+        if grass and k != h and k != twig:
+            x = stock[c, k] * 1e-6 / (ha * over[c, k])
+            f = _bitten(s, x, s.half_live if into[k] >= 0 else s.half_dead)
+            stand, green, each = stand + x, green + (x if into[k] >= 0 else 0.0), each + f
+            share[c, k] = s.bite / per_gut[c, k] * f
+    if each <= 0:
+        return
+    all_ = _bitten(s, stand, (green * s.half_live + (stand - green) * s.half_dead) / stand)
+    if all_ < each:
+        for k in range(K):
+            grass = into[k] >= 0
+            for j in range(K):
+                grass |= into[j] == k
+            if grass and k != h and k != twig:
+                share[c, k] *= all_ / each
+
+
+@njit(cache=True, inline="always")
 def _ranked(order, worth, c, K):
     """The foods of cell c by worth, best first, equals as they are numbered; np.argsort(-worth[c]) without a new array."""
     for k in range(K):
@@ -445,6 +482,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if k == twig:
                     share[c, k] = s.bite / per_gut[c, k] * stock[c, k] * 1e-6 / (stock[c, k] * 1e-6 + s.twig_half * ha)
                 asked[c, k] = 0
+            if s.thin > 0:
+                _thin(c, K, stock, share, per_gut, into, h, twig, s, ha, over)
             if s.sward > 0:
                 first = _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, s.sward * ((s.sward_june or s.sward) / s.sward) ** (0.5 + 0.5 * sun), over)
             if snow[d] > 0:

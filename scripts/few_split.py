@@ -1,6 +1,6 @@
 """Few deer in wild wood: is it food or body that kills grown hinds (docs/predictions.md 125)?
 scripts/arena.sh scripts/few_split.py run PLACE SEED [YEARS]   to out/split/PLACE-SEED.json;   uv run python scripts/few_split.py tell
-SPLIT=homes: the arms of 126 on where homes lie, to out/homes; SPLIT=bite: those of 127."""
+SPLIT=homes: the arms of 126 on where homes lie, to out/homes; SPLIT=bite: those of 127; SPLIT=thin: those of 130."""
 
 import json
 import os
@@ -16,7 +16,9 @@ CHEAP, DEAR = dict(keep_winter=0.45, keep_summer=0.63), dict(keep_winter=0.57, k
 ARMS = {"plain": (1, {}), "food twice": (2, {}), "upkeep low": (1, CHEAP), "upkeep high": (1, DEAR), "intake high": (1, UP), "intake low": (1, DOWN), "body at its best": (1, CHEAP | UP)}
 HOMES = {"plain": (1, {}), "drift 0": (1, dict(drift=0.0)), "drift 0.01": (1, dict(drift=0.01)), "settle 0": (1, dict(settle=0.0)), "settle 500": (1, dict(settle=500.0)), "better homes": (1, {}), "drift 0.01, food twice": (2, dict(drift=0.01))}
 BITE = {"plain": (1, {}), "thick": (1, dict(thick=1.0)), "full 600": (1, dict(full=600.0)), "full 1900": (1, dict(full=1900.0)), "thick, full 600": (1, dict(thick=1.0, full=600.0)), "hunger 0.02": (1, dict(hunger=0.02)), "hunger 0.08": (1, dict(hunger=0.08))}
-SET = {"homes": HOMES, "bite": BITE}.get(OUT.name, ARMS)
+T = dict(thick=1.0, one_day=1)
+THIN = {"plain": (1, {}), "middle": (1, T | dict(thin=1)), "low": (1, T | dict(thin=3)), "high": (1, T | dict(thin=2)), "middle, two days' biting": (1, dict(thick=1.0, thin=1))}
+SET = {"thin": THIN, "homes": HOMES, "bite": BITE}.get(OUT.name, ARMS)
 FEW, SKIP = 0.7, 3
 CAUSES = ("accident", "newborn", "hunger", "left", "drowned")
 

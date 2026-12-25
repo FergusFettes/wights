@@ -3370,3 +3370,16 @@ Orch, 25 December. wold's map of today's cover at the arena's own grid (`cover-t
 *Told.* Without mouths 900 to 1,300 stems per ha past 2 m (658), for more seed. 5 deer leave 0.10 to 0.20 of them on the open ground (0.17 in 128), 10 leave 0.01 to 0.03 (0.02): wood feeds deer little, so the hill bears nearly all of them on less land, and that outweighs the seed. Deer spend 0.15 to 0.25 of their time in wood, on 0.39 of the land; more in winter, for the shelter, by 0.05 or so. 10 deer hold.
 *What would undo it:* what grows under the real wood; heather, if our open ground is much grassier than the map.
 Cost: rung 2, 6 jobs of about 4 min on 2 cores, laptop queue; short start one job of ten years.
+
+## 130. What a hind gets from thin grass, by measured curves: the winter asked again (forecast)
+
+Fergus, 25 December: find a reasonable number. The librarian's page (deer-thin-grass-1.md), g dry per kg^0.75 a day at 50, 100, 200, 400 and 700 kg per ha: **middle**, elk's eating rate, half their most at 385 kg green and 533 cured (Hudson & Watkins 1986): 13, 24, 39, 59, 74. **High**, sheep with longer grazing counted (GrazFeed), a stand-in and more than bigger mouths should reach: 13, 26, 47, 76, 95. **Low**, a line from nothing through what red deer hinds ate at 701 kg: 4, 7, 15, 29, 51; nothing so thin was measured. No red deer were measured under 701.
+
+**Ours now**, the straight line from 20 to 920: 4, 10, 23, 49, 87 for one place. So under 400 kg we gave less than elk get, half as much at 100, and over 500 more. **But today's deer have a whole day's biting at each of two places** (`one_day=0`), so that a day gave up to twice that: 8, 20, 46, 98. The two faults hid one another. The curves are of a whole day, so they go with half a day at each place (`one_day=1`).
+
+**Rule (`Species.thin`, off):** all grass that stands, live and dead, at its thickness on the ground where it grows (`thick`), gives by the curve; live and dead each as if alone, but together no more than the whole stand gives. Heather keeps the old line. **The middle is the working one by its source,** elk being the nearest animal measured on such grass, whatever comes of it; low and high are told beside it.
+
+**Arms** as in 125, same places, seeds, years and marks (hinds' growth 0.144 and prime hinds 0.96 on two of three places): plain; middle, low, high, each with one day's biting; and the middle with two days' biting, which no source allows, to show what that fault is worth.
+*Told.* Middle within 0.03 of plain's growth, a little up on Breckland and Arran where grass is thinnest, prime hinds up by 0.01 to 0.03; short of the marks. High lifts growth by 0.03 to 0.06 and may pass on the Humber. Low: herds shrink by a tenth or more a year. Two days' biting on the middle: growth up by 0.06 to 0.1.
+**How it is read:** if the middle passes, it goes to the reviewer as the next default with `thick` and one day's biting, unshot numbers and open hill first, and the wolves are asked again. If only the high passes, the winter hangs on whether deer do as sheep do, and that is said. If neither, thin grass is not what kills our hinds, and what grows under our wild wood is next: a third to a half of its cells hold no grass at all.
+Cost: rung 2, 9 jobs of about 3 min on 2 cores.

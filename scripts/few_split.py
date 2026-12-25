@@ -1,6 +1,6 @@
 """Few deer in wild wood: is it food or body that kills grown hinds (docs/predictions.md 125)?
 scripts/arena.sh scripts/few_split.py run PLACE SEED [YEARS]   to out/split/PLACE-SEED.json;   uv run python scripts/few_split.py tell
-SPLIT=homes: the arms of 126 on where homes lie, to out/homes."""
+SPLIT=homes: the arms of 126 on where homes lie, to out/homes; SPLIT=bite: those of 127."""
 
 import json
 import os
@@ -15,7 +15,8 @@ UP, DOWN = dict(gut=59.0 * 1.1, bite=125.0), dict(gut=59.0 * 0.9, bite=95.0)
 CHEAP, DEAR = dict(keep_winter=0.45, keep_summer=0.63), dict(keep_winter=0.57, keep_summer=0.80)
 ARMS = {"plain": (1, {}), "food twice": (2, {}), "upkeep low": (1, CHEAP), "upkeep high": (1, DEAR), "intake high": (1, UP), "intake low": (1, DOWN), "body at its best": (1, CHEAP | UP)}
 HOMES = {"plain": (1, {}), "drift 0": (1, dict(drift=0.0)), "drift 0.01": (1, dict(drift=0.01)), "settle 0": (1, dict(settle=0.0)), "settle 500": (1, dict(settle=500.0)), "better homes": (1, {}), "drift 0.01, food twice": (2, dict(drift=0.01))}
-SET = HOMES if OUT.name == "homes" else ARMS
+BITE = {"plain": (1, {}), "thick": (1, dict(thick=1.0)), "full 600": (1, dict(full=600.0)), "full 1900": (1, dict(full=1900.0)), "thick, full 600": (1, dict(thick=1.0, full=600.0)), "hunger 0.02": (1, dict(hunger=0.02)), "hunger 0.08": (1, dict(hunger=0.08))}
+SET = {"homes": HOMES, "bite": BITE}.get(OUT.name, ARMS)
 FEW, SKIP = 0.7, 3
 CAUSES = ("accident", "newborn", "hunger", "left", "drowned")
 
@@ -40,8 +41,11 @@ def about(a, of=(0, 3)):
 
 def one(place, seed, much, body, years, better=False):
     from wights.arena import arena
+    from wights.standin import Supply
 
-    a = arena(place, "high", seed, wood=False, body=body)
+    body = dict(body)
+    floor = Supply(thick=1.0) if body.pop("thick", 0) else None
+    a = arena(place, "high", seed, wood=False, body=body, supply=floor)
     h, p = a.herd, a.plants
     plain = p.much
     p.much = lambda y: much * plain(y)

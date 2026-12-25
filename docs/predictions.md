@@ -3289,3 +3289,13 @@ Cost: rung 2, 9 jobs of about 3 min on 2 cores, laptop queue.
 | drift 0.01, food twice | +0.085, +0.049 | +0.069, +0.042 | +0.058, +0.040 |
 
 From end to end drift moves growth by 0.014 to 0.029 and prime hinds by 0.013 to 0.016, under both marks (0.03, 0.02) on every place; settle less. Better homes do not bring the mark, so 125 was not my thinning. Told wrong: that drift is worth 0.03 to 0.06, and that with food twice it passes on Breckland. **By the rule written before: home is only a sign of something else.** Food is still the one thing that lifts all three places, and not enough.
+
+## 127. Is it the bite? Grass spread thin over the cell, and how much must stand for a full mouthful (forecast)
+
+Left out of 125's intake: `full`, the kg per ha of a food from which a deer bites its most, 920, published for elk as 600 to 1900. About our hinds' homes in November stand 60 to 140 kg of live grass per ha **of cell**, a tenth of that. And it is spread over the whole cell: a lawn on a tenth of the ground is bitten as if it were a tenth as thick. That is the fault of reckoning named in 103; `Supply.thick=1` puts it right and has stayed off with the new winter deer. In a wild wood, where grass stands in gaps, it must weigh more than on a hill.
+
+**Arms**, as in 125 and beside plain: `thick`; `full` 600 and 1900; `thick` with `full` 600; and, since 125's rule points to how hunger kills, `hunger` at 0.02 and 0.08, its range.
+*Told.* `thick` lifts growth by 0.04 to 0.08 and prime hinds by 0.02 to 0.04, most on Arran; full 600 half of that, 1900 costs more than 600 earns; hunger's ends move prime hinds by 0.01 or less, for a hind without food only dies sooner or later. `thick` with 600 reaches both marks on Breckland and the Humber, `thick` alone on the Humber at most.
+**How it is read:** `thick` is no number, it is reckoning. If it alone reaches 0.144 and 0.96 on two of three places it carries it, and goes to the reviewer as a change of default with its price on everything else. If it lifts but falls short, it is still a fault to mend, and not the whole cause. If the marks are reached at one end of `full` and not the other, it hangs on a number taken from elk: I say so and stop. **No end is taken because hinds live by it.**
+*Against it:* `thick` made herds on even ground too many (103: 28 per km2 for 17). So unshot numbers must be looked at before any default is asked for.
+Cost: rung 2, 9 jobs of about 3 min on 2 cores, laptop queue.

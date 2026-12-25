@@ -1,5 +1,5 @@
 """Weight, fat, calving and deaths of hinds by the number of deer about them, herds left alone on the ground of scripts/limit.py (docs/predictions.md 96).
-uv run python scripts/crowded.py PROCESSES YEARS DRAW,DRAW... [today=1] [patches=1 | rum=1] [seeds=1,2] [field=value ...]; today=1 is the deer as they are; patches=1 the stand-in's food in patches of 100 m, rum=1 puts them on the ground made for Rum, weald's plants, greens, heath and wet ground apart, and needs weald as checks/rum.py does"""
+uv run python scripts/crowded.py PROCESSES YEARS DRAW,DRAW... [today=1] [patches=1 | rum=1] [seeds=1,2] [field=value ...]; today=1 is the deer as they are; told=1 changes nothing but the name of the file, whose rows, made since 25 December 2026, end in follow()'s last seven; patches=1 the stand-in's food in patches of 100 m, rum=1 puts them on the ground made for Rum, weald's plants, greens, heath and wet ground apart, and needs weald as checks/rum.py does"""
 
 import sys
 from pathlib import Path
@@ -20,11 +20,11 @@ BANDS = (0, 10, 20, 30, 45, 60, 200)
 
 
 def one(job):
-    """A row a year from October: deer over a year per km2; kg and fat of hinds over three with a calf and without; how many of each and how many calved by July; share of calves, of prime hinds and of all dead by May."""
+    """A row a year from October: deer over a year per km2; kg and fat of hinds over three with a calf and without; how many of each and how many calved by July; share of calves, of prime hinds and of all dead by May; share of those over a year dead by next October; for hinds of 5 to 10 in November, without a calf and with, sd over mean of kg and of kg of fat, and how many."""
     d, seed, years, more = job
     s, supply = build(draws()[d])
     today, ground = dict(more).get("today"), [k for k in ("rum", "patches") if dict(more).get(k)]
-    more = [(k, v) for k, v in more if k not in ("rum", "patches", "today")]
+    more = [(k, v) for k, v in more if k not in ("rum", "patches", "today", "told")]
     kinds = ({} if today else dict(one_day=1, sward=3.0, sward_june=8.0, heath_days=1.0, keep_least=0.30, keep_winter=0.9 * s.keep_winter)) | {k: v for k, v in more if k in s._fields}
     kinds |= {k[:-2]: getattr(s, k[:-2]) * v for k, v in more if k.endswith("_x")}  # frail_x: the draw's own, times that
     supply = replace(supply if today else measured(supply), chill=0.0, **{k: v for k, v in more if k not in s._fields and not k.endswith("_x")})
@@ -59,6 +59,8 @@ def follow(h, p, years, start, seed=1):
     rows, row, first = [], None, 0
     for t in range(start, start + 12 * years):
         m, a = t % 12, h.a
+        if m == 9 and rows:
+            rows[-1] += [1 - np.isin(who[~young], a["ident"]).mean(), *spread]
         if m == 9:
             f, y = a["sex"] == 0, h.years
             sort = [f & (y > 3) & (a["calf"] >= 0), f & (y > 3) & (a["calf"] < 0)]
@@ -66,6 +68,10 @@ def follow(h, p, years, start, seed=1):
             row = [(y >= 1).sum() / KM2] + [x[c].mean() if c.any() else np.nan for x in (h.kg, h.fat_share) for c in sort] + [c.sum() for c in sort]
             who, young, prime = a["ident"].copy(), y < 1, f & (y > 2) & (y < 9)
             first = h.next_id
+        if m == 10 and row:
+            f = (a["sex"] == 0) & (h.years >= 5) & (h.years < 11)
+            sort = [f & (a["calf"] < 0), f & (a["calf"] >= 0)]
+            spread = [x[c].std(ddof=1) / x[c].mean() if c.sum() > 4 else np.nan for x in (h.kg, h.kg * h.fat_share) for c in sort] + [c.sum() for c in sort]
         if m == 4 and row:
             left = np.isin(who, a["ident"])
             row += [1 - left[c].mean() if c.any() else np.nan for c in (young, prime, left | True)]
@@ -74,7 +80,7 @@ def follow(h, p, years, start, seed=1):
             dams = a["dam"][a["ident"] >= first]
             rows.append(row + [np.isin(w, dams).sum() for w in alive] + [len(w) for w in alive])
         h.step(p.food(h.month, h.standing))
-    return np.array(rows, float)
+    return np.array([r + [np.nan] * (21 - len(r)) for r in rows], float)
 
 
 if __name__ == "__main__":
@@ -90,7 +96,7 @@ if __name__ == "__main__":
         v = r[(r[:, 0] >= lo) & (r[:, 0] < hi)]
         if len(v):
             w = np.nanmean(v, 0)
-            b = v[:, 10:].sum(0)
+            b = v[:, 10:14].sum(0)
             print(f"| {lo} to {hi} | {len(v)} | {w[1]:.0f}, {w[2]:.0f} | {100 * w[3]:.1f}, {100 * w[4]:.1f} | {b[0] / max(b[2], 1):.2f}, {b[1] / max(b[3], 1):.2f} | {w[7]:.2f} | {w[8]:.2f} | {w[9]:.2f} |")
     bad = [int((g[3:, 9] >= 0.5)[g[3:, 0] * KM2 >= 25].sum()) for g in got if len(g) > 3]
     ends = [g[-1, 0] for g in got if len(g)]

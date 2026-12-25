@@ -2687,3 +2687,14 @@ Cost: rung 1, 2 min, one core.
 | **with them** | 0.32, **0.19**, 0.49 | 0.38, 0.06, 0.56 | 0.37, 0.02, 0.61 | 0.25, 0.11, 0.64 | 0.12, 0.09, 0.21; **0.139** |
 
 Summer and autumn come within 0.06 in every food. Winter and spring do not, and it is the grass: half of ours in winter, a fiftieth of theirs, under snow and read from tracks in it. Shrubs take from grass and trees alike, trees by a tenth in winter. At 1.0 the whole is 0.115, at 1.4 0.117. So a winter without snow cannot be judged on this one, and the weight of browse stays as open as in 101: 0.6 for summer and autumn, 1.0 to 1.4 if Poland's winter counts. A British wood in most winters is nearer ours; that is said, not measured.
+
+## 106. How many die in a year, and how alike hinds are: two checks, never tuned to (forecast)
+
+**Deaths.** Red deer of the Oostvaardersplassen, fenced, not hunted, 1994 to 2010, by the librarian: of those over a year old, dead in a year, in the middle 6 %, in the worst of 17 years 22 %. It is richer ground, and 40 to 90 % of the dead were shot when dying. Until now only today's deer were the bar for heavy winters. **Likeness.** Hinds of 5 to 10 shot on Rum before 1976 (Mitchell et al. 1976), sd over mean in autumn: weight 0.10; kidney fat 0.35 without a calf, 0.55 to 0.60 with. Ours is all the body's fat, which must differ less than that of the kidneys: the marks are set lower for that by guess.
+
+**Runs:** the deer of 104, Rum's ground, 100 years, 14 bodies, one row a year; October to October, from the fourth year.
+
+**Marks:** (1) the middle year of the middle herd: 0.03 to 0.10 dead; (2) the worst year in any 17 running, middle of windows and herds: 0.12 to 0.32; (3) weight in November, sd over mean, 0.07 to 0.13 in both sorts; (4) kg of fat, 0.20 to 0.40 without a calf, 0.35 to 0.65 with.
+
+*Told:* 1: 0.08. 2: 0.22, passes; ours of today would have some 0.4. 3: 0.09, passes. 4: 0.18 and 0.30, both FAIL: ours are too alike in fat.
+Cost: rung 3, 15 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 bodies.

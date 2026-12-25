@@ -3383,3 +3383,19 @@ Fergus, 25 December: find a reasonable number. The librarian's page (deer-thin-g
 *Told.* Middle within 0.03 of plain's growth, a little up on Breckland and Arran where grass is thinnest, prime hinds up by 0.01 to 0.03; short of the marks. High lifts growth by 0.03 to 0.06 and may pass on the Humber. Low: herds shrink by a tenth or more a year. Two days' biting on the middle: growth up by 0.06 to 0.1.
 **How it is read:** if the middle passes, it goes to the reviewer as the next default with `thick` and one day's biting, unshot numbers and open hill first, and the wolves are asked again. If only the high passes, the winter hangs on whether deer do as sheep do, and that is said. If neither, thin grass is not what kills our hinds, and what grows under our wild wood is next: a third to a half of its cells hold no grass at all.
 Cost: rung 2, 9 jobs of about 3 min on 2 cores.
+
+**A control Fergus asked for, 25 December, after five of nine runs were in and not foretold: Arran with its trees taken away** (`scripts/bare_ground.py`, trees still, few deer let loose at 0.9 a km2, fifteen years, seeds 1 and 2):
+
+| | growth a year | prime hinds through a year | leanest month's fat, % |
+|---|---|---|---|
+| no trees, today's deer | +0.19, +0.20 | 0.98, 0.98 | 9.0, 8.5 |
+| wild wood, today's deer | +0.05, +0.07 | 0.88, 0.90 | 2.2, 2.4 |
+| no trees, middle curve | -0.17, -0.18 | 0.92, 0.91 | 1.6, 1.4 |
+| wild wood, middle curve | -0.15, -0.15 | 0.83, 0.85 | 1.9, 1.9 |
+
+- **The bodies are not what fails.** The same deer do well on open ground; what they lack is food under trees.
+- **The middle curve as used here fails the control:** deer die out on open hill, where real ones live. It is not to be adopted whatever the Humber shows. What in it is wrong is not known: the curve, half a day at each place, or what is left out (patches thicker than the mean, hours, other foods).
+- **The grass:** open and ungrazed it grows 1,700 kg per ha a year (1,900 to 4,100 at Kirkton) and holds 335 live and 1,220 dead at the end of March (about 430 and 1,700, Ford 1993): the right size, a quarter low. Under the wild wood, 0.80 of the island below crowns, it grows 166 and holds 30 to 50 live in winter (15 to 100 weighed in closed woods).
+- **Sheep, seed 1, open:** 50 and 100 ewes a km2 are never short of dry food, on 7 to 9 MJ a ewe a day from November to April; 150 are short by 0.57 to 0.66 from January to April. Under the wood 50 find nothing from December to April. The flock has no bodies, so living or dying is not told.
+
+**From here on a change to the deer is shown on open ground first.** On to 131: the foods of a wood that ours cannot eat.

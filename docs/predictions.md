@@ -2861,3 +2861,17 @@ Orch's question. `scripts/wood_stands.py`, 14 bodies, no deer, kg dry per ha of 
 | 830 and more | all | 0.19 to 0.40 |
 
 With some 200 kg left of it our deer eat as much twig as real ones do late in winter, and with 50 more than in the hard month. No one weight of grass gives the whole winter, but grass that is plenty in October and dies back to a fifth by February would give both ends, and ours dies back by nothing: 918 kg in October and 827 in January. Told 250 kg: right. **Nothing is set** until counts of the winter floor are here.
+
+## 113. Growth set by hinds that had plenty; then the bodies and the new weather of 108 again (forecast)
+
+104 fitted growth to hinds of a poor hill on ground that is not poor. Now by hinds with plenty: Scottish farm hinds each late September (Blaxter et al. 1981, by the librarian; weights only, the paper also holds a check of ours and stays shut). The two best fed year-groups weigh 65.7 kg at 15 months, and by the paper's own yearly gain, 29.65 - 0.328 x weight for one that does not calve, 73.8 at 27 and 79.2 at 39.
+
+*Ours with plenty* (60 calves on grass never short, digested 0.65, none calving; bodies 3, 12, 21, 26): `grow` x0.63 gives 63.0, 70.8, 73.9; x0.75 66.0, 74.8, 78.1; x1 70.9, 81.2, 85.0. **`grow` x0.75**, by reading between them (0.74, 0.72, 0.79). Males keep 104's product, 0.39, so **`grow_m` 0.52**.
+
+**Not fitted, looked at:** on Rum's ground (bodies 3 and 26) such hinds are off Glen Feshie's by +11 % at one year and within 3 % from two to six; x0.63 had them 10 % too light at two, the age that settles calving at three. A smaller share of spare food to growth, the second number 108 foresaw, spoils both farm and hill and is not taken; nor do `lean_taper`, `lean_swing`, `fat_first`, `refill` or `grown_f` move the second year. Yearlings on the hill stay some 6 kg too heavy: ours do not suffer enough in their first winter.
+
+**Then 108 as it was written:** `frail_x=0.47` kept, bodies picked from 40, stop under 8; seeds 101, 102, 103 on ground and weather of each body's own, 50 years; its three marks: middle year 0.03 to 0.10 dead, worst of 17 0.12 to 0.32, no more than 1 in 100 winters with half dead and no herd under 2 deer per km2.
+**And 104's failed mark again**, on Rum's open years, the bodies picked: hinds of three calving at under 9 hinds per km2 0.45 or more, at 10 and more 0.10 to 0.28. Rum's calving by age was seen before, so the second is no fresh test; no number was set by it.
+
+*Told:* 9 bodies of 40 pass. Middle year 0.07; worst of 17 0.22; 0.5 in 100. Calving at three 0.42 where few, FAILS by little, and 0.20 in a crowd.
+Cost: rung 3, 80 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 40 bodies then 3 seeds.

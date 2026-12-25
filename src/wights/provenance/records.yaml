@@ -439,7 +439,7 @@ constants:
   species.snow_dig: {status: prior, read: secondhand, cite: [schmidt1993, sweeney1984], range: '25 to 40', how: 'middle of a depth quoted for red deer and one seen in elk'}
   species.snow_soft: {status: prior, read: none, cite: [], range: '1 to 8', how: 'so that nine tenths paw at 25 cm and a tenth at 40'}
   species.shrub_tall: {status: prior, read: none, cite: [], range: '15 to 40', how: 'no depth is known for heather or bilberry; their own height, assumed'}
-  species.grow_m: {status: prior, read: none, cite: [], range: '0.3 to 1', how: 'off at 1; 0.62, with grow x0.63, fits stags shot at Glen Feshie (docs/predictions.md 104)'}
+  species.grow_m: {status: prior, read: none, cite: [], range: '0.3 to 1', how: 'off at 1; 0.52, with grow x0.75, fits stags shot at Glen Feshie (docs/predictions.md 104, 113)'}
   species.lean_first: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
   species.fat_first: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}
   species.lean_taper: {status: fitted, read: source, cite: [mitchell1977], range: '', how: 'as grow'}

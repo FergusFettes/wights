@@ -2317,3 +2317,33 @@ It holds if 3, 4 and 6 pass. The 18 bodies were picked with twice the biting. If
 
 *Told:* fitted 0.7, so 0.35 at midwinter. Then 1: 0.62. 2: 0.84. 3: 0.85, just fails. 4: x1.0, on the edge; 6 to 9 bodies die down. 5: passes. 6: fewer heavy losses, 0.5 to 1.4, as upkeep that can fall leaves less to be short of.
 Cost: rung 3, 25 min on the laptop and the box, 0 gpu-min, 0.1 GB, 18 paired bodies, two seeds at the limit.
+
+**What happened, 93: the fit FAILS, and its reason was wrong.** What is left of November's weight, middle of six bodies, one day's biting:
+
+| winter upkeep, times ours | with a calf, 0.915 | without, 0.84 | misses together | hinds after five years, middle body |
+|---|---|---|---|---|
+| 0.6 | 0.966 | 0.917 | 0.128 | x0.89 |
+| 0.7 | 0.955 | 0.899 | 0.099 | x0.71 |
+| 0.8 | 0.942 | 0.882 | 0.069 | x0.38 |
+| 0.9 | 0.931 | 0.873 | **0.049** | x0.07 |
+
+By the rule written before, 0.9 is the fit (told 0.7), and at 0.9 they starve; so the 18 bodies were not run. A cheaper winter day would keep them alive for a reason the shot hinds speak against. Heather 0.22 of November to May's food (Rum 0.22) and hinds on greens 0.20 to 0.25 (0.28) came out right.
+
+**What the shot hinds showed instead.** Rum's hinds without a calf weigh 78 kg in July and **90 in November**, and their kidney fat goes on rising till then; ours are fattest in August, 75 kg in November and falling since. They die in winter of what they did not lay down in autumn.
+
+## 94. Grass at its measured worth, so that hinds fatten in autumn (forecast)
+
+**The fault:** live grass is worth 0.63 from August to December in our table and dead 0.25 to 0.32. The librarian's nine diets of sheep and cattle on Scottish hill from May to November lie on a line from 0.80, all live, to 0.45, all dead (live-dead-diet-1.md); in January to March 0.60 to 0.65 and 0.35 to 0.40 (Eadie & Black 1968). While deer ate live leaves clean out of the dead, too low a worth and too fine a choice made up for each other from month to month but for the autumn.
+
+**The rule** (`Supply.worth=1`, off by default): live 0.80 and dead 0.45 from May to November, 0.625 and 0.375 from January to March, April and December half way, assumed. Each body's own `pick` and `dead` are added as before, and what old leaves lose. With 93's: `one_day=1, sward=3, sward_june=8, heath_days=1, keep_least=0.30`. Sheep and cattle, not deer: deer digested poor grass less well than sheep by 0.06 to 0.09.
+
+**Seen already** (a look, four runs, body 3, 21, 39): with upkeep as it is body 3's hinds go 190 to 229 in five years, 89 kg in November without a calf, 0.84 of it left in May.
+
+**Fitted:** `keep_winter_x` at 0.8, 0.9, 1.0, 1.1, six bodies as in 93, now on the whole year of the shot hinds: weight in July, September to November, February, March and May, with a calf and without, 14 numbers, least squares, middle body. If 1.0 is best or within a tenth of the best it is taken, and then **nothing is fitted.**
+
+**Judged** by 93's six marks as they stand there, same picking clause. Upper marks added, since there is now more food: hinds over ten years no more than x2.7; a hind lives no better than Rum's, prime worst winter no more than 0.97.
+
+*Told:* 1.0 taken. 1: 0.70, passes by little. 2: 0.90, passes. 3: 0.90, passes. 4: x1.6 (0.9 to 2.4), passes; 2 or 3 bodies of 18 die down. 5: 0.25, passes. 6: in doubt: more deer stand at the limit, and heavy losses come in 0.8 to 2 winters of 100. Hinds with a calf are too heavy by some 10 kg in November (78), and that will not be mended here.
+
+**What rests on it:** the browsing rule. A deer that eats better in autumn turns less to twigs. If it holds, Breckland and Rannoch are run again before anything national.
+Cost: rung 3, 25 min on the laptop and the box, 0 gpu-min, 0.1 GB, 18 paired bodies, two seeds at the limit.

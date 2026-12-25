@@ -536,6 +536,7 @@ constants:
   supply.stubble: {status: prior, read: none, cite: [], range: '', how: ''}
   supply.mire: {status: published, read: source, cite: [holland2001], range: '0 or 1', how: 'fig. 5.13'}
   supply.patch: {status: prior, read: none, cite: [], range: '0 to 0.4', how: 'off: at 0.21, the spread between far-off sites, it changed crashes little (docs/predictions.md 72)'}
+  supply.worth: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, eadie1968], range: '0 or 1', how: 'a switch, off; live and dead grass worth what was measured (standin.WORTH)'}
   supply.diet: {status: adapted, read: secondhand, cite: [wrightnafplio], range: '0 or 1', how: 'grass worth what hill sheep picked, month by month (standin.DIET)'}
   supply.chill: {status: prior, read: none, cite: [], range: '', how: 'for height'}
   supply.wind: {status: adapted, read: unread, cite: [semiadi1996], range: '0 to 8', how: '11 km/h at a deer''s height, assumed, at the paper''s 2.2 degrees for 6 km/h'}
@@ -565,6 +566,7 @@ tables:
   standin.GROW: {status: adapted, read: source, cite: [holland2001], what: 'share of the year''s growth by month; the shape from the source, the numbers assumed'}
   standin.LOSS: {status: adapted, read: source, cite: [holland2001], what: 'set to live and dead mass by month, table 5.7'}
   standin.MIRE: {status: adapted, read: source, cite: [holland2001], what: 'fig. 5.13'}
+  standin.WORTH: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, eadie1968], what: 'live and dead hill grass by month: May to November from nine diets of sheep and cattle, January to March as measured, April and December assumed'}
   standin.DIET: {status: adapted, read: secondhand, cite: [wrightnafplio], what: 'worth of grass as hill sheep picked it: February, March and May to July from the text, straight lines between assumed'}
   standin.DIGEST: {status: published, read: secondhand, cite: [eadie1968, milne1978, milne1974, holland2001], what: 'grass live and dead, and heather; browse is assumed'}
   standin.AIR: {status: measured, read: source, cite: [tiree], what: 'monthly means 1960 to 1985'}

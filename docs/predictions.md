@@ -2472,3 +2472,12 @@ Cost: rung 3, 45 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies
 The slope of calves' deaths on hinds is now Rum's, 0.023 for each hind per km2 (0.0085 before); the level is too high by 0.07 at both ends, for hunger takes calves too and `frail` was meant to leave room for it only at few deer. On the Rum ground 1.3 for 1.5 is 17 heavy winters for 20: **no sure gain**. Ten of 14 herds still have one or more in 100 years, body 32 five. What is sure is that no herd dies out, where six of today's 14 do, and that deaths now go up by degrees. Deer over a year on Rum in 1984 31.5 per km2, Rum 26.
 
 By the rule written before I go on to Breckland and Rannoch. The second try is not used.
+
+## 98. The browsing rule on Breckland and Rannoch with the deer of 97 (forecast)
+
+Held herds as in 87 (`WINTER=1 scripts/floor.py BOX BODY..`), the 14 bodies of 95, one day's biting in both, made-up woods on real ground, held at 2, 5 and 10; the rule as frozen (`browse.HELD`). Those of 87 stood on 18 bodies and the old food.
+
+**Marks:** (1) Breckland, 5 deer, floors 250 and 800: the rule's middle within 20 % of the fine middle; at 2 and 10 within 25 %; low to high holds 0.65 or more of the herds. If it fails the deer have changed, and by 87's last line the rule may be fitted anew, once, on the five grounds. (2) Rannoch is not fitted to pass: told are how many herds keep half their deer at 5 (87: 8 to 13 of 18) and how far the rule is off there (0.85 and 0.75).
+
+*Told:* deer that eat heath and get more from autumn grass turn less to twigs: 0.6 to 0.9 of today's browse on Breckland, so the rule is 1.1 to 1.6 times too high there and mark 1 FAILS. On Rannoch 12 of 14 or more stand, and the rule, too low for the old deer, comes out near right.
+Cost: rung 2, 20 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 bodies, one seed.

@@ -2950,3 +2950,32 @@ The same runs, the same marks: oak wood each spell within 0.10 of the real span 
 
 *Told:* Poland's grass 0.20, FAILS; the oak wood at crowns 0.8 0.45, 0.65, 0.72, the middle spell FAILS; snow month 0.75, passes.
 Cost: rung 1, 6 min, 4 cores.
+
+## 116. What a hind carries into winter and burns there (a look, no forecast)
+
+Orch asked: do grown hinds starve in March because they come to November too thin, burn too much, or get too little? `scripts/hind_winter.py`, 16 bodies where few, as in 115, open-ground plants, hinds of 5 to 10 beside those shot on Rum (Mitchell et al. 1976). Ours at the start of each month; Rum's weights leave out the blood, some kilos.
+
+| | November | February | March | April |
+|---|---|---|---|---|
+| with a calf: ours, kg | **92** | 80 | 75 | 73 |
+| Rum | **78** | 71 | 68 | 68 |
+| ours, all fat, kg | **11.3** | 3.4 | 2.3 | 1.9 |
+| Rum, kidney fat, kg | 0.15 | 0.08 | 0.07 | 0.05 |
+| without: ours, kg | 95 | 84 | 79 | 75 |
+| Rum | 90 | 78 | 77 | 76 |
+| ours, all fat, kg | 13.5 | 5.6 | 3.6 | 2.5 |
+| Rum, kidney fat, kg | 0.87 | 0.49 | 0.32 | 0.07 |
+
+| MJ per kg^0.75 a day | November | December | January | February | March |
+|---|---|---|---|---|---|
+| our herd's food gave | 0.48 | 0.35 | **0.30** | 0.35 | 0.42 |
+| it burned, upkeep and walking | 0.47 | 0.42 | 0.41 | 0.42 | 0.45 |
+| the body gave, hinds with a calf | 0.09 | 0.13 | 0.11 | 0.08 | 0.05 |
+
+- **Not too thin in November.** With a calf they are some 10 kg too heavy and carry 11 kg of fat, where Rum's had next to none at the kidney. Grams at the kidney are not all the fat, so how much too fat is not told; but hers fell by 0.1 kg in the winter and ours by 9.
+- **Not burning too much.** 0.41 in January is under everything measured in pens and chambers (0.45 to 0.57), for thin deer save.
+- **Too little food at midwinter, December to February.** Rum's hinds with a calf lost 2.6 kg without the gut from November to March and gave 0.01 a day of their body (90): they lived on what they ate, 0.4 or more at our own upkeep. Ours get 0.30 to 0.35 and burn autumn fat for the rest, till it is gone in March. The deaths fall in March, the cause lies in December.
+- **Two measured things pull apart here.** Captive deer given cut hill grass took 0.30 in January (90), just what ours do. Rum's hinds cannot have. So they ate better than cut hill grass, or burned less than any penned deer. Which, nothing we hold tells.
+- **Put right:** 115 says our hinds are "too thin in spring". By share of November's weight, yes; in kilos no, they are no lighter in April than Rum's. They are too heavy in autumn. The two errors hang together: a hind that must live on her fat has to be given it.
+
+No rule is made of it. Those shot in spring are the ones that lived, and the years of shooting are not told.

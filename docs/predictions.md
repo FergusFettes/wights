@@ -2550,3 +2550,14 @@ Cost: rung 1, 2 min, one core.
 Anything from 0.9 to 1.33 is within 0.005 of the best; winter 0.57 comes at 1.54, so the high end would be 1.5 and hardly high. No weight does it, for it is the swing over the year that is short: Poland's deer go from 0.22 in autumn to 0.53, ours from 0.43 to 0.53. The old deer ate no dead grass and no heather at all, and turned to trees when the green gave out; the new fill 0.35 of their winter with those two at 0.7. On the hill that is right (Rum, heather 0.22 of the winter); in the Polish wood it was not, or little of either stood there: the fifth of heath and the 800 kg of grass are guesses of 68. With 300 kg the misses are twice as large.
 
 So the new deer are the worse browsers whatever the weight, as said beforehand.
+
+**Looked at after: the same table's other foods.** The marks above stand; this is no pass. Trees, dwarf shrubs (bilberry, then heather), and grass with herbs, as shares of the three:
+
+| | winter | spring | summer | autumn | off: trees, dwarf shrubs, grass; all |
+|---|---|---|---|---|---|
+| Poland | 0.54, **0.44, 0.02** | 0.60, 0.10, 0.29 | 0.40, 0.02, 0.58 | 0.24, 0.17, 0.59 | |
+| old deer, 0.5 | 0.44, **0.00**, 0.56 | 0.58, 0.00, 0.42 | 0.35, 0.00, 0.65 | 0.28, 0.00, 0.72 | 0.05, 0.18, 0.22; **0.150** |
+| new, 1.0 | 0.47, 0.10, 0.43 | 0.48, 0.03, 0.49 | 0.43, 0.01, 0.55 | 0.37, 0.08, 0.55 | 0.09, 0.13, 0.17; **0.127** |
+| new, 1.4 | 0.55, 0.08, 0.37 | 0.56, 0.02, 0.42 | 0.50, 0.01, 0.49 | 0.44, 0.07, 0.48 | 0.09, 0.13, 0.17; **0.129** |
+
+The old deer did better on trees alone for a wrong reason: they eat no dwarf shrub, so they had nothing but trees to turn to. Real ones in a pine wood took nearly half their winter from bilberry and heather. On the whole diet the new are as good or a little better. Two things in the measuring lean the same way: the winter was read from tracks in snow, when little grass can be had or seen, and we have no snow; and bilberry led the floor of that wood, where ours has heath on a fifth of the ground and none under trees. So Poland cannot set the weight closer than 0.7 to 1.4, and a wood's floor without dwarf shrubs sends too many deer to grass in winter.

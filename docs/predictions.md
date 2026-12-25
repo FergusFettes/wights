@@ -3181,3 +3181,12 @@ First use of the standing places (`arena`, docs/arena.md): Lakes, Humber, Breckl
 *Told.* (a) The wood feeds few deer: unshot they stand at 1 to 3 per km2 at Rannoch, 3 to 5 in Breckland and the Lakes, 4 to 6 on the Humber. So 5, 10, 20 and unshot are nearly the same everywhere. (b) At 2, no winter takes a quarter of the herd but at Rannoch; unshot, a tenth or more dies in most years. (c) Young stems under 3 m against no deer: 0.6 to 0.85 at 2; 0.3 to 0.6 unshot. High picking takes oak and elm and leaves the sum within a tenth of low's. (d) Trunk area moves under 5 % in the hundred years. (e) As young trees thin, unshot herds end a tenth or two lower than they begin.
 *What would undo it:* the wood floor. It is open (short grass, bramble as twig, two days' biting), and a floor that feeds twice as much moves every number here. Low picking may not be low enough where bramble stands.
 Cost: rung 2, 12 jobs of 8 min on 2 cores through the laptop queue; short start: seed 1 of each place read first.
+
+## 124. Wolves: what is kept for the test, named before any search
+
+Fergus's word, 25 December 2026. Kept whole and unopened, neither to set nor choose any number here:
+
+1. **Jędrzejewski et al. 2002, Kill rates and predation by wolves on ungulate populations in Białowieża Primeval Forest, Ecology 83**: the share of the red deer that wolves take in a year.
+2. **van Beeck Calkoen et al. 2023, Numerical top-down effects on red deer are mainly shaped by humans rather than large carnivores across Europe, Journal of Applied Ecology**: deer per km2 with wolves and without.
+
+Neither was opened for this. The writer has a dim general memory of what both conclude, no numbers trusted, so they judge less freshly than a paper never heard of. Figures from them met on a search page or in another paper are not used and are said. The rule's numbers come from other places, or from other papers of the same forest where only packs and their ground are told.

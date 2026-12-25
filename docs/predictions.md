@@ -2618,3 +2618,15 @@ Every cell of the even ground holds a third greens, a third heath and a third we
 
 *Told:* `stand` 1.5, `thick` 2.0, both 0.7: passes. Deer per km2, middle, from 17 to 28; more than half the herds over 40, which is too many for any hill.
 Cost: rung 3, 30 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 28 paired herds.
+
+**What happened, 103: PASSES, all three marks.** Even ground, 50 years, 28 herds, half or more dead:
+
+| | winters | in 100 | a herd, against 97 | deer per km2, middle of the herds' middles | herds with a middle over 40 | least at the end |
+|---|---|---|---|---|---|---|
+| 97 | 33 of 1,278 | 2.58 | | 18 | 3 | 3.8 |
+| `stand` | 20 of 1,288 | 1.55 | -0.46 (-0.89 to -0.04) | 25 | 7 | 2.4 |
+| `thick` | 26 of 1,288 | 2.02 | -0.25 (-0.61 to 0.07) | 28 | 7 | 8.8 |
+| **both** | **13 of 1,288** | **1.01** | **-0.71 (-1.18 to -0.29)** | 36 | 11 | 15.2 |
+
+Asked 1.5 and none under 2: told 0.7. The bite alone is no sure gain; with the heather it is. So even ground no longer crashes more than today's deer, whose 1.5 is itself no measurement. As told, the herds now stand too thick: 11 of 28 over 40 deer per km2, five over 50, near 27 on Rum. Crowded hinds hardly calve there (milk hinds 0.09 at 45 to 60) and a third of calves die in winter, and still they stand.
+

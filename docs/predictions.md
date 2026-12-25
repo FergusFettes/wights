@@ -3104,3 +3104,12 @@ Cost: rung 2, 6 min, 4 cores, 48 runs.
    **So these herds are likely too thick, and 0.6 to 0.8 of the twig eaten is a ceiling, not a middle.** With it goes the reason 3 and 10 agree: at fewer deer the twig is not eaten up, and a factor that changes the bite per deer or the count will show.
 2. **What was eaten must come off what grows next.** Here the browse on offer is the same every year, so a low year gives the young trees nothing and a high one takes nothing from the next. **Needed before any joined run with deer is believed:** the twig, the stems and the floor offered each year come from weald's trees after the bite, both for loss and for recovery. That is weald's ground layer and palimpsest-sim's joining, not ours; wights takes a new offer each year already (`Pasture.lay`).
 3. **After** (palimpsest-sim 1172fcc, by orch): with regrowth joined, a herd that crashes marks young trees as a steady one at its mean does, 0.87 and 0.87, at about 10 deer per km2. So the swings at 10 give no reason of their own for a second arm at such numbers. Tree runs keep two arms, low and high browsing; 3 and 10 are shown only where the deer themselves are. Not tried at the 40 to 70 of 120.
+4. **Beside counts of herds nobody shoots** (librarian, unshot-herds-1.md; a check, never a rule). Ours without calves are 0.87 to 0.91 of the figures above (four bodies, seed 9): **some 38 to 60 per km2** by seed and arm.
+
+| | over a year old, per km2 | ground |
+|---|---|---|
+| Oostvaardersplassen, counted autumn 2010 | **128** of dry ground, 57 with the marsh | drained clay grass, fenced; 925 horses and 250 cattle beside them; still rising |
+| Slowinski park, Poland | **26** of forest, 14 of all its land; calves not told, no error given | poor pine, wolves, shot outside its bounds |
+| Rum's North Block to 1985 | 17 to 28 | hill, open |
+
+Not absurd for rich open grass; for a wood or poor ground nothing found bears it out. Our squares are a fifth greens, so they are nearer the second and third. **The ceiling stands as written.** No unshot herd in a wood without wolves was found: that is the gap.

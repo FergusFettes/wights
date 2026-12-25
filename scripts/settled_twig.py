@@ -11,7 +11,7 @@ YEARS, READ = 45, 20
 
 
 def run(out, body, seed, w, mix):
-    """Rows by year: deer over the year, kg eaten of live, dead, heather, twig, dead deer, all per km2; twig offered per km2."""
+    """Rows by year: deer over the year, kg eaten of live, dead, heather, twig, dead deer, and those over a year old in October, all per km2; twig offered per km2."""
     from dataclasses import replace
 
     from browse_square import KM, N, woods
@@ -34,10 +34,12 @@ def run(out, body, seed, w, mix):
     p.lay(crowns, on.sum(-1))
     h = Herd(land, p.standing(0), seed, species=s)
     founders(h, 10 * KM * KM, seed=seed)
-    rows = np.zeros((YEARS, 6))
+    rows = np.zeros((YEARS, 7))
     for t in range(12 * YEARS):
+        if h.month % 12 == 9:
+            rows[t // 12, 6] = (h.years >= 1).sum() / KM**2
         o = h.step(p.food(h.month, h.standing))
-        rows[t // 12] += np.r_[h.n / 12, o.eaten.reshape(-1, 4).sum(0), (o.deaths[:, 4] > 365).sum()] / KM**2
+        rows[t // 12, :6] += np.r_[h.n / 12, o.eaten.reshape(-1, 4).sum(0), (o.deaths[:, 4] > 365).sum()] / KM**2
     Path(out).mkdir(parents=True, exist_ok=True)
     np.savez(Path(out) / f"{body}_{seed}_{w:g}_{mix:g}.npz", rows=rows, offer=on.sum(-1).mean() * 100)
 

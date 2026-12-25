@@ -3241,3 +3241,25 @@ Rum is a bare, wet hill and no wood; nobody's count of few deer in a wood withou
 *Told.* Plain 0.07 to 0.12, prime hinds 0.90 to 0.93, most of the loss from January to April by hunger. FOOD twofold brings hinds to 0.15 to 0.20 and prime hinds to 0.95 or more. Upkeep low gives as much as half of that, intake high less than a third, for what stands is short and not the gut; both together 0.14 or so. So food carries it.
 **How it is read:** what brings hinds' growth to 0.144 and prime hinds to 0.96 or more in the mean of the three seeds on two of three places carries it. If food and the good ends of the body both do, it cannot be told from growth, and the foods themselves are looked at next. If neither does, the fault lies in how hunger kills. If only the two ends of an unmeasured number do, stop.
 Cost: rung 2, 9 jobs of about 4 min on 2 cores, laptop queue.
+
+**What happened, 125: neither food nor body carries it by the written mark; it is where a hind has her home.** Mean of three seeds; hinds' growth a year, and prime hinds living a year (marks 0.144 and 0.96):
+
+| | plain | food twice | upkeep low | intake high | both good ends | upkeep high | intake low |
+|---|---|---|---|---|---|---|---|
+| Breckland 30 km | 0.045, 0.89 | 0.127, 0.94 | 0.079, 0.89 | 0.067, 0.89 | 0.089, 0.88 | -0.069, 0.83 | -0.149, 0.79 |
+| Arran | -0.028, 0.85 | 0.016, 0.88 | 0.016, 0.86 | 0.010, 0.87 | 0.050, 0.88 | -0.072, 0.83 | -0.162, 0.82 |
+| Humber | 0.091, 0.91 | 0.145, 0.94 | 0.145, 0.93 | 0.132, 0.92 | 0.160, 0.93 | -0.010, 0.85 | -0.097, 0.83 |
+
+No arm brings prime hinds to 0.96 anywhere. Food twice, and the good ends of the body, reach the growth on the Humber alone. Told wrong: that food carries it. Told right: in the plain arm most die from January to April, by hunger. The bad ends of the body cost far more than the good ends earn. Growth here is under what `few_arena.py` gave, over other years and with fewer deer kept.
+
+*A look after it* (`scripts/who_starves.py`, seed 1): prime hinds living a year, by fifths of the live grass in November in the 2.25 km about their home:
+
+| | poorest fifth | | | | richest |
+|---|---|---|---|---|---|
+| Breckland, plain | 0.81 | 0.88 | 0.92 | 0.93 | 0.95 |
+| Breckland, food twice | 0.87 | 0.94 | 0.96 | 0.97 | 0.97 |
+| Breckland, both good ends | 0.61 | 0.86 | 0.95 | 0.97 | 0.97 |
+| Arran, both good ends | 0.69 | 0.80 | 0.89 | 0.96 | 0.97 |
+
+On good homes ours live as Rum's do. A calf at foot makes no steady difference and age little. It is a link, not yet a cause: poor homes may differ in more than grass.
+Cost: rung 2, 9 jobs of 1 to 4 min, 2 cores, 3 seeds.

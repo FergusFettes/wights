@@ -3337,3 +3337,21 @@ Orch, 25 December: how many young trees pass 2 m in fifty years at 0, 5, 10 and 
 Cost: rung 2, 12 jobs on 2 cores through the laptop queue; short start one job of five years.
 
 *Added after a short start (seed 1, low picks, ten years) and before any long run:* with 150 ewes 0.85 to 0.98 of the grass is thinner than was measured, the flock itself goes 0.20 to 0.26 short, and all deer die out within the ten years before the trees start. By the rule above that arm is past what was measured: it is run and marked, and nothing is concluded from it on deer. So **50 ewes per km2** are put between (0.5 a ha; South Skye had 0.64 and 0.39 in 1998 and 2008, secondhand), with and without twigs. *Told for 50:* deer hold 5 and 10 at both; without twigs trees within a fifth of no sheep; with twigs 50 alone leave 0.4 to 0.7. (c) for 150 with twigs stands. (e) is already wrong: at 150 deer hold nothing.
+
+**What happened, 128: a few deer hold back most young trees, harder than told; a few sheep beside them hold back more, even if they never touch a twig.** Stems per ha of open land past 2 m after 50 years, mean of three seeds, low picks and high picks; in brackets the share of the same seeds without mouths:
+
+| deer held | Rannoch, no sheep | Lakes, no sheep | Lakes, 20 ewes that leave twigs | Lakes, 20 ewes that take twigs |
+|---|---|---|---|---|
+| 0 | 658 | 672 | the same | 581, 567 (0.85) |
+| 5 | 117, 105 (0.17) | 175, 158 (0.25) | 145, 121 (0.20) | 110, 94 (0.15) |
+| 10 | 16, 13 (0.02) | 35, 31 (0.05) | 18, 13 (0.02) | 15, 10 (0.02) |
+| 20 | 1 | 1 | 1 | 1 |
+
+- **Sheep beside deer, Lakes, 20 ewes, against the same deer without them:** at 5 deer 0.72 to 0.90 of the trees if they leave twigs, 0.51 to 0.66 if they take them; at 10 deer 0.33 to 0.56 and 0.23 to 0.47. Below 1 at every seed and both picks. The first is through the grass alone: 20 ewes and their lambs eat some 12 t a year on a km2, as much as 20 deer; the deer, with less grass, bite 0.25 for 0.17 of the twigs on offer at 5, and 0.62 for 0.43 at 10. At 20 deer nothing is left to lose.
+- **20 ewes without deer:** 0.84 to 0.87 of the trees if they take twigs, all of them if not. So the one unmeasured thing decides whether such sheep alone matter at all.
+- **What cannot be told, by the rule set before: arms with more than half of the grass thinner than hinds' eating was ever measured on.** All with 50 or 150 ewes and deer or none (0.52 to 0.99), and at Rannoch those with 20 (0.45 to 0.59, two seeds of three over half). There deer die out or fall far short, and more trees come up than with deer alone: that is our deer starving on thin grass, the fault of 125 to 127, and must not be shown as sheep helping trees. How sheep eat does not rest on that measure, so without deer, and if they take twigs as readily as grass, 50 ewes leave 0.42 to 0.58 and 150 leave 0.03 to 0.05; if they leave twigs, all.
+- Deer held 5 and 10 without sheep; at 20 they fell to 13 to 21 at Rannoch by the end.
+- Pine is the most of what passes at Rannoch under deer; willow, birch and elm in the Lakes. High picks take a tenth or so more than low.
+
+Told right: 20 deer; high picks within a quarter; 20 and 150 ewes alone; that twigs decide for sheep alone; 20 deer not held at Rannoch. **Told wrong:** 5 deer leave 0.17 to 0.25, told 0.4 to 0.7; 10 leave 0.02 to 0.05, told 0.2 to 0.4; that 20 ewes which leave twigs change nothing beside deer.
+**Not checked against any real hill.** The numbers of trees are too high (grass does not hold seedlings back here) and the open ground is assumed; what may be used is one arm against another.

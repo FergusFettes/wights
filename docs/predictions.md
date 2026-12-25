@@ -3321,6 +3321,8 @@ Cost: rung 2, 9 jobs of about 3 min on 2 cores, laptop queue.
 
 ## 128. Britain now: young trees on open hill under red deer and sheep (forecast)
 
+**Old crowns:** woods grown and lived by weald 4bd8eb6, before its crowns were mended.
+
 Orch, 25 December: how many young trees pass 2 m in fifty years at 0, 5, 10 and 20 red deer per km2, and what do sheep change beside them? `scripts/open_hill.py`, Rannoch and Lakes, 10 km at 250 m.
 
 **What is real and what is assumed.** Relief, soils, water and weather are wold's cut. **That the hill is open is assumed, for no map of today's plants is held in any of our packages:** the kept wild wood is cleared but for a tenth of the dry land, whole cells of the warmer half by lot, and seed from outside is cut to a tenth. Soil water stays what it was under wood. No fence, fire, planting, drain or cutting. Grass and heather are weald's, 30 years settled in the open. No count of trees at Rannoch was looked at, and none of the nine pinewoods.
@@ -3360,6 +3362,8 @@ Told right: 20 deer; high picks within a quarter; 20 and 150 ewes alone; that tw
 
 ## 129. Rannoch as it is covered today: young trees on the open ground, and where the deer spend their time (forecast)
 
+**Old crowns:** woods grown and lived by weald 4bd8eb6, before its crowns were mended.
+
 Orch, 25 December. wold's map of today's cover at the arena's own grid (`cover-today/rannoch.npz`, wold fda9f82; Scotland Habitat and Land Cover Map 2024): of dry land 0.39 wood, 0.08 felled or very young, 0.41 heather and bog, 0.11 grass. 128 left a tenth under wood, by lot. No map of the Lakes is opened: 128's stays as it was.
 
 **Ground.** Water on the map and ours agree in 0.997 of cells. A quarter of the cells are part wood; here a cell is wood or open whole, those with most wood first till the map's area is met. **Wood** keeps the wild wood our own model grew there: the map tells no kinds, and much of the real wood is likely planted, so its trees, its shade and its grass are assumed. Elsewhere bare of trees. Seed comes from the standing wood by weald's own spread, and from beyond the square at the wood's share, 0.39, for a tenth. **Open ground**, where trees are counted: neither wood nor half felled. Grass and heather in the open stay what weald grows on that soil; the map's are told beside them, not forced. No fence: in truth much young wood is fenced.
@@ -3372,6 +3376,8 @@ Orch, 25 December. wold's map of today's cover at the arena's own grid (`cover-t
 Cost: rung 2, 6 jobs of about 4 min on 2 cores, laptop queue; short start one job of ten years.
 
 ## 132. Bare Arran, seed blowing in, and deer that nobody holds: do they keep the wood down, and live well by it? (forecast)
+
+**Old crowns:** woods grown and lived by weald 4bd8eb6, before its crowns were mended.
 
 Fergus, 25 December. Treeless Arran (130) feeds deer well; there the trees were not let back. Here they are. Every tree gone in January of year 1; seed from outside as in the wild run, none standing on the island; 100 years; no cull, no wolves, no sheep. **Arms:** no deer; 0.9 a km2 let loose; 5 a km2 let loose. Picks low, three seeds; picks high, seed 1. Today's deer, who bite two days' worth; `thick` off.
 

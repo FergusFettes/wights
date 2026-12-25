@@ -3124,3 +3124,12 @@ Cost: rung 2, 6 min, 4 cores, 48 runs.
 | Rum's North Block to 1985 | 17 to 28 | hill, open |
 
 Not absurd for rich open grass; for a wood or poor ground nothing found bears it out. Our squares are a fifth greens, so they are nearer the second and third. **The ceiling stands as written.** No unshot herd in a wood without wolves was found: that is the gap.
+
+## 121. Was the lawn bramble under a wrong name? (a look, forecast)
+
+Orch asks, for weald's wood floor in January is mostly bramble. **No.** Our 827 kg in January was never weald's: it is the stand-in's own floor, 217 live grass and 610 dead at 800 kg per ha a year, with nothing of bramble in it (112). That it falls beside weald's 911 live is chance. The fault was a wrong lawn.
+
+What bramble as browse does all the same: 1,700 kg per ha of wood a year more browse, worth 0.48 digested in every month of winter for the 0.45 of twigs (0.46 to 0.49, librarian), in the oak wood at crowns 0.8 and in a Polish winter without snow; floor 800, weight 0.6, 14 bodies, `bare` 0 and 1. No refit and no default.
+
+*Told:* next to nothing, under 0.03 of the diet: what is mixed goes by worth and not by how much there is, and 50 and 200 kg already gave the same (109, 114).
+Cost: rung 1, 3 min, 4 cores.

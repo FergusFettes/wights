@@ -2875,3 +2875,18 @@ With some 200 kg left of it our deer eat as much twig as real ones do late in wi
 
 *Told:* 9 bodies of 40 pass. Middle year 0.07; worst of 17 0.22; 0.5 in 100. Calving at three 0.42 where few, FAILS by little, and 0.20 in a crowd.
 Cost: rung 3, 80 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 40 bodies then 3 seeds.
+
+**What happened, 113, the picking: STOPPED again, 7 of 40 pass** (3, 8, 11, 25, 26, 31, 32), told 9, the stop was under 8. The middle body grows 0.085 a year where few, Rum's herd 0.144. No new weather was run. *Looked at:* the hinds conceive as Albon's rule says to within chance, 0.7 to 0.8 of those in milk and over 0.9 of those without, and 0.14 to 0.19 of the pregnant have no calf at foot by August, for it died newborn. So "calving" in 108's table and in `crowded.py` leaves out hinds whose newborn died, and `joint.run`'s, which 108 used, also loses some whose calves fall on either side of 1 June: they are too low, 108's most; the growth rates, the picking and `by_age.py`'s calving at three do not go by them. Whether seven bodies may go on is asked of the reviewer.
+
+## 114. The floor of a wood as counted in winter (forecast)
+
+By the librarian, eight papers: closed broadleaved wood in late winter holds 15 to 100 kg per ha of live grass, sedge and herb, 50 to 100 in late October to mid November; dead grass standing nobody weighed, next to none by the reviews. **Now** (`Supply.bare=1`, off by default) the floor under crowns loses 0.45, 0.60, 0.45 and 0.25 of its green in September to December and 0.9 of its dead each month: at floor 800 137 live at the start of November, 75, 56 in January, 50 in February, 27 dead in January and less after. Set on the counts and on no diet. The open ground between is as before.
+
+**Its worth is left as it is.** By test tube woodland grass is 0.48 digested in November and winter twigs 0.32 to 0.35; ours are 0.63 and 0.45. The two stand to each other as 1.41 to 1 there and 1.40 here, and it is that which a choice goes by.
+
+**Runs:** 109 and 110 again. The oak wood at crowns 0.95 and 0.8, for how much of that forest was open is not known; Poland (crowns 0.8, a fifth of it heath) with and without its snow, and the oak wood's January under 13 cm.
+
+**Marks**, weight 0.6, 14 bodies: (1) the oak wood, each spell within 0.10 of the real span (0.34 to 0.53, 0.29 to 0.41, 0.59 to 0.65) at one or other of the two crowns, the same for all three; (2) its January under snow 0.70 or more (0.87); (3) Poland's grass under its own snow, mean of the three, 0.15 or less (0.02; 0.44 before).
+
+*Told:* 1: at 0.95 0.45, 0.65, 0.68: the middle spell FAILS, too woody. 2: 0.65 at crowns 0.8, FAILS. 3: 0.25, FAILS, but near half of what it was.
+Cost: rung 1, 6 min, 4 cores.

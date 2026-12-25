@@ -559,6 +559,7 @@ constants:
   supply.patch: {status: prior, read: none, cite: [], range: '0 to 0.4', how: 'off: at 0.21, the spread between far-off sites, it changed crashes little (docs/predictions.md 72)'}
   supply.thick: {status: prior, read: none, cite: [], range: '0 or 1', how: 'a switch, off; reckoning, not a number: a food''s thickness is its mass over the ground it grows on, weighed by mass where it grows on several'}
   supply.berry: {status: adapted, read: secondhand, cite: [osipov2023], range: '0 or 325', how: 'off; one pine wood in north-east Russia held 497 kg/ha of bilberry, 375 without leaves, and 264 of cowberry'}
+  supply.bare: {status: adapted, read: secondhand, cite: [winterfloor], range: '0 or 1', how: 'a switch, off; closed broadleaved woods hold 15 to 100 kg/ha of live grass, sedge and herbs in late winter, by the librarian'}
   supply.stand: {status: adapted, read: source, cite: [macarthur2011], range: '0 or 1', how: 'a switch, off; HEATHER on heath and wet ground; none on greens is assumed'}
   supply.worth: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, eadie1968], range: '0 or 1', how: 'a switch, off; live and dead grass worth what was measured (standin.WORTH)'}
   supply.diet: {status: adapted, read: secondhand, cite: [wrightnafplio], range: '0 or 1', how: 'grass worth what hill sheep picked, month by month (standin.DIET)'}
@@ -596,6 +597,8 @@ tables:
   standin.AIR: {status: measured, read: source, cite: [tiree], what: 'monthly means 1960 to 1985'}
   standin.AIR_SD: {status: measured, read: source, cite: [tiree], what: 'their spread'}
   standin.SHELTER: {status: prior, read: none, cite: [], what: 'share of cold kept off by ground'}
+  standin.FLOOR_LOSS: {status: adapted, read: secondhand, cite: [winterfloor], what: 'the loss follows from what is counted standing in October to November and February to March'}
+  standin.FLOOR_DEAD: {status: prior, read: none, cite: [], what: 'dead grass standing under trees: nobody weighed it; next to none by winter, assumed'}
   standin.HEATHER: {status: adapted, read: source, cite: [macarthur2011], what: 'growth and loss of wealdplants.HEATHER, on the stand-in''s heath'}
   wealdplants.HEATHER: {status: adapted, read: source, cite: [macarthur2011], what: 'measured mass; the loss follows from it; not credited'}
   wealdplants.PLACES: {status: prior, read: none, cite: [], what: 'wetness and base status of the three grounds'}

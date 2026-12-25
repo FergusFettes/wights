@@ -63,3 +63,14 @@ def test_food_in_patches_is_bitten_at_its_own_thickness():
         ate.append(h.step(p.food(8, h.standing)).eaten.sum())
     assert ate[0] == ate[1]
     assert ate[3] > 1.3 * ate[2]
+
+
+def test_the_floor_under_trees_is_nearly_bare_in_january():
+    land = Land(100.0, np.zeros((2, 2)), np.ones((2, 2), bool))
+    stood = []
+    for crowns, bare in ((1.0, 0.0), (1.0, 1.0), (0.0, 0.0), (0.0, 1.0)):
+        p = Pasture(land, 1.0, 0.0, 0.0, supply=Supply(bare=bare, wood=(800.0, 200.0)))
+        p.lay(np.full((2, 2), crowns))
+        stood.append(p.standing(0)[0, 0, :2])
+    assert stood[0][0] > 150 and 15 < stood[1][0] < 100 and stood[1][1] < 50
+    assert (stood[2] == stood[3]).all()

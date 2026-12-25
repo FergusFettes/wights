@@ -17,6 +17,9 @@ LOSS = np.array([
     [0.08] * 12,
     [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.10, 0.30, 0.20, 0.05],
 ])  # fmt: skip
+# Share of the floor's green lost a month under closed crowns, and of its dead: set so that a floor of 800 kg/ha a year holds some 480 in August, 140 at the start of November, 75 of December and 50 in January and February,
+# as counted under oak, hornbeam and beech (Alice Holt, Poland); nobody weighed its dead, which the reviews say is next to none.
+FLOOR_LOSS, FLOOR_DEAD = np.array([0.10, 0.10, 0.10, 0.05, 0.08, 0.10, 0.12, 0.20, 0.45, 0.60, 0.45, 0.25]), 0.9
 HEATHER = (1770.0 / 1300.0, 0.034)  # with Supply.stand: growth on heath over that of Supply.heath, and share lost a month, so that heath holds some 4 t/ha
 MIRE = np.array([0, 0, 0, 0.05, 0.08, 0.10, 0.12, 0.15, 0.20, 0.30, 0.67, 0])  # same, green on wet ground
 DIGEST = np.array([
@@ -47,6 +50,7 @@ class Supply:
     diet: float = 0.0  # 1: grass is worth what hill sheep's diet was, month by month, not its live blades alone
     worth: float = 0.0  # 1: live and dead grass are worth what WORTH has, before pick and dead are added
     heather: float = 0.0  # and of heather
+    bare: float = 0.0  # 1: the floor under trees dies back in autumn as counted ones do; 0: as open grass does
     thick: float = 0.0  # 1: grass and heather are bitten at their thickness on the ground they grow on, not over the whole cell
     stand: float = 0.0  # 1: heather at its measured green mass on heath and wet ground and none on greens
     life: float = 800.0  # degree-days a leaf lives
@@ -107,6 +111,7 @@ class Square:
         self.yearly, self.over = self.cover @ yearly, self._over(yearly)
         if supply.patch:
             self.yearly *= self.rich()[..., None]
+        self.under = self.cover[..., 3] * yearly[3, 0] / np.maximum((self.cover @ yearly)[..., 0], 1e-9)
         self.wet = self.cover[..., 2] * yearly[2, 0] / np.maximum((self.cover @ yearly)[..., 0], 1e-9) * supply.mire
         self._ungrazed()
 
@@ -126,6 +131,9 @@ class Square:
         loss = np.empty(self.yearly.shape)
         loss[:] = LOSS[:, m]
         loss[..., 0] += self.wet * (MIRE[m] - LOSS[0, m])
+        if self.p.bare:  # by the part of the cell's grass that grows under trees
+            loss[..., 0] += self.under * (FLOOR_LOSS[m] - LOSS[0, m])
+            loss[..., 1] += self.under * (FLOOR_DEAD - LOSS[1, m])
         if self.p.stand:
             loss[..., 2] = HEATHER[1]
         return loss

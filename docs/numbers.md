@@ -9,8 +9,8 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
 | rules | 6 | 3 | 14 | 20 | 6 | 49 |
-| constants | 12 | 33 | 35 | 68 | 22 | 170 |
-| tables | 4 | 6 | 11 | 15 | 12 | 48 |
+| constants | 12 | 33 | 36 | 68 | 22 | 171 |
+| tables | 4 | 6 | 12 | 16 | 12 | 50 |
 
 ## Red deer, `species.py`
 
@@ -188,6 +188,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `diet` | 0.0 | 1: grass is worth what hill sheep's diet was, month by month, not its live blades alone | adapted, as another quotes it | 0 or 1 | wrightnafplio | grass worth what hill sheep picked, month by month (standin.DIET) |
 | `worth` | 0.0 | 1: live and dead grass are worth what WORTH has, before pick and dead are added | adapted, as another quotes it | 0 or 1 | grant1985, hodgson1991, eadie1968 | a switch, off; live and dead grass worth what was measured (standin.WORTH) |
 | `heather` | 0.0 | and of heather | assumed |  |  |  |
+| `bare` | 0.0 | 1: the floor under trees dies back in autumn as counted ones do; 0: as open grass does | adapted, as another quotes it | 0 or 1 | winterfloor | a switch, off; closed broadleaved woods hold 15 to 100 kg/ha of live grass, sedge and herbs in late winter, by the librarian |
 | `thick` | 0.0 | 1: grass and heather are bitten at their thickness on the ground they grow on, not over the whole cell | assumed | 0 or 1 |  | a switch, off; reckoning, not a number: a food's thickness is its mass over the ground it grows on, weighed by mass where it grows on several |
 | `stand` | 0.0 | 1: heather at its measured green mass on heath and wet ground and none on greens | adapted, read there | 0 or 1 | macarthur2011 | a switch, off; HEATHER on heath and wet ground; none on greens is assumed |
 | `life` | 800.0 | degree-days a leaf lives | adapted, as another quotes it | 500 to 1000 | jouven2006 |  |
@@ -233,6 +234,8 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `standin.AIR` | monthly means 1960 to 1985 | in the code | measured, read there | tiree |
 | `standin.AIR_SD` | their spread | in the code | measured, read there | tiree |
 | `standin.SHELTER` | share of cold kept off by ground | in the code | assumed |  |
+| `standin.FLOOR_LOSS` | the loss follows from what is counted standing in October to November and February to March | in the code | adapted, as another quotes it | winterfloor |
+| `standin.FLOOR_DEAD` | dead grass standing under trees: nobody weighed it; next to none by winter, assumed | 0.9 | assumed |  |
 | `standin.HEATHER` | growth and loss of wealdplants.HEATHER, on the stand-in's heath | in the code | adapted, read there | macarthur2011 |
 | `wealdplants.HEATHER` | measured mass; the loss follows from it; not credited | in the code | adapted, read there | macarthur2011 |
 | `wealdplants.PLACES` | wetness and base status of the three grounds | in the code | assumed |  |

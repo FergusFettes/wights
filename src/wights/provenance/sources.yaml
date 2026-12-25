@@ -290,6 +290,12 @@ sweeney1984:
   link: https://doi.org/10.2307/1381113
   read: as taken out by the librarian (snow-and-grazing-1.md)
   used: 'range: depth at which elk stop digging (snow_dig)'
+winterfloor:
+  authors: Pitman, Broadmeadow; Rawlik and others; Jagodzinski and others
+  year: '2013 to 2021'
+  link: https://doi.org/10.1007/s10021-021-00658-0
+  read: as taken out by the librarian (winter-wood-floor-1.md)
+  used: 'constant: how the floor under trees dies back (FLOOR_LOSS)'
 osipov2023:
   authors: Osipov
   year: '2023'

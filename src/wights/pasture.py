@@ -28,6 +28,7 @@ class Pasture(Square):
         yearly[3, 2] = p.berry
         yearly[1, 2] *= HEATHER[0] if p.stand else 1.0
         self.yearly, self.over = self.cover @ yearly, self._over(yearly)
+        self.under = self.cover[..., 3] * yearly[3, 0] / np.maximum(self.yearly[..., 0], 1e-9)
         self.wet = self.cover[..., 2] * yearly[2, 0] / np.maximum(self.yearly[..., 0], 1e-9) * p.mire
         if p.patch:
             self.yearly *= self.rich()[..., None]

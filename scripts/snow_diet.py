@@ -1,5 +1,5 @@
 """Winter diet under the snow that lay: Poland's three forests, 1964 to 1966 (Dzieciolowski 1967, table 6; snow by IMGW, by the librarian), and the oak wood of Arc-en-Barrois in January 1985 (Picard and others 1991) (docs/predictions.md 110).
-WINTER=1 uv run python scripts/snow_diet.py OUT.npy BODY,BODY..  |  snow_diet.py tell OUT.npy"""
+WINTER=1 [BARE=1] uv run python scripts/snow_diet.py OUT.npy BODY,BODY..  |  snow_diet.py tell OUT.npy"""
 
 import csv
 import sys
@@ -43,14 +43,15 @@ elif __name__ == "__main__":
     rows = []
     for b, mix, (w, name) in product(map(int, sys.argv[2].split(",")), (0.6, 1.0), enumerate(WHERE)):
         cm = lying(name)
-        environ["SUPPLY"] = '{"stand":1,"thick":1,"berry":325}'
+        bare = environ.get("BARE", "0")
+        environ["SUPPLY"] = '{"stand":1,"thick":1,"berry":325,"bare":%s}' % bare
         # two winters after a year to settle; month 0 is January 1964
         got = [months(b, 800, 200, mix=mix, years=(k, 1), snow=lambda t: cm.get((1964 + t // 12, t % 12), ()))[0] for k in (1, 2)]
         one = {m: [g[m] for g in got if m != 11 or g is got[0]] for m in TAKEN}
         one[11] = [months(b, 800, 200, mix=mix, years=(0, 1), snow=lambda t: cm.get((1964 + t // 12, t % 12), ()))[0][11], got[0][11]]
         d = sum(TAKEN[m] * np.mean([x / x.sum() for x in one[m]], 0) for m in TAKEN) / sum(TAKEN.values())
         rows.append([b, w, mix, d[0] + d[1], d[2], d[3]])
-    environ["SUPPLY"] = '{"stand":1,"thick":1}'
+    environ["SUPPLY"] = '{"stand":1,"thick":1,"bare":%s}' % environ.get("BARE", "0")
     for b, mix, w in product(map(int, sys.argv[2].split(",")), (0.6, 1.0), (10, 11)):
         a = np.mean([months(b, f, 200, heath=0.0, per_km2=7.5, mix=mix, years=(1, 1), snow=lambda t: np.full(28, 13.0) if w == 11 and t == 12 else ())[0][0] for f in (300, 800)], 0)
         rows.append([b, w, mix, a[3] / a[[0, 1, 3]].sum(), 0, 0])

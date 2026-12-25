@@ -2942,6 +2942,8 @@ The last column goes by the settled table; the 11 by hinds counted over eight ye
 
 **One thing for the reviewer: the bar itself.** Rum's own rates of 1974 to 1976 give a settled herd 0.120 a year, not 0.144. The 57 to 117 hinds of 1971 to 1976 grew on better years at the start, or on ages not yet settled. At 0.120 fifteen of the forty in 113 would pass. I saw that after the picking, so it is not mine to move.
 
+*(Withdrawn in its figures: run with a fault, see 114 again below.)*
+
 ## 114 again, after a fault (forecast)
 
 The reviewer found it: `bare` laid the floor's loss on the whole cell's grass by the floor's share of the *growth*, so in a cell part wood and part open the open ground paid for the floor dying back: at crowns 0.8 it had 115 kg per ha of dead grass left in March for 502. **114's Poland is not a pass; it is open.** Mended: the loss goes by the floor's share of what *stands*, live and dead, the two grounds grown apart; a mixed cell now holds what two whole ones do, within 0.1 % (`test_open_ground_does_not_pay_for_the_floor_beside_it`). Where deer graze the two are taken to be eaten in the shares they stand in: assumed.
@@ -2950,6 +2952,25 @@ The same runs, the same marks: oak wood each spell within 0.10 of the real span 
 
 *Told:* Poland's grass 0.20, FAILS; the oak wood at crowns 0.8 0.45, 0.65, 0.72, the middle spell FAILS; snow month 0.75, passes.
 Cost: rung 1, 6 min, 4 cores.
+
+**What happened, 114 again: Poland passes, barely; the oak wood's middle spell FAILS at both crowns.** Weight 0.6, 14 bodies, none died out:
+
+| Poland's winter | grass and herbs | dwarf shrubs | trees |
+|---|---|---|---|
+| real | 0.02 | 0.44 | 0.54 |
+| before `bare`, the three stations' snow | 0.42 to 0.45 | 0.20 to 0.22 | 0.34 to 0.38 |
+| **mended**, the same | **0.14, 0.13, 0.15** | 0.36 to 0.40 | 0.44 to 0.48 |
+| no snow | 0.19 | 0.37 | 0.42 |
+
+| the oak wood, woody of woody and grass | to 17 December | to 20 January | after |
+|---|---|---|---|
+| real | 0.34 to 0.53 | 0.29 to 0.41 | 0.59 to 0.65 |
+| mended, crowns 0.8 | 0.53 | **0.66** | 0.71 |
+| crowns 0.95 | 0.68 | 0.85 | 0.89 |
+
+Mark 3 passes in the middle, 0.14 for 0.15 allowed; single bodies run from 0.05 to 0.36, and without the snow it would have failed. Mark 1: at crowns 0.8 two spells of three pass, the middle one is 0.15 past its allowance; at 0.95 none. That was two tries. Mark 2: 0.78 under snow passes, but bare ground gives 0.71 already.
+
+The figures of the first run, 0.09 in Poland and 0.80 in the oak wood, are withdrawn. What it said still holds, more weakly: with the floor as counted most of Poland's grass goes, and the French wood goes too woody at midwinter. `bare` stays off.
 
 ## 116. What a hind carries into winter and burns there (a look, no forecast)
 

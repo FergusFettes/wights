@@ -77,3 +77,17 @@ def test_deer_beside_sheep_are_leaner_by_autumn():
 def test_fewer_than_none_is_refused():
     with pytest.raises(ValueError):
         graze(ground()[1], -1)
+
+
+def test_twigs_are_left_alone_unless_told():
+    from wights import RED_DEER, Herd
+    from wights.standin import Square
+
+    sq = Square(side=2000.0, size=250.0, seed=0)
+    h = Herd(sq.land, sq.standing(0), 0, species=RED_DEER)
+    k = sq.food(0, sq.standing(0)).names.index("browse")
+    stood = h.standing[..., k].sum()
+    assert graze(h, 50).eaten[..., k].sum() == 0 and h.standing[..., k].sum() == stood
+    g = graze(h, 50, twig=1.0)
+    assert g.eaten[..., k].sum() > 0 and g.short < 1
+    assert abs((stood - h.standing[..., k].sum()) * h.ha - g.eaten[..., k].sum()) < 1

@@ -3335,3 +3335,5 @@ Orch, 25 December: how many young trees pass 2 m in fifty years at 0, 5, 10 and 
 (e) Deer hold 5 and 10 everywhere, 20 in the Lakes; at Rannoch with 150 ewes they fall short of 20. Thin grass passes half only with 150 ewes.
 *What would undo it:* the twigs on offer are a guess by weight; seed; sward and seedlings.
 Cost: rung 2, 12 jobs on 2 cores through the laptop queue; short start one job of five years.
+
+*Added after a short start (seed 1, low picks, ten years) and before any long run:* with 150 ewes 0.85 to 0.98 of the grass is thinner than was measured, the flock itself goes 0.20 to 0.26 short, and all deer die out within the ten years before the trees start. By the rule above that arm is past what was measured: it is run and marked, and nothing is concluded from it on deer. So **50 ewes per km2** are put between (0.5 a ha; South Skye had 0.64 and 0.39 in 1998 and 2008, secondhand), with and without twigs. *Told for 50:* deer hold 5 and 10 at both; without twigs trees within a fifth of no sheep; with twigs 50 alone leave 0.4 to 0.7. (c) for 150 with twigs stands. (e) is already wrong: at 150 deer hold nothing.

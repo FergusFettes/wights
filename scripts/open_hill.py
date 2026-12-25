@@ -16,7 +16,7 @@ OUT = Path(os.environ.get("WIGHTS_OUT", Path(__file__).parents[1] / "out")) / "h
 WOOD = 0.10  # share of the dry land still under its old trees, whole cells of the warmer half by lot; assumed. Seed from outside is cut to the same share
 MEASURED = 701.0  # kg dry per ha: the thinnest grass on which red deer hinds' eating was measured (Heydon 1993)
 DEER = (0, 5, 10, 20)  # per km2 left each autumn
-SHEEP = {"none": (0, 0.0), "20": (20, 0.0), "20 twig": (20, 1.0), "150": (150, 0.0), "150 twig": (150, 1.0)}  # ewes per km2 all year, each with a lamb from May to September; and whether they take twig as readily as live grass
+SHEEP = {"none": (0, 0.0), "20": (20, 0.0), "20 twig": (20, 1.0), "50": (50, 0.0), "50 twig": (50, 1.0), "150": (150, 0.0), "150 twig": (150, 1.0)}  # ewes per km2 all year, each with a lamb from May to September; and whether they take twig as readily as live grass
 WARM, OCTOBER, MARCH, BROWSE = 10, 9, 2, 4
 
 

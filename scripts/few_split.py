@@ -1,0 +1,74 @@
+"""Few deer in wild wood: is it food or body that kills grown hinds (docs/predictions.md 125)?
+scripts/arena.sh scripts/few_split.py run PLACE SEED [YEARS]   to out/split/PLACE-SEED.json;   uv run python scripts/few_split.py tell"""
+
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+OUT = Path(os.environ.get("WIGHTS_OUT", Path(__file__).parents[1] / "out")) / "split"
+UP, DOWN = dict(gut=59.0 * 1.1, bite=125.0), dict(gut=59.0 * 0.9, bite=95.0)
+CHEAP, DEAR = dict(keep_winter=0.45, keep_summer=0.63), dict(keep_winter=0.57, keep_summer=0.80)
+ARMS = {"plain": (1, {}), "food twice": (2, {}), "upkeep low": (1, CHEAP), "upkeep high": (1, DEAR), "intake high": (1, UP), "intake low": (1, DOWN), "body at its best": (1, CHEAP | UP)}
+FEW, SKIP = 0.7, 3
+CAUSES = ("accident", "newborn", "hunger", "left", "drowned")
+
+
+def one(place, seed, much, body, years):
+    from wights.arena import arena
+
+    a = arena(place, "high", seed, wood=False, body=body)
+    h, p = a.herd, a.plants
+    plain = p.much
+    p.much = lambda y: much * plain(y)
+    keep = min(1.0, FEW * a.km2 / h.n)
+    h.reorder(np.flatnonzero(np.random.default_rng([seed, 5]).random(h.n) < keep))
+    n, hinds, when, why, live, calf, fat = [], [], np.zeros(12), np.zeros(5), {}, [], []
+    before = None
+    for y in range(years):
+        for m in range(12):
+            if m == 10:
+                age, sex, who = h.years, h.a["sex"], h.a["ident"]
+                if y >= SKIP:
+                    n.append(h.n), hinds.append(int(((sex == 0) & (age >= 1)).sum()))
+                    if before:
+                        for k, w in before.items():
+                            live.setdefault(k, []).append([len(w), int(np.isin(w, who).sum())])
+                        calf.append([int(((sex == 0) & (age >= 3)).sum()), int((h.a["calf"][(sex == 0) & (age >= 3)] >= 0).sum())])
+                    fat.append(float(100 * h.fat_share[(sex == 0) & (age >= 2) & (age < 9)].mean()))
+                before = {"calves": who[age < 1], "yearlings": who[(age >= 1) & (age < 2)], "prime hinds": who[(sex == 0) & (age >= 2) & (age < 9)], "prime stags": who[(sex == 1) & (age >= 2) & (age < 9)], "old": who[age >= 9]}
+            out = a.month()
+            d = out.deaths
+            if y >= SKIP and len(d):
+                prime = d[(d[:, 5] == 0) & (d[:, 4] >= 730) & (d[:, 4] < 9 * 365)]
+                when[m] += len(prime)
+                why += np.bincount(prime[:, 2], minlength=5)[:5]
+    grow = lambda v: float(np.exp(np.polyfit(np.arange(len(v)), np.log(np.maximum(v, 1)), 1)[0]) - 1)  # noqa: E731
+    return dict(grow=grow(hinds), all=grow(n), first=n[0], last=n[-1], live={k: float(np.sum(v, 0)[1] / max(np.sum(v, 0)[0], 1)) for k, v in live.items()}, calf=float(np.sum(calf, 0)[1] / np.sum(calf, 0)[0]), when=when.tolist(), why=why.tolist(), fat=float(np.mean(fat)))
+
+
+def run(place, seed, years=15):
+    OUT.mkdir(parents=True, exist_ok=True)
+    t0, out = time.time(), {}
+    for arm, (much, body) in ARMS.items():
+        r = out[arm] = one(place, int(seed), much, body, int(years))
+        print(f"{place} {seed} {arm}: hinds {100 * r['grow']:+.1f} % a year, {r['first']} to {r['last']} deer, prime hinds {r['live'].get('prime hinds', np.nan):.3f}, calf at foot {r['calf']:.2f}, dead by month {np.array(r['when']).astype(int)}, why {dict(zip(CAUSES, map(int, r['why'])))}, fat {r['fat']:.1f}, {time.time() - t0:.0f} s", flush=True)
+        (OUT / f"{place}-{seed}.json").write_text(json.dumps(out))
+
+
+def tell():
+    print("| place | arm | hinds' growth a year | prime hinds | prime stags | calves from November | yearlings | nine and over | calf at foot in October | fat of prime hinds, % | their deaths January to April | by hunger | drowned |")
+    print("|" + "---|" * 13)
+    for place in ("breckwide", "arran", "humber"):
+        runs = [json.loads(p.read_text()) for p in sorted(OUT.glob(f"{place}-[0-9].json"))]
+        for arm in ARMS:
+            c = np.array([[r[arm]["grow"], *(r[arm]["live"][k] for k in ("prime hinds", "prime stags", "calves", "yearlings", "old")), r[arm]["calf"], r[arm]["fat"], sum(r[arm]["when"][:4]) / max(sum(r[arm]["when"]), 1), *(r[arm]["why"][k] / max(sum(r[arm]["why"]), 1) for k in (2, 4))] for r in runs if arm in r])
+            if len(c):
+                print(f"| {place} | {arm} | " + " | ".join(f"{m:.{d}f} ({a:.{d}f} to {b:.{d}f})" for m, a, b, d in zip(c.mean(0), c.min(0), c.max(0), (3, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2))) + " |")
+
+
+if __name__ == "__main__":
+    {"run": run, "tell": tell}[sys.argv[1]](*sys.argv[2:])

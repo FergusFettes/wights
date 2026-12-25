@@ -3216,3 +3216,28 @@ Cost: rung 3, 6 jobs of about 30 min on 2 cores, laptop queue; short start: Arra
 
 **So:** wolves stay off and unadopted. Do not tune them until deer that are few grow as real ones do, or they would be fitted to our deer's fault. Then this forecast is asked again as it stands. An unshot herd's ceiling on these places (forecast 123) carries the same fault.
 Cost: rung 2, about 12 min of 2 cores in all.
+
+## 125. Why grown hinds die where deer are few in a wild wood: food or body? (forecast)
+
+Orch's one chapter, opened 25 December. No new rule here: a split, on the standing places, with thin herds and the trees held still.
+
+**What real red deer do when few, from what is held, written before any run:**
+
+| | value | from |
+|---|---|---|
+| hinds' growth a year, Rum 1971 to 1976, few after shooting stopped | **0.144**; 0.120 by its own rates of birth and death | Clutton-Brock 1985; Rum's building years |
+| herds elsewhere | 0.19 to 0.38, mean 0.30: seven studies of red deer and elk | Forsyth 2010, secondhand, the seven not read |
+| hinds of two to eight alive a year on | **0.97** in 1974 to 1976, 0.92 to 0.99 in every year to 1985, crowded or not | Rum's building years |
+| the same, stags | 0.95 to 1.00 in 1974 to 1976 | the same |
+| hinds over three with a calf | 0.86 | the same |
+
+Rum is a bare, wet hill and no wood; nobody's count of few deer in a wood without wolves or guns is held. So **the mark is hinds' growth of 0.144 and prime hinds at 0.97**, and 0.30 is the most to be looked for.
+
+**Arms**, each from the settled herd thinned to 0.7 per km2, nothing taken, 15 years, the first 3 left out; Breckland 30 km, Arran, Humber; three seeds; each arm beside the plain one on the same seed:
+- plain: today's deer;
+- FOOD: ground plants grow twice as fast in every month (a probe, not a claim);
+- BODY, at the ends that were measured: upkeep low (0.45 winter, 0.63 summer) and high (0.57, 0.80); intake high (gut 1.1 times, bite 125) and low (0.9 times, bite 95); both good ends together.
+
+*Told.* Plain 0.07 to 0.12, prime hinds 0.90 to 0.93, most of the loss from January to April by hunger. FOOD twofold brings hinds to 0.15 to 0.20 and prime hinds to 0.95 or more. Upkeep low gives as much as half of that, intake high less than a third, for what stands is short and not the gut; both together 0.14 or so. So food carries it.
+**How it is read:** what brings hinds' growth to 0.144 and prime hinds to 0.96 or more in the mean of the three seeds on two of three places carries it. If food and the good ends of the body both do, it cannot be told from growth, and the foods themselves are looked at next. If neither does, the fault lies in how hunger kills. If only the two ends of an unmeasured number do, stop.
+Cost: rung 2, 9 jobs of about 4 min on 2 cores, laptop queue.

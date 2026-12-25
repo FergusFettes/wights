@@ -2535,3 +2535,18 @@ Cost: rung 3, 50 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies
 
 *Told:* 1.2; off by 0.06 to 0.07, 1 in doubt; 2: winter 0.47 and autumn 0.35, 0.13 too much, FAILS.
 Cost: rung 1, 2 min, one core.
+
+**What happened, 101: both marks FAIL.** Mean of 14 bodies, floor 800, share of browse:
+
+| | winter | spring | summer | autumn | off |
+|---|---|---|---|---|---|
+| Poland | 0.53 | 0.54 | 0.38 | 0.22 | |
+| new deer, mix 0.7 | 0.38 | 0.42 | 0.39 | 0.31 | 0.091 |
+| 1.0 | 0.47 | 0.48 | 0.43 | 0.37 | 0.081 |
+| **1.29, the fit** | 0.53 | 0.54 | 0.49 | **0.43** | **0.079** |
+| 2.0 | 0.63 | 0.63 | 0.58 | 0.53 | 0.177 |
+| old deer, 0.5, the same bodies | 0.44 | 0.58 | 0.35 | 0.28 | 0.055 |
+
+Anything from 0.9 to 1.33 is within 0.005 of the best; winter 0.57 comes at 1.54, so the high end would be 1.5 and hardly high. No weight does it, for it is the swing over the year that is short: Poland's deer go from 0.22 in autumn to 0.53, ours from 0.43 to 0.53. The old deer ate no dead grass and no heather at all, and turned to trees when the green gave out; the new fill 0.35 of their winter with those two at 0.7. On the hill that is right (Rum, heather 0.22 of the winter); in the Polish wood it was not, or little of either stood there: the fifth of heath and the 800 kg of grass are guesses of 68. With 300 kg the misses are twice as large.
+
+So the new deer are the worse browsers whatever the weight, as said beforehand.

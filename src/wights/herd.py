@@ -5,7 +5,8 @@ from dataclasses import dataclass, field, replace
 
 import numpy as np
 
-from . import diary, engine
+from . import engine
+from .diary import OFF, Diary
 from .reluctance import WATER, Water
 from .species import RED_DEER, Species
 
@@ -85,7 +86,7 @@ class Month:
     presence: np.ndarray
     deaths: np.ndarray  # rows of day, ident, cause, cell, age in days, sex, J left in the body, dam
     births: int
-    diary: diary.Diary | None = None  # of the animal asked about
+    diary: Diary | None = None  # of the animal asked about
 
 
 class Herd:
@@ -174,7 +175,7 @@ class Herd:
         f = lambda v, t=float: np.ascontiguousarray(np.asarray(v, t))  # noqa: E731
         wide = lambda x: np.ascontiguousarray(np.broadcast_to(np.asarray(x, float), (ny, nx, K)).reshape(-1, K))
         grow = np.round(f(food.growth).reshape(-1, K) * self.ha * MG).astype(np.int64)
-        told = diary.Diary.blank(int(tell), day_of(self.month), MONTH_DAYS[m], self.s.looks) if tell >= 0 else None
+        told = Diary.blank(int(tell), day_of(self.month), MONTH_DAYS[m], self.s.looks) if tell >= 0 else None
         snow = np.zeros(31)
         snow[: len(food.snow)] = food.snow
         n, next_id, dead = engine.month(
@@ -183,7 +184,7 @@ class Herd:
              np.empty((0, 0)) if self.land.path is None else f(self.land.path), np.empty((0, 0), np.int64) if self.land.path is None else self.land.trips,
              np.empty(0) if self.land.wet is None else f(self.land.wet).ravel(), self.land.water.month(m), self.land.swims, self.land.seen()),
             (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub, food.twig, wide(food.over), snow),
-            self.stock, eaten, presence, self.book, self.food_book, log, (told.ident, told.places, told.days) if told else diary.OFF,
+            self.stock, eaten, presence, self.book, self.food_book, log, (told.ident, told.places, told.days) if told else OFF,
         )  # fmt: skip
         if n < 0:
             raise RuntimeError("more births than room")

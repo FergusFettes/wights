@@ -3182,6 +3182,8 @@ First use of the standing places (`arena`, docs/arena.md): Lakes, Humber, Breckl
 *What would undo it:* the wood floor. It is open (short grass, bramble as twig, two days' biting), and a floor that feeds twice as much moves every number here. Low picking may not be low enough where bramble stands.
 Cost: rung 2, 12 jobs of 8 min on 2 cores through the laptop queue; short start: seed 1 of each place read first.
 
+**Withdrawn, 123, 25 December, with seeds 2 and 3 not finished:** orch took it out of the queue. It stood on old crowns and on deer whose grown hinds starve where few (125), and either would have made it void. None of its numbers is used.
+
 ## 124. Wolves: what is kept for the test, named before any search
 
 Fergus's word, 25 December 2026. Kept whole and unopened, neither to set nor choose any number here:
@@ -3216,6 +3218,8 @@ Cost: rung 3, 6 jobs of about 30 min on 2 cores, laptop queue; short start: Arra
 
 **So:** wolves stay off and unadopted. Do not tune them until deer that are few grow as real ones do, or they would be fitted to our deer's fault. Then this forecast is asked again as it stands. An unshot herd's ceiling on these places (forecast 123) carries the same fault.
 Cost: rung 2, about 12 min of 2 cores in all.
+
+**A fault in the wolves, found by neon after 124:** a pack that had killed every deer in its reach and was still short was counted as fed, for `fed` followed how thick deer stood and not what was killed. Mended: what it could not get is taken off. It made hunger too mild where deer were nearly gone, so 124 stays failed; it is asked again with the mend.
 
 ## 125. Why grown hinds die where deer are few in a wild wood: food or body? (forecast)
 

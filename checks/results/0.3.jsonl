@@ -1,1 +1,2 @@
 {"value": 0.018458106552140974, "unit": "of the swims at 100 m", "passed": true, "parts": {"at_100": 45.342076685090554, "at_50": 46.179005567839305}, "state": "PASS", "read": {}, "level": "full", "part": "", "seconds": 35.87, "peak_mb": 147, "date": "2026-12-24", "wights": "7321f21"}
+{"value": 0.012077314107270753, "unit": "of the swims at 100 m", "passed": true, "parts": {"at_100": 45.744781454373474, "at_50": 46.297255548766394}, "state": "PASS", "read": {}, "level": "full", "part": "", "seconds": 26.13, "peak_mb": 145, "date": "2026-12-25", "wights": "b98c7a1"}

@@ -3133,3 +3133,15 @@ What bramble as browse does all the same: 1,700 kg per ha of wood a year more br
 
 *Told:* next to nothing, under 0.03 of the diet: what is mixed goes by worth and not by how much there is, and 50 and 200 kg already gave the same (109, 114).
 Cost: rung 1, 3 min, 4 cores.
+
+**What happened, 121: bramble moves the winter diet by 0.02 to 0.03, at the edge of what was told.**
+
+| browse in the winter diet | oak wood to 17 December | to 20 January | after | Poland, no snow: grass | browse |
+|---|---|---|---|---|---|
+| real | 0.34 to 0.53 | 0.29 to 0.41 | 0.59 to 0.65 | 0.02 | |
+| our open-grass floor | 0.27 | 0.39 | 0.40 | 0.50 | 0.31 |
+| the same with bramble | 0.30 | 0.42 | 0.43 | 0.48 | 0.34 |
+| the floor as counted | 0.47 | 0.64 | 0.71 | 0.18 | 0.41 |
+| the same with bramble | 0.49 | 0.66 | 0.73 | 0.18 | 0.44 |
+
+The floor moves it ten times as much. So neither wood is mended by the name: Poland by the floor, and France stays too woody at midwinter with it, a little more so with bramble. **What this cannot tell:** our deer like bramble and twig alike by worth, and how much there is does not count past 20 kg per ha. Fallow in Wales, with little else left, had 0.72 to 0.87 of bramble in their winter dung. If red deer seek it out, bramble takes the bite off the trees, and our rule does not know it. No red deer's bramble share is held beside what stood.

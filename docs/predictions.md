@@ -2822,3 +2822,20 @@ wold's snow on hills lies 3 to 7 cm deep in the middle. Before anybody makes a m
 
 *Told:* 7 cm: deaths up by 0.003, deer down 3 %: stays off. 25 cm: deaths up by 0.03, deer down a fifth.
 Cost: rung 3, 25 min, 4 cores, 14 paired bodies.
+
+## 112. How much grass stands in our woods in January, and how little would turn the deer to twigs (a look)
+
+Orch's question. `scripts/wood_stands.py`, 14 bodies, no deer, kg dry per ha of that ground:
+
+| | live, October | live, January | dead, January | digested in January, live and dead |
+|---|---|---|---|---|
+| under trees, floor 800 | 514 | 217 | 610 | 0.63, 0.39 |
+| under trees, floor 300 | 193 | 81 | 229 | the same |
+| the fifth between the trees | 1,923 | 812 | 2,281 | the same |
+| the whole wood, floor 800 | 796 | 336 | 944 | |
+
+**Three things no count stands behind:** the floor dies back as open hill grass does and is worth as much; its dead stand all winter; and the fifth of open ground is ungrazed grassland, which holds half of the wood's grass. Counted under oak with hornbeam: 200 to 800 at the height of summer. What stands there in winter is asked of the librarian.
+
+**The look**, before that comes: the oak wood of 109 again, floors 50, 200 and 800, crowns 1.0, 0.95 and 0.8, weights 0.6 and 1.0, seven bodies: at what weight of January grass does woody food reach the 0.59 to 0.65 of late winter, and the 0.87 of the snow month? If at none, or only at next to nothing, grass is not the answer either, and it is written down as a gap. Nothing is set from it.
+
+*Told:* late winter's share is reached at some 250 kg of live and dead together at weight 0.6, and 0.87 at none.

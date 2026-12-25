@@ -2648,6 +2648,8 @@ A herd that no longer crashes stands too thick (103: 11 of 28 over 40 deer per k
 If it fails, that was the second try: I stop on the brake and write down why.
 Cost: rung 3, 40 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
 
+**Fitted and frozen, 104, before any mark was looked at but calving at three in the fit's own four bodies** (`scripts/age_fit.py`): **`grow` x0.63** (0.59 to 0.67 within 0.005 of the best), **`grow_m` 0.62** (their product 0.39, 0.38 to 0.41). Weight by age, one to eight, off by 0.057 and 0.056 (log, root mean square) for 0.137 and 0.325: hinds from 9 % too light at two to 9 % too heavy at eight, stags within 8 %. Hinds in milk are still some 5 to 22 % too heavy.
+
 ## 105. Poland's year again, with the shrubs that stood there (forecast)
 
 The floor of a Scots pine wood held 497 kg of bilberry per ha in August, some 375 without its leaves, and 264 of cowberry, which keeps them (Osipov 2023, by the librarian): 761 and 639. Ours held none under trees. **Now** `berry=325` kg per ha of wood a year, lost and digested as heather, stands at 745 in August and 650 in February; the year's growth reckoned from the paper is 332. The fifth of heath has heather as measured (`stand`), bites are as thick as the patch (`thick`). Bilberry's own digestibility, 0.6 for roe, is not used. One Russian wood stands for a Polish one.

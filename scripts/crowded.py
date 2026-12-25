@@ -1,5 +1,5 @@
 """Weight, fat, calving and deaths of hinds by the number of deer about them, herds left alone on the ground of scripts/limit.py (docs/predictions.md 96).
-uv run python scripts/crowded.py PROCESSES YEARS DRAW,DRAW... [today=1] [patches=1 | rum=1] [seeds=1,2] [field=value ...]; today=1 is the deer as they are; told=1 changes nothing but the name of the file, whose rows, made since 25 December 2026, end in follow()'s last seven; patches=1 the stand-in's food in patches of 100 m, rum=1 puts them on the ground made for Rum, weald's plants, greens, heath and wet ground apart, and needs weald as checks/rum.py does"""
+uv run python scripts/crowded.py PROCESSES YEARS DRAW,DRAW... [today=1] [patches=1 | rum=1] [seeds=1,2] [field=value ...]; today=1 is the deer as they are; told=1 changes nothing but the name of the file, whose rows, made since 25 December 2026, end in follow()'s last seven; patches=1 the stand-in's food in patches of 100 m, rum=1 puts them on the ground made for Rum, weald's plants, greens, heath and wet ground apart, and needs weald as checks/rum.py does; seeds of 100 and over there give every body a ground and weather of its own that no herd was tuned under"""
 
 import sys
 from pathlib import Path
@@ -35,7 +35,7 @@ def one(job):
     if ground:
         from wights.wealdplants import WealdPlants
 
-        p = WealdPlants(5000.0, 100.0, d % 5, replace(supply, chill=1.0))
+        p = WealdPlants(5000.0, 100.0, d % 5 if seed < 100 else 100 * seed + d, replace(supply, chill=1.0))
         h = Herd(p.land, p.standing(5), seed, 5, s._replace(**WORK, **kinds))
         return follow(h, p, years, 5)
     p = Pasture(Land(250.0, np.zeros((N, N)), np.ones((N, N), bool)), 0.34, 0.33, 0.33, seed=seed, supply=supply)

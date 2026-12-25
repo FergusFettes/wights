@@ -21,7 +21,7 @@ for b in bodies:
     grown = n[..., 1:].sum((2, 3)) / 25
     told[b] = v = {
         "a year old": (calves[:, 1:, 1].sum(-1) / np.maximum(calves[:, 1:, 0].sum(-1), 1)).mean(1),
-        "winter alone": alive[:, :3, 0].mean(1),
+        "winter alone": alive[:, 1:4, 0].mean(1),  # the herd is put down without calves in 1974
         "prime worst": prime.min(1),
         "hinds x": hinds[:, -1] / hinds[:, 0],
         "grown first": grown[:, 0],

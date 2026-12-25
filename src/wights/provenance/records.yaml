@@ -265,7 +265,7 @@ rules:
     read: none
     how: no track or paper found says how red deer meet fast rivers
   thickness of a food for a bite:
-    code: [standin.spread, standin.Square._over]
+    code: [standin.spread, standin.Square._over, wealdplants.thick]
     equation: 'mass per ha of cell over the share of the cell it stands on; on several grounds, share = (sum of masses) squared / sum of (mass squared / share of ground)'
     status: prior
     cite: []

@@ -7,7 +7,7 @@ pytest.importorskip("weald")
 from wights import Herd
 from wights.standin import AIR, Supply
 from wights.start import founders
-from wights.wealdplants import HEATHER, WealdPlants
+from wights.wealdplants import HEATHER, WealdPlants, thick
 
 PLACE = {"side": 1000.0, "settle": 15}
 MEAN = {(y, m): AIR[m] for y in range(5) for m in range(12)}
@@ -58,3 +58,13 @@ def test_measured_heather_stands_on_heath_and_not_on_greens():
     print(np.round(on), sq.frac.mean((0, 1)))
     assert on[1][1] > 2 * on[0][1]
     assert on[1][0] < 0.15 * on[0][0]
+
+
+def test_grass_on_two_grounds_is_as_thick_as_it_stands_there():
+    """Live thick on greens and dead thick on rough do not add up to one thick sward."""
+    frac = np.array([1 / 3, 2 / 3, 0.0])
+    live, dead = np.array([450.0, 25.0, 0.0]) * frac, np.array([50.0, 450.0, 0.0]) * frac
+    over = thick(live + dead, np.zeros(3), frac)
+    met = live.sum() / over[0] + dead.sum() / over[1]
+    assert 475 <= met <= 500
+    assert over[0] == over[1] == over[3] and over[2] == 1.0

@@ -20,6 +20,12 @@ HEATHER = {("dwarf_shrub", "g"): 1770.0, ("dwarf_shrub", "loss"): 0.034}
 PLACES = (SiteClass("greens", 0.2, base_status=0.9), SiteClass("heath", 0.2, base_status=0.1), SiteClass("wet", 1.0, base_status=0.1))
 
 
+def thick(pasture, heather, frac):
+    """Food.over by KINDS, from kg/ha of cell by ground. All grass, live and dead, has one: a deer bites it as one sward, so its thicknesses are summed."""
+    grass, heather = spread(pasture, frac), spread(heather, frac)
+    return np.stack([grass, grass, heather, grass], -1)
+
+
 class WealdPlants(Square):
     """The stand-in's map of grounds and its weather, weald's plants. settle: years weald's plants have had before the deer come, in `start`, a month from 0."""
 
@@ -95,5 +101,5 @@ class WealdPlants(Square):
         over = 1.0
         if self.p.thick:
             on, off = (np.asarray(self.state[n]) * self.frac[..., None] for n in ("gl_live", "gl_dead"))
-            over = np.stack([spread(x, self.frac) for x in (on[..., g], off[..., g] + off[..., w], on[..., h], on[..., w])], -1)
+            over = thick(on[..., g] + on[..., w] + off[..., g] + off[..., w], on[..., h], self.frac)
         return Food(KINDS, growth, loss, np.array([1, -1, -1, 1]), np.clip(digest, 0.15, 0.85), np.array([1.0, 1.0, 0.75, 1.0]), air - self.p.chill - self.p.wind, 2, over=over)

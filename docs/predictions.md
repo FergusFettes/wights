@@ -2663,7 +2663,7 @@ Cost: rung 3, 40 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies
 | 3. even ground, heavy winters | 1.5 in 100, none under 2 deer | 1.0 | 0.47, least 15 deer | 1.0 | passes |
 | 4. there, herds with a middle over 40 | fewer than 11; range under 0 | 11 | **5**, none over 50; 8.8 fewer deer per km2 (5.7 to 11.8) | 6 | passes |
 
-"Before" is 102 for Rum's marks and 103 for even ground; calving at three from four bodies. Told beside: Rum's ground, 100 years, 2 heavy winters of 1,344 for 4, and 4.8 fewer deer per km2 (2.1 to 7.6); a herd's middle is 25 there, and in the exam 26.7 in October 1984, where Rum had some 26. Four of 14 still have a middle over 40 there.
+"Before" is 102 for Rum's marks and 103 for even ground; calving at three from four bodies. Told beside: Rum's ground, 100 years, 2 heavy winters of 1,344 for 4, and 4.8 fewer deer per km2 (2.1 to 7.6); a herd's middle is 25 there, and in Rum's open years 26.7 in October 1984, where Rum had some 26. Four of 14 still have a middle over 40 there.
 
 **What it cannot do:** let hinds of three calve when hinds are few. Rum's first two years stand on few hinds, but 0.28 is too low by any reading: a two-year hind of ours is 10 % too light with that one growth, whatever the room, so real growth must answer to room more than ours does. Hinds over three calve less than Rum's too, without a calf 0.82 for 0.87 and more. Both were the price of right weights in a crowd. **This was the second try; there is no third.** The brake stays as it is.
 
@@ -2709,3 +2709,23 @@ Cost: rung 3, 15 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 bodies.
 | 4. fat, the same | kidney fat 0.35, 0.55 to 0.60 | 0.20 to 0.40, 0.35 to 0.65 | **0.12, 0.16** | 0.18, 0.30 | FAILS |
 
 One herd in 14 (body 11) has a worst year of 0.49, twice the Dutch. Our hinds are too alike in fat by two to four times, which is one way a whole herd may starve at once: all come to the end of their stores together. Kidney fat is not all fat, so how much too alike is not known, only which way. Nothing is changed for it here.
+
+## 107. A mark that counted an empty year, and one fault mended
+
+**"Calves' winter, first three" was wrong in every table from 81 to 104.** The herd is put down in June 1974 with no calves, and the script took that year, with nobody to die, as all alive. The first three winters that had calves are 1975 to 1977. Rum 0.87, asked 0.82 to 0.92:
+
+| | as told | right | |
+|---|---|---|---|
+| today's deer (81, `frail` 0.0008), 18 bodies | 0.88 | 0.83 | passes still |
+| 94 | 0.87 | **0.81** | FAILS, was a pass |
+| 95 | 0.90 | 0.84 | passes still |
+| 97 | 0.89 | 0.83 | passes still |
+| 100, `frail` x0.46 | 0.93 | **0.89** | **passes, was its fail by 0.01** |
+| 102 | 0.88 | **0.81** | FAILS, was a pass |
+| 104 | 0.88 | **0.81** | FAILS, was a pass |
+
+"A year old, of those born", prime hinds and hinds over ten years did not count that year. No verdict that was adopted turns: 81's rate still passes. 100 stays failed by its mark 8; 104, open, now fails mark 1 as well. **And 100's afterthought was wrong too:** it held that `frail` should be 0.9 of what it was. In those three winters it took some 0.11 of the calves, not the 0.083 the line gave.
+
+**Bites on mixed ground, by the reviewer's reading.** With `thick` on weald's plants each kind of grass had its own thickness, and live grass thick on greens was added to dead grass thick on rough as if both stood in one place: 1.5 to 1.8 times too much biting on a cell of both. Now all grass has one. Cells of one ground are the same as before, so 102, 104 and 106 stand; the stand-in's even ground (103) never had the fault.
+
+**104, mark 2, told on the ten bodies that were not in the fit:** 0.103 at 10 and more hinds, asked 0.10 to 0.28: passes by a hair (the fit's own four 0.136); 0.29 under 9, fails as before. How crowded Glen Feshie was is not known, so `grow` x0.63 is for hinds in a crowd, not for few. 106 shows its deaths are not absurd, and no more.

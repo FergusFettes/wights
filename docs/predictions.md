@@ -3399,3 +3399,16 @@ Cost: rung 2, 9 jobs of about 3 min on 2 cores.
 - **Sheep, seed 1, open:** 50 and 100 ewes a km2 are never short of dry food, on 7 to 9 MJ a ewe a day from November to April; 150 are short by 0.57 to 0.66 from January to April. Under the wood 50 find nothing from December to April. The flock has no bodies, so living or dying is not told.
 
 **From here on a change to the deer is shown on open ground first.** On to 131: the foods of a wood that ours cannot eat.
+
+**What happened, 130: failed; no arm reaches the marks.** Six runs of nine: orch took the Humber's out of the queue once the control had settled it. Mean of three seeds:
+
+| | growth, Breckland | prime hinds | growth, Arran | prime hinds |
+|---|---|---|---|---|
+| plain | 0.045 | 0.89 | -0.028 | 0.85 |
+| low, red deer by a line | -0.179 | 0.82 | -0.192 | 0.84 |
+| middle, elk | -0.102 | 0.86 | -0.122 | 0.85 |
+| high, sheep | -0.043 | 0.88 | -0.063 | 0.86 |
+| middle with two days' biting | 0.076 | 0.93 | 0.025 | 0.90 |
+| *mark* | *0.144* | *0.96* | *0.144* | *0.96* |
+
+Told wrong: the middle within 0.03 of plain (it is 0.09 to 0.15 below), the high better than plain. Told right: the low shrinks by a tenth or more; two days' biting lifts the middle, by 0.15 to 0.18 where 0.06 to 0.1 was told. So one day's biting, right as it is, costs more than the thin-grass curves give back, and `one_day` stays 0 and said wherever a herd is shown.

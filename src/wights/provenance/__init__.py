@@ -19,7 +19,7 @@ NOT_RULES = {
     "engine": {"ACCIDENT", "NEWBORN", "HUNGER", "LEFT", "DROWNED", "CAUSES", "EATEN", "KEEP", "COLD", "WALK", "WOMB_HEAT", "MILK_HEAT", "LAID_HEAT", "DEAD", "BOOK",
                "WEIGHED", "OFF_MAP", "NOT_WALKABLE", "NO_WAY", "REFUSED", "BOUND", "SAME", "STAYED", "TOPPED", "HEATHER", "TRIP", "FOLLOWED"},
     "species": {"RED_DEER"},
-    "coarse": {"CLASS", "FINE", "PARTS", "LIVE", "CALVE", "SEX", "SHIFT", "SWIM", "SINK", "TAIL", "GO", "HOW_FAR", "ROAD", "LOOK", "RING"},
+    "coarse": {"_COMPILED_WITH", "CLASS", "FINE", "PARTS", "LIVE", "CALVE", "SEX", "SHIFT", "SWIM", "SINK", "TAIL", "GO", "HOW_FAR", "ROAD", "LOOK", "RING"},
     "passing": {"BODY"}, "reluctance": {"TAGS", "LEVELS", "GROUPS", "NEVER"}, "herd": {"MONTH_DAYS", "FIRST_DAY", "COLS", "MG", "SEEN"},
     "standin": {"KINDS", "GROUNDS"}, "wealdplants": {"KINDS"},
 }  # fmt: skip

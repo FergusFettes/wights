@@ -13,6 +13,8 @@ from wights import RED_DEER, TRIPS, Herd
 from wights.standin import Square
 from wights.start import founders
 
+_COMPILED_WITH = "cbe11fc69672"  # scripts/compiled_with.py
+
 SIDE, DEER, RES, WEST, NORTH = 20_000, 40, 25, 270_000, 7_115_000
 
 

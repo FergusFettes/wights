@@ -10,6 +10,8 @@ from numba import njit, prange
 from .engine import _mix, _willing, draw
 from .reluctance import WATER
 
+_COMPILED_WITH = "5982ae38b1f8"  # scripts/compiled_with.py
+
 CLASS = ("calf", "yearling", "two", "grown", "old")  # in each sex: under 1, 1, 2, 3 to 8, 9 and more
 TYPICAL = 20.0  # crowding is told as deer per km2 of ground with room for so many
 FILL = 0.1  # share of its room, held of late years, at which a cell is worth half as much

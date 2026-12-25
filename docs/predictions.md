@@ -2401,3 +2401,28 @@ Deer over a year go from 17 to 33 per km2 in Rum's ten years. Of 28 herds left a
 
 **So:** with 93 to 95 hinds live through Rum's winters on one day's biting, on food and at a cost within what was measured. **Nothing is adopted**, for mark 6 was asked and fails; `one_day`, `sward`, `heath_days` and `worth` stay 0 and the 18 bodies stay. Next: what makes food worse by degrees as deer grow many, judged on the weight of hinds against number of deer. Not to be told by a wished number of deer.
 
+## 96. Does calving fall before hinds starve, and is it the ground that crashes (a look, then a forecast)
+
+**The look** (`scripts/crowded.py`, the deer of 95, seven bodies, 50 years, the even ground of `scripts/limit.py`):
+
+| deer over a year per km2 | kg in October, with a calf, without | fat % | calve, with a calf at foot, without | calves dead by May | prime hinds |
+|---|---|---|---|---|---|
+| 0 to 10 | 95, 94 | 11.9, 14.1 | 0.60, 0.76 | 0.15 | 0.10 |
+| 20 to 30 | 98, 95 | 11.7, 14.1 | 0.47, 0.70 | 0.19 | 0.11 |
+| 45 to 60 | 99, 95 | 11.0, 14.0 | 0.14, 0.51 | 0.20 | 0.09 |
+| 60 and over | 98, 93 | 10.1, 13.5 | 0.03, 0.27 | 0.24 | 0.11 |
+
+Calving does fall, and hard, but by the count of deer, which is in the conception curve as measured, and not by weight, which stays level.
+
+**Put right:** 95 says hinds on Rum and five other hills grow lighter with each deer more. **Not so in the paper we hold.** Albon et al. 1983: more weight is needed to conceive where deer are many; and hinds on the emptiest hill, 1.6 per km2, had no more kidney fat than on the fullest, 34. So level weight is no proven fault, and hinds' weight against number of deer cannot judge, for we hold no numbers of it.
+
+**The ground.** On the ground made for Rum (weald's plants, greens, heath and wet apart in cells of 100 m) the same seven bodies lose half or more in 1.2 winters of 100, on the even ground in 3.1. There each cell of 250 m holds all three kinds alike, so there is no best patch to go first and no poor one to fall back on, and it all gives out in one year.
+
+**Runs**, the 14 bodies of 95, each against today's deer on the same ground:
+- A: the stand-in's own food, weather and growth, but in patches of 100 m (`patches=1`), 50 years, two seeds. It tells patches from plants.
+- B: Rum's ground, 100 years, one seed.
+
+**Marks.** A: half or more lost no more than half as often as on the even ground (4.3 in 100): then it is the patches. B: no more often than today's deer there, and in no more than 1.4 winters of 100; and no more herds die out than of today's.
+
+*Told:* A 1.5 to 2.5, in doubt; B 1.0 to 1.6 for 0.8 to 1.4 of today's, a tie. Mark 6 of 93 stays failed on the ground it named, whatever comes: palimpsest's cells are even ones, so if it is the patches, what has to be told apart is the grasses within a cell.
+Cost: rung 3, 15 min on the box, 0 gpu-min, 0.1 GB, 14 paired bodies.

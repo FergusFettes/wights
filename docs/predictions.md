@@ -3151,3 +3151,12 @@ The floor moves it ten times as much. So neither wood is mended by the name: Pol
 - *For the trees the two errors pull apart.* In winter bramble would shield them far more than `browse.counted` with a liking of one has it, which is called the low end of what trees lose: **where bramble stands in winter that may not be low enough.** From spring to autumn it would shield them hardly at all. How a year comes out is not known.
 - *Under weald's oak* there is 34 kg per ha of grass and herb in January and 1,711 of bramble: at grass's pull nearly all of the winter's floor food would be bramble, far past what the trial saw.
 - Three tame hinds on one day, with 640 kg of grass beside them, set no rule. To build it bramble must be a food of its own, with a pull by season, tried from half to twice of live grass's in winter and a tenth of it else.
+
+## 122. Shot by sex and age, or taken by lot (forecast)
+
+Orch's word: build shooting by sex and age. `shoot` takes stags before October and hinds before December, each down to a number per km2 of a year and over; grown stags (5 years) are `prime` times as likely to be next; a shot hind's calf of the year goes with her. **No bag by sex and age is held, so every number in it is assumed, and so is the number left standing.** `hold`, by lot, stays as it was.
+
+A look at what it changes, not a test against anything real: the stand-in's made-up 25 km2, working body, today's deer (which bite two days' worth), 25 years, the last 15 read, three seeds. Arms: by lot at 5 per km2, calves counted; 2 hinds and 2 stags, prime 3 and 1; 3 hinds and 1 stag, prime 3.
+
+*Told.* (a) Every arm stands at its number each December in nine years of ten. (b) Twig eaten per deer is within a tenth of by-lot's at 2 and 2: so for the trees the count matters and not who is shot. (c) 3 and 1 gives about half as much again to shoot as 2 and 2, for hinds make the calves. (d) Prime 3 leaves fewer grown stags than prime 1, by a third or so. (e) If a herd falls below its number for want of calves, the setting is too low a herd to shoot at all, and is said.
+Cost: rung 1, under 3 min, 3 cores.

@@ -329,13 +329,21 @@ rules:
     how: weald e6bec75; the stand-in's woods count as heath
     numbers: {30: years weald's plants grow first, 2000.0: mm of rain, 1.0e-30: guard, 0.95: most lost in a month, 0.45: digestible where weald has none standing, 0.3: digestible dead where none stands, 0.15: least digestible, 0.85: most digestible, 0.75: gut room of heather}
   a herd held at a number:
-    code: [held.hold]
+    code: [held.hold, held._take, held._lot, held._left]
     equation: 'once a year, at the end of October, animals taken at random, each with the same chance, until the number stands'
     status: prior
     cite: []
     read: none
     how: a stand-in for wolves and hunters; real ones choose by age, sex and place
     numbers: {15485863: apart for the taking, 100: ha in a km2}
+  hinds and stags shot each to a number:
+    code: [held.shoot]
+    equation: 'stags before October and hinds before December, of a year and over, until the number of each stands; the next taken by lot, weight prime for a stag of 5 years or more, 1 for all others; a shot hind''s calf of the year goes with chance calf_too'
+    status: prior
+    cite: []
+    read: none
+    how: no bag by sex and age is held. Both numbers left, prime (1 to 10) and calf_too (0 to 1) are settings, to be set on real bags; no place, no choice by weight, no wounding, no fear of the gun
+    numbers: {3.0: times as likely a grown stag is taken, 1.0: chance that the calf goes too, 5: years at which a stag is grown}
   food on small trees:
     code: [browse.within, browse.offer]
     equation: 'BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each'

@@ -9,6 +9,7 @@ class Species(NamedTuple):
     keep_winter: float = 0.50
     thrift: float = 0.375  # share of upkeep a deer with no fat does without
     thrift_fat: float = 0.06  # fat share from which it spends in full
+    keep_least: float = 0.0  # MJ; no thinness takes upkeep under this
     gut: float = 59.0  # g organic matter of food with 0.45 digestible, mean over the year
     gut_swing: float = 13.0
     gut_quality: float = 0.58  # how much faster better food passes
@@ -19,6 +20,8 @@ class Species(NamedTuple):
     full: float = 920.0  # kg/ha of a food from which there is plenty
     leave: float = 20.0  # kg/ha that cannot be bitten off
     sward: float = 0.0  # live and dead grass are eaten together, bitten by all that stands, live this many times as readily as its weight; 0: each as if it stood alone
+    sward_june: float = 0.0  # the same at midsummer, when live stands clear of dead; between the two by the sun. 0: as `sward` all year
+    heath_days: float = 0.0  # with `sward`: share of midwinter days on which a deer goes to heath too and eats heather and grass each by its worth; none at midsummer
     twig_half: float = 5.0  # kg/ha of browse within reach at which half as much is bitten as where there is plenty
     twig_mix: float = 0.6  # weight of browse in a mixed diet, beside food of equal worth
     heath_mix: float = 0.0  # the same for heather; 0: only when better food runs out

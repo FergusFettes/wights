@@ -44,7 +44,7 @@ def live(body, draw):
     weather = tiree() | {(1986, m): AIR[m] for m in range(12)}
     s, p = build(draws()[draw])
     f = fields(body)
-    s = s._replace(frail=s.frail * f.pop("frail_x", 1.0))
+    s = s._replace(**{k[:-2]: getattr(s, k[:-2]) * f.pop(k) for k in list(f) if k.endswith("_x")})  # frail_x, keep_winter_x: the draw's own, times that
     p = replace(p, **{k: f.pop(k) for k in list(f) if k in vars(p)})  # a field of the supply, patch say, may be named too
     sq = WealdPlants(5000.0, 100.0, draw % 5, p, weather)
     h = Herd(sq.land, sq.standing(5), draw % 5, 12 * 1974 + 5, s._replace(**f))

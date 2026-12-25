@@ -8,8 +8,8 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
-| rules | 6 | 3 | 13 | 18 | 6 | 46 |
-| constants | 12 | 33 | 28 | 62 | 22 | 157 |
+| rules | 6 | 3 | 13 | 19 | 6 | 47 |
+| constants | 12 | 33 | 30 | 63 | 22 | 160 |
 | tables | 4 | 6 | 9 | 15 | 12 | 46 |
 
 ## Red deer, `species.py`
@@ -20,6 +20,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `keep_winter` | 0.5 |  | adapted, as another quotes it | 0.45 to 0.57 | simpson1978, fennessy1981, arnold2004 | 0.45 to 0.55 in chambers, 0.57 in pens; moved from 0.45 to 0.50 after seeing herds |
 | `thrift` | 0.375 | share of upkeep a deer with no fat does without | adapted, as another quotes it | 0.20 to 0.45 | coughenour | elk in poor condition; added after seeing herds crash |
 | `thrift_fat` | 0.06 | fat share from which it spends in full | assumed |  |  | half the fat of a good autumn |
+| `keep_least` | 0.0 | MJ; no thinness takes upkeep under this | adapted, abstract only | 0, or 0.30 | arnold2004 | off; 0.30 is a free deer at its winter lowest, heart rate 60% under the summer peak, taken off keep_summer |
 | `gut` | 59.0 | g organic matter of food with 0.45 digestible, mean over the year | published, read there | x 0.9 to 1.1 | milne1978 | 38 to 46 in midwinter on hill grass, 82 in July on pellets |
 | `gut_swing` | 13.0 |  | published, read there | x 0.9 to 1.1 | milne1978 | same tables |
 | `gut_quality` | 0.58 | how much faster better food passes | published, read there |  | milne1978 | same tables |
@@ -30,6 +31,8 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `full` | 920.0 | kg/ha of a food from which there is plenty | published, as another quotes it | 600 to 1900 | wickstrom1984, hudson1986, coughenour | elk; farm deer are said to need more |
 | `leave` | 20.0 | kg/ha that cannot be bitten off | assumed |  |  | stubble that cannot be bitten |
 | `sward` | 0.0 | live and dead grass are eaten together, bitten by all that stands, live this many times as readily as its weight; 0: each as if it stood alone | adapted, as another quotes it | 0, or 1 to 13 | grant1985, hodgson1991, fraser1994 | a switch, off; sheep 2.6 and 3.2 in late autumn, 13 in May; red deer stags 3.1 to 7.9, May to September; cattle 1 to 4.8; none under 900 kg live per ha, none in winter |
+| `sward_june` | 0.0 | the same at midsummer, when live stands clear of dead; between the two by the sun. 0: as `sward` all year | adapted, as another quotes it | 0, or 4 to 13 | grant1985, hodgson1991, fraser1994 | off; red deer stags 3.1 to 7.9 from May to September, sheep 13 in May; the slide by the sun is assumed |
+| `heath_days` | 0.0 | with `sward`: share of midwinter days on which a deer goes to heath too and eats heather and grass each by its worth; none at midsummer | assumed | 0 to 1 |  | off; at 1 heather is some 0.24 of what is eaten November to May on the ground made for Rum, 0.22 measured in winter and spring (staines1978) |
 | `twig_half` | 5.0 | kg/ha of browse within reach at which half as much is bitten as where there is plenty | assumed | 1 to 20 |  | a deer walks straight from plant to plant, so twigs run short only at a few kg/ha |
 | `twig_mix` | 0.6 | weight of browse in a mixed diet, beside food of equal worth | fitted, read there | 0.35 to 1.0 | dzieciolowski1967 | 0.5 to 0.7 is nearest to trees and shrubs in the diet by season |
 | `heath_mix` | 0.0 | the same for heather; 0: only when better food runs out | fitted, read there | 0 to 4 | cuartas2000, jayakody2011 | 0, off: with 2 or 4 herds starve; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June |
@@ -245,7 +248,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | Rule | As | Numbers | Kind | From | Note | Where |
 |---|---|---|---|---|---|---|
 | chance keyed by animal and day | u = hash(seed, animal, day, use); normal chances by Box and Muller | 30 shift; 27 shift; 31 shift; 11 shift; 10723151780598845931 multiplier; 13787848793156543929 multiplier; 11400714819323198485 golden-ratio step; 15111065706836454659 step by day; 64 uses a day; 9.0072e+15 2 to the 53 | published |  | SplitMix64's finisher and the golden-ratio step, public domain; no result hangs on which hash is used | `engine._mix`, `engine.draw`, `engine._pair`, `passing.child`, `herd.Herd.digest` |
-| uses of chance in a month | use k of draw(seed, animal, day, k) | 32 second place over water; 40 death; 41 young home; 42 young home; 43 rut day; 44 rut day; 45 conceives; 46 day of leaving; 47 how far; 48 which way; 51 far leaver at water; 56 birth weight; 57 birth weight; 58 sex; 60 size and upkeep; 61 size and upkeep; 62 drowns; 64 leaves; 65 dies on the way; 66 how far; 67 which way; 7919 apart for water; 104729 apart for trips | assumed |  | names of draws, no more than labels | `engine.month`, `engine.built`, `engine._trip` |
+| uses of chance in a month | use k of draw(seed, animal, day, k) | 32 second place over water; 33 a day on heath; 40 death; 41 young home; 42 young home; 43 rut day; 44 rut day; 45 conceives; 46 day of leaving; 47 how far; 48 which way; 51 far leaver at water; 56 birth weight; 57 birth weight; 58 sex; 60 size and upkeep; 61 size and upkeep; 62 drowns; 64 leaves; 65 dies on the way; 66 how far; 67 which way; 7919 apart for water; 104729 apart for trips | assumed |  | names of draws, no more than labels | `engine.month`, `engine.built`, `engine._trip` |
 | calendar | sun = cos(2 pi (day - 172) / 365) | 365 days in a year; 172 21 June; 30 days in a month; 30.4 days in a month; 1e-15 guard against rounding up; 1e+300 no place yet | published |  | years of 365 days; midsummer on 21 June | `engine.month`, `engine._trip`, `herd.day_of`, `herd.Herd.years`, `start.founders`, `edge.arrivals`, `passing.up` |
 | size of an animal for life | lean top x exp(build z) |  | measured, read there | albon1983 | spread inferred from milk hinds' weights on four hills; not inherited, which is assumed. Off by default | `engine.built` |
 | water on the way | widest water on the straight way; none if a way round on land is no longer than round_m | 15 place in the store of answers; 16 place in the store; 256 place in the store | measured, read there | norwaygps, n250 | the way the tracks' crossings were counted, so the willingness holds for it | `engine.over`, `engine.nearest`, `engine.width` |
@@ -289,4 +292,5 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | who is bitten | share bitten = 1 - exp(-choice x pressure), pressure such that it adds up to what was eaten | 60.0 bisections, and the pressure past which nothing is left | assumed |  | the usual form of bites falling at random; what is eaten of browse in all comes from the herd | `browse.split` |
 | what a held herd takes from 1 km2 | eaten = offer x (1 - exp(-q (1 + more x floor x crowns / 1000) x deer (grass + pull) / (grass round about + pull) / (offer + c))) |  | fitted |  | to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch | `browse.taken`, `browse.known`, `browse.counted` |
 | grass and its dead bitten as one stand | bite of the stand = bite x (all that stands - leave) / (full - leave); live part of what is eaten = sward x live / (sward x live + dead) |  | adapted, as another quotes it | grant1985, hodgson1991 | off by default; the form is the librarian's, on nine diets | `engine._sward` |
+| a day on heath | heather in the gut = h x worth of heather / (h x worth of heather + g x worth of grass), at least 1 - g; h and g the shares of a gut that can be bitten; on heath_days x (1 - sun) / 2 of days |  | assumed |  | off by default; no liking for either beyond what a gut of it is worth | `engine._heath` |
 | what bites do | growth lost = share bitten; killed = KILL x share; seedlings through = exp(-SEEDLING_DEATH x years more) x (1 - KILL x share)^years, years = SEEDLING_YEARS / (1 - share) | 0.98 most by which a seedling is held back in a year | adapted, read there | harmergill2000, kirkland2026, tanentzap2013 | seedlings with every new shoot cut hardly thickened and died 0.03 to 0.05 a year faster; straight lines between none and all are assumed, and so is the wait of a seedling held back | `browse.effect` |

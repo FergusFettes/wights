@@ -20,7 +20,7 @@ rules:
     cite: []
     read: none
     how: names of draws, no more than labels
-    numbers: {32: second place over water, 40: death, 41: young home, 42: young home, 43: rut day, 44: rut day, 45: conceives, 46: day of leaving, 47: how far, 48: which way, 51: far leaver at water, 56: birth weight,
+    numbers: {32: second place over water, 33: a day on heath, 40: death, 41: young home, 42: young home, 43: rut day, 44: rut day, 45: conceives, 46: day of leaving, 47: how far, 48: which way, 51: far leaver at water, 56: birth weight,
               57: birth weight, 58: sex, 60: size and upkeep, 61: size and upkeep, 62: drowns, 64: leaves, 65: dies on the way, 66: how far, 67: which way, 7919: apart for water, 104729: apart for trips}
   calendar:
     code: [engine.month, engine._trip, herd.day_of, herd.Herd.years, start.founders, edge.arrivals, passing.up]
@@ -358,6 +358,13 @@ rules:
     cite: [grant1985, hodgson1991]
     read: secondhand
     how: off by default; the form is the librarian's, on nine diets
+  a day on heath:
+    code: [engine._heath]
+    equation: 'heather in the gut = h x worth of heather / (h x worth of heather + g x worth of grass), at least 1 - g; h and g the shares of a gut that can be bitten; on heath_days x (1 - sun) / 2 of days'
+    status: prior
+    cite: []
+    read: none
+    how: off by default; no liking for either beyond what a gut of it is worth
   what bites do:
     code: [browse.effect]
     equation: 'growth lost = share bitten; killed = KILL x share; seedlings through = exp(-SEEDLING_DEATH x years more) x (1 - KILL x share)^years, years = SEEDLING_YEARS / (1 - share)'
@@ -377,6 +384,7 @@ constants:
   default_read: {species.Species: none, coarse.Leaving: none, reluctance.Water: none, standin.Supply: none}
   species.keep_summer: {status: published, read: source, cite: [haggarty1998, fennessy1981], range: '0.63 to 0.80', how: 'five free hinds, doubly labelled water; low end stags fed outdoors'}
   species.keep_winter: {status: adapted, read: secondhand, cite: [simpson1978, fennessy1981, arnold2004], range: '0.45 to 0.57', how: '0.45 to 0.55 in chambers, 0.57 in pens; moved from 0.45 to 0.50 after seeing herds'}
+  species.keep_least: {status: adapted, read: unread, cite: [arnold2004], range: '0, or 0.30', how: 'off; 0.30 is a free deer at its winter lowest, heart rate 60% under the summer peak, taken off keep_summer'}
   species.thrift: {status: adapted, read: secondhand, cite: [coughenour], range: '0.20 to 0.45', how: 'elk in poor condition; added after seeing herds crash'}
   species.thrift_fat: {status: prior, read: none, cite: [], range: '', how: 'half the fat of a good autumn'}
   species.gut: {status: published, read: source, cite: [milne1978], range: 'x 0.9 to 1.1', how: '38 to 46 in midwinter on hill grass, 82 in July on pellets'}
@@ -389,6 +397,8 @@ constants:
   species.full: {status: published, read: secondhand, cite: [wickstrom1984, hudson1986, coughenour], range: '600 to 1900', how: 'elk; farm deer are said to need more'}
   species.heath_mix: {status: fitted, read: source, cite: [cuartas2000, jayakody2011], range: '0 to 4', how: '0, off: with 2 or 4 herds starve; 4 meets heather in Cairngorm dung in April and the grass in two mosaic trials in June'}
   species.sward: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, fraser1994], range: '0, or 1 to 13', how: 'a switch, off; sheep 2.6 and 3.2 in late autumn, 13 in May; red deer stags 3.1 to 7.9, May to September; cattle 1 to 4.8; none under 900 kg live per ha, none in winter'}
+  species.sward_june: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, fraser1994], range: '0, or 4 to 13', how: 'off; red deer stags 3.1 to 7.9 from May to September, sheep 13 in May; the slide by the sun is assumed'}
+  species.heath_days: {status: prior, read: none, cite: [], range: '0 to 1', how: 'off; at 1 heather is some 0.24 of what is eaten November to May on the ground made for Rum, 0.22 measured in winter and spring (staines1978)'}
   species.twig_half: {status: prior, read: none, cite: [], range: '1 to 20', how: 'a deer walks straight from plant to plant, so twigs run short only at a few kg/ha'}
   species.twig_mix: {status: fitted, read: source, cite: [dzieciolowski1967], range: '0.35 to 1.0', how: '0.5 to 0.7 is nearest to trees and shrubs in the diet by season'}
   species.leave: {status: prior, read: none, cite: [], range: '', how: 'stubble that cannot be bitten'}

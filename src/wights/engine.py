@@ -171,8 +171,8 @@ def _feed(a, b, K, order, share, worth, fill, able):
 
 
 @njit(cache=True)
-def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha):
-    """Grass and the litter it dies into eaten as one food, live and dead in every mouthful: how fast by all that stands, live picked s.sward times as readily as its weight. It takes the place of its first kind, whose number is returned; part is each kind's share of the gut it fills."""
+def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, w):
+    """Grass and the litter it dies into eaten as one food, live and dead in every mouthful: how fast by all that stands, live picked w times as readily as its weight. It takes the place of its first kind, whose number is returned; part is each kind's share of the gut it fills."""
     stand, picked, first = 0.0, 0.0, -1
     for k in range(K):
         part[c, k] = 0.0
@@ -180,7 +180,7 @@ def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twi
             first = k if first < 0 else first
             x = stock[c, k] * 1e-6 / ha
             stand += x
-            part[c, k] = x * (s.sward if into[k] >= 0 else 1.0)
+            part[c, k] = x * (w if into[k] >= 0 else 1.0)
             picked += part[c, k]
             share[c, k] = worth[c, k] = 0.0
     if picked <= 0:
@@ -195,6 +195,20 @@ def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twi
     share[c, first] = s.bite * gut * max(0.0, min(1.0, (stand - s.leave) / (s.full - s.leave)))
     order[c] = np.argsort(-worth[c])
     return first
+
+
+@njit(cache=True)
+def _heath(a, b, share, worth, fill, able, g, h):
+    """A day on heath: grass g and heather h, each from the better of the two places, by what a gut of it is worth and how much of a gut can be bitten."""
+    y, z = 0 if share[a, g] >= share[b, g] else 1, 0 if share[a, h] >= share[b, h] else 1
+    at, on = (a, b)[y], (a, b)[z]
+    grass, heather = min(1.0, share[at, g] * able), min(1.0, share[on, h] * able)
+    if grass * heather <= 0:
+        return
+    v = heather * worth[on, h]
+    x = min(heather, max(1 - grass, v / (v + grass * worth[at, g])))
+    fill[:] = 0.0
+    fill[z, h], fill[y, g] = x, min(grass, 1 - x)
 
 
 @njit(cache=True)
@@ -372,7 +386,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     share[c, k] = s.bite / per_gut[c, k] * stock[c, k] * 1e-6 / (stock[c, k] * 1e-6 + s.twig_half * ha)
                 asked[c, k] = 0
             if s.sward > 0:
-                first = _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha)
+                first = _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, s.sward * ((s.sward_june or s.sward) / s.sward) ** (0.5 + 0.5 * sun))
         # bodies as they stand this morning
         sires[:] = 0
         for i in range(n):
@@ -402,7 +416,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 if years >= s.rut_age and s.rut_from <= doy < s.rut_to:
                     g *= s.rut_eat
             G[i] = g
-            base[i] = keep * (1 - s.thrift * (1 - min(1.0, fs / s.thrift_fat)))
+            base[i] = max(min(keep, s.keep_least), keep * (1 - s.thrift * (1 - min(1.0, fs / s.thrift_fat))))
             if s.vary > 0:
                 a, b = _pair(draw(seed, ident[i], 0, 60), draw(seed, ident[i], 0, 61))
                 base[i] *= np.exp(s.vary * a)
@@ -483,7 +497,8 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 score = _feed(bc, c, K, order, share, worth, fill, able * half) * G[i] - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
                 if score > alone:
                     alone, c2 = score, c
-            if s.heath_mix > 0 and h >= 0 and away_at < 0:  # a mixed diet: the second place is the best heather it thought of
+            heath = first >= 0 and h >= 0 and draw(seed, ident[i], day, 33) < s.heath_days * (0.5 - 0.5 * sun)
+            if (s.heath_mix > 0 or heath) and h >= 0 and away_at < 0:  # a mixed diet: the second place is the best heather it thought of
                 for q in range(s.looks + 1):
                     c = look[q]
                     if c < 0 or share[c, h] <= max(share[bc, h], share[c2, h]):
@@ -536,6 +551,9 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 _early(a, b, K, order, share, per_gut, fill, able, max(all_a, all_b) * 1e-6 / ha, h)
             if s.heath_mix > 0 and h >= 0:
                 _browse(a, b, K, share, worth, fill, able, s.heath_mix, h)
+            who = i if mother[i] < 0 else mother[i]  # young go with her
+            if first >= 0 and h >= 0 and draw(seed, ident[who], day, 33) < s.heath_days * (0.5 - 0.5 * sun):
+                _heath(a, b, share, worth, fill, able, first, h)
             if twig >= 0:
                 _browse(a, b, K, share, worth, fill, able, s.twig_mix, twig)
             if first >= 0:  # the stand's mouthfuls, by kind

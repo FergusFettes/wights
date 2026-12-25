@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from wights import RED_DEER, Herd
-from wights.engine import _sward
+from wights.engine import _heath, _sward
 from wights.standin import Square
 from wights.start import founders
 
@@ -15,7 +15,7 @@ def stand(live, dead, sward=3.0):
     share, worth, order, part = np.ones((1, K)), np.ones((1, K)), np.zeros((1, K), np.int64), np.zeros((1, K))
     per_gut, digest = np.array([[60.0, 50.0, 55.0]]), np.array([[0.6, 0.38, 0.45]])
     s = RED_DEER._replace(sward=sward)
-    first = _sward(0, K, (np.array([[live, dead, 500.0]]) * 1e6).astype(np.int64), share, worth, order, per_gut, digest, part, np.array([1, -1, -1]), 2, -1, s, 1.0)
+    first = _sward(0, K, (np.array([[live, dead, 500.0]]) * 1e6).astype(np.int64), share, worth, order, per_gut, digest, part, np.array([1, -1, -1]), 2, -1, s, 1.0, sward)
     return first, share[0], worth[0], part[0], per_gut[0], digest[0]
 
 
@@ -51,3 +51,32 @@ def test_a_herd_eats_dead_with_the_live():
 
     assert dead_share(3.0) > max(0.2, 2 * dead_share(0.0))
     assert dead_share(3.0) > dead_share(10.0)
+
+
+def test_a_heath_day_shares_by_worth():
+    share, worth, fill = np.array([[1.0, 0, 0], [0, 0, 1.0]]), np.array([[0.4, 0, 0], [0, 0, 0.3]]), np.zeros((2, 3))
+    _heath(0, 1, share, worth, fill, 1.0, 0, 2)
+    assert fill[1, 2] == pytest.approx(3 / 7) and fill[0, 0] == pytest.approx(4 / 7)
+    _heath(0, 1, share * [0.3, 0, 1], worth, fill, 1.0, 0, 2)  # little grass can be bitten: heather fills the rest
+    assert fill.sum() == pytest.approx(1.0)
+
+
+def test_thinness_does_not_take_upkeep_under_the_floor():
+    def kept(least):
+        sq = Square(3000.0, 100.0, 1)
+        h = Herd(sq.land, sq.standing(0), 1, species=RED_DEER._replace(keep_winter=0.35, keep_least=least))
+        founders(h, 60, seed=1)
+        h.a["fat"][:] = 0
+        h.step(sq.food(h.month, h.standing))
+        return h.books()["keep"]
+
+    assert kept(0.30) > 1.05 * kept(0.0) and kept(1e-9) == kept(0.0)
+
+
+def test_heather_is_eaten_in_winter_and_not_in_june():
+    sq = Square(3000.0, 100.0, 1)
+    h = Herd(sq.land, sq.standing(0), 1, species=RED_DEER._replace(one_day=1, sward=3.0, sward_june=8.0, heath_days=1.0, keep_winter=0.35, keep_least=0.30))
+    founders(h, 60, seed=1)
+    e = [h.step(sq.food(h.month, h.standing)).eaten.sum((0, 1)) for _ in range(7)]
+    heather = [x[2] / x.sum() for x in e]
+    assert heather[0] > 0.2 and heather[6] < 0.1

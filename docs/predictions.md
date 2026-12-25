@@ -2287,3 +2287,33 @@ Cost: seconds of weald's year with and without, one thread, turn about, least of
 
 What it does not say: seed of every kind fell everywhere and nothing spread, on landsim's ground at 5 deer per km2, 300 years. Mark 1 is a weak one, for two seeds of `middle` differ by 0.03 to 0.09 while the same seed in two arms shows 0.002; that is why the second mark is told beside it.
 Cost: rung 1, 30 min on two laptop slots, 0 gpu-min, 1 GB, 6 seeds.
+
+## 93. The winter: what hinds eat on heath and dead grass, and what a winter day costs them (forecast)
+
+**What was wrong, in one look** (`scripts/winter_hinds.py`, body 3, one day's biting, live and dead in one mouthful at w = 3): hinds go from 190 to 9 in five years; with winter upkeep cut by 0.3 they go from 190 to 227. The food was not the fault. Penned deer ate 0.24 to 0.31 MJ per kg^0.75 a day of such food in December and January, as much as they wanted (Milne 1978), and ours get the same. **The fault is what ours spend: 0.50 at midwinter.** 90 took that 0.50 as known when it reckoned what real hinds must have eaten, so its 0.44 to 0.49 was the fault given back.
+
+What says less: free deer in winter are 60 % under their summer peak by heart rate, which is 0.30 (Arnold et al. 2004, abstract); 15 hinds of the same place slowed from 65 to 70 beats in May to 40 in winter whatever they were fed, and more when fed less (Turbill et al. 2011, by a news page and the abstract; both copies of the paper refused me); stags held on 0.53 MJ of total energy lost little (Suttie 1983). What says more: 0.45 to 0.57 in chambers and pens. **Nobody has measured it in hinds on a hill, so it is fitted, between 0.30 and 0.57.**
+
+**The rule**, all of it off by default:
+- `one_day=1`; `sward=3` in winter, sliding to `sward_june=8` at midsummer (deer 3.1 to 7.9, sheep 13 in May).
+- `heath_days=1`: on heath days, every day at midwinter and none in June, a deer goes to heath too and eats heather and grass each by what a gut of it is worth. No number is fitted: 1 was tried beside 0.5, and gives heather 0.24 of November to May's food; on Rum 0.22.
+- `keep_least=0.30`: the saving of thin deer takes none under the lowest measured.
+- **`keep_winter_x`, the one fitted number:** each body's own winter upkeep times it, at 0.6, 0.7, 0.8, 0.9.
+
+**Fitted on** hinds shot by month on Rum (Mitchell 1976), what is left in April and May of November's weight: with a calf 0.87 by live weight, 0.96 by carcase and fat; without, 0.84 and 0.84. So 0.915 (0.87 to 0.96) and 0.84 (0.80 to 0.88). Six bodies (3 6 12 21 31 39), the middle one; the value whose two misses are least together, the higher one if they are within 0.01.
+
+**Judged on** Rum's open years to 1985, 18 bodies, no more fitting:
+
+| mark | asked |
+|---|---|
+| 1. a year old, of those born | within 0.10 of 0.61 |
+| 2. calves' winter, first three | within 0.05 of 0.87 |
+| 3. prime hinds' worst winter | 0.87 or more (Rum 0.92) |
+| 4. hinds over ten years, middle body | x1.0 or more (Rum x2.22) |
+| 5. hinds on greens, January to March | 0.18 to 0.38 (0.28) |
+| 6. left alone, `scripts/limit.py` | half or more lost in no more than 1.4 winters of 100, as today |
+
+It holds if 3, 4 and 6 pass. The 18 bodies were picked with twice the biting. If it holds in the middle body and more than 6 of 18 die down to under half, the bodies are picked anew once by the rule in use (hinds when few grow by 0.144 a year, all 40), nothing else read.
+
+*Told:* fitted 0.7, so 0.35 at midwinter. Then 1: 0.62. 2: 0.84. 3: 0.85, just fails. 4: x1.0, on the edge; 6 to 9 bodies die down. 5: passes. 6: fewer heavy losses, 0.5 to 1.4, as upkeep that can fall leaves less to be short of.
+Cost: rung 3, 25 min on the laptop and the box, 0 gpu-min, 0.1 GB, 18 paired bodies, two seeds at the limit.

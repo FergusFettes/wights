@@ -1,0 +1,47 @@
+"""What hinds lose from November to spring on Rum's ground, against those shot there (Mitchell 1976), with what they eat, 1974 to 1978 (docs/predictions.md 93).
+uv run --with "weald @ git+file://weald@28d4b57" python scripts/winter_hinds.py DRAW [field=value ...]"""
+
+import json
+import sys
+
+import numpy as np
+
+sys.path[:0] = ["checks", "scripts"]
+from joint import build, draws, tiree
+from rum import BODY
+
+from wights import Herd
+from wights.start import founders
+from wights.wealdplants import WealdPlants
+
+draw = int(sys.argv[1])
+more = {k: float(v) for k, v in (a.split("=") for a in sys.argv[2:])}
+s, p = build(draws()[draw])
+s = s._replace(**BODY["working"])
+s = s._replace(**{k[:-2]: v * getattr(s, k[:-2]) if k.endswith("_x") else v for k, v in more.items() if k.endswith("_x")}, **{k: v for k, v in more.items() if not k.endswith("_x")})
+sq = WealdPlants(5000.0, 100.0, draw % 5, p, tiree())
+h = Herd(sq.land, sq.standing(5), draw % 5, 12 * 1974 + 5, s)
+founders(h, 430, draw % 5, 88 / 206)
+kind = sq.frac.argmax(-1).ravel()  # 0 greens, 1 heath, 2 wet
+kg, fat, food, place, numbers = [], [], [], [], []
+for t in range(12 * 5):
+    m, a = h.month % 12, h.a
+    f = (a["sex"] == 0) & (h.years >= 4) & (h.years < 11)
+    if m == 10:  # with a calf at foot or without, as shot in November
+        milk, yeld = a["ident"][f & (a["calf"] >= 0)], a["ident"][f & (a["calf"] < 0)]
+    if m in (10, 1, 2, 4) and t > 4:
+        kg.append((m, *(h.kg[np.isin(a["ident"], w)].mean() for w in (milk, yeld))))
+        fat.append((m, *(h.fat_share[np.isin(a["ident"], w)].mean() for w in (milk, yeld))))
+    if m == 5:
+        numbers.append(int(((a["sex"] == 0) & (h.years >= 1)).sum()))
+    fd, w = sq.food(h.month, h.standing), (h.kg**0.75).sum()
+    where = np.bincount(kind[a["cell"][(a["sex"] == 0) & (h.years >= 1)]], minlength=3)
+    o = h.step(fd)
+    e = o.eaten.sum((0, 1))
+    if t > 4:
+        food.append((m, *(e / e.sum()), e.sum() * 1000 / 30.4 / w, (o.eaten * fd.digest).sum() / e.sum()))
+        place.append((m, *(where / max(where.sum(), 1))))
+by = lambda rows, ms: np.nanmean([r[1:] for r in rows if r[0] in ms], 0)  # noqa: E731
+out = dict(draw=draw, more=more, kg_nov=by(kg, [10]), left={m: by(kg, [m]) / by(kg, [10]) for m in (1, 2, 4)}, fat_nov=by(fat, [10]), fat_may=by(fat, [4]),
+           winter=by(food, [11, 0, 1, 2]), spring=by(food, [3, 4]), summer=by(food, [5, 6, 7]), greens=by(place, [0, 1, 2])[0], hinds=[*numbers, int(((h.a["sex"] == 0) & (h.years >= 1)).sum())])  # fmt: skip
+print(json.dumps(out, default=lambda x: [round(float(v), 3) for v in x]))

@@ -2592,3 +2592,19 @@ Orch's lead: Poland's deer took near half the winter from dwarf shrubs, ours 0.1
 
 *Told:* 5: 0.35, too much, FAILS. 1 to 4 pass, 3 at 0.90. 6: 8 to 12 winters for 17, passes. It could go as in 47 again, for grass on heath is still shaded: one chance in three that the short start stops it.
 Cost: rung 3, 5 min for the short start, 60 in all on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.
+
+**What happened, 102: the herds hold; mark 3 FAILS by 0.01, the rest pass.**
+
+| mark | asked | 97 | got | told | |
+|---|---|---|---|---|---|
+| 1. a year old, of those born | 0.51 to 0.71; Rum 0.61 | 0.62 | 0.63 (0.44 to 0.83) | passes | passes |
+| 2. calves' winter, first three | 0.82 to 0.92; Rum 0.87 | 0.89 | 0.88 (0.74 to 0.99) | passes | passes |
+| 3. prime hinds' worst winter | 0.87; Rum 0.92 | 0.88 | **0.86** (0.65 to 0.97) | 0.90 | FAILS by 0.01; 97's 0.88 was as much a tie |
+| 4. hinds over ten years | x1.0 to x2.7; Rum x2.22 | x1.85 | x1.74 (0.54 to 2.77) | passes | passes |
+| 5. heather, November to May | 0.15 to 0.32; Rum 0.22 | | 0.20 (0.17 to 0.25) | 0.35 | passes |
+| 6. Rum's ground, 100 years, heavy winters | fewer than 17, range under 0 | 17 in 1,344 | **4 in 1,344**; 0.93 fewer a herd (0.29 to 1.71) | 8 to 12 | passes |
+
+None of 14 dies out; the least ends at 14 deer per km2. The worst winter a herd meets takes 0.16 to 0.56 of it, for 0.23 to 0.90. So the crashes were mostly a want of food that stands: heather stood at a quarter of what is measured and died back all winter. Shot hinds are still met: with a calf 0.89, 0.85, 0.86 left in February, March and May (Rum 0.90, 0.87, 0.87), without 0.91, 0.87, 0.84 (0.86, 0.85, 0.84), though `keep_winter` was fitted before.
+
+**Against it.** Over ten years on Rum the gain does not show: the worst body's prime hinds are better (0.65 for 0.47), the middle one is not. Herds left alone now stand high, a middle of 28 deer per km2 and five of 14 over 50, where Rum's levelled near 27. Calves dead at 13 hinds per km2 are still 0.28 for 0.21, the rate being 97's. That greens carry no heather is assumed, and the bodies were picked under the old heather. Even ground has the stand-in's food and is not touched by this.
+

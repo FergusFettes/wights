@@ -394,12 +394,20 @@ rules:
     read: none
     how: to our own fine herds, nothing measured outside; middle 13 to 20 % low on Breckland, 32 % low on Rannoch
   grass and its dead bitten as one stand:
-    code: [engine._sward, engine._ranked, engine._bitten, engine._thin]
+    code: [engine._sward, engine._ranked]
     equation: 'bite of the stand = bite x (all that stands - leave) / (full - leave); live part of what is eaten = sward x live / (sward x live + dead)'
     status: adapted
     cite: [grant1985, hodgson1991]
     read: secondhand
     how: off by default; the form is the librarian's, on nine diets
+  thin grass by measured curves:
+    code: [engine._bitten, engine._thin]
+    equation: 'share of a full day = B / (B + half) for elk; (1 - exp(-0.00151 B)) (1 + 0.6 exp(-1.35 (0.00112 B)^2)) for sheep; B / 1577 for red deer; live and dead together no more than the whole stand gives'
+    status: published
+    cite: [hudson1986, freer1997, heydon1993]
+    read: secondhand
+    how: off by default; taken by the librarian, 25 December 2026
+    numbers: {0.00151: per kg/ha, 0.6: most added by longer grazing, 1.35: its fall, 0.00112: per kg/ha, 1577.0: "kg/ha at which the line through 51 g at 701 kg reaches 115 g"}
   feeding under snow:
     code: [engine.under_snow]
     equation: 'speed against bare ground = out + (1 - out) / (1 + snow_slow x cm) / (1 + exp((cm - snow_dig) / snow_soft)); out = share of the plant above the snow, none for grass'

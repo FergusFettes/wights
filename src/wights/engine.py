@@ -186,6 +186,7 @@ def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twi
             picked += part[c, k]
             share[c, k] = worth[c, k] = 0.0
     if picked <= 0:
+        order[c] = np.argsort(-worth[c])  # grass is worth nothing here, so it goes behind the rest
         return first
     gut = 0.0
     for k in range(K):

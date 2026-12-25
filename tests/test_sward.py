@@ -136,3 +136,13 @@ def test_deep_snow_shuts_the_grass(deep):
         assert (ate == bare).all()
     else:
         assert ate[0] + ate[1] < 0.05 * (bare[0] + bare[1])
+
+
+def test_where_no_grass_stands_heather_comes_first():
+    """Two places, no grass at the one: its heather must be weighed against the other's food, not wait behind grass that is not there."""
+    K, s = 3, RED_DEER._replace(sward=3.0)
+    per_gut, digest, worth = np.tile([60.0, 50.0, 55.0], (1, 1)), np.array([[0.6, 0.38, 0.45]]), np.array([[0.6, 0.3, 0.4]])
+    share, order, part = np.ones((1, K)), np.argsort(-worth), np.zeros((1, K))
+    assert order[0, 0] == 0
+    _sward(0, K, (np.array([[0.0, 0.0, 500.0]]) * 1e6).astype(np.int64), share, worth, order, per_gut, digest, part, np.array([1, -1, -1]), 2, -1, s, 1.0, 3.0, np.ones((1, K)))
+    assert order[0, 0] == 2 and worth[0, 2] == 0.4

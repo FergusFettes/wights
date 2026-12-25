@@ -27,4 +27,5 @@ One chapter is open at a time. A new question comes here first.
 | The 1 km form is fitted to fine runs with the calves' old rates (docs/predictions.md 82) | any national run | when the biting is settled, so that it is fitted once |
 | A hind that rears no calf grows hardly fatter than one that does (75) | calving | comes after the two above |
 | Conception by crowding counts sea and lake as ground (`breed`, squares of 5 km) | whether hinds on coasts calve too often; calves' deaths already go by land | a coast is run for a result, or the default is next changed |
-| A bite is set by each food spread over its whole cell, not by the patch a deer stands in: in cells a third greens, a third heath and a third wet every food is three times too thin to bite; the same food in patches took heavy winters from 4.3 to 3.0 in 100 (96) | why even ground crashes most, and with it palimpsest's cells | heather where it belongs (102) is judged |
+| Hinds of one herd are two to four times too alike in fat (106) | whether herds starve all at once | total fat, not kidney fat, is known for a real herd, or the snow is settled |
+| Hinds of three calve too seldom where hinds are few: 0.28 for Rum's 0.50 and more (104) | how fast a thin herd grows | both tries at the brake are spent; only on new data of growth by room |

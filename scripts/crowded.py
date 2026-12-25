@@ -56,7 +56,7 @@ def kept(job):
 
 def follow(h, p, years, start, seed=1):
     founders(h, 100, seed=seed)
-    rows, row, first = [], None, 0
+    rows, row, first, who, young, spread = [], None, 0, None, None, []
     for t in range(start, start + 12 * years):
         m, a = t % 12, h.a
         if m == 9 and rows:

@@ -2698,3 +2698,14 @@ Summer and autumn come within 0.06 in every food. Winter and spring do not, and 
 
 *Told:* 1: 0.08. 2: 0.22, passes; ours of today would have some 0.4. 3: 0.09, passes. 4: 0.18 and 0.30, both FAIL: ours are too alike in fat.
 Cost: rung 3, 15 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 bodies.
+
+**What happened, 106: deaths and weight pass, fat FAILS.** 14 herds, 97 years each:
+
+| mark | real | asked | got: middle herd (least, most) | told | |
+|---|---|---|---|---|---|
+| 1. dead in the middle year, over a year old | 0.06 | 0.03 to 0.10 | 0.071 (0.052 to 0.117) | 0.08 | passes |
+| 2. worst year in 17 running | 0.22 | 0.12 to 0.32 | 0.20 (0.10 to 0.49) | 0.22 | passes |
+| 3. weight, sd over mean, without a calf and with | 0.10 | 0.07 to 0.13 | 0.09, 0.09 | 0.09 | passes |
+| 4. fat, the same | kidney fat 0.35, 0.55 to 0.60 | 0.20 to 0.40, 0.35 to 0.65 | **0.12, 0.16** | 0.18, 0.30 | FAILS |
+
+One herd in 14 (body 11) has a worst year of 0.49, twice the Dutch. Our hinds are too alike in fat by two to four times, which is one way a whole herd may starve at once: all come to the end of their stores together. Kidney fat is not all fat, so how much too alike is not known, only which way. Nothing is changed for it here.

@@ -3006,3 +3006,24 @@ No rule is made of it. Those shot in spring are the ones that lived, and the yea
 By the librarian (deer-winter-energy-1.md): nobody measured a free or hill hind in December to February. From two facts, her need is put at 0.50 MJ per kg^0.75 a day (0.44 to 0.57), and winter appetite at two thirds of summer's, whatever the food. **This does not rescue our hinds, it makes them worse off:** ours burn 0.41 in January, thin as they are, and get 0.30 to 0.35; a cap can only lower what they eat. The gap is in the food or its worth. Bodies and ground as in 115 and 116, eight bodies, where few.
 
 *Told, before the run is read:* (1) the cap does not bind: ours already eat less than two thirds of their July grams from December to February, for our own gut falls to 46 from 72 (0.64) and winter food passes slower besides. (2) By plant in January, MJ per kg^0.75 from a day on that plant alone: live grass on greens worth the most but short of mass, so that the bite and not the gut limits it; dead grass the least, a gut of it 0.25; heather 0.34. Furthest under what is counted: dead grass, eaten in too large a part, 0.4 of the diet. No one number stands clearly out of its measured range.
+
+**What happened, 117: the cap does not bind, and no plant gives less than was counted.** (`scripts/midwinter_food.py`, eight bodies, the whole herd.)
+
+(1) *The cap.* Two thirds of what our herd eats from June to August is 68 g dry per kg^0.75 a day. In December, January and February it eats 46, 44 and 49. It would change nothing.
+
+(2) *A day on one plant alone in January,* for a grown deer:
+
+| | grams dry | digested | MJ | counted in January, captive deer eating at will (Milne 1976) |
+|---|---|---|---|---|
+| heather | 37 | 0.45 | **0.24** | 35 g, 0.45, **0.24** |
+| grass, live and dead as they bite it | 50 | 0.48 | **0.35** | cut hill grass: 49 g, 0.40, **0.30** |
+| all live, were there such a mouthful | 59 | 0.61 | 0.52 | not counted |
+| all dead | 45 | 0.39 | 0.27 | not counted |
+
+What they do eat: live grass 0.32, dead 0.36, heather 0.32 (Rum 0.22, Glen Feshie 0.45): 44 g at 0.48. Time and bites do not hold them back: they could bite twice what the gut takes, on greens and heath alike. The gut does, filled with slow food.
+
+Heather agrees with the count, and must, for our gut and its worth come from the same laboratory. Grass stands above it. So the two are no check on each other, and **no one number can be named as too low.** Told right: the cap, dead at 0.36 for 0.4, no number out of range. Told wrong: that live grass is held back by the bite, and that dead grass falls furthest under what is counted; nothing does.
+
+**What is not known, and it matters most:** how much of a hind's January grass is live. Ours take live three times as readily as it stands (0.22 of the stand, 0.46 of the mouthful). The factor is from sheep in late autumn and stags in summer; nobody measured it in winter. By our own sums a hind on grass alone gets 0.44 MJ, the low end of the need, from a mouthful 0.73 live, which asks for a factor near 10; and the middle estimate, 0.50, needs one all but wholly live. Heather in the diet asks for more still. The nitrogen in the rumens of Rum's hinds, 1.7 % of the food in February, says they picked well above the stand, not how far. **Not turned**, for it would be turned to make hinds live.
+
+So three things remain, and nothing held tells them apart: wild hinds pick live far better in winter than we let them, or burn less than the 0.44 to 0.57 put together from other deer, or found green food that our ground lacks.

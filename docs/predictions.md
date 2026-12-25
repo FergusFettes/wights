@@ -3276,3 +3276,16 @@ A home's middle moves 0.002 of the way each day to where she stands (`drift`), a
 *Told.* Drift 0 lowers prime hinds by 0.01 to 0.03, 0.01 lifts them by 0.02 to 0.04 and growth by 0.03 to 0.06, short of the mark on Arran. Settle does next to nothing. Better homes lift prime hinds by 0.02 to 0.03. Drift with food twice passes on Breckland and the Humber.
 **How it is read:** if growth moves by 0.03 or prime hinds by 0.02 between the ends of drift or of settle, in the mean on two of three places, the answer hangs on a number nobody measured: I say so and stop, and take neither end. If the better homes alone reach the mark, 125 was my thinning and is withdrawn. If none matters, home is only a sign of something else.
 Cost: rung 2, 9 jobs of about 3 min on 2 cores, laptop queue.
+
+**What happened, 126: homes are not the cause.** Against plain on the same seed, mean of three (range):
+
+| | Breckland: growth, prime hinds | Arran | Humber |
+|---|---|---|---|
+| plain itself | 0.045, 0.89 | -0.028, 0.85 | 0.091, 0.91 |
+| drift 0 | -0.016 (-0.021 to -0.011), -0.010 | +0.002 (-0.005 to 0.011), +0.007 | -0.026 (-0.031 to -0.020), -0.005 |
+| drift 0.01 | +0.006 (0.002 to 0.009), +0.006 | +0.016 (0.009 to 0.023), +0.020 | +0.003 (-0.010 to 0.016), +0.010 |
+| settle 0 to 500 | under 0.01 | under 0.01 | growth 0.074 to 0.086, all within the seeds' spread |
+| better homes | -0.002, +0.003 | +0.024 (0.006 to 0.044), +0.017 | -0.007 (-0.047 to 0.015), +0.005 |
+| drift 0.01, food twice | +0.085, +0.049 | +0.069, +0.042 | +0.058, +0.040 |
+
+From end to end drift moves growth by 0.014 to 0.029 and prime hinds by 0.013 to 0.016, under both marks (0.03, 0.02) on every place; settle less. Better homes do not bring the mark, so 125 was not my thinning. Told wrong: that drift is worth 0.03 to 0.06, and that with food twice it passes on Breckland. **By the rule written before: home is only a sign of something else.** Food is still the one thing that lifts all three places, and not enough.

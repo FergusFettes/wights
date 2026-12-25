@@ -3263,3 +3263,12 @@ No arm brings prime hinds to 0.96 anywhere. Food twice, and the good ends of the
 
 On good homes ours live as Rum's do. A calf at foot makes no steady difference and age little. It is a link, not yet a cause: poor homes may differ in more than grass.
 Cost: rung 2, 9 jobs of 1 to 4 min, 2 cores, 3 seeds.
+
+## 126. Is it that a hind cannot leave a poor home, or that I left her there? (forecast)
+
+A home's middle moves 0.002 of the way each day to where she stands (`drift`), and a daughter settles 200 m from her mother's (`settle`). **Both are assumed, no source**, held at 0 to 0.01 and 0 to 500 m. And my own doing: thinning by lot leaves deer on poor homes that a crowded herd had been pushed to.
+
+**Arms**, places, seeds, years and marks as in 125, each beside its plain: `drift` 0 and 0.01; `settle` 0 and 500; the few kept by lot from the better half of homes, by live grass; `drift` 0.01 with food twice.
+*Told.* Drift 0 lowers prime hinds by 0.01 to 0.03, 0.01 lifts them by 0.02 to 0.04 and growth by 0.03 to 0.06, short of the mark on Arran. Settle does next to nothing. Better homes lift prime hinds by 0.02 to 0.03. Drift with food twice passes on Breckland and the Humber.
+**How it is read:** if growth moves by 0.03 or prime hinds by 0.02 between the ends of drift or of settle, in the mean on two of three places, the answer hangs on a number nobody measured: I say so and stop, and take neither end. If the better homes alone reach the mark, 125 was my thinning and is withdrawn. If none matters, home is only a sign of something else.
+Cost: rung 2, 9 jobs of about 3 min on 2 cores, laptop queue.

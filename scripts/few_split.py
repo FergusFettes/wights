@@ -1,5 +1,6 @@
 """Few deer in wild wood: is it food or body that kills grown hinds (docs/predictions.md 125)?
-scripts/arena.sh scripts/few_split.py run PLACE SEED [YEARS]   to out/split/PLACE-SEED.json;   uv run python scripts/few_split.py tell"""
+scripts/arena.sh scripts/few_split.py run PLACE SEED [YEARS]   to out/split/PLACE-SEED.json;   uv run python scripts/few_split.py tell
+SPLIT=homes: the arms of 126 on where homes lie, to out/homes."""
 
 import json
 import os
@@ -9,23 +10,46 @@ from pathlib import Path
 
 import numpy as np
 
-OUT = Path(os.environ.get("WIGHTS_OUT", Path(__file__).parents[1] / "out")) / "split"
+OUT = Path(os.environ.get("WIGHTS_OUT", Path(__file__).parents[1] / "out")) / os.environ.get("SPLIT", "split")
 UP, DOWN = dict(gut=59.0 * 1.1, bite=125.0), dict(gut=59.0 * 0.9, bite=95.0)
 CHEAP, DEAR = dict(keep_winter=0.45, keep_summer=0.63), dict(keep_winter=0.57, keep_summer=0.80)
 ARMS = {"plain": (1, {}), "food twice": (2, {}), "upkeep low": (1, CHEAP), "upkeep high": (1, DEAR), "intake high": (1, UP), "intake low": (1, DOWN), "body at its best": (1, CHEAP | UP)}
+HOMES = {"plain": (1, {}), "drift 0": (1, dict(drift=0.0)), "drift 0.01": (1, dict(drift=0.01)), "settle 0": (1, dict(settle=0.0)), "settle 500": (1, dict(settle=500.0)), "better homes": (1, {}), "drift 0.01, food twice": (2, dict(drift=0.01))}
+SET = HOMES if OUT.name == "homes" else ARMS
 FEW, SKIP = 0.7, 3
 CAUSES = ("accident", "newborn", "hunger", "left", "drowned")
 
 
-def one(place, seed, much, body, years):
+def box(v, r=4):
+    c = np.pad(np.pad(v, r).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    w = 2 * r + 1
+    return c[w:, w:] - c[:-w, w:] - c[w:, :-w] + c[:-w, :-w]
+
+
+def near(v, dry):
+    """Mean over the dry land of a square of 2.25 km, about a hind's range."""
+    return box(v * dry) / np.maximum(box(dry), 1e-9)
+
+
+def about(a, of=(0, 3)):
+    """Live grass about each deer's home, kg/ha; `of`: which foods."""
+    h, dry = a.herd, a.dry.astype(float)
+    r, c = ((h.a[k] // h.land.size).astype(int).clip(0, n - 1) for k, n in zip(("hy", "hx"), dry.shape))
+    return near(h.standing[..., list(of)].sum(-1), dry)[r, c]
+
+
+def one(place, seed, much, body, years, better=False):
     from wights.arena import arena
 
     a = arena(place, "high", seed, wood=False, body=body)
     h, p = a.herd, a.plants
     plain = p.much
     p.much = lambda y: much * plain(y)
-    keep = min(1.0, FEW * a.km2 / h.n)
-    h.reorder(np.flatnonzero(np.random.default_rng([seed, 5]).random(h.n) < keep))
+    good = np.ones(h.n, bool)
+    if better:
+        g = about(a)
+        good = g >= np.median(g)
+    h.reorder(np.flatnonzero(good & (np.random.default_rng([seed, 5]).random(h.n) < FEW * a.km2 / good.sum())))
     n, hinds, when, why, live, calf, fat = [], [], np.zeros(12), np.zeros(5), {}, [], []
     before = None
     for y in range(years):
@@ -53,8 +77,8 @@ def one(place, seed, much, body, years):
 def run(place, seed, years=15):
     OUT.mkdir(parents=True, exist_ok=True)
     t0, out = time.time(), {}
-    for arm, (much, body) in ARMS.items():
-        r = out[arm] = one(place, int(seed), much, body, int(years))
+    for arm, (much, body) in SET.items():
+        r = out[arm] = one(place, int(seed), much, body, int(years), arm == "better homes")
         print(f"{place} {seed} {arm}: hinds {100 * r['grow']:+.1f} % a year, {r['first']} to {r['last']} deer, prime hinds {r['live'].get('prime hinds', np.nan):.3f}, calf at foot {r['calf']:.2f}, dead by month {np.array(r['when']).astype(int)}, why {dict(zip(CAUSES, map(int, r['why'])))}, fat {r['fat']:.1f}, {time.time() - t0:.0f} s", flush=True)
         (OUT / f"{place}-{seed}.json").write_text(json.dumps(out))
 
@@ -64,7 +88,7 @@ def tell():
     print("|" + "---|" * 13)
     for place in ("breckwide", "arran", "humber"):
         runs = [json.loads(p.read_text()) for p in sorted(OUT.glob(f"{place}-[0-9].json"))]
-        for arm in ARMS:
+        for arm in SET:
             c = np.array([[r[arm]["grow"], *(r[arm]["live"][k] for k in ("prime hinds", "prime stags", "calves", "yearlings", "old")), r[arm]["calf"], r[arm]["fat"], sum(r[arm]["when"][:4]) / max(sum(r[arm]["when"]), 1), *(r[arm]["why"][k] / max(sum(r[arm]["why"]), 1) for k in (2, 4))] for r in runs if arm in r])
             if len(c):
                 print(f"| {place} | {arm} | " + " | ".join(f"{m:.{d}f} ({a:.{d}f} to {b:.{d}f})" for m, a, b, d in zip(c.mean(0), c.min(0), c.max(0), (3, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2))) + " |")

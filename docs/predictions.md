@@ -3036,3 +3036,5 @@ So three things remain, and nothing held tells them apart: wild hinds pick live 
 
 *Told:* it does. Growth 0.05, 0.09, 0.11, 0.13; hinds of two to eight 0.90, 0.93, 0.95, 0.96.
 Cost: rung 2, 5 min, 4 cores, 16 bodies x 3.
+
+*By orch's word, written before the first of it is read:* to show how far things hang on it, as a range, and to pick nothing for the deer it saves. So two more seeds of ground, weather and luck for 1.5, 3 and 10 (seeds 200, 300), and **browsing**: kg of twig a deer a year in a wood of crowns 0.8 with heath a fifth, floor 800 and browse 200 kg per ha, five deer per km2, eight bodies, three seeds, weight 0.6. *Told:* browsing falls by a third from 1.5 to 10.

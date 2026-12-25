@@ -1,4 +1,4 @@
-"""What deer eat in a wood by season, share of dry weight, against the diets dealt to build on (docs/predictions.md 68). Usage: [WINTER=1] wood_diet.py [out.npy MIX,MIX.. BODY,BODY..]; WINTER=1: the deer of 97; SUPPLY={"stand": 1}: fields of the supply"""
+"""What deer eat in a wood by season, share of dry weight, against the diets dealt to build on (docs/predictions.md 68). Usage: [WINTER=1] wood_diet.py [out.npy MIX,MIX.. BODY,BODY..]; WINTER=1: the deer of 97; SUPPLY={"stand": 1}, SPECIES={"sward": 10}: fields of the supply and the deer"""
 
 import json
 import os
@@ -32,16 +32,17 @@ def diet(*a, **k):
     return s / s.sum(1, keepdims=True), n
 
 
-def months(body, floor, browse, heath=0.2, crowns=0.8, per_km2=5, mix=1.0, half=5.0, years=(0, 2), snow=lambda month: ()):
+def months(body, floor, browse, heath=0.2, crowns=0.8, per_km2=5, mix=1.0, half=5.0, years=(0, 2), snow=lambda month: (), seed=None):
     """Each food eaten by month, (12, 4), in a wood all alike: floor and browse in kg/ha of wood a year, the rest of it heath and grassland. snow: cm by day of a month from 0."""
+    seed = body if seed is None else seed
     s, supply = winter(*build(draws()[body])) if os.environ.get("WINTER") else build(draws()[body])
     supply = supply.__class__(**(vars(supply) | {"wood": (floor, browse)} | json.loads(os.environ.get("SUPPLY", "{}"))))
     land = Land(100.0, np.zeros((N, N)), np.ones((N, N), bool))
-    p = Pasture(land, 1 - heath, heath, 0.0, seed=body, supply=supply)
+    p = Pasture(land, 1 - heath, heath, 0.0, seed=seed, supply=supply)
     p.open[...] = (0.0, 1.0, 0.0)
     p.lay(np.full((N, N), crowns))
-    h = Herd(land, p.standing(0), body, species=s._replace(breed=1.0, build=0.08, womb_size=0.75, twig_mix=mix, twig_half=half))
-    founders(h, round(per_km2 * 9), seed=body)
+    h = Herd(land, p.standing(0), seed, species=s._replace(breed=1.0, build=0.08, womb_size=0.75, twig_mix=mix, twig_half=half)._replace(**json.loads(os.environ.get("SPECIES", "{}"))))
+    founders(h, round(per_km2 * 9), seed=seed)
     ate = np.zeros((12, 4))
     for t in range(12 * sum(years)):
         m = h.step(replace(p.food(h.month, h.standing), snow=snow(t)))

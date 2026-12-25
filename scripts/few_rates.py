@@ -1,5 +1,5 @@
 """Births and deaths by age of a herd while it is few, 60 deer on 25 km2 of weald's plants, ten years, May to May (docs/predictions.md 115).
-uv run --with "weald @ git+file://weald@28d4b57" python scripts/few_rates.py OUT DRAW [field=value | field_x=value ...]  |  python scripts/few_rates.py tell OUT"""
+uv run --with "weald @ git+file://weald@28d4b57" python scripts/few_rates.py OUT DRAW [field=value | field_x=value | seed=other ground, weather and luck ...]  |  python scripts/few_rates.py tell OUT"""
 
 import csv
 import sys
@@ -31,13 +31,14 @@ def run(out, draw, more):
     from wights.start import founders
     from wights.wealdplants import WealdPlants
 
+    seed = draw % 5 + int(more.pop("seed", 0))
     s, p = winter(*build(draws()[draw]))
     s = s._replace(**BODY["working"])
     s = s._replace(**{k: v for k, v in more.items() if k in s._fields}, **{k[:-2]: getattr(s, k[:-2]) * v for k, v in more.items() if k.endswith("_x")})
     p = replace(p, **{k: v for k, v in more.items() if k not in s._fields and not k.endswith("_x")})
-    sq = WealdPlants(5000.0, 100.0, draw % 5, p)
-    h = Herd(sq.land, sq.standing(5), draw % 5, 5, s)
-    founders(h, 60, draw % 5, 0.55)
+    sq = WealdPlants(5000.0, 100.0, seed, p)
+    h = Herd(sq.land, sq.standing(5), seed, 5, s)
+    founders(h, 60, seed, 0.55)
     rows, born = [], []
     for t in range(12 * 10 + 11):
         m, a = h.month % 12, h.a

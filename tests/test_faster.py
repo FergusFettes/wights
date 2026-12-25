@@ -1,9 +1,10 @@
 """What was made faster answers as the old way did."""
 
 import numpy as np
-from old_ways import old_over
+from old_ways import old_over, old_sward
 
-from wights import engine
+from wights import RED_DEER, engine
+from wights.engine import _sward
 
 
 def test_ways_over_water_are_the_same_as_before():
@@ -25,3 +26,17 @@ def test_ways_over_water_are_the_same_as_before():
             assert new == old_over(wet, n, n, 100.0, i, j, detour)
             apart += bank[i] != bank[j] and new > 0
     assert apart > 1000
+
+
+def test_grass_as_one_sward_is_the_same_as_before():
+    rng, K, C = np.random.default_rng(3), 5, 4000
+    into, s = np.array([1, -1, -1, 1, -1]), RED_DEER
+    stock = (rng.random((C, K)) * 900e6 * (rng.random((C, K)) < 0.7)).astype(np.int64)
+    per_gut, digest, over = 40 + 30 * rng.random((C, K)), 0.3 + 0.4 * rng.random((C, K)), 0.2 + rng.random((C, K))
+    worth = np.round(per_gut * digest * 0.0157, 1)  # with equals among them
+    got = []
+    for rule in (_sward, old_sward):
+        share, w, order, part = np.ones((C, K)), worth.copy(), np.argsort(-worth, axis=1, kind="stable"), np.zeros((C, K))
+        first = [rule(c, K, stock, share, w, order, per_gut, digest, part, into, 2, 4, s, 6.25, 3.0, over) for c in range(C)]
+        got.append((np.array(first), share, w, order, part))
+    assert all((a == b).all() for a, b in zip(*got)) and (stock[:, [0, 1, 3]].sum(1) == 0).any()

@@ -174,13 +174,27 @@ def _feed(a, b, K, order, share, worth, fill, able):
     return v
 
 
+@njit(cache=True, inline="always")
+def _ranked(order, worth, c, K):
+    """The foods of cell c by worth, best first, equals as they are numbered; np.argsort(-worth[c]) without a new array."""
+    for k in range(K):
+        j = k
+        while j > 0 and worth[c, order[c, j - 1]] < worth[c, k]:
+            order[c, j] = order[c, j - 1]
+            j -= 1
+        order[c, j] = k
+
+
 @njit(cache=True)
 def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, w, over):
     """Grass and the litter it dies into eaten as one food, live and dead in every mouthful: how fast by all that stands, live picked w times as readily as its weight. It takes the place of its first kind, whose number is returned; part is each kind's share of the gut it fills."""
     stand, picked, first = 0.0, 0.0, -1
     for k in range(K):
         part[c, k] = 0.0
-        if k != h and k != twig and (into[k] >= 0 or (into == k).any()):
+        grass = into[k] >= 0
+        for j in range(K):
+            grass |= into[j] == k
+        if grass and k != h and k != twig:
             first = k if first < 0 else first
             x = stock[c, k] * 1e-6 / (ha * over[c, k])
             stand += x
@@ -188,7 +202,7 @@ def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twi
             picked += part[c, k]
             share[c, k] = worth[c, k] = 0.0
     if picked <= 0:
-        order[c] = np.argsort(-worth[c])  # grass is worth nothing here, so it goes behind the rest
+        _ranked(order, worth, c, K)  # grass is worth nothing here, so it goes behind the rest
         return first
     gut = 0.0
     for k in range(K):
@@ -198,7 +212,7 @@ def _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twi
         part[c, k] /= gut
         worth[c, first] += part[c, k] * per_gut[c, k] * digest[c, k] * s.me * 1e-3
     share[c, first] = s.bite * gut * max(0.0, min(1.0, (stand - s.leave) / (s.full - s.leave)))
-    order[c] = np.argsort(-worth[c])
+    _ranked(order, worth, c, K)
     return first
 
 

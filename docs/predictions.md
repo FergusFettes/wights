@@ -2507,9 +2507,22 @@ So the frozen rule does not tell what these deer do. It stays as it is for the d
 
 ## 99. Does the squeeze earn its place: more herds of the same (forecast)
 
+**Put off** after three herds of seed 2, not looked at: the reviewer asks first for the calves' rate to be worked out again (100), which changes what is compared.
+
 97 lost half in 17 winters over 14 herds, 20 without `frail_at`: a tie. The same 14 bodies on Rum's ground, 100 years, with herd seeds 2 and 3 beside 1, with `frail_at=7.1` and without: 42 pairs. Ground and weather are the body's own at every seed; only the herd's luck is new.
 
 **Mark:** heavy winters (half or more dead) a herd, with less without, bodies drawn anew 10,000 times: the 95 % range must lie under 0. If not, `frail_at` is dropped as a part that earns nothing, stays 0, and the second try goes to calves not born and yearlings held back. **Short start:** seed 2 alone; if with the rule there are as many heavy winters or more over seeds 1 and 2, it stops there.
 
 *Told:* 1.25 against 1.45 winters of 100, range over 0: dropped.
 Cost: rung 3, 28 to 56 herds, 80 to 160 min on the laptop, 3 cores, 0 gpu-min, 0.1 GB. Nothing cheaper tells it: on even ground the rule helped (2.6 for 4.3), which is not the ground asked about.
+
+## 100. Calves' flat death rate worked out again for the deer of 97 (forecast)
+
+The reviewer: `frail` is what was left of Rum's 0.13 after the hunger of the old deer, 0.015; these deer starve more of their calves. The 14 runs of 97 again with deaths told by cause (the same deer to the last one, `out/winter97why`): October to May, on a line at 7.1 hinds per km2, 0.074 die of hunger and 0.021 by accident, 0.083 by `frail`; at 13, 0.087, 0.017 and 0.188.
+
+**The anchor is Guinness's 0.13** at 7.1 hinds, calves born 1971 to 1976. The line of 1971 to 1983 (0.08 at 7, 0.21 at 13) is the judge in mark 7 and so sets nothing; the two do not meet at 7, 0.13 and 0.08, and by the line nothing would be left for `frail` at all. Left over: 1 - 0.87 / (1 - 0.095) = 0.039, for the 0.083 it takes now: **each body's `frail` times 0.46** (`frail_x=0.46`), with `frail_at=7.1`. One pass, no second.
+
+**Marks:** as in 97: 1 to 4 on Rum, (7) 0.16 to 0.26 at 13 hinds, (8) Rum's ground, 100 years, no more than 1.4 winters of 100 and none under 2 per km2. Told beside them: every cell alike, 50 years (2.6; today's 1.5).
+
+*Told:* 1: 0.67. 2: 0.92, at the edge. 3: 0.88. 4: x2.0. 7: 0.17, passes by little. 8: 1.5, FAILS, for fewer calves dying by degrees leaves more to go at once. Every cell alike 3.2, worse.
+Cost: rung 3, 50 min on the laptop, 4 cores, 0 gpu-min, 0.1 GB, 14 paired bodies.

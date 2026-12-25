@@ -26,7 +26,8 @@ def one(job):
     today, ground = dict(more).get("today"), [k for k in ("rum", "patches") if dict(more).get(k)]
     more = [(k, v) for k, v in more if k not in ("rum", "patches", "today")]
     kinds = ({} if today else dict(one_day=1, sward=3.0, sward_june=8.0, heath_days=1.0, keep_least=0.30, keep_winter=0.9 * s.keep_winter)) | {k: v for k, v in more if k in s._fields}
-    supply = replace(supply if today else measured(supply), chill=0.0, **{k: v for k, v in more if k not in s._fields})
+    kinds |= {k[:-2]: getattr(s, k[:-2]) * v for k, v in more if k.endswith("_x")}  # frail_x: the draw's own, times that
+    supply = replace(supply if today else measured(supply), chill=0.0, **{k: v for k, v in more if k not in s._fields and not k.endswith("_x")})
     if ground == ["patches"]:
         p = Square(5000.0, 100.0, seed, supply)
         h = Herd(p.land, p.standing(0), seed, species=s._replace(**WORK, **kinds))

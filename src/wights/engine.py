@@ -356,14 +356,18 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 k = np.searchsorted(ident[:n][by], dam[i])
                 if k < n and ident[by[k]] == dam[i]:
                     lead[i] = by[k]
-    # hinds a year old and over per km2 about each square this month, over the number at which calves die at `frail`
+    # hinds a year old and over per km2 of land about each square this month, over the number at which calves die at `frail`
     block, hinds = max(1, int(s.crowd_m / size)), np.ones(1)
     if s.frail_at > 0:
         hinds = np.zeros(((ny + block - 1) // block) * ((nx + block - 1) // block))
+        ground = np.zeros(len(hinds))
+        for c in range(C):
+            ground[c // nx // block * ((nx + block - 1) // block) + c % nx // block] += bank[c] >= 0
         for i in range(n):
             if alive[i] and sex[i] == 0 and day0 - born[i] >= 365:
                 r, c = cell[i] // nx // block, cell[i] % nx // block
-                hinds[r * ((nx + block - 1) // block) + c] += 1e6 / (size * size * min(block, ny - r * block) * min(block, nx - c * block)) / s.frail_at
+                hinds[r * ((nx + block - 1) // block) + c] += 1e6 / (size * size) / s.frail_at
+        hinds /= np.maximum(ground, 1.0)
     due = np.empty(m, np.int64)
     dead = 0
     away = owed < 0
@@ -567,6 +571,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             if first >= 0:  # the stand's mouthfuls, by kind
                 for q in range(2):
                     whole = fill[q, first]
+                    fill[q, first] = 0.0  # where no live grass is left the dead takes it all
                     for k in range(K):
                         if part[spots[i, q], k] > 0:
                             fill[q, k] = whole * part[spots[i, q], k]

@@ -2972,6 +2972,17 @@ Mark 3 passes in the middle, 0.14 for 0.15 allowed; single bodies run from 0.05 
 
 The figures of the first run, 0.09 in Poland and 0.80 in the oak wood, are withdrawn. What it said still holds, more weakly: with the floor as counted most of Poland's grass goes, and the French wood goes too woody at midwinter. `bare` stays off.
 
+**Beside weald's own floor in January** (weald fa3d9d8, by its owner; kg per ha, ungrazed; counted: 15 to 100 live, dead next to none):
+
+| | live grass, sedge and herb | dead grass | bramble, live and dead |
+|---|---|---|---|
+| weald, oak, crowns 0.84 | 34 | 74 | 1,711 and 1,308 |
+| weald, oak, crowns 1.36 | 0 | not told | 911 and 692 |
+| ours under full crowns, floor 800, `bare` 1 | 56 | 27 | none |
+| ours, the default | 217 | 610 | none |
+
+weald's grass is as counted, or under it where oak closes; ours by default is two to four times the count. So deer in the joined world find next to no grass under oak in winter, but much bramble, which our stand-in woods do not have. `browse.counted` takes bramble for twigs, one for one; how much of it red deer eat in winter is what the joined diet will hang on.
+
 ## 116. What a hind carries into winter and burns there (a look, no forecast)
 
 Orch asked: do grown hinds starve in March because they come to November too thin, burn too much, or get too little? `scripts/hind_winter.py`, 16 bodies where few, as in 115, open-ground plants, hinds of 5 to 10 beside those shot on Rum (Mitchell et al. 1976). Ours at the start of each month; Rum's weights leave out the blood, some kilos.

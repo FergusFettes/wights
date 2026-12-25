@@ -2890,3 +2890,24 @@ By the librarian, eight papers: closed broadleaved wood in late winter holds 15 
 
 *Told:* 1: at 0.95 0.45, 0.65, 0.68: the middle spell FAILS, too woody. 2: 0.65 at crowns 0.8, FAILS. 3: 0.25, FAILS, but near half of what it was.
 Cost: rung 1, 6 min, 4 cores.
+
+**What happened, 114: Poland PASSES, the oak wood goes from too little twig to too much and FAILS.** Weight 0.6:
+
+| Poland's winter | grass and herbs | dwarf shrubs | trees |
+|---|---|---|---|
+| real | 0.02 | 0.44 | 0.54 |
+| before, own snow, three stations | 0.42 to 0.45 | 0.20 to 0.22 | 0.34 to 0.38 |
+| **the floor as counted**, the same | **0.09, 0.09, 0.10** | 0.39 to 0.43 | 0.47 to 0.51 |
+| the same, no snow | 0.13 | 0.42 | 0.45 |
+
+| the oak wood, woody of woody and grass | to 17 December | to 20 January | after |
+|---|---|---|---|
+| real | 0.34 to 0.53 | 0.29 to 0.41 | 0.59 to 0.65 |
+| before, crowns 0.8 | 0.31 | 0.42 | 0.43 |
+| the floor as counted, crowns 0.8 | 0.58 | **0.80** | **0.88** |
+| crowns 0.95 | 0.71 | 0.90 | 0.95 |
+
+Mark 3 passes, 0.09 for 0.15 asked, told 0.25; the split between shrubs and trees, not a mark, falls on his table too, but his tracks alone give another. Mark 1 fails at both crowns, which were two tries. Mark 2, the snow month, 0.88 for 0.70 asked, real 0.87; but on bare ground it is 0.84 already, so it is no witness for snow. In Poland too the floor does it and the snow hardly.
+
+**So it was the lawn, in Poland.** The French deer ate two parts grass to one of twig at midwinter in a forest with pasture and fields round it, which our made-up wood has not; how much they grazed out there is not told. The two woods now stand on either side, and the weight 0.6 lies between them: it stays. One of 14 herds (body 27) died out on the poorer floor.
+**Not turned on:** it is right by eight counts, but it takes winter food from every wood, and the deer that would live on it are not picked yet.

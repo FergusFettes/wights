@@ -32,7 +32,8 @@ if __name__ == "__main__" and sys.argv[1] == "tell":
     for w, name in enumerate(WHERE):
         for mix in (0.6, 1.0):
             v = R[(R[:, 1] == w) & (R[:, 2] == mix)][:, 3:]
-            print(f"{name:18s} {mix}: grass {np.median(v[:, 0]):.2f} ({v[:, 0].min():.2f} to {v[:, 0].max():.2f}), dwarf shrubs {np.median(v[:, 1]):.2f}, trees {np.median(v[:, 2]):.2f}")
+            v = v[~np.isnan(v[:, 0])]  # a herd that died out ate nothing
+            print(f"{name:18s} {mix}: grass {np.median(v[:, 0]):.2f} ({v[:, 0].min():.2f} to {v[:, 0].max():.2f}), dwarf shrubs {np.median(v[:, 1]):.2f}, trees {np.median(v[:, 2]):.2f}, {len(v)} herds")
     for w, name in ((10, "oak wood, bare"), (11, "oak wood, 13 cm")):
         for mix in (0.6, 1.0):
             v = R[(R[:, 1] == w) & (R[:, 2] == mix)][:, 3]

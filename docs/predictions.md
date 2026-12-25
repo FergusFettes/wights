@@ -2658,3 +2658,13 @@ The floor of a Scots pine wood held 497 kg of bilberry per ha in August, some 37
 
 *Told:* winter's shrubs 0.30, at the edge; trees fall by a fifth all year, to 0.28 in winter for 0.54, so trees alone are further off than before; the whole 0.12. Grass still far too much in winter, for we have no snow.
 Cost: rung 1, 2 min, one core.
+
+**What happened, 105: marks 1 and 2 FAIL, 3 passes.** Mix 0.6, trees, dwarf shrubs, grass with herbs:
+
+| | winter | spring | summer | autumn | off: trees, shrubs, grass; all |
+|---|---|---|---|---|---|
+| Poland | 0.54, 0.44, 0.02 | 0.60, 0.10, 0.29 | 0.40, 0.02, 0.58 | 0.24, 0.17, 0.59 | |
+| deer of 97, no shrubs under trees | 0.35, 0.12, 0.53 | 0.40, 0.03, 0.57 | 0.37, 0.01, 0.61 | 0.28, 0.09, 0.62 | 0.12, 0.12, 0.21; 0.149 |
+| **with them** | 0.32, **0.19**, 0.49 | 0.38, 0.06, 0.56 | 0.37, 0.02, 0.61 | 0.25, 0.11, 0.64 | 0.12, 0.09, 0.21; **0.139** |
+
+Summer and autumn come within 0.06 in every food. Winter and spring do not, and it is the grass: half of ours in winter, a fiftieth of theirs, under snow and read from tracks in it. Shrubs take from grass and trees alike, trees by a tenth in winter. At 1.0 the whole is 0.115, at 1.4 0.117. So a winter without snow cannot be judged on this one, and the weight of browse stays as open as in 101: 0.6 for summer and autumn, 1.0 to 1.4 if Poland's winter counts. A British wood in most winters is nearer ours; that is said, not measured.

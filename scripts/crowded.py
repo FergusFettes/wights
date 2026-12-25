@@ -1,5 +1,5 @@
 """Weight, fat, calving and deaths of hinds by the number of deer about them, herds left alone on the ground of scripts/limit.py (docs/predictions.md 96).
-uv run python scripts/crowded.py PROCESSES YEARS DRAW,DRAW... [today=1] [patches=1 | rum=1] [seeds=1,2] [field=value ...]; today=1 is the deer as they are; told=1 changes nothing but the name of the file, whose rows, made since 25 December 2026, end in follow()'s last seven; patches=1 the stand-in's food in patches of 100 m, rum=1 puts them on the ground made for Rum, weald's plants, greens, heath and wet ground apart, and needs weald as checks/rum.py does; seeds of 100 and over there give every body a ground and weather of its own that no herd was tuned under"""
+uv run python scripts/crowded.py PROCESSES YEARS DRAW,DRAW... [today=1] [patches=1 | rum=1] [seeds=1,2] [field=value ...]; today=1 is the deer as they are; told=1 changes nothing but the name of the file, whose rows, made since 25 December 2026, end in follow()'s last seven; patches=1 the stand-in's food in patches of 100 m, snow=cm, with rum=1, lies on every day of every January and February; rum=1 puts them on the ground made for Rum, weald's plants, greens, heath and wet ground apart, and needs weald as checks/rum.py does; seeds of 100 and over there give every body a ground and weather of its own that no herd was tuned under"""
 
 import sys
 from pathlib import Path
@@ -24,7 +24,8 @@ def one(job):
     d, seed, years, more = job
     s, supply = build(draws()[d])
     today, ground = dict(more).get("today"), [k for k in ("rum", "patches") if dict(more).get(k)]
-    more = [(k, v) for k, v in more if k not in ("rum", "patches", "today", "told")]
+    snow = dict(more).get("snow", 0.0)
+    more = [(k, v) for k, v in more if k not in ("rum", "patches", "today", "told", "snow")]
     kinds = ({} if today else dict(one_day=1, sward=3.0, sward_june=8.0, heath_days=1.0, keep_least=0.30, keep_winter=0.9 * s.keep_winter)) | {k: v for k, v in more if k in s._fields}
     kinds |= {k[:-2]: getattr(s, k[:-2]) * v for k, v in more if k.endswith("_x")}  # frail_x: the draw's own, times that
     supply = replace(supply if today else measured(supply), chill=0.0, **{k: v for k, v in more if k not in s._fields and not k.endswith("_x")})
@@ -37,7 +38,7 @@ def one(job):
 
         p = WealdPlants(5000.0, 100.0, d % 5 if seed < 100 else 100 * seed + d, replace(supply, chill=1.0))
         h = Herd(p.land, p.standing(5), seed, 5, s._replace(**WORK, **kinds))
-        return follow(h, p, years, 5)
+        return follow(h, p, years, 5, snow=snow)
     p = Pasture(Land(250.0, np.zeros((N, N)), np.ones((N, N), bool)), 0.34, 0.33, 0.33, seed=seed, supply=supply)
     p.lay(np.random.default_rng([seed, 8]).uniform(0.2, 0.8, (N, N)))
     h = Herd(p.land, p.standing(0), seed, species=s._replace(**WORK, **kinds))
@@ -54,7 +55,7 @@ def kept(job):
     return np.load(to)
 
 
-def follow(h, p, years, start, seed=1):
+def follow(h, p, years, start, seed=1, snow=0.0):
     founders(h, 100, seed=seed)
     rows, row, first, who, young, spread = [], None, 0, None, None, []
     for t in range(start, start + 12 * years):
@@ -79,7 +80,7 @@ def follow(h, p, years, start, seed=1):
         if m == 7 and row:
             dams = a["dam"][a["ident"] >= first]
             rows.append(row + [np.isin(w, dams).sum() for w in alive] + [len(w) for w in alive])
-        h.step(p.food(h.month, h.standing))
+        h.step(replace(p.food(h.month, h.standing), snow=np.full(28, snow) if m < 2 else ()))
     return np.array([r + [np.nan] * (21 - len(r)) for r in rows], float)
 
 

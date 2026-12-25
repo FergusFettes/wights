@@ -2798,3 +2798,27 @@ In the common winter with little snow our working deer are about right until Jan
 
 *Told:* 1: 0.32, FAILS: at 10 to 20 cm grass still comes at two thirds of its speed, and a deer has all day. 2 passes, 0.15. 3: 0.50, FAILS. If so, slowing alone is not what turns deer to twigs, and what else does (cold, the cost of digging, grass flattened and dead) is not known from these.
 Cost: rung 1, 5 min, 4 cores.
+
+**What happened, 110: marks 1 and 3 FAIL, 2 passes; told right in kind, and it moved less still than told.** Weight 0.6, 14 bodies:
+
+| Poland's winter | grass and herbs | dwarf shrubs | trees |
+|---|---|---|---|
+| real | 0.02 | trees and dwarf shrubs together 0.96 | |
+| no snow | 0.49 (0.36 to 0.53) | 0.19 | 0.33 |
+| Pszczyna | 0.42 (0.27 to 0.49) | 0.20 | 0.38 |
+| Smolniki | 0.45 (0.29 to 0.53) | 0.21 | 0.34 |
+| Jozefow, low | 0.44 (0.26 to 0.53) | 0.22 | 0.34 |
+| Jozefow, high | **0.27** (0.15 to 0.36) | 0.20 | 0.53 |
+
+Mean of the first three 0.44, asked 0.15. The oak wood's January goes from 0.43 woody to 0.48 under 13 cm, asked 0.70, real 0.87. At weight 1.0 all moves the same way and as little (0.36; 0.60).
+
+**So snow is not why ours eat grass where real deer eat twigs.** Snow of 10 to 25 cm slows grazing by a quarter to a half, and ours have the time: they go on grazing. Real ones changed food under 13 cm and changed back within weeks. They choose, then, by something ours do not weigh: what a mouthful costs to get, with the cold and the digging, or how poor flattened winter grass is. I know no measured number for it and add no rule by guess. The snow rule stays, off, for deep snow, where it does bite. The one refit of the browse weight stays held: no weight answers this.
+
+## 111. Would snow matter to a Highland herd at all? The most it could do, before wold makes any (forecast)
+
+wold's snow on hills lies 3 to 7 cm deep in the middle. Before anybody makes a map of it: the deer of 104 on Rum's ground, 14 bodies, 40 years, with snow on **every day of every January and February**, at 7 cm, wold's upper middle, and at 25, a cruel winter every year; beside the same herds with none. Only what 110's rule holds: slower feeding, no cost of walking, no crust.
+
+**Mark:** if 7 cm every day changes neither the deaths of those over a year old in the middle year by 0.01 nor the deer per km2 by 10 % (bodies drawn anew, 95 % range), snow stays off in today's Britain and wold makes none for us. 25 cm is told, to see whether it waits for the cold centuries.
+
+*Told:* 7 cm: deaths up by 0.003, deer down 3 %: stays off. 25 cm: deaths up by 0.03, deer down a fifth.
+Cost: rung 3, 25 min, 4 cores, 14 paired bodies.

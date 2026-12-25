@@ -3000,3 +3000,9 @@ Orch asked: do grown hinds starve in March because they come to November too thi
 - **Put right:** 115 says our hinds are "too thin in spring". By share of November's weight, yes; in kilos no, they are no lighter in April than Rum's. They are too heavy in autumn. The two errors hang together: a hind that must live on her fat has to be given it.
 
 No rule is made of it. Those shot in spring are the ones that lived, and the years of shooting are not told.
+
+## 117. Midwinter food: does a cap on appetite bind, and which plant gives too little (a look, forecast; nothing adopted)
+
+By the librarian (deer-winter-energy-1.md): nobody measured a free or hill hind in December to February. From two facts, her need is put at 0.50 MJ per kg^0.75 a day (0.44 to 0.57), and winter appetite at two thirds of summer's, whatever the food. **This does not rescue our hinds, it makes them worse off:** ours burn 0.41 in January, thin as they are, and get 0.30 to 0.35; a cap can only lower what they eat. The gap is in the food or its worth. Bodies and ground as in 115 and 116, eight bodies, where few.
+
+*Told, before the run is read:* (1) the cap does not bind: ours already eat less than two thirds of their July grams from December to February, for our own gut falls to 46 from 72 (0.64) and winter food passes slower besides. (2) By plant in January, MJ per kg^0.75 from a day on that plant alone: live grass on greens worth the most but short of mass, so that the bite and not the gut limits it; dead grass the least, a gut of it 0.25; heather 0.34. Furthest under what is counted: dead grass, eaten in too large a part, 0.4 of the diet. No one number stands clearly out of its measured range.

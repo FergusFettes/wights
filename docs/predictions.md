@@ -2978,10 +2978,10 @@ The figures of the first run, 0.09 in Poland and 0.80 in the oak wood, are withd
 |---|---|---|---|
 | weald, oak, crowns 0.84 | 34 | 74 | 1,711 and 1,308 |
 | weald, oak, crowns 1.36 | 0 | not told | 911 and 692 |
-| ours under full crowns, floor 800, `bare` 1 | 56 | 27 | none |
+| ours under full crowns, floor 800, `bare` 1 | 57 | 27 | none |
 | ours, the default | 217 | 610 | none |
 
-weald's grass is as counted, or under it where oak closes; ours by default is two to four times the count. So deer in the joined world find next to no grass under oak in winter, but much bramble, which our stand-in woods do not have. `browse.counted` takes bramble for twigs, one for one; how much of it red deer eat in winter is what the joined diet will hang on.
+weald's grass is as counted, or under it where oak closes; ours by default is two to four times the count. So deer in the joined world find next to no grass under oak in winter, but much bramble, which our stand-in woods do not have. `browse.counted` takes bramble for twigs, filling up what the trees leave short, and our deer like both alike; how much of it red deer eat in winter is what the joined diet will hang on.
 
 ## 116. What a hind carries into winter and burns there (a look, no forecast)
 

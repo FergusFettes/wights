@@ -3889,3 +3889,8 @@ Orch, 26 December (2fda9d83): a herd that bites rightly dies back to 2 or 3 per 
 **Forecast.** The months that fail are January to April, March worst, by 0.08 to 0.15 MJ of about 0.55; summer and autumn too lay down less than they should. What binds is the bite on thin live grass: some 200 kg per ha stands in March, where the rule gives a fifth of a full bite. At 2 deer no month fails by over 0.03. Thin grass as hinds ate it closes over half the gap, heather by its worth a third, few stags a fifth; two days' bites nearly all; snow opens it wider.
 *Seen before this was written:* the 2 deer arm at seed 1: no month short by over 0.03, 190 kg of live grass in April, wet grass standing at 4 to 19 kg per ha of land, which is little for that moor.
 Cost: rung 1, 21 runs of some 10 s, 1 core.
+
+**148 went one step further than told,** on what the first table showed: ten deer do hold near ten for five years, and die back over decades. With no deer at all the year's growth of grass and heather falls by 27 to 31 % over a century at every seed. weald's bracken comes to a piece of ground by lot and never leaves it: on 0.45 of the box at the start, 0.92 after a hundred years, tallest and shading all else.
+**Runs:** `scripts/bracken.py`, one day's bites, held at 10, sixty years, trees still, three seeds: bracken *spreads* as now; *stays* where it stands at the start; *none*, an end and not a proposal. **Mark:** bracken is the cause of the slow dying back if, in the last ten years, *stays* holds 8 or more deer at every seed and *spreads* fewer.
+**Forecast:** met at two seeds of three: spreads 4 to 6, stays 7 to 9, none 11.
+*Seen before:* ten years at seed 1: grass grown 946, 996 and 1,330 kg per ha.

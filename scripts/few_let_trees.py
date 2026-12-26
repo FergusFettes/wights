@@ -38,7 +38,7 @@ def tell():
     tall = lambda p, d, k=-1: np.array([sum(rows(s, p, d)[k]["tall"]) for s in SEEDS])  # noqa: E731
     say = lambda v, n: f"{np.mean(v):.{n}f} ({np.min(v):.{n}f} to {np.max(v):.{n}f})"  # noqa: E731
     years = [r["year"] for r in rows(1, "low", "0")]
-    out = [f"Stems past 2 m per ha of open ground after {years[-1]} years, three seeds, middle and range. Grown by weald {got[1, 'low']['versions']['weald'][:7]}.", "",
+    out = [f"Stems past 2 m per ha of open ground after {years[-1]} years, three seeds, mean and range. Grown by weald {got[1, 'low']['versions']['weald'][:7]}.", "",
            "| picks | deer held per km2 | stood | stems past 2 m | of no deer's, same seed | after 50 years | dead a year | time in wood | by kind |", "|" + "---|" * 9]
     for p in PICKS:
         for d in levels:

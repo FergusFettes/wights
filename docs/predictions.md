@@ -3605,3 +3605,23 @@ Orch, 26 December: one long batch as the code stands. `scripts/few_let_trees.py`
 *Told.* No deer: 700 to 1,100 stems, birch and pine first, against 588 after fifty years in 129. Of these 1 deer leaves 0.65 to 0.85, 2 leave 0.4 to 0.6, 3.5 leave 0.2 to 0.35, 5 leave 0.08 to 0.2, 7 leave 0.02 to 0.06 and 10 under 0.01. So half come through at about 2 deer and a tenth at 5 to 6. High picking takes a little more than low, under a quarter of what is left. Kinds deer like (aspen, willow, rowan) go first; what comes through at 5 is pine, birch and juniper. All levels hold, but for 7 and 10 standing up to a tenth over.
 *What would undo it:* our deer bite two days' worth; no snow, which would send them down off the hill and kill some; the real hill's trees have fewer seed trees and more heather in their way; hares, sheep and burning are not here.
 Cost: rung 2, 6 jobs of some 10 to 20 min on 2 cores, laptop queue, no turns; short start one job of ten years at 0 and 5.
+
+**What happened, 138: half the trees come through at 2 to 3 deer per km2, a tenth at 5 to 6.** Three seeds, mean and range, low picking; `out/few-let/table.md` and `few-let.png`.
+
+| held per km2 | stood | stems past 2 m per ha after 100 years | of no deer's |
+|---|---|---|---|
+| 0 | 0 | 992 (978 to 1000) | 1 |
+| 1 | 1.1 | 810 (793 to 839) | 0.82 |
+| 2 | 2.2 | 616 (571 to 651) | 0.62 |
+| 3.5 | 3.9 | 309 (249 to 374) | 0.31 |
+| 5 | 5.6 | 124 (104 to 150) | 0.12 |
+| 7 | 7.5 | 46 (36 to 61) | 0.05 |
+| 10 | 9.8 | 6 (5 to 9) | 0.006 |
+
+- Half come through at 2.6 held (2.4 to 2.8 over seeds and both pickings), a tenth at 5.6 (5.0 to 6.2). By the deer that stood, some 0.3 more: 2.7 to 3.3, and 5.5 to 7.0.
+- There is no cliff: each deer more costs trees, most steeply from 1 to 5.
+- **High picking is no different from low** (0.62 and 0.62 at 2 deer, 0.12 and 0.12 at 5). On this ground the number of deer decides and not that end of the rule.
+- Kinds: without deer willow, aspen, birch, then pine; at 5 deer pine first, then juniper; at 10 pine is almost all there is.
+- Told right: no deer; 1, 3.5, 5, 7 and 10; the tenth; pine and juniper left. **Told wrong:** 2 deer leave 0.62 and not 0.4 to 0.6, so half is at 2.6 and not 2; willow and aspen come first without deer, not birch and pine; high picking takes no more; and it is at 1 to 5 that the herd stands a tenth over what was asked.
+- **Goes with every number:** our deer bite two days' worth, so real trees may bear more deer than this; no snow, sheep, hares, burning or bramble; plenty of seed within 1,500 m. It is what the model says and is checked against no real hill.
+Cost: rung 2, 6 jobs of 4 to 5 min on 2 cores, three seeds.

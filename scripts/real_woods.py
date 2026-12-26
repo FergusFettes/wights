@@ -14,11 +14,14 @@ from hefts import SMALL, Clumps
 
 OUT = open_hill.OUT.parent / "real"
 SHEEP = {"even": ("middle", 0.5, False), "hefts": ("middle", 0.5, True), "full": ("middle", 1.0, False), "many": ("lochaber", 1.0, False)}  # ewes over those of 2023, how readily twig is taken beside live grass, and whether clumps keep to 19 ha
+PACE = 12.0  # years from seed to 1.3 m where nothing bites, by orch 26 December, till weald grows seedlings by the year
 WARM, THICK = 10, 7.0  # years with the trees still; cm, where the survey's young trees end
 
 
 def one(a, start, weight, deer, years, ewes=0.0, twig=0.0, where=None):
     from wights import browse
+
+    browse.SEEDLING_YEARS = PACE  # read anew at every use
     from wights.arena import KINDS
     from wights.flock import graze
     from wights.herd import Herd
@@ -79,7 +82,7 @@ def run(place, seed, picks, years=30):
         r = runs[name] = one(a, start, weight, d, int(years), Clumps(a, a.dry, SMALL, ewes=e) if kept else e, twig, where) | dict(ewes=e)
         print(f"{place} {seed} {picks}, {name}, deer {d:.1f}, ewes {e:.1f}: young {sum(r['rows'][0]['young']):.0f} at first, {sum(r['rows'][-1]['young']):.0f} at last, stood {r['stood']:.1f}, bitten {r['bitten']:.2f}, thin {r['thin']:.2f}, sheep short {r['short']:.2f}, {time.time() - t0:.0f} s", flush=True)
     out = OUT / "runs" / f"{place}-{seed}-{picks}.json"
-    out.with_suffix(".part").write_text(json.dumps(dict(taxa=a.wood.taxa, deer=deer, wood=float(a.woods.sum() / a.dry.sum()), native=float(weight.sum() / a.woods.sum()), versions=a.head["versions"], runs=runs)))
+    out.with_suffix(".part").write_text(json.dumps(dict(taxa=a.wood.taxa, deer=deer, wood=float(a.woods.sum() / a.dry.sum()), native=float(weight.sum() / a.woods.sum()), pace=PACE, versions=a.head["versions"], runs=runs)))
     out.with_suffix(".part").rename(out)
 
 

@@ -9,8 +9,8 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
 | rules | 6 | 4 | 18 | 25 | 6 | 59 |
-| constants | 12 | 38 | 44 | 73 | 22 | 189 |
-| tables | 5 | 6 | 26 | 42 | 12 | 91 |
+| constants | 12 | 38 | 45 | 74 | 22 | 191 |
+| tables | 5 | 6 | 27 | 42 | 12 | 92 |
 
 ## Red deer, `species.py`
 
@@ -228,6 +228,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `wolves.LIMITS` | the two ends of each number of a pack; those with a source stand under wolf | in the code | assumed |  |
 | `wolves.FEW` | the ends that take fewest deer | in the code | assumed |  |
 | `wolves.MANY` | the ends that take most | in the code | assumed |  |
+| `wolves.APPETITE` | killing by appetite, least and most: kg eaten a day, share lost to others, and the deer per km2 from which all is found | in the code | adapted, as another quotes it | smith2004, vucetich2004 |
 | `wolves.OLD_AT` | years from which a deer is old to a wolf | 10 | assumed |  |
 | `wolves.FAT` | fat share of a deer in good order | 0.1 | assumed |  |
 | `wolves.PUP_EATS` | a pup's wants by month, of a grown wolf's | in the code | assumed |  |

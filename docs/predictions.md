@@ -4298,3 +4298,18 @@ Fergus's wish, 26 December, by orch 9c0adcf5: with 10 to 30 deer a km2 wolves ta
 **Seen beforehand:** 14 years of seed 1 on the drier bog: 18 and 52 deer killed a wolf a year, 4 to 15 wolves, deer still rising, 34 and 25 a km2.
 **Forecast,** years 101 to 200 beside the same seed without wolves: 6 to 12 wolves where they live; deer at 0.9 to 1.0 with *least*, 0.75 to 0.95 with *most*; they take 0.01 to 0.03 and 0.04 to 0.08 of the deer a year; prime hinds die a little less. Wolves gone before year 200 in one or two seeds of three at either end, by chance in small packs and not from hunger. Wooded land under 0.12 in every arm; what comes up is mostly pine; the wetter bog has half the drier's stems or less.
 **Marks.** *Wolves hold the deer:* deer at 0.8 of none or less in all three seeds of an arm. *Wolves let the wood back:* wooded land at year 200 at least half as much again as with none, all three seeds. Neither met: two packs change nothing on Arran, and ground to a pack, not appetite, is what binds. **What would undo it:** packs on smaller ground where deer are thick, which the rule bars; fear; kin that will not breed, which would end them sooner.
+
+## 160, what happened: with its peat and the slow start Rannoch grows a quarter of the wood, and deer halve it at 3 to 7
+
+24 runs on the box, 100 years, stems past 2 m a ha, mean of three seeds; not run: the same without the slow start (dropped, orch 4fc98045), so peat and pace are not told apart.
+
+| held at | low: all open ground | off the peat | on it | of no deer's | high: all | off the peat | on it | of no deer's |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 288 (268 to 308) | 642 | 20 | 1 | 1,018 (957 to 1,057) | 2,199 | 121 | 1 |
+| 2 | 160 | 363 | 6 | 0.56 | 707 | 1,582 | 42 | 0.69 |
+| 5 | 88 | 202 | 2 | 0.31 | 525 | 1,204 | 10 | 0.52 |
+| 10 | 44 (40 to 48) | 100 | 1 | 0.15 | 372 (354 to 402) | 856 | 3 | 0.37 |
+
+Half of no deer's, by deer that stood: 3.2 (3.1 to 3.4) on *low*, 6.7 (5.6 to 7.7) on *high*; birch 1.8 and 2.1, pine 6.4 and never. All dry it was 4.8 and 7.3, of 1,091 and 4,657 stems. On peat deer halve what little there is at 1.7 to 1.9.
+**By its marks** nothing undoes it: 0.04 and 0.07 of the stems stand on peat, and the ends are 2.1 times apart. **Told right:** stems off the peat with no deer, both ends; a little under half of that over all; 1,000 a ha off the peat never on *low*. **Told wrong:** 121 on peat on *high*, for under 30; half at 7.7 off the peat on *high*, for 3 to 6; 1,000 a ha up to 9.4 deer there, for 3 to 7; 0.39 left at 10.
+**As in 157, no number above 5 deer is to be read for pine:** 0.9 of what stands at 10 is pine that our cap keeps from the deer. Birch is not under the cap: 2 deer a km2 leave it a third to under a half, 5 an eighth.

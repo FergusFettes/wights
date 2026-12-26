@@ -488,7 +488,7 @@ constants:
   wolf.litter: {status: published, read: unread, cite: [nowakmyslajek2016], range: '4 to 6', how: 'western Poland, May; ends assumed'}
   wolf.pups_live: {status: published, read: unread, cite: [nowakmyslajek2016], range: '0.3 to 0.7', how: 'the same, May to the end of November; ends assumed'}
   wolf.lives: {status: adapted, read: unread, cite: [marucco2009], range: '0.67 to 0.90', how: '0.82 in the western Alps, 0.78 and 0.67 in two studies in Minnesota, met on a search page'}
-  wolf.plenty: {status: prior, read: none, cite: [], range: '0 or 3', how: 'deer per km2; Fergus and orch: with 10 to 30 deer a km2 wolves take what they need; where that begins is assumed'}
+  wolf.plenty: {status: prior, read: none, cite: [], range: '0 or 3', how: 'deer per km2; with 10 to 30 deer a km2 wolves take what they need; where that begins is assumed'}
   wolf.lost: {status: adapted, read: secondhand, cite: [vucetich2004], range: '0.17 to 0.37', how: 'a pack of six and a pair, moose on Isle Royale, as a University of Alaska page tells it; off (0) unless killing by appetite'}
   wolf.leaves: {status: prior, read: none, cite: [], range: '0.3 to 0.8', how: 'most have left by two years'}
   default_read: {species.Species: none, coarse.Leaving: none, reluctance.Water: none, standin.Supply: none}
@@ -686,6 +686,7 @@ tables:
   wolves.LIMITS: {status: prior, read: none, cite: [], what: 'the two ends of each number of a pack; those with a source stand under wolf'}
   wolves.FEW: {status: prior, read: none, cite: [], what: 'the ends that take fewest deer'}
   wolves.MANY: {status: prior, read: none, cite: [], what: 'the ends that take most'}
+  wolves.APPETITE: {status: adapted, read: secondhand, cite: [smith2004, vucetich2004], what: 'killing by appetite, least and most: kg eaten a day, share lost to others, and the deer per km2 from which all is found'}
   wolves.OLD_AT: {status: prior, read: none, cite: [], what: 'years from which a deer is old to a wolf'}
   wolves.FAT: {status: prior, read: none, cite: [], what: 'fat share of a deer in good order'}
   wolves.PUP_EATS: {status: prior, read: none, cite: [], what: 'a pup''s wants by month, of a grown wolf''s'}

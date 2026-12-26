@@ -3631,6 +3631,21 @@ Cost: rung 2, 6 jobs of 1 to 3 min on 2 cores, last in the queue; the melt was f
 **Pulled before it ran and set again** (orch f2a3afb1): its jobs were tied to the weald whose bracken takes the hill (148). It runs on weald 96f58a4 with bracken off the mapped bog, and as that changes the food, the arms with all the snow run again beside it on the same ground; 136's and 137's own are not compared with. Marks stand. The runs: all the snow and a third fewer days, one home and two homes, three seeds, 12 jobs, to `out/mended/cold`.
 **Forecast, anew, before any run on this ground:** with a third more grass fewer die at the start: all the snow, March 0.008 to 0.02 and the year 0.06 to 0.09; a third fewer days, March 0.004 to 0.008, the year 0.04 to 0.06. The deaths go at two seeds of three.
 
+**What happened, 144: they go.** Thirty years, held at 10, three seeds, mean and range; hinds of 2 to 8.
+
+| | snow days, January | dead in March | dead a year | October per km2 |
+|---|---|---|---|---|
+| no snow | 0 | 0.002 | 0.026 (0.026 to 0.027) | 11.8 |
+| all of wold's snow, one home | 0.64 | 0.018 (0.006 to 0.033) | 0.065 (0.043 to 0.087) | 10.6 |
+| the same, two homes to 7 km | 0.64 | 0.014 (0.003 to 0.029) | 0.054 (0.034 to 0.075) | 11.0 |
+| a third fewer days, one home | 0.44 | 0.003 (0.002 to 0.006) | 0.031 (0.027 to 0.037) | 11.7 |
+| the same, two homes to 7 km | 0.44 | 0.004 (0.002 to 0.007) | 0.030 (0.027 to 0.033) | 11.7 |
+
+**By the mark** March is 0.007 or less at every seed, 0.0062 and 0.0066 at the most. Close: homes to 1.3 km, run beside and not marked, touch 0.0071 at seed 2. At seed 1 there were few March deaths to lose, 0.003 to 0.006 with all the snow.
+**So** the deaths snow brought in 136 and 137 rest on wold's surplus of it, days or depth: the arm is also shallower, 12 cm for 40, and does not tell the two apart. With snow nearer what stations count, winter costs our hinds a fifth more deaths than no winter at all, and not two and a half times. A second home saves hinds only where there is too much snow.
+**Told wrong:** fewer die than I said in the arm, March 0.003 for 0.004 to 0.008 and the year 0.031 for 0.04 to 0.06, and at three seeds, not two. Told right: all the snow, 0.018 and 0.065.
+**Not to be read in it:** that our hinds die as real ones do. 0.03 a year is of an open, held herd with calves' deaths apart; Rum's own rows are not compared here.
+
 ## 138. How few deer let trees back on the open hill without a fence? Rannoch under today's cover (forecast)
 
 Orch, 26 December: one long batch as the code stands. `scripts/few_let_trees.py`; ground, seed, counting and deer as 129, on weald's measured crowns (9c55802), seed falling within 1,500 m; no sheep, no snow, one air, no bramble. (137 is the winter home, parked before its runs, on branch `cold`.)

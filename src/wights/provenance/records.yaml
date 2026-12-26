@@ -341,11 +341,11 @@ rules:
   cold by place:
     code: [engine._cold]
     equation: 'the cold rule of the herd, told of the air of each cell in turn: half the day''s cost at each of the two places'
-    status: reckoning
+    status: prior
     cite: []
     read: none
     how: with one air for the land it is the old rule to the bit
-    numbers: {}
+    numbers: {0.75: 'weight''s power, as the herd''s', 0.25: 'weight''s power, as the herd''s'}
   snow on the ground by day:
     code: [snow.days, snow.month]
     equation: 'days drawn round the month''s mean, 0.77 of one handed to the next; snow''s share of rain falls from all at -1 degree to none at 3; melt 3.51 mm a day per degree over 0'
@@ -656,6 +656,8 @@ constants:
 tables:
   arena.DEER: {status: prior, read: none, cite: [], what: 'deer per km2 the two settled herds are held at; where the ground feeds fewer, fewer stand'}
   arena.SETTLE: {status: prior, read: none, cite: [], what: 'years of the ground plants alone, and then of each herd, before a place is kept'}
+  arena.REACH: {status: prior, read: source, cite: [palimpsest], what: 'm that seed falls within, as palimpsest has it'}
+  arena.CROWNS: {status: prior, read: source, cite: [weald], what: 'words of weald for its measured crowns, and the leaf over a hazel stool, as palimpsest has them'}
   arena.ROUND_M: {status: prior, read: none, cite: [], what: 'm round water a deer walks sooner than swim, as palimpsest has it'}
   arena.TODAY: {status: prior, read: none, cite: [], what: 'the working body, on or off by name; its numbers are recorded under species'}
   wolves.LIMITS: {status: prior, read: none, cite: [], what: 'the two ends of each number of a pack; those with a source stand under wolf'}

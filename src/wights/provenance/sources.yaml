@@ -663,3 +663,13 @@ taylor2005:
   year: '2005'
   title: 'flora account of bramble'
   link: https://doi.org/10.1111/j.1365-2745.2005.01076.x
+wold:
+  year: '2026'
+  title: 'wold, 2dc70bc: experiments/snow_days.py and engine/params.py'
+  read: the code, parts
+  used: 'snow on the ground by day, the same rule and numbers; it names Kuusisto 1980 and Spencer 2016, not opened here'
+palimpsest:
+  year: '2026'
+  title: 'palimpsest, 75b17eb: models/trees.py'
+  read: the code, parts
+  used: 'how far seed falls, and the settings that turn on measured crowns, so that the standing places run as they were grown'

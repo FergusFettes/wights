@@ -1,4 +1,4 @@
-"""Do deer live where they may eat the bramble they stand in (docs/predictions.md 131)?
+"""Do deer live where they may eat the bramble they stand in (docs/predictions.md 131, and 134 by its worth and growth)?
 scripts/arena.sh scripts/bramble_food.py wood PLACE SEED [YEARS]   closed wood, trees standing still, to out/bramble/PLACE-SEED.json
 scripts/bramble_box.sh SEED ARM [YEARS]   palimpsest's Humber box, with a fifth felled, trees alive, to out/bramble/box-SEED-ARM.json
 uv run python scripts/bramble_food.py tell"""
@@ -13,7 +13,28 @@ import numpy as np
 
 OUT = Path(os.environ.get("WIGHTS_OUT", Path(__file__).parents[1] / "out")) / "bramble"
 ARMS = {"no bramble": (0, 0), "not eaten": (1, 0), "as twig": (1, 1), "as grass": (1, 2)}  # does it grow, Species.bramble
+ENDS = {"twig 71": (0.71 / 0.48, 1), "twig third": (1, 1 / 3), "twig 71 third": (0.71 / 0.48, 1 / 3)}  # as twig, by its worth and by its growth, against weald's
+ARMS |= {k: (1, 1) for k in ENDS}
+SECOND = ("no bramble", "as twig", *ENDS)
 HELD, WINTER = 5, (11, 0, 1, 2, 3)
+
+
+def lay(arm):
+    """weald's bramble at this arm's worth and growth, for whatever is built after."""
+    from weald.processes import ground_layer
+
+    lay.real = getattr(lay, "real", ground_layer.load)
+    worth, grows = ENDS.get(arm, (1, 1))
+
+    def load(name="ground4"):
+        names, p, raw = lay.real(name)
+        if "bramble" in names:
+            k = names.index("bramble")
+            p["g"][k] *= grows
+            p["digest_live"][k] *= worth
+        return names, p, raw
+
+    ground_layer.load = load
 
 
 class Watch:
@@ -47,14 +68,16 @@ class Watch:
         return dict(october=self.october, prime=float(live[1] / max(live[0], 1)), when=self.when.tolist(), diet=(np.asarray(self.diet) / max(np.sum(self.diet), 1e-9)).tolist())
 
 
-def wood(place, seed, years=30):
+def wood(place, seed, years=30, *arms):
     from wights import hold
     from wights.arena import NOVEMBER, arena
     from wights.standin import Supply
 
     OUT.mkdir(parents=True, exist_ok=True)
     out, t0 = {}, time.time()
-    for arm, (grows, taken) in ARMS.items():
+    for arm in arms or list(ARMS)[:4]:
+        lay(arm)
+        grows, taken = ARMS[arm]
         a = arena(place, "high", int(seed), wood=False, supply=Supply(bramble=float(grows)), body=dict(bramble=taken))
         h, w, stands = a.herd, Watch(), []
         hold(h, HELD)
@@ -129,6 +152,7 @@ def box(seed, arm, years=60):
     theirs._pasture = lambda: Pasture
     OUT.mkdir(parents=True, exist_ok=True)
     t0, km2 = time.time(), browsed.SIDE**2 / 1e6
+    lay(arm)
     base = starts.settings(f"humber-100-s{seed}-q4-crowded") | dict(seed=int(seed))
     w = build(base | dict(browsing="scottish", held=HELD, deer=round(1.3 * HELD * km2), floor="bramble" if grows else "weald"))
     browsed.fell(w)

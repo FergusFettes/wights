@@ -33,6 +33,8 @@ DEER = {"low": 2.0, "high": 10.0}  # per km2 of walkable land, each autumn, of t
 SETTLE = 30  # years, of the ground plants before any deer, and then of each herd
 ROUND_M = 3000.0  # how far round water a deer walks sooner than swim
 TODAY = dict(breed=1.0, build=0.08, womb_size=0.75)  # today's deer: the working body
+REACH = 1500.0  # m that seed falls within, palimpsest's
+CROWNS = {"today": {}, "crowded": dict(crowns="crowded", leaf_crown=(("hazel", 16.6),))}  # palimpsest's words for weald's measured crowns
 EATERS = {"low": browse.SCOTTISH, "high": browse.HAINICH}
 NOVEMBER, DECEMBER = 10, 11
 CODE = ("arena", "wealdplants", "standin", "herd", "engine", "species", "held", "start", "browse", "reluctance")
@@ -77,8 +79,8 @@ class Wood:
 
         self.raw = {k: i for i, k in enumerate(RAW)}
         self.ground, self.seed, self.year = Ground(grid, classes, fields | {"seed_in": z["seed_in"]}), head["seed"], 0
-        self.runner = make(recipe.load("forclim-like"), self.ground, dtype="float32", observe="stand", seed_rain=0.0, chunk=1, dispersal="two_dt", support_m=max(300.0, 1.5 * grid.cell_m), disturbance="reset",
-                           n_bins=10, bin_move="mean", wet_rule="limits")
+        self.runner = make(recipe.load("forclim-like"), self.ground, dtype="float32", observe="stand", seed_rain=0.0, chunk=1, dispersal="two_dt", support_m=REACH, disturbance="reset",
+                           n_bins=10, bin_move="mean", wet_rule="limits", **CROWNS[head["rules"].get("crowns", "today")])
         cfg = {k: str(getattr(self.runner.model.cfg, k, None)) for k in head["rules"]}
         if odd := {k: (v, cfg[k]) for k, v in head["rules"].items() if cfg[k] != v}:
             raise ValueError(f"weald here has other rules than grew this wood: {odd}")
@@ -140,7 +142,7 @@ class Plants(WealdPlants):
         tree = np.array([not c.treeless for c in classes])
         b, of = np.clip(fields["base_status"], 0, 1), self.frac * tree
         self.open = np.stack([(of * v).sum(-1) for v in ((1 - w) * b, (1 - w) * (1 - b), w)], -1)
-        self.plants = make(recipe.load("forclim-like"), Ground(grid, classes, fields), seed_rain=0.0, dispersal="two_dt", support_m=max(300.0, 1.5 * grid.cell_m), disturbance="reset", n_bins=10, bin_move="mean",
+        self.plants = make(recipe.load("forclim-like"), Ground(grid, classes, fields), seed_rain=0.0, dispersal="two_dt", support_m=REACH, disturbance="reset", n_bins=10, bin_move="mean",
                            wet_rule="limits", ground_layer="simple", ground_step="months", ground_fields=("live", "growth", "cover"), **({"ground_kinds": "ground5"} if supply.bramble else {}))
         names = list(self.plants.model.gl_names)
         self.shrub, self.k = names.index("dwarf_shrub"), [names.index(n) for n in ("grass", "dwarf_shrub", "bracken", "wet_grass")]

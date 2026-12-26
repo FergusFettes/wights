@@ -27,7 +27,7 @@ def main(place, seed, years=600, cell=250):
     else:
         x, y = (round(v / cell) * cell for v in BOXES[place])
         box = [x, y, x + 10_000, y + 10_000]
-    w = build(dict(world="place", box=box, size=cell, precision="float32", seed=seed, deer=-1))
+    w = build(dict(world="place", box=box, size=cell, precision="float32", seed=seed, deer=-1, crowns="crowded"))
     trees, water = (next(p for p in w.parts if p.name == n) for n in ("trees", "water"))
     try:
         starts.begin(w, f"{place}-{cell}-s{seed}")

@@ -3598,6 +3598,54 @@ Told right: air alone does nothing, being nothing to a hind by our rule; March n
 **Both stay off, not adopted.** One air for all was not why the deer shun the wood, and no snow was a good part of it. What would be next, not begun: a winter home beside the summer one, or a look down the hill when the food at home is buried.
 Cost: rung 2, 6 jobs of 3 to 7 min on 2 cores, three seeds.
 
+## 137. A winter home beside the summer one, under snow (forecast)
+
+Orch, 26 December, after 136; one try, and if it fails it is parked. **The rule** (`src/wights/homes.py`, called before the month as the wolves are; the engine is not touched): a deer keeps two homes, November to April's and May to October's. Each drifts to where it feeds as the one home always did, 0.002 of the way a day, in its own half-year alone, so under that half's food, snow and shelter. The young start with their mother's two.
+**How far apart,** two ends from what we hold (`scripts/norway_seasons.py`): of 79 Norwegian hinds of the build part, the middles of January to March and of July to September lie 1.3 km apart or less in a quarter, 7 km or less in half, 18 in three quarters. Ends 1.3 and 7 km. An earlier word stands, that Norway's seasonal moves are not to be carried over; this only bounds ours.
+**Runs:** `HOMES=1 scripts/cold.py`, else as 136: snow and air by place, held at 10, thirty years counted, three seeds, Rannoch under today's cover, and treeless Arran as the control. 136's arms serve beside them.
+**Marks, orch's, on Rannoch at every seed:** (1) the herd stands 100 m or more lower from December to March than from June to September; (2) more of its time in wood in winter than in summer; (3) hinds of 2 to 8 dying in March no more than without snow (136: 0.004, 0.002 to 0.007). An end passes if it meets all three; if one end alone passes, that is said and it stays off. Control: Arran's herd within a tenth and hinds' deaths within 0.02.
+*Told.* **It fails.** A home drifts a third of the way in a half-year toward places some hundreds of metres off, and nothing makes a deer look further, so the two homes part by 0.3 to 0.8 km and the 7 km end does as the 1.3. Lower in winter by 25 to 60 m; wood in winter over summer by 0.03 to 0.08, met; March deaths 0.015 to 0.03, better than one home's 0.033 and well over the mark. The herd 9 to 10.
+Cost: rung 2, 6 jobs of 3 to 5 min on 2 cores; short start one job of two years.
+
+**What happened, 137: it fails, as told, and is parked.** Three seeds, middle and range.
+
+| Rannoch under snow | deer per km2, October | m over the land's mean, Dec to Mar | Jun to Sep | lower in winter by | in wood, winter | summer | hinds of 2 to 8 dead a year | in March | homes apart |
+|---|---|---|---|---|---|---|---|---|---|
+| one home (136) | 8.6 (7.7 to 9.9) | -28 | -14 | 13 to 17 | 0.18 | | 0.123 | 0.033 | |
+| two, to 1.3 km | 9.0 (8.1 to 10.3) | -40 | +4 | 43 to 45 | 0.19 | 0.14 | 0.114 (0.070 to 0.147) | 0.032 (0.015 to 0.052) | 1.0 km |
+| two, to 7 km | 9.1 (8.1 to 10.5) | -47 | +11 | 55 to 62 | 0.20 | 0.13 | 0.114 (0.073 to 0.142) | 0.031 (0.014 to 0.047) | 1.8 km |
+
+Marks: (1) **fails** at every seed, 43 to 62 m of the 100 asked. (2) met at every seed. (3) **fails:** 0.014 to 0.052 of hinds die in March for 0.004 without snow. Arran does not move: 11.8 to 11.9 deer, hinds 0.025 to 0.026.
+So the deer now do go down for the winter and up for the summer, three to four times as far as with one home, and it hardly saves a hind. Told wrong: March deaths no better than with one home, and the far end parts its homes to 1.8 km, a little over the 0.8 told, though nowhere near 7.
+*Not looked at:* whether the deaths are the want of a way down or the snow itself, which lies a third too many days by wold's rule. That comes before any other rule for moving.
+Cost: rung 2, 6 jobs of 1 to 5 min on 2 cores, three seeds.
+
+## 144. Do Rannoch's hinds die of too much snow? The same runs with a third fewer days of it (forecast)
+
+Orch, 26 December (2d6a2211), after 137. wold's rule lays a third too many days at stations. **The arm:** snow melts five times as fast (`THAW=5 scripts/cold.py`), which leaves it on 0.67 to 0.68 of the days it lay on from November to April (0.32 of days for 0.47), told by `cold.py days` before any deer. It is no better picture of snow: it also lies 12 cm deep for 40, where wold's depth is right on hills. So the arm is kinder than the fault it stands for: **deaths that stay clear the snow days; deaths that go do not yet tell days from depth.**
+**Runs:** Rannoch as 136 and 137, one home and two homes to 7 km, held at 10, thirty years counted, three seeds, against the same seeds with all the snow.
+**Read:** hinds of 2 to 8 dead in March and in the year. **Marks:** the deaths *go* if March is 0.007 or less at every seed (the most without snow); they *stay* if March is still over half of what the same seed had with all the snow; between the two is said as between.
+**Forecast:** they mostly go. March 0.006 to 0.012, the year 0.05 to 0.07 for 0.114 to 0.123 with all the snow and 0.041 with none; the herd 10 to 11.
+Cost: rung 2, 6 jobs of 1 to 3 min on 2 cores, last in the queue; the melt was found in 4 runs of under a minute.
+
+**Pulled before it ran and set again** (orch f2a3afb1): its jobs were tied to the weald whose bracken takes the hill (148). It runs on weald 96f58a4 with bracken off the mapped bog, and as that changes the food, the arms with all the snow run again beside it on the same ground; 136's and 137's own are not compared with. Marks stand. The runs: all the snow and a third fewer days, one home and two homes, three seeds, 12 jobs, to `out/mended/cold`.
+**Forecast, anew, before any run on this ground:** with a third more grass fewer die at the start: all the snow, March 0.008 to 0.02 and the year 0.06 to 0.09; a third fewer days, March 0.004 to 0.008, the year 0.04 to 0.06. The deaths go at two seeds of three.
+
+**What happened, 144: they go.** Thirty years, held at 10, three seeds, mean and range; hinds of 2 to 8.
+
+| | snow days, January | dead in March | dead a year | October per km2 |
+|---|---|---|---|---|
+| no snow | 0 | 0.002 | 0.026 (0.026 to 0.027) | 11.8 |
+| all of wold's snow, one home | 0.64 | 0.018 (0.006 to 0.033) | 0.065 (0.043 to 0.087) | 10.6 |
+| the same, two homes to 7 km | 0.64 | 0.014 (0.003 to 0.029) | 0.054 (0.034 to 0.075) | 11.0 |
+| a third fewer days, one home | 0.44 | 0.003 (0.002 to 0.006) | 0.031 (0.027 to 0.037) | 11.7 |
+| the same, two homes to 7 km | 0.44 | 0.004 (0.002 to 0.007) | 0.030 (0.027 to 0.033) | 11.7 |
+
+**By the mark** March is 0.007 or less at every seed, 0.0062 and 0.0066 at the most. Close: homes to 1.3 km, run beside and not marked, touch 0.0071 at seed 2. At seed 1 there were few March deaths to lose, 0.003 to 0.006 with all the snow.
+**So** the deaths snow brought in 136 and 137 rest on wold's surplus of it, days or depth: the arm is also shallower, 12 cm for 40, and does not tell the two apart. With snow nearer what stations count, winter costs our hinds a fifth more deaths than no winter at all, and not two and a half times. A second home saves hinds only where there is too much snow.
+**Told wrong:** fewer die than I said in the arm, March 0.003 for 0.004 to 0.008 and the year 0.031 for 0.04 to 0.06, and at three seeds, not two. Told right: all the snow, 0.018 and 0.065.
+**Not to be read in it:** that our hinds die as real ones do. 0.03 a year is of an open, held herd with calves' deaths apart; Rum's own rows are not compared here.
+
 ## 138. How few deer let trees back on the open hill without a fence? Rannoch under today's cover (forecast)
 
 Orch, 26 December: one long batch as the code stands. `scripts/few_let_trees.py`; ground, seed, counting and deer as 129, on weald's measured crowns (9c55802), seed falling within 1,500 m; no sheep, no snow, one air, no bramble. (137 is the winter home, parked before its runs, on branch `cold`.)

@@ -20,6 +20,7 @@ DEER = (0, 5, 10, 20)  # per km2 left each autumn
 SHEEP = {"none": (0, 0.0), "20": (20, 0.0), "20 twig": (20, 1.0), "50": (50, 0.0), "50 twig": (50, 1.0), "150": (150, 0.0), "150 twig": (150, 1.0)}  # ewes per km2 all year, each with a lamb from May to September; and whether they take twig as readily as live grass
 TODAY = OUT.name == "cover"
 MAP = Path("rannoch.npz").expanduser()
+HIGHLAND = Path(__file__).parents[1] / "data/raw/cover-highland"  # scripts/real_places.py cover
 if TODAY:
     DEER, SHEEP = (0, 5, 10), {"none": (0, 0.0)}
 WARM, OCTOBER, MARCH, BROWSE = 10, 9, 2, 4
@@ -36,9 +37,7 @@ def open_hill(place, seed, picks):
     kept.flat[np.random.default_rng([seed, 8]).choice(np.flatnonzero(low), round(WOOD * a.dry.sum()), replace=False)] = True
     share, out = WOOD, np.zeros(a.dry.shape, bool)
     if TODAY:
-        if place != "rannoch":
-            raise ValueError("a map of today's cover is open for Rannoch alone")
-        with np.load(MAP) as z:
+        with np.load(MAP if place == "rannoch" else HIGHLAND / f"{place}.npz") as z:
             if json.loads(str(z["head"]))["box"] != a.head["box"]:
                 raise ValueError("the map is of another square")
             wood, felled, land = z["wood"].astype(float), z["felled"].astype(float), 1 - z["water"].astype(float)

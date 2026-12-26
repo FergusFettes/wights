@@ -1,0 +1,126 @@
+"""How few deer let trees back on the open hill without a fence: Rannoch under today's cover (docs/predictions.md 138).
+scripts/arena.sh scripts/few_let_trees.py run SEED PICKS [YEARS] [DEER ...]   to out/few-let/SEED-PICKS.json; the last of the six to end makes the table and the picture
+uv run python scripts/few_let_trees.py tell                                  out/few-let/table.md and few-let.png
+PACE=9 (139): years from seed to 1.3 m where nothing bites, 6 unless given; to out/few-let/pace-9, and the last of 9, 12 and 18 makes out/few-let/paces.md; `paces` tells it again"""
+
+import json
+import os
+import sys
+import time
+
+import numpy as np
+
+os.environ["COVER"] = "today"
+import open_hill
+
+BASE = open_hill.OUT.parent / "few-let"
+PACE, PACES = float(os.environ.get("PACE", 6)), (6, 9, 12, 18)
+home = lambda pace: BASE if pace == 6 else BASE / f"pace-{pace:g}"  # noqa: E731
+OUT = home(PACE)
+DEER, SEEDS, PICKS = (0, 1, 2, 3.5, 5, 7, 10), (1, 2, 3), ("low", "high")
+
+
+def run(seed, picks, years=100, *deer):
+    from wights import browse
+
+    browse.SEEDLING_YEARS = PACE  # read anew at every use, by browse.effect and by the arena's seedlings
+    OUT.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    a, where = open_hill.open_hill("rannoch", int(seed), picks)
+    start, runs = (dict(a.wood.state), dict(a.plants.state)), {}
+    for d in map(float, deer or DEER):
+        r = runs[f"{d:g}"] = open_hill.one(a, where, start, d, 0, 0.0, int(years))
+        print(f"{seed} {picks}, held at {d:g}: {sum(r['rows'][-1]['tall']) if r['rows'] else -1:.1f} per ha past 2 m, stood {r['rows'][-1]['deer'] if r['rows'] else -1:.1f}, {time.time() - t0:.0f} s", flush=True)
+    part = OUT / f".{seed}-{picks}.part"
+    part.write_text(json.dumps(dict(taxa=a.wood.taxa, versions=a.head["versions"], pace=PACE, open=int(where.sum()), runs=runs)))
+    part.rename(OUT / f"{seed}-{picks}.json")
+    if PACE != 6:
+        if all((home(y) / f"{s}-low.json").exists() for y in PACES for s in SEEDS):
+            paces()
+    elif all((OUT / f"{s}-{p}.json").exists() for s in SEEDS for p in PICKS):
+        tell()
+
+
+def paces():
+    """Low picking alone: at each pace the deer at which half and a tenth come through, each seed against its own run without deer."""
+    say = lambda v, n: f"{np.mean(v):.{n}f} ({np.min(v):.{n}f} to {np.max(v):.{n}f})"  # noqa: E731
+    levels = [f"{d:g}" for d in DEER]
+    out = ["Low picking, three seeds, mean and range; stems past 2 m per ha of open ground after 100 years.", "",
+           "| years from seed to 1.3 m | no deer | " + " | ".join(f"of it at {d}" for d in levels[1:]) + " | half come through at, deer held per km2 | a tenth at |", "|" + "---|" * 10]
+    for y in PACES:
+        runs = [json.loads((home(y) / f"{s}-low.json").read_text())["runs"] for s in SEEDS]
+        n = np.array([[sum(r[d]["rows"][-1]["tall"]) for d in levels] for r in runs])
+        left = n / n[:, :1]
+        at = lambda share: [np.interp(-share, -np.minimum.accumulate(v), DEER) for v in left]  # noqa: B023, E731
+        out.append(f"| {y} | {say(n[:, 0], 0)} | " + " | ".join(say(v, 3) for v in left[:, 1:].T) + f" | {say(at(0.5), 1)} | {say(at(0.1), 1)} |")
+    (BASE / "paces.md").write_text("\n".join(out) + "\n")
+    print("\n".join(out), flush=True)
+
+
+def tell():
+    got = {(s, p): json.loads((OUT / f"{s}-{p}.json").read_text()) for s in SEEDS for p in PICKS}
+    taxa, levels = got[1, "low"]["taxa"], [f"{d:g}" for d in DEER]
+    rows = lambda s, p, d: got[s, p]["runs"][d]["rows"]  # noqa: E731
+    tall = lambda p, d, k=-1: np.array([sum(rows(s, p, d)[k]["tall"]) for s in SEEDS])  # noqa: E731
+    say = lambda v, n: f"{np.mean(v):.{n}f} ({np.min(v):.{n}f} to {np.max(v):.{n}f})"  # noqa: E731
+    years = [r["year"] for r in rows(1, "low", "0")]
+    out = [f"Stems past 2 m per ha of open ground after {years[-1]} years, three seeds, mean and range. Grown by weald {got[1, 'low']['versions']['weald'][:7]}.", "",
+           "| picks | deer held per km2 | stood | stems past 2 m | of no deer's, same seed | after 50 years | dead a year | time in wood | by kind |", "|" + "---|" * 9]
+    for p in PICKS:
+        for d in levels:
+            r = [got[s, p]["runs"][d] for s in SEEDS]
+            kinds = np.mean([rows(s, p, d)[-1]["tall"] for s in SEEDS], 0)
+            top = ", ".join(f"{taxa[i]} {kinds[i]:.1f}" for i in np.argsort(-kinds)[:5] if kinds[i] >= 0.05)
+            out.append(f"| {p} | {d} | {say([x['rows'][-1]['deer'] for x in r], 1)} | {say(tall(p, d), 0)} | {say(tall(p, d) / tall(p, '0'), 3)} | {say(tall(p, d, len(years) // 2 - 1), 0)} | {say([x['dead'] for x in r], 2)} | {say([x['in_wood'] for x in r], 2)} | {top} |")
+    out.append("")
+    for p in PICKS:
+        left = np.array([np.mean(tall(p, d) / tall(p, "0")) for d in levels])
+        for share, name in ((0.5, "half"), (0.1, "a tenth")):
+            out.append(f"{p} picking: {name} of the trees come through at {np.interp(-share, -np.minimum.accumulate(left), DEER):.1f} deer per km2 held")
+    (OUT / "table.md").write_text("\n".join(out) + "\n")
+    print("\n".join(out), flush=True)
+    draw(tall, levels, years)
+
+
+def draw(tall, levels, years):
+    try:
+        import matplotlib
+    except ImportError:  # weald's own run has none
+        import subprocess
+
+        env = {k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "PYTHONPATH")}
+        subprocess.run(["uv", "run", "python", __file__, "tell"], check=True, env=env, stdout=subprocess.DEVNULL)
+        return
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    ink, soft, line = "#191919", "#666666", "#e7e7e7"
+    plt.rcParams.update({"font.size": 10, "text.color": ink, "axes.labelcolor": soft, "xtick.color": soft, "ytick.color": soft, "axes.edgecolor": line})
+    f, (a, b) = plt.subplots(1, 2, figsize=(11, 4.8), facecolor="#ffffff")
+    for p, c in zip(PICKS, ("#257de0", "#f47230"), strict=True):
+        v = np.array([tall(p, d) for d in levels])
+        a.fill_between(DEER, v.min(1), v.max(1), color=c, alpha=0.15, lw=0)
+        a.plot(DEER, v.mean(1), "-o", color=c, lw=2, ms=6, label=f"{p} picking")
+    a.set(xlabel="deer held per km² each autumn", ylabel="stems past 2 m per ha of open ground", ylim=(0, None))
+    a.set_title(f"After {years[-1]} years", loc="left", color=ink)
+    a.legend(frameon=False)
+    ramp = ("#0e3d7e", "#1757ac", "#2370cd", "#257de0", "#338ced", "#519ced", "#84b9f3")
+    last, top = 1e9, max(tall("low", d, -1).mean() for d in levels)
+    for d, c in zip(levels, ramp, strict=True):
+        v = [tall("low", d, k).mean() for k in range(len(years))]
+        b.plot(years, v, color=c, lw=2)
+        last = min(v[-1], last - 0.045 * top)
+        b.annotate(f"{d} deer", (years[-1], v[-1]), xytext=(years[-1] * 1.02, last), va="center", color=ink, fontsize=9, annotation_clip=False)
+    b.set(xlabel="years", ylim=(0, None), xlim=(years[0], years[-1]))
+    b.set_title("Through the years, low picking", loc="left", color=ink)
+    for x in (a, b):
+        x.grid(axis="y", color=line, lw=0.8)
+        x.set_axisbelow(True)
+        x.spines[["top", "right", "left"]].set_visible(False)
+    f.suptitle("Rannoch under today's cover: how few deer let trees back on the open hill, no fence", x=0.01, ha="left", color=ink)
+    f.tight_layout(rect=(0, 0, 0.97, 0.96))
+    f.savefig(OUT / "few-let.png", dpi=150)
+
+
+if __name__ == "__main__":
+    {"run": run, "tell": tell, "paces": paces}[sys.argv[1]](*sys.argv[2:])

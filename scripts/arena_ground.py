@@ -1,5 +1,5 @@
 """Grow and file the ground and wood of a standing place (src/wights/arena.py). Run with palimpsest's own Python, which knows ground, weather and wood; it changes nothing there:
-python scripts/arena_ground.py lakes|humber|breckland|rannoch|arran|breckwide SEED [YEARS] [CELL]"""
+python scripts/arena_ground.py lakes|humber|breckland|rannoch|arran|breckwide|e250n740 SEED [YEARS] [CELL]"""
 
 import dataclasses
 import json
@@ -25,7 +25,8 @@ def main(place, seed, years=600, cell=250):
     if place in WIDE:
         box = list(WIDE[place])
     else:
-        x, y = (round(v / cell) * cell for v in BOXES[place])
+        corner = (int(place[1:4]) * 1000, int(place[5:]) * 1000) if place[0] == "e" and place[4:5] == "n" else BOXES[place]  # e250n740: 10 km from that corner in km
+        x, y = (round(v / cell) * cell for v in corner)
         box = [x, y, x + 10_000, y + 10_000]
     w = build(dict(world="place", box=box, size=cell, precision="float32", seed=seed, deer=-1, crowns="crowded"))
     trees, water = (next(p for p in w.parts if p.name == n) for n in ("trees", "water"))

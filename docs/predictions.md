@@ -3550,6 +3550,28 @@ Orch, 26 December. Two by two: worth 0.48 (weald's, by the month 0.46 to 0.49) o
 *Told.* A gut full at 0.71 gives 0.65 MJ per kg^0.75 a day, over the upkeep of 0.5, so at 0.71 the box holds 4.8 to 5.5 at either growth. A third of the growth at 0.48 is better than all of it (box 4.2 to 5) for the grass left standing, and falls short at a seed or more. Breckland: 0.71 lives and stands above the arm without; a third at 0.48 stands at half to nine tenths of it. So: only 0.71 lives.
 Cost: rung 2, Breckland 3 jobs of 3 min, the box 9 of 3 min, 2 cores each, laptop queue.
 
+**What happened, 135: either number, put right alone, lets the deer live beside bramble; we know neither.** Three seeds, mean and range, last ten years; the middle two columns are the range over seeds.
+
+| | deer per km2 | of no bramble's | spring deaths of hinds, over no bramble's | bramble in the winter diet |
+|---|---|---|---|---|
+| box, no bramble | 5.6 (5.4 to 5.6) | | (0.015 a year) | |
+| 0.48, all the growth | 3.7 (3.3 to 4.2) | 0.61 to 0.75 | +0.059 to +0.077 | 0.59 |
+| **0.48, a third** | 5.6 (5.4 to 5.8) | **1.00 to 1.02** | **-0.002 to +0.006** | 0.35 |
+| 0.71, all | 5.9 (5.8 to 6.0) | 1.06 to 1.08 | -0.012 to -0.008 | 0.95 |
+| 0.71, a third | 5.9 (5.8 to 6.0) | 1.04 to 1.08 | -0.015 to -0.010 | 0.95 |
+| Breckland, no bramble | 2.4 (2.2 to 2.9) | | (0.104 a year) | |
+| 0.48, all | 0.4 (0.3 to 0.4) | 0.12 to 0.18 | +0.006 to +0.022 | 0.61 |
+| **0.48, a third** | 4.4 (3.8 to 5.0) | **1.7 to 2.0** | **-0.048 to -0.011** | 0.53 |
+| 0.71, all | 6.0 | 2.1 to 2.8 | -0.108 to -0.085 | 0.94 |
+| 0.71, a third | 6.0 | 2.1 to 2.8 | -0.109 to -0.085 | 0.93 |
+
+- **By the mark** three of four live: only weald's own two numbers together fail. The mark's words, "within a tenth", were loose: in Breckland the three stand far above and not within. Read here as "no more than a tenth below", which is what the forecast took it to mean; by the letter Breckland passes none.
+- **Told wrong:** "only 0.71 lives". A third of the growth at 0.48 lives at every seed in both places. Told right: 0.71 lives at either growth; Breckland's stand above the arm without.
+- So the rule written for "only 0.71" does not come in. But nothing here says which number is true: 0.71 is the "true" digesting and an upper end, and the third was picked to try and not measured. At 0.71 winter food is nineteen parts in twenty bramble, which is a lot to believe.
+- **Not adopted, bramble stays off, and there is no third try.** What would settle it is a measured growth of bramble under a closed wood, weald's number, or its worth in a deer.
+- Goes with it: two days' biting; the box on weald 7e4414a and Breckland on 9c55802; no snow.
+Cost: rung 2, 12 jobs of 1 to 2 min on 2 cores, three seeds.
+
 ## 136. Air and snow by place: do hinds come down for the winter, and does March kill fewer? (forecast)
 
 Orch, 25 December; before 135. Off, the deer feel one air for the whole land and no snow lies. **The rule** (`Supply.by_place`, `Supply.snow`, both 0): each cell's own air by the month, from wold; snow on each cell by the day by wold's own rule (`snow.py`), which buries grass by 110's rule and leaves what stands out. Not in it: the cost of walking in snow, crust, drifts, trees that keep snow off, wind by place.
@@ -3584,3 +3606,78 @@ Orch, 26 December, after 136; one try, and if it fails it is parked. **The rule*
 **Marks, orch's, on Rannoch at every seed:** (1) the herd stands 100 m or more lower from December to March than from June to September; (2) more of its time in wood in winter than in summer; (3) hinds of 2 to 8 dying in March no more than without snow (136: 0.004, 0.002 to 0.007). An end passes if it meets all three; if one end alone passes, that is said and it stays off. Control: Arran's herd within a tenth and hinds' deaths within 0.02.
 *Told.* **It fails.** A home drifts a third of the way in a half-year toward places some hundreds of metres off, and nothing makes a deer look further, so the two homes part by 0.3 to 0.8 km and the 7 km end does as the 1.3. Lower in winter by 25 to 60 m; wood in winter over summer by 0.03 to 0.08, met; March deaths 0.015 to 0.03, better than one home's 0.033 and well over the mark. The herd 9 to 10.
 Cost: rung 2, 6 jobs of 3 to 5 min on 2 cores; short start one job of two years.
+
+## 138. How few deer let trees back on the open hill without a fence? Rannoch under today's cover (forecast)
+
+Orch, 26 December: one long batch as the code stands. `scripts/few_let_trees.py`; ground, seed, counting and deer as 129, on weald's measured crowns (9c55802), seed falling within 1,500 m; no sheep, no snow, one air, no bramble. (137 is the winter home, parked before its runs, on branch `cold`.)
+**Runs:** deer held at 0, 1, 2, 3.5, 5, 7 and 10 per km2 of all walkable land each autumn, low and high picking, three seeds, ten years with the trees still and a hundred living. **Read:** stems past 2 m per ha of open ground after 100 years, by kind; the share of no deer's at the same seed; the number of deer at which half and a tenth of them come through, by a line between the levels.
+*Told.* No deer: 700 to 1,100 stems, birch and pine first, against 588 after fifty years in 129. Of these 1 deer leaves 0.65 to 0.85, 2 leave 0.4 to 0.6, 3.5 leave 0.2 to 0.35, 5 leave 0.08 to 0.2, 7 leave 0.02 to 0.06 and 10 under 0.01. So half come through at about 2 deer and a tenth at 5 to 6. High picking takes a little more than low, under a quarter of what is left. Kinds deer like (aspen, willow, rowan) go first; what comes through at 5 is pine, birch and juniper. All levels hold, but for 7 and 10 standing up to a tenth over.
+*What would undo it:* our deer bite two days' worth; no snow, which would send them down off the hill and kill some; the real hill's trees have fewer seed trees and more heather in their way; hares, sheep and burning are not here.
+Cost: rung 2, 6 jobs of some 10 to 20 min on 2 cores, laptop queue, no turns; short start one job of ten years at 0 and 5.
+
+**What happened, 138: half the trees come through at 2 to 3 deer per km2, a tenth at 5 to 6.** Three seeds, mean and range, low picking; `out/few-let/table.md` and `few-let.png`.
+
+| held per km2 | stood | stems past 2 m per ha after 100 years | of no deer's |
+|---|---|---|---|
+| 0 | 0 | 992 (978 to 1000) | 1 |
+| 1 | 1.1 | 810 (793 to 839) | 0.82 |
+| 2 | 2.2 | 616 (571 to 651) | 0.62 |
+| 3.5 | 3.9 | 309 (249 to 374) | 0.31 |
+| 5 | 5.6 | 124 (104 to 150) | 0.12 |
+| 7 | 7.5 | 46 (36 to 61) | 0.05 |
+| 10 | 9.8 | 6 (5 to 9) | 0.006 |
+
+- Half come through at 2.6 held (2.4 to 2.8 over seeds and both pickings), a tenth at 5.6 (5.0 to 6.2). By the deer that stood, some 0.3 more: 2.7 to 3.3, and 5.5 to 7.0.
+- There is no cliff: each deer more costs trees, most steeply from 1 to 5.
+- **High picking is no different from low** (0.62 and 0.62 at 2 deer, 0.12 and 0.12 at 5). On this ground the number of deer decides and not that end of the rule.
+- Kinds: without deer willow, aspen, birch, then pine; at 5 deer pine first, then juniper; at 10 pine is almost all there is.
+- Told right: no deer; 1, 3.5, 5, 7 and 10; the tenth; pine and juniper left. **Told wrong:** 2 deer leave 0.62 and not 0.4 to 0.6, so half is at 2.6 and not 2; willow and aspen come first without deer, not birch and pine; high picking takes no more; and it is at 1 to 5 that the herd stands a tenth over what was asked.
+- **Goes with every number:** our deer bite two days' worth, so real trees may bear more deer than this; no snow, sheep, hares, burning or bramble; plenty of seed within 1,500 m. It is what the model says and is checked against no real hill.
+Cost: rung 2, 6 jobs of 4 to 5 min on 2 cores, three seeds.
+
+## 139. The same hill if young trees are slower: 9, 12 and 18 years from seed to 1.3 m (forecast)
+
+Orch, 26 December, from a weakness found with weald: `browse.SEEDLING_YEARS` is 6 and assumed; oak takes 6 years in the open, ash 10 and beech 11 in woodland openings (weald's figures), and for birch, pine and rowan on poor wet hill nothing is held, where slower is likely. So 138's 2.6 deer may be too kind.
+**Runs:** 138 again at 9, 12 and 18 years, low picking, deer at 0, 1, 2, 3.5, 5, 7 and 10, three seeds, 100 years, nothing else moved; `PACE=9 scripts/few_let_trees.py`. 6 is 138's own. **Read:** the deer at which half and a tenth come through, each seed against its own run without deer; `out/few-let/paces.md`.
+**What slower does in the code, looked at before any run:** it is no mere delay. A seedling stays among its dangers that many years, over 1 less the share bitten, and each year more is a year's chance of death: bitten by a fifth it comes through at 0.80, 0.71, 0.64 and 0.51 for 6, 9, 12 and 18 years; by two fifths at 0.55, 0.41, 0.30 and 0.16.
+**What it leaves out:** the wait itself. weald lets the young in at 1.3 m in the year of their seed, so without deer all four paces are one and the same wood, and none comes later for being slow. Real slow trees would be fewer after 100 years with or without deer. More seedlings also stand on offer when they are slow, which spreads the bites. From 1.3 to 2 m nothing changes.
+*Told.* No deer: 992, the same to the stem. Half come through at 2.2 deer at 9 years, 1.9 at 12, 1.5 at 18, against 2.6; a tenth at 4.8, 4.2 and 3.5, against 5.6. At 5 deer 0.12 falls to 0.09, 0.06 and 0.03.
+*Seen before this was written:* one short arm, ten years, seed 1: at 5 deer 6.4 stems at 18 years for 9.5 at 6, without deer 58 at both.
+Cost: rung 2, 9 jobs of some 5 min on 2 cores, laptop queue; short start two jobs of ten years.
+
+**What happened, 139: slower young trees lower the number, by less than I said.** Three seeds, mean and range, low picking; `out/few-let/paces.md`.
+
+| years from seed to 1.3 m | half come through at, deer held per km2 | a tenth at | of no deer's at 2 deer | at 5 |
+|---|---|---|---|---|
+| 6 (138) | 2.6 (2.4 to 2.7) | 5.6 (5.2 to 6.1) | 0.62 | 0.12 |
+| 9 | 2.3 (2.1 to 2.5) | 5.0 (4.7 to 5.6) | 0.58 | 0.09 |
+| 12 | 2.1 (1.9 to 2.2) | 4.7 (4.5 to 5.0) | 0.51 | 0.08 |
+| 18 | 1.7 (1.5 to 1.8) | 4.3 (4.0 to 4.6) | 0.41 | 0.06 |
+
+- **138 is quoted from now on as a range: half the trees come through at 1.7 to 2.6 deer per km2 held, a tenth at 4.3 to 5.6**, for 6 to 18 years from seed to 1.3 m; with the seeds, 1.5 to 2.7 and 4.0 to 6.1. The deer that stood were a tenth over what was held.
+- Told right: no deer the same to the stem at all paces; the order. Told a little too strong at every pace, most for a tenth at 18 years (3.5 told, 4.3 found). More slow seedlings stand on offer and spread the bites, and from 1.3 to 2 m nothing was slowed; which of the two did more was not looked at.
+- **Still not in it:** the wait. Slow trees come no later here, so the shares hold against a wood without deer that is itself too quick to fill. Two days' biting pulls the other way: real trees may bear more deer.
+- **Our own notes** (one search, shut places left out): nothing on height by age of birch, pine or rowan on Scottish hill. Nearest is oak on a poor Welsh hill, 8 years or more to 1.3 m for 6 on fair ground (tree-lib `oak-by-age-3.md`). So 6 is likely too quick, and how much is not known.
+Cost: rung 2, 9 jobs of some 5 min on 2 cores, three seeds.
+
+## 140. Does the model put young trees where they really are? 78 Highland places, each at its counted deer (forecast)
+
+Orch, 26 December, Fergus asking: the answer on deer is to be held against real counts and real woods. **This is the build half; nothing here is a final score.**
+
+**Deer.** NatureScot's counts of red deer, points, the part set aside for building (seasons 2004 to 2017; Open Government Licence), by square of 5 km: a square's seasons averaged, then the squares of a place. Most were counted from January to March, after the season's shooting. A square with no deer in it cannot be told from one that lies in the kept half, so only squares with deer count, which leans high; animals missed by the counters lean low. Rannoch, south of the loch: 17.0, 9.3 and 9.8 per km2 in March 2008, 2011 and 2015. Over 683 squares: middle 8.2, a quarter under 4.1, a quarter over 14.4.
+**Woods.** The Native Woodland Survey of Scotland (walked 2006 to 2012; Open Government Licence): of every native wood, stems per ha of *established regeneration* by kind, 1 m tall to 7 cm thick, in bands, and browsing in four classes.
+**Shut, before a value was opened** (`scripts/shut_squares.py`): every square of 10 km that touches or comes within 15 km of the middle of one of the nine kept pinewoods or Carrifran; Arran; Rum; for deer Glen Feshie too. The rest is halved by a hash of the square's corner. A place is a square of the build half with three or four of its 5 km squares counted: 78. *Seen before this was written:* the survey's own national table of what puts woods out of condition, by kind of wood, in which one line pools all the old pinewoods, unnamed; no wood and no place.
+**The model.** As 138: today's deer, wild wood grown 600 years by weald 9c55802, kept standing on as much of the land as is wooded today and on its most wooded cells, the rest cleared; ten years with the trees still and thirty living; deer held each autumn at the counted number; low and high picking; and once with none. One seed, for the places are the repeats; six places with three seeds to know chance's share.
+**Read:** stems of 1.3 m to 7 cm per ha in the wooded cells, each weighed by its share of native wood; the share of their shoots bitten there; how many deer stood. Of the survey: woods called native and at least half semi-natural, by area, bands at their middles (under 100 as 50, over 2,500 as 3,500), native kinds alone; places with 50 ha of them or more.
+
+**Marks:**
+1. *Where:* rank correlation of model and survey stems over places at least 0.4, and at least 0.1 better than that of the count of deer alone.
+2. *Browsing:* rank correlation of the share bitten with the share of wood, by area, called high or very high, at least 0.4.
+3. *What a deer costs:* the fall of log stems for each deer per km2 lies in the survey's 95 % range, drawn over places.
+4. *Level:* the middle place within a factor of two.
+5. *Deer:* at the counted number, the model's herd stands within a fifth of it at four places in five.
+All five at both pickings: the deer answer holds on this half and may be asked of the kept one. 1 or 2 failed: the model does not know where young trees are, and says so.
+**Sheep** are not in the model, and the survey does not tell their bites from deer's. All marks are told over all places, and then apart for the half with the least and the half with the most improved and dry grass (as today's map has it), a stand-in for sheep; if the model only does well where grass is little, sheep are the likely reason and not shown to be.
+*Told.* **It fails.** (1) 0.1 to 0.3, and no better than the count alone: fences, sheep, planting and the woods' own thin canopies drive the real numbers and none is here. (2) 0.3 to 0.5, even odds. (3) met, since the survey's range will be wide. (4) the model too low, by three to ten times, for wild wood is dark and real birch and pine woods are open. (5) fails: where 20 and more were counted, a quarter of the places, ours cannot stand on what they find.
+*What would undo it:* fenced and planted woods; deer counted on the open hill that never come near a given wood; woods that changed since; count and survey some years apart.
+Cost: rung 3 for its number of places; 90 woods of 5 min and some 450 runs of 1 to 2 min, the rented box, 60 cores, about an hour; short start two places.

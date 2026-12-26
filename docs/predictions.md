@@ -4136,3 +4136,17 @@ Orch asked it with 152. 153's rule, found less when small, hits Rao's 0.27 for 2
 **Run:** as 153, pines set each January at the height Rao tells, seed 1; `liked` 0.15, 0.25 and 0.4 with height off, then the one nearest 0.27 at three seeds; and one middle pair, full 0.3 m with the liking that gives 0.27.
 **Mark:** the rule with the smaller mean gap in 2009 to 2016 is the better one, if by more than the spread of the seeds, and it goes to the judges as the working case with the other beside it. Rao is one hill and both have one number set on it: this chooses between them, it proves neither.
 **Forecast:** liked about 0.25; 2009 to 2016 at 0.05 to 0.07 by liking for 0.10 by height, so liking wins; still not Rao's 0.02, and 2009, 0.03 at 3.2 deer, is met by neither.
+
+**What happened, 156: liking it is, more than height.** Set on 2003 to 2008 alone, Rao 0.27; three seeds, but for the pair and the other values, one:
+
+| | 2003 to 2008 | 2009 to 2016, Rao 0.02 | mean gap there | mean gap, all years |
+|---|---|---|---|---|
+| found less under 0.45 m (153) | 0.28 | 0.10 (0.10 to 0.11) | 0.09 | 0.07 |
+| pine taken less at every height, 0.4 | 0.28 | 0.08 (0.076 to 0.080) | 0.06 | 0.056 |
+| full 0.3 m and liked 0.6 | 0.26 | 0.10 | 0.09 | 0.07 |
+| liked 0.25; 0.15 | 0.18; 0.11 | 0.06; 0.03 | 0.04; 0.03 | 0.06; 0.09 |
+
+By the mark, liking goes on as the working case: 0.03 better after 2008, where seeds differ by 0.006. Pine is then eaten a fifth as readily as birch, for a half in both studies we took (Scottish and Hainich lists). With weald's pace beside it the pines stand at 58 cm in 2016 for Rao's 50, and the bites are as good.
+**Told wrong:** liked at 0.25, it is 0.4; 2009 to 2016 at 0.05 to 0.07, it is 0.08. **Told right:** liking wins, and neither meets 2009, 0.23 for 0.03 at 3.2 deer.
+**What stays open:** Rao's bites stop when the deer were not yet gone. Either the winter count is not the deer that used the wood, or the few that were left were shot out of it first; a rule of height or of liking cannot tell. Nothing is fitted to it.
+**Where the two part for good is tall pine,** and the next judges have that: pine of 40 cm at 3 to 6 deer, bitten 0.6 to 0.7 by height, under half of that by liking (seed 1). G and H are to be told for both when the pair is frozen; they stand unopened.

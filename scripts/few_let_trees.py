@@ -22,7 +22,7 @@ BASE = open_hill.OUT.parent / "few-let"
 STAGE = os.environ.get("STAGE")
 PACE, PACES = float(os.environ.get("PACE", 12 if STAGE == "hill" else 6)), (6, 9, 12, 18)
 home = lambda pace: BASE if pace == 6 else BASE / f"pace-{pace:g}"  # noqa: E731
-EVERY = BASE if os.environ.get("WEALD", "").startswith("664967d") else BASE / ("every-bracken-" + os.environ["BRACKEN"] if os.environ.get("BRACKEN") else "every")
+EVERY = BASE if os.environ.get("WEALD", "").startswith("664967d") else BASE / ("every-bracken-" + b if (b := os.environ.get("BRACKEN", "mended")) else "every")
 DEATHS = os.environ.get("DEATHS")
 BITES = {None: {}, "1": dict(one_day=1), "4": dict(bite=214.0)}[os.environ.get("BITES")]
 OUT = EVERY / (STAGE + (f"-deaths-{DEATHS}" if DEATHS else "") + (f"-bites-{os.environ['BITES']}" if BITES else "") + (f"-hidden-{os.environ['HIDDEN']}" if "HIDDEN" in os.environ else "")) if STAGE else home(PACE)

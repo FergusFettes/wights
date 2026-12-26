@@ -3989,3 +3989,5 @@ Cost: rung 2, 30 jobs of 2 to 6 min on 2 cores, 51 min in all.
 
 **The joint arm, found:** small seedlings hidden and deaths 0.05 together: half come through at **1.56** (1.87, 1.46, 1.35 by seed), a tenth at 6.1 (6.55, 5.57, 6.11). Told 1.6 to 2.0, just missed, and 6 to 7, met. The two help add up nearly: 0.75 expected over 0.90, 0.66 found.
 **The ends to quote, hill end, Rannoch:** half at 0.7 to 1.6 deer per km2, a tenth at 3.9 to 6.1; by single seeds 0.6 to 1.9 and 3.6 to 6.6. At the ten counted, 1 to 3 % come through at the kindest end. Judged by nothing yet.
+
+**To be said with the number** (orch f2a3afb1, from the watchdog): Rannoch's kept wood was grown by weald 9c55802 on its older tree rules, without sunshine and with the older drought. Shares are each of their own run and do not lean on it much; the stems per ha do. To be regrown when the machines are free. From here `scripts/arena.sh` runs weald 96f58a4 unless told, and `open_hill` keeps bracken off mapped bog.

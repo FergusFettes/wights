@@ -3408,3 +3408,19 @@ Fergus, 25 December. 124 failed because few deer in a grown wood cannot bear wol
 *Told.* **No wolves:** deer about 20 a km2 as in 132, wood still under a fifth of the land at year 100. **Few:** wolves alive at year 100 in one or two seeds of three, one pack of 4 to 7; deer within a tenth of none. **Middle:** alive in two seeds of three, 10 to 18 wolves in two packs; they take 0.05 to 0.12 of the deer a year; deer at 0.6 to 0.9 of none, worst years milder, prime hinds' mean up by 0.02 to 0.05. **Many:** wolves at 20 to 40 early, deer pulled under 5 a km2, trees away with it, wooded over 0.4 by year 100, and wolves gone or going as the wood closes. Where wolves die out it is by chance in small packs and not for want of deer.
 *What would undo it:* wolves on an island with nowhere to go: kin that will not breed, which we do not have, would end them sooner than ours; fear, which we do not have, may help trees with no deer killed.
 Cost: rung 3 for its length, 12 jobs of about 8 min on 2 cores; short start 12 years.
+
+**What happened, 133: on open ground our deer feed wolves for a hundred years, where in the grown wood they could not; but wolves in the middle change next to nothing, and small packs die by chance.** Three seeds, each a line of its own where they part:
+
+| wolves | alive at year 100 | wolves, years 51 to 100, where alive | deer per km2, the same years | taken a year | worst year for prime hinds | land under wood, year 100 |
+|---|---|---|---|---|---|---|
+| none | | | 17.0 to 19.1 | | 0.43 to 0.56 | 0.08 |
+| fewest taken | 0 of 3: gone in years 13, 29 and 52 | | 17.0 to 19.0 | | 0.41 to 0.55 | 0.08 to 0.09 |
+| middle | 2 of 3: third gone in year 12 | 10, two packs, lowest 4 | 15.8 and 18.1, against 17.0 and 19.1 | 0.03 | 0.56, as with none | 0.08 to 0.09 |
+| most taken | 3 of 3 | 17 to 20, four packs, lowest 8 | 10.0 to 14.6 | 0.10 to 0.11 | 0.61 to 0.67 | 0.10, 0.14 and 0.23 |
+
+- **Beside 124** (grown wood: gone by year 8 to 11 in every seed, deer eaten down to 0.2 to 0.4 a km2): what failed there was the food under the trees. Not all of the change is the ground: two faults in the wolves were mended between, though both press the deer harder.
+- Where wolves died out there were 17 to 25 deer a km2 round them: one or two packs, and the dice.
+- Hungry years go on in the middle: 17 to 20 years of eighty with prime hinds under 0.85, against 18 to 23 without wolves. At most taken the worst are milder and the count much the same, 17 to 19. Wood comes back only there, late and in two seeds of three.
+- Told right: few wolves change nothing; the middle alive in two of three; loss by chance and not for want of deer; no wolves, still open. **Told wrong:** the middle takes 0.03 and not 0.05 to 0.12, and deer stand at 0.93 to 0.95 of none and not 0.6 to 0.9; few die out in all three; the most-taking end neither eats the deer out nor starves, and wood does not pass 0.4.
+- The spread between the two ends of the wolves' numbers is still from nothing to almost half the deer, so this says that wolves CAN live here, not what they do. Wolves stay off and unadopted. **The kept papers are not asked yet:** the forecast of 124 is to be asked again on grounds and crowns that will stay, and once.
+- Left out: kin that will not breed, which on an island of ten wolves would count; fear; other prey; people.

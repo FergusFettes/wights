@@ -3401,6 +3401,35 @@ Fergus, 25 December: find a reasonable number. The librarian's page (deer-thin-g
 **How it is read:** if the middle passes, it goes to the reviewer as the next default with `thick` and one day's biting, unshot numbers and open hill first, and the wolves are asked again. If only the high passes, the winter hangs on whether deer do as sheep do, and that is said. If neither, thin grass is not what kills our hinds, and what grows under our wild wood is next: a third to a half of its cells hold no grass at all.
 Cost: rung 2, 9 jobs of about 3 min on 2 cores.
 
+**A control Fergus asked for, 25 December, after five of nine runs were in and not foretold: Arran with its trees taken away** (`scripts/bare_ground.py`, trees still, few deer let loose at 0.9 a km2, fifteen years, seeds 1 and 2):
+
+| | growth a year | prime hinds through a year | leanest month's fat, % |
+|---|---|---|---|
+| no trees, today's deer | +0.19, +0.20 | 0.98, 0.98 | 9.0, 8.5 |
+| wild wood, today's deer | +0.05, +0.07 | 0.88, 0.90 | 2.2, 2.4 |
+| no trees, middle curve | -0.17, -0.18 | 0.92, 0.91 | 1.6, 1.4 |
+| wild wood, middle curve | -0.15, -0.15 | 0.83, 0.85 | 1.9, 1.9 |
+
+- **The bodies are not what fails.** The same deer do well on open ground; what they lack is food under trees.
+- **The middle curve as used here fails the control:** deer die out on open hill, where real ones live. It is not to be adopted whatever the Humber shows. What in it is wrong is not known: the curve, half a day at each place, or what is left out (patches thicker than the mean, hours, other foods).
+- **The grass:** open and ungrazed it grows 1,700 kg per ha a year (1,900 to 4,100 at Kirkton) and holds 335 live and 1,220 dead at the end of March (about 430 and 1,700, Ford 1993): the right size, a quarter low. Under the wild wood, 0.80 of the island below crowns, it grows 166 and holds 30 to 50 live in winter (15 to 100 weighed in closed woods).
+- **Sheep, seed 1, open:** 50 and 100 ewes a km2 are never short of dry food, on 7 to 9 MJ a ewe a day from November to April; 150 are short by 0.57 to 0.66 from January to April. Under the wood 50 find nothing from December to April. The flock has no bodies, so living or dying is not told.
+
+**From here on a change to the deer is shown on open ground first.** On to 131: the foods of a wood that ours cannot eat.
+
+**What happened, 130: failed; no arm reaches the marks.** Six runs of nine: orch took the Humber's out of the queue once the control had settled it. Mean of three seeds:
+
+| | growth, Breckland | prime hinds | growth, Arran | prime hinds |
+|---|---|---|---|---|
+| plain | 0.045 | 0.89 | -0.028 | 0.85 |
+| low, red deer by a line | -0.179 | 0.82 | -0.192 | 0.84 |
+| middle, elk | -0.102 | 0.86 | -0.122 | 0.85 |
+| high, sheep | -0.043 | 0.88 | -0.063 | 0.86 |
+| middle with two days' biting | 0.076 | 0.93 | 0.025 | 0.90 |
+| *mark* | *0.144* | *0.96* | *0.144* | *0.96* |
+
+Told wrong: the middle within 0.03 of plain (it is 0.09 to 0.15 below), the high better than plain. Told right: the low shrinks by a tenth or more; two days' biting lifts the middle, by 0.15 to 0.18 where 0.06 to 0.1 was told. So one day's biting, right as it is, costs more than the thin-grass curves give back, and `one_day` stays 0 and said wherever a herd is shown.
+
 ## 131. Bramble as deer food: do hinds live through March where they may eat what shades their grass? (forecast)
 
 **Old crowns:** Breckland's wood by weald 4bd8eb6, the box's by 7e4414a, both before weald's crowns were mended.
@@ -3508,3 +3537,13 @@ Orch, 26 December. Two by two: worth 0.48 (weald's, by the month 0.46 to 0.49) o
 **If only 0.71 lives, we do not know, and bramble stays off;** so also if none does. There is no third try.
 *Told.* A gut full at 0.71 gives 0.65 MJ per kg^0.75 a day, over the upkeep of 0.5, so at 0.71 the box holds 4.8 to 5.5 at either growth. A third of the growth at 0.48 is better than all of it (box 4.2 to 5) for the grass left standing, and falls short at a seed or more. Breckland: 0.71 lives and stands above the arm without; a third at 0.48 stands at half to nine tenths of it. So: only 0.71 lives.
 Cost: rung 2, Breckland 3 jobs of 3 min, the box 9 of 3 min, 2 cores each, laptop queue.
+
+## 136. Air and snow by place: do hinds come down for the winter, and does March kill fewer? (forecast)
+
+Orch, 25 December; before 135. Off, the deer feel one air for the whole land and no snow lies. **The rule** (`Supply.by_place`, `Supply.snow`, both 0): each cell's own air by the month, from wold; snow on each cell by the day by wold's own rule (`snow.py`), which buries grass by 110's rule and leaves what stands out. Not in it: the cost of walking in snow, crust, drifts, trees that keep snow off, wind by place.
+**Seen in the rule before any run:** cold costs a deer over 74 kg nothing at any air, for its upkeep was measured on a winter hill and has the cold in it. A hind weighs about 80. So air by place can speak to calves and thin young ones alone, and only snow can bring a hind down.
+**Seen of the snow:** January to March on Rannoch it lies over 1 cm on 0.28 of days in the warmest fifth of the land and 0.84 in the coldest, and there 58 cm deep in the mean; Arran 0.04 and 0.26. wold's rule lays a third too many days, so it is the high end.
+**Runs** (`scripts/cold.py`): treeless Arran, the control, and Rannoch under today's cover (129); trees still, herd held at 10 a km2, forty years, the last thirty counted, three seeds; one air, air by place, air and snow by place. The new crowns. Height is told from January's warmth at 6.5 degrees a km.
+**Marks:** (1) hinds come down: with snow the herd stands at least 50 m lower from December to March than from June to September, at every seed on Rannoch, and at least 30 m lower than with one air; (2) March kills fewer: hinds of 2 to 8 dying in March fall by a quarter or more against one air. (3) On treeless Arran the herd stays within a tenth and hinds' deaths within 0.02.
+*Told.* Air alone moves nothing (under 10 m) and calves' deaths by under 0.03. With snow the herd stands 40 to 100 m lower in winter on Rannoch, for homes are near and a deer looks at six places round its own; so (1) is even odds. **(2) fails:** snow takes food and gives none, so March kills as many or more, by up to 0.02. Rannoch's herd falls by 5 to 15 %, Arran's by under 5. Time in wood goes from 0.11 to 0.13 to 0.18 in winter, only because the wood lies lower.
+Cost: rung 2, 6 jobs of 3 to 5 min on 2 cores, laptop queue; short start one job of five years.

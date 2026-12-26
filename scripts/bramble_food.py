@@ -195,14 +195,14 @@ def tell():
             for arm, r in json.loads(p.read_text()).items():
                 files.setdefault(p.stem.rsplit("-", 1)[0], {}).setdefault(arm, []).append(r)
     say = lambda v, d: f"{np.mean(v):.{d}f} ({np.min(v):.{d}f} to {np.max(v):.{d}f})"  # noqa: E731
-    print("| place | arm | deer per km2 in October, first ten years | last ten | prime hinds through a year | their deaths in March | bramble in the winter diet | January bramble, first and last | grass, last |\n|" + "---|" * 9)
+    print("| place | arm | deer per km2 in October, first ten years | last ten | prime hinds through a year | dead of them a year, March to May | bramble in the winter diet | January bramble, first and last | grass, last |\n|" + "---|" * 9)
     for place, arms in files.items():
         for arm in ARMS:
             if arm in arms:
                 r = arms[arm]
                 oct_ = lambda part: [float(np.mean(np.array(x["october"])[part]) / x["km2"]) for x in r]  # noqa: B023
                 first, last = [x["stands"][0] for x in r], [x["stands"][-3 if place != "Humber box" else -1] for x in r]
-                print(f"| {place} | {arm} | {say(oct_(slice(0, 10)), 1)} | {say(oct_(slice(-10, None)), 1)} | {say([x['prime'] for x in r], 3)} | {say([x['when'][2] / max(sum(x['when']), 1) for x in r], 2)} | {say([x['diet'][-1] if ARMS[arm][0] else 0 for x in r], 2)} | {np.mean([v[3] for v in first]):.0f}, {np.mean([v[3] for v in last]):.0f} | {np.mean([v[2] for v in last]):.0f} |")
+                print(f"| {place} | {arm} | {say(oct_(slice(0, 10)), 1)} | {say(oct_(slice(-10, None)), 1)} | {say([x['prime'] for x in r], 3)} | {say([(1 - x['prime']) * sum(x['when'][2:5]) / max(sum(x['when']), 1) for x in r], 3)} | {say([x['diet'][-1] if ARMS[arm][0] else 0 for x in r], 2)} | {np.mean([v[3] for v in first]):.0f}, {np.mean([v[3] for v in last]):.0f} | {np.mean([v[2] for v in last]):.0f} |")
 
 
 if __name__ == "__main__":

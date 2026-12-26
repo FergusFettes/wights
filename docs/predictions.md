@@ -3375,6 +3375,19 @@ Orch, 25 December. wold's map of today's cover at the arena's own grid (`cover-t
 *What would undo it:* what grows under the real wood; heather, if our open ground is much grassier than the map.
 Cost: rung 2, 6 jobs of about 4 min on 2 cores, laptop queue; short start one job of ten years.
 
+**What happened, 129 (old crowns): the deer bite harder on the real map, and hardly use its woods.** Three seeds, middle and range; stems past 2 m per ha of open ground after fifty years.
+
+| deer per km2 | stems, low picking | high picking | left of no deer's | 128 | time in wood |
+|---|---|---|---|---|---|
+| 0 | 588 (570 to 604) | the same | 1 | 1 | |
+| 5 | 66 (56 to 73) | 55 (46 to 69) | 0.11, 0.09 | 0.17 | 0.11 |
+| 10 | 4 (2 to 7) | 3 (2 to 4) | 0.006, 0.005 | 0.02 | 0.12 |
+
+Told right: 5 deer leave a tenth to a fifth, at the low edge; 10 hold (10.3 to 10.7 stood). **Told wrong:** without mouths 588 and not 900 to 1,300, fewer than 128's 658, so more seeding wood did not mean more trees; 10 leave a third of the least I told; time in wood 0.11 and not 0.15 to 0.25, on 0.39 of the land; and no more in winter (November to April 0.11, May to October 0.12).
+That deer do not come in for the winter is a fault to look at and not a finding about Rannoch: ours feel one air for the whole square, no snow lies, and our woods are the wild, dark ones with little grass. The next work is air and snow by place.
+Every herd here bites two days' worth (one_day 0). Real young woods there are often fenced; ours are not.
+Cost: rung 2, 6 jobs of 1 to 4 min on 2 cores, three seeds.
+
 ## 130. What a hind gets from thin grass, by measured curves: the winter asked again (forecast)
 
 Fergus, 25 December: find a reasonable number. The librarian's page (deer-thin-grass-1.md), g dry per kg^0.75 a day at 50, 100, 200, 400 and 700 kg per ha: **middle**, elk's eating rate, half their most at 385 kg green and 533 cured (Hudson & Watkins 1986): 13, 24, 39, 59, 74. **High**, sheep with longer grazing counted (GrazFeed), a stand-in and more than bigger mouths should reach: 13, 26, 47, 76, 95. **Low**, a line from nothing through what red deer hinds ate at 701 kg: 4, 7, 15, 29, 51; nothing so thin was measured. No red deer were measured under 701.
@@ -3408,7 +3421,7 @@ Cost: rung 2; box 12 jobs of about 2 min and two woods to grow; Breckland 3 jobs
 
 *Short start, seen after the lines above were written:* three years, seed 1. Breckland, prime hinds through a year: 0.85 no bramble, 0.50 not eaten, 0.80 as twig, 0.72 as grass. Box, as grass: 98 deer after three winters, bramble 0.67 of the winter diet. So bramble in the diet is told too low above; the lines stay as told.
 
-**What happened, 131: failed; eating bramble helps against leaving it, and does not make good the grass it shades out.** Old crowns, three seeds.
+**What happened, 131: failed; eating bramble helps against leaving it, and does not make good the grass it shades out.** Three seeds; Breckland on old crowns, the box already on weald's crowded ones (said wrongly as old at first).
 
 | | deer per km2, first ten years | last ten | prime hinds through a year | bramble in the winter diet |
 |---|---|---|---|---|
@@ -3480,3 +3493,18 @@ Cost: rung 3 for its length, 12 jobs of about 8 min on 2 cores; short start 12 y
 - Told right: few wolves change nothing; the middle alive in two of three; loss by chance and not for want of deer; no wolves, still open. **Told wrong:** the middle takes 0.03 and not 0.05 to 0.12, and deer stand at 0.93 to 0.95 of none and not 0.6 to 0.9; few die out in all three; the most-taking end neither eats the deer out nor starves, and wood does not pass 0.4.
 - The spread between the two ends of the wolves' numbers is still from nothing to almost half the deer, so this says that wolves CAN live here, not what they do. Wolves stay off and unadopted. **The kept papers are not asked yet:** the forecast of 124 is to be asked again on grounds and crowns that will stay, and once.
 - Left out: kin that will not breed, which on an island of ten wolves would count; fear; other prey; people.
+
+## 134. The standing places on weald's measured crowns: what moves in today's deer? (forecast)
+
+The six places grown again by palimpsest 75b17eb (weald 9c55802, wold 3af2e1d), 600 years from bare ground, `crowns=crowded` with hazel's leaf at 16.6, as palimpsest names the measured crowns; its own default still draws the old ones. Seed now falls within 1,500 m and not 375. The herds settled as before.
+**Read** by `scripts/standing.py`, herd capped at 10, ten years, trees alive, three seeds; before, on the old crowns: Rannoch 1.3 deer per km2 in October (0.8 to 1.7), Lakes 3.1 (2.6 to 3.4), Arran 0.9 (0.8 to 1.1); prime hinds through a year 0.85 to 0.87; live winter grass 30 to 56 kg per ha; 0.75 to 0.81 of the land under crowns.
+*Told.* Oak's and pine's crowns are half as wide and beech's wider while young, so a little less of the land is under crowns, 0.70 to 0.78, and a little more grass stands: Rannoch 1.5 to 2.5, Lakes 3 to 4.5, Arran 1 to 1.8. Prime hinds stay within 0.02: the herd grows to its food and not fatter. None holds 10.
+Cost: rung 2, 18 woods of 1 to 6 min and 18 herds of 1 to 4, 4 cores, laptop.
+
+## 135. Bramble as food, the second and last try: its worth by its growth (forecast)
+
+Orch, 26 December. Two by two: worth 0.48 (weald's, by the month 0.46 to 0.49) or 0.71, scaled alike in every month; growth 2,950 kg per ha a year (weald's) or a third of it, laid in weald's own plants, so that it shades and stands less as well. Eaten as twig only. Against ground with no bramble. Held at 5, three seeds, else as 131: Breckland's closed wood 30 years, on the new crowns; the Humber box 60 years. The box of 131 already stood on crowded crowns, so its two arms there (no bramble; as twig at weald's numbers) serve and are not run again; it keeps its older weald, 7e4414a, for all arms.
+**Mark, written first:** an arm lives if over the last ten years the herd stands within a tenth of the arm without bramble at every seed, and its hinds' (2 to 8 years) deaths in March to May are no more than that arm's by over 0.02 a year.
+**If only 0.71 lives, we do not know, and bramble stays off;** so also if none does. There is no third try.
+*Told.* A gut full at 0.71 gives 0.65 MJ per kg^0.75 a day, over the upkeep of 0.5, so at 0.71 the box holds 4.8 to 5.5 at either growth. A third of the growth at 0.48 is better than all of it (box 4.2 to 5) for the grass left standing, and falls short at a seed or more. Breckland: 0.71 lives and stands above the arm without; a third at 0.48 stands at half to nine tenths of it. So: only 0.71 lives.
+Cost: rung 2, Breckland 3 jobs of 3 min, the box 9 of 3 min, 2 cores each, laptop queue.

@@ -15,7 +15,7 @@ Run with `scripts/arena.sh FILE ...`: it brings the weald that grew the trees.
 |---|---|
 | Places | lakes, humber, breckland, rannoch: 10 km, the corners palimpsest's tools/shock.py has; arran: the whole island, 22 by 34 km with its sea, some 430 km2 of land; breckwide: 30 km about breckland |
 | Cells | 250 m |
-| Trees | wild wood, 600 years from bare ground, weald 4bd8eb6, **old crowns** (`crowns_measured` false, before weald's 11f19ab). When the new ones are taken up, grow again: `scripts/arena_all.sh PLACE 1 2 3` after removing that place's files and moving the commit in `scripts/arena.sh` |
+| Trees | wild wood, 600 years from bare ground, weald 9c55802 on its measured crowns (`crowns=crowded`, hazel's leaf 16.6), seed falling within 1,500 m. For another weald: move the commit in `scripts/arena.sh`, move the kept files away, and grow again with `scripts/arena_all.sh PLACE 1 2 3` |
 | Ground plants | weald's simple layer, by month, 30 years in the trees' light before any deer |
 | Water, warmth | the mean of about ten years under these trees, from wold through palimpsest. Years differ by wights' own spreads of warmth and growth, so there is no drought in it |
 | Herds | "low": 30 years at 2 per km2; "high": grown up from it for 30 more, at most 10; the trees still. **On this ground fewer than 10 can live**, by seed: Arran about 1, Rannoch 0.6 to 3, Breckland, breckwide and Lakes 2 to 4, Humber 3 to 5. Part of that is our deer's own fault: few deer grow only 7 to 12 % a year here (124) |

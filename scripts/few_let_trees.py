@@ -9,7 +9,7 @@ HIDDEN=0.3 beside STAGE (147): no seedling under so many m is found by a deer; `
 BRACKEN=frozen beside any (149), to out/few-let/every-bracken-frozen; `batch` tells the lot
 FULL=0.45: seedlings found less below that height (153); PACED=hold|open: pine slow while small, weald's two ends (154); `mended` tells them
 HOLDS=0: ground plants hold no seedling back, as in every run before 155; else to a folder ending in -holds
-ENTRY=low|high|flat: single trees, entering by the seed that lands (157); LIKED=0.4: pine liked less (156); `seeded NAME ...` tells them, with the deer at which 1,000 stems a ha get through"""
+ENTRY=low|high|flat: single trees, entering by the seed that lands (157); LIKED=0.4: pine liked less (156); `seeded NAME ...` tells them (READ=off, on: off the mapped bog, on it), with the deer at which 1,000 stems a ha get through"""
 
 import json
 import os
@@ -29,7 +29,7 @@ EVERY = BASE if os.environ.get("WEALD", "").startswith("664967d") else BASE / ("
 DEATHS = os.environ.get("DEATHS")
 BITES = {None: {}, "1": dict(one_day=1), "4": dict(bite=214.0)}[os.environ.get("BITES")]
 PACED = os.environ.get("PACED")
-OUT = EVERY / (STAGE + (f"-deaths-{DEATHS}" if DEATHS else "") + (f"-bites-{os.environ['BITES']}" if BITES else "") + (f"-hidden-{os.environ['HIDDEN']}" if "HIDDEN" in os.environ else "") + (f"-full-{os.environ['FULL']}" if "FULL" in os.environ else "") + (f"-{PACED}" if PACED else "") + ("" if os.environ.get("HOLDS", "1") == "0" or os.environ.get("ENTRY", "flat") != "flat" else "-holds") + (f"-liked-{os.environ['LIKED']}" if "LIKED" in os.environ else "") + (f"-entry-{os.environ['ENTRY']}" if "ENTRY" in os.environ else "")) if STAGE else home(PACE)
+OUT = EVERY / (STAGE + (f"-deaths-{DEATHS}" if DEATHS else "") + (f"-bites-{os.environ['BITES']}" if BITES else "") + (f"-hidden-{os.environ['HIDDEN']}" if "HIDDEN" in os.environ else "") + (f"-full-{os.environ['FULL']}" if "FULL" in os.environ else "") + (f"-{PACED}" if PACED else "") + ("" if os.environ.get("HOLDS", "1") == "0" or os.environ.get("ENTRY", "flat") != "flat" else "-holds") + (f"-liked-{os.environ['LIKED']}" if "LIKED" in os.environ else "") + (f"-entry-{os.environ['ENTRY']}" if "ENTRY" in os.environ else "") + (f"-bog-{os.environ['BOG']}" if "BOG" in os.environ else "")) if STAGE else home(PACE)
 DEER, SEEDS, PICKS = (0, 1, 2, 3.5, 5, 7, 10), (1, 2, 3), ("low", "high")
 
 
@@ -126,7 +126,7 @@ def seeded(*names, enough=1000.0):
     for name in names:
         got = [json.loads(f.read_text()) for f in sorted((EVERY / name).glob("[0-9]-low.json"))]
         taxa, levels = got[0]["taxa"], sorted(got[0]["runs"], key=float)
-        n = np.array([[g["runs"][d]["rows"][-1]["tall"] for d in levels] for g in got])  # seed, deer, tree
+        n = np.array([[g["runs"][d]["rows"][-1][os.environ.get("READ", "tall")] for d in levels] for g in got])  # seed, deer, tree
         x = np.array([[np.mean([y["deer"] for y in g["runs"][d]["rows"]]) for d in levels] for g in got])
         say = lambda v, k=0: f"{np.mean(v):,.{k}f} ({np.min(v):,.{k}f} to {np.max(v):,.{k}f})"  # noqa: E731
 

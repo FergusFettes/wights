@@ -57,6 +57,7 @@ SAME = {
     "96f58a4435f9d57483e9a5480bf36eec1cfe7076": "9c55802d724333d965b1f9464165d7da566a3346",  # bracken mended
     "bd574c8c05dbf31925fb9483845f447ff4f55030": "9c55802d724333d965b1f9464165d7da566a3346",  # and pine seedlings slow while small, by pace
     "ffa0d5b5ce711b5843b16b7e5f8af3f15d10be08": "9c55802d724333d965b1f9464165d7da566a3346",  # and entry by the seed that lands, each kind by its own count
+    "49e35a4bf32b30dd75d2823d4f45887367a9dd25": "9c55802d724333d965b1f9464165d7da566a3346",  # and the counts whose parents nobody told as guesses
 }
 
 
@@ -104,6 +105,7 @@ class Wood:
             self.heights, self.hidden = (edges[1:] + edges[:-1]) / 2, 0.0  # hidden: m, under which no deer finds a seedling
             self.full = None  # m, over which a seedling is found as readily as a tree, less in step with its height below; None: all alike
             self.liked = np.ones(len(self.taxa))  # by tree, how readily it is taken, seedlings and stems, beside what `choice` says of its kind; under 1 the mouth is offered less too
+            self.room = None  # share of the year's new trees let in by cell, None for all: 0 where none can stand
             self.enter = np.ones(len(self.taxa))  # by tree, share of the year's new seedlings let in: 0 to follow marked ones alone
             self.state["sdl"] = jnp.zeros((*grid.shape, len(classes), len(self.taxa), len(self.heights)), "f4")
 
@@ -138,6 +140,8 @@ class Wood:
             self.ground.now |= {to: np.broadcast_to(self.ground.now[of][..., None] * seen, by) for to, of in (("seedling_bitten", "browse_lost"), ("seedling_killed", "browsed"))}
             if seedlings is not None:
                 self.ground.now |= {to: np.broadcast_to((part * seedlings)[:, :, None], by).astype("f4") for to, part in (("seedling_bitten", 1.0), ("seedling_killed", browse.KILL))}
+        if self.staged.any() and self.room is not None:
+            self.ground.now["est_scale"] = (self.ground.now["est_scale"] * self.room[:, :, None, None]).astype("f4")
         if let is not None:
             self.ground.now["est_scale"] = (self.ground.now["est_scale"] * let[..., None]).astype("f4")
         self.state, raw = self._run()

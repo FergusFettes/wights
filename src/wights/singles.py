@@ -16,17 +16,17 @@ TODAY = CROWNS["crowded"] | dict(young_light="counted", young_p0=0.05, young_m=1
 class Singles(Wood):
     """Kept packed: a row to each stand that has ground, spread over cells and kinds of ground only where others read."""
 
-    def __init__(self, wood, young, stage="hill", pace=None, rules=TODAY):
-        """wood: the size classes, cleared as wanted. young: weald's "low" or "high" count of young to the seed landed; None for its old flat entry."""
+    def __init__(self, wood, young, stage="hill", pace=None, wet=None, rules=TODAY):
+        """wood: the size classes, cleared as wanted. young: weald's "low" or "high" count of young to the seed landed; None for its old flat entry. wet: pine's and birch's growth where water stands 0.1 to 0.3 m down, over their best (weald's wet_slope hard); None for its limits alone."""
         from weald.run import recipe
         from weald.run.runner import make
 
         self.raw, self.ground, self.seed, self.year, self.taxa, self.ha = wood.raw, wood.ground, wood.seed, 0, wood.taxa, wood.ha
-        self.staged, self.heights, self.hidden, self.full, self.liked, self.enter = wood.staged, wood.heights, wood.hidden, wood.full, wood.liked, wood.enter
+        self.staged, self.heights, self.hidden, self.full, self.liked, self.enter, self.room = wood.staged, wood.heights, wood.hidden, wood.full, wood.liked, wood.enter, wood.room
         entry = dict(establishment="counted_young", entry_cap="none", young_end=young, count_once=True) if young else {}
         self.runner = make(recipe.load("forclim-like"), self.ground, dtype="float32", observe="stand", seed_rain=0.0, chunk=1, dispersal="two_dt",
                            support_m=REACH, disturbance="reset", wet_rule="limits", representation="individuals", patch_m2=PATCH, slots=SLOTS, vigour_sd=0.1, seedling_stage=True, seedling_end=stage,
-                           **rules, **entry, **(dict(seedling_pace=pace) if pace else {}))  # fmt: skip
+                           **rules, **entry, **(dict(seedling_pace=pace) if pace else {}), **(dict(wet_slope="hard", wet_slope_guess=wet) if wet else {}))  # fmt: skip
         r, m = self.runner, self.runner.model
         f = r.forcing(range(1))
         frac = np.asarray(f["site_fraction"][0])

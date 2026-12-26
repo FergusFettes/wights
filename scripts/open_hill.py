@@ -4,7 +4,8 @@ scripts/arena.sh scripts/open_hill.py run PLACE SEED PICKS [YEARS] to out/hill/P
 uv run python scripts/open_hill.py tell
 COVER=today: Rannoch alone, wood where wold's map of today's cover has it (129), to out/cover
 BRACKEN=frozen beside it: bracken stays where it starts, and stands on no bog (148); unset, "mended": weald 96f58a4's, and none on bog (150); BRACKEN= : as weald has it
-ENTRY=low|high|flat: single trees, entering by the seed that lands (157)"""
+ENTRY=low|high|flat: single trees, entering by the seed that lands (157)
+BOG=none|slow beside it: no tree on mapped peat, or pine and birch at a tenth of their growth there (160); dry: as if it were none. `peat` cuts the map for it"""
 
 import itertools
 import json
@@ -22,10 +23,24 @@ DEER = (0, 5, 10, 20)  # per km2 left each autumn
 SHEEP = {"none": (0, 0.0), "20": (20, 0.0), "20 twig": (20, 1.0), "50": (50, 0.0), "50 twig": (50, 1.0), "150": (150, 0.0), "150 twig": (150, 1.0)}  # ewes per km2 all year, each with a lamb from May to September; and whether they take twig as readily as live grass
 TODAY = OUT.name == "cover"
 MAP = Path("rannoch.npz").expanduser()
+PEAT_MAP = Path("peat-map-100m.npz").expanduser()  # wold bd7d38a
 HIGHLAND = Path(__file__).parents[1] / "data/raw/cover-highland"  # scripts/real_places.py cover
 if TODAY:
     DEER, SHEEP = (0, 5, 10), {"none": (0, 0.0)}
 WARM, OCTOBER, MARCH, BROWSE = 10, 9, 2, 4
+PEAT, WET = 0.2, 0.1  # m down to the water of a bog, a guess; pine's and birch's growth there over their best: weald's lower guess, and Welch & Scott 2019's six pines, 0.9 cm a year for our 10
+
+
+def peat():
+    """Rannoch's mapped peat (Carbon and Peatland 2016, wold's cut on hectares) on the cells of 250 m: the share of each under hectares half peat or more, as palimpsest-sim counts them."""
+    with np.load(MAP) as z:
+        x0, _, _, y1 = json.loads(str(z["head"]))["box"]
+    with np.load(PEAT_MAP) as z:
+        h = json.loads(str(z["head"]))
+        fine = np.nan_to_num(np.repeat(np.repeat(z["peat"], 2, 0), 2, 1)) >= 0.5  # squares of 50 m
+        assert h["cell_m"] == 100 and h["row_0"] == "north"
+    j, i = (h["box"][3] - y1) // 50, (x0 - h["box"][0]) // 50
+    np.savez(HIGHLAND / "rannoch-peat.npz", peat=fine[j : j + 200, i : i + 200].reshape(40, 5, 40, 5).mean((1, 3)), head=json.dumps(dict(credit=h["credit"], licence=h["licence"], box=[x0, y1 - 10000, x0 + 10000, y1])))
 
 
 def open_hill(place, seed, picks, seedlings=None):
@@ -52,10 +67,24 @@ def open_hill(place, seed, picks, seedlings=None):
     gone = lambda v: v * kept.reshape(kept.shape + (1,) * (v.ndim - 2)).astype(v.dtype)  # noqa: E731
     a.wood.state = s | {k: gone(s[k]) for k in ("n", "slow")}
     a.wood.ground.now["seed_in"] = a.wood.ground.now["seed_in"] * share
+    kind = os.environ.get("BOG", "dry")
+    a.bog = None
+    if (HIGHLAND / f"{place}-peat.npz").exists():
+        with np.load(HIGHLAND / f"{place}-peat.npz") as z:
+            a.bog = z["peat"] >= 0.5
+    if kind != "dry" and a.bog is None:
+        raise ValueError("no peat is cut for this place: open_hill.py peat")
+    if kind == "none":
+        a.wood.room = np.where(a.bog, 0.0, 1.0)
+    elif kind == "slow":  # what the map calls bog is told as poor peat with water PEAT m down all year
+        for k, v in (("water_depth", PEAT), ("base_status", 0.1)):
+            was = np.array(a.wood.ground.now[k])
+            was[a.bog] = np.minimum(was[a.bog], v)
+            a.wood.ground.now[k] = was
     if entry := os.environ.get("ENTRY"):  # every tree by itself, entering by the seed that lands, weald's low or high count; flat: single trees on the old entry
         from wights.singles import Singles
 
-        a.wood, a.holds = Singles(a.wood, None if entry == "flat" else entry, seedlings[0] if isinstance(seedlings, tuple) else seedlings, seedlings[1] if isinstance(seedlings, tuple) else None), a.holds and entry == "flat"  # the counts were made in grass, so its hold is in them
+        a.wood, a.holds = Singles(a.wood, None if entry == "flat" else entry, seedlings[0] if isinstance(seedlings, tuple) else seedlings, seedlings[1] if isinstance(seedlings, tuple) else None, WET if kind == "slow" else None), a.holds and entry == "flat"  # the counts were made in grass, so its hold is in them
     a.greet()
     a.plants.settled()
     bracken = os.environ.get("BRACKEN", "mended")
@@ -149,7 +178,7 @@ def one(a, where, start, deer, ewes, twig, years):
         if a.living:
             twigs.append(float(a.eaten[where].mean())), offers.append(float(a.offer.sum(-1)[where].mean())), dead.append(died / max(october * a.km2, 1))
             if (y - WARM + 1) % 10 == 0:
-                rows.append(dict(year=y - WARM + 1, tall=tall(a, where).round(3).tolist(), small=float(tall(a, where, 0).sum() - tall(a, where).sum()), deer=october))
+                rows.append(dict(year=y - WARM + 1, tall=tall(a, where).round(3).tolist(), **({} if getattr(a, "bog", None) is None else dict(off=tall(a, where & ~a.bog).round(3).tolist(), on=tall(a, where & a.bog).round(3).tolist())), small=float(tall(a, where, 0).sum() - tall(a, where).sum()), deer=october))
     late = slice(years // 2, None)
     part = lambda ms: float(days[ms, 0].sum() / max(days[ms, 1].sum(), 1e-9))  # noqa: E731
     return dict(rows=rows, in_wood=part(list(range(12))), in_wood_winter=part([10, 11, 0, 1, 2, 3]), in_wood_summer=part([4, 5, 6, 7, 8, 9]), by_month=(days[:, 0] / np.maximum(days[:, 1], 1e-9)).round(3).tolist(), thin=float(np.mean(thinness[late])), twig=float(np.mean(twigs[late])), offer=float(np.mean(offers[late])), dead=float(np.mean(dead)), sheep_twig=sheep[0], sheep_short=sheep[1] / max(sheep[1] + sheep[2], 1e-9))
@@ -196,4 +225,4 @@ def tell_today():
 
 
 if __name__ == "__main__":
-    {"grass": grass, "run": run, "tell": tell_today if TODAY else tell}[sys.argv[1]](*sys.argv[2:])
+    {"grass": grass, "peat": peat, "run": run, "tell": tell_today if TODAY else tell}[sys.argv[1]](*sys.argv[2:])

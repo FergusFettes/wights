@@ -56,7 +56,7 @@ SAME = {
     "425a46ace20c67dbc14cc01751d2f89a33ac6358": "9c55802d724333d965b1f9464165d7da566a3346",
     "96f58a4435f9d57483e9a5480bf36eec1cfe7076": "9c55802d724333d965b1f9464165d7da566a3346",  # bracken mended
     "bd574c8c05dbf31925fb9483845f447ff4f55030": "9c55802d724333d965b1f9464165d7da566a3346",  # and pine seedlings slow while small, by pace
-    "1d28e7b1a30e796d03d08b26ac670edeb022ffc2": "9c55802d724333d965b1f9464165d7da566a3346",  # and entry by the seed that lands
+    "ffa0d5b5ce711b5843b16b7e5f8af3f15d10be08": "9c55802d724333d965b1f9464165d7da566a3346",  # and entry by the seed that lands, each kind by its own count
 }
 
 

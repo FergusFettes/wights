@@ -3785,3 +3785,24 @@ Orch, 26 December (db28596c, e8c24f73). Weald 664967d grows birch, pine and rowa
 **Forecast.** (1) met: .4 to .6 of 138's at 50 years. (2) met: half at 1.0 to 1.6, a tenth at 3 to 4. (3) not met: lowland half at 2.5 to 3, a tenth at 5 to 6. By kind: pine leads at both ends without deer; under deer rowan goes first, then birch, and pine last, at the hill end by more. At 10 deer under .01 comes through at either end.
 *What would undo it:* neither end is judged; the hill birch had sheep among it in some years; deaths in the stage are our own unsourced guess, and weigh more the longer the stage; grass does not hold seedlings back; our deer bite two days' worth.
 Cost: rung 2, 12 runs of some 20 min on 2 cores, laptop; short start one run of ten years.
+
+**What happened, 143: half the trees come through at 1.8 deer per km2 at the hill end and 2.3 at the lowland, a tenth at 4.6 and 5.2; but most of these trees are kinds that do not yet wait as seedlings.** Three seeds, mean and range, low picking (high is the same within 0.1); `out/few-let/stages.md`.
+
+| | no deer, 50 years | no deer, 100 | half come through at, deer held per km2 | a tenth at |
+|---|---|---|---|---|
+| 6 to 18 years, 139 | 644 at 6 | 992 | 2.6 to 1.7 | 5.6 to 4.3 |
+| hill end | 457 (436 to 475) | 782 (767 to 805) | **1.8 (1.6 to 1.9)** | **4.6 (4.4 to 4.9)** |
+| lowland end | 524 (504 to 541) | 886 (869 to 906) | **2.3 (2.2 to 2.4)** | **5.2 (4.8 to 6.0)** |
+| hill, pine alone | 15 | 31 | 2.2 (1.8 to 2.5) | 5.7 (5.3 to 6.1) |
+| hill, birch alone | 18 | 36 | 1.3 (1.1 to 1.4) | 3.6 (3.4 to 4.0) |
+| hill, rowan alone | 1 | 2 | 1.1 (0.9 to 1.4) | 3.1 (2.7 to 3.5) |
+| lowland, pine alone | 17 | 34 | 2.5 (2.3 to 2.6) | 5.9 (5.5 to 6.8) |
+| lowland, birch alone | 76 | 124 | 2.4 (2.3 to 2.4) | 4.8 (4.6 to 5.0) |
+| lowland, rowan alone | 8 | 40 | 1.3 (1.1 to 1.5) | 3.4 (3.2 to 3.6) |
+
+Rannoch's counted 10 deer leave 0.002 at the hill end and 0.008 at the lowland.
+Marks: (1) met, 0.71 of 138's stems at 50 years. (2) met at every seed: 1.82, 1.86 and 1.58 for 2.22, 2.12 and 1.85; 4.87, 4.48 and 4.41 for 4.97, 4.59 and 4.51, by a hair. (3) met, 0.5 apart.
+**Told wrong:** I had the hill far lower (half at 1.0 to 1.6, a tenth at 3 to 4) and the two ends 1.5 apart; pine does not lead without deer at either end.
+**The fault, seen in the kinds:** willow, aspen, juniper, alder, holly and the rest have no seedling stage in weald and stand at 1.3 m in the year of their seed. They take the hill while pine, birch and rowan still wait: without deer pine falls from 122 stems to 31 and birch from 146 to 36, and 712 of the hill end's 782 stems are of the kinds that do not wait. Those still go by our 12 or 6 years, so **the total is mostly the old constant, which cannot retire yet**, and the marks passed on it. The shares by kind are the stage's own, in a wood that others got to first.
+**So:** no number of 143 takes the place of 139's range. What it does show: a bite that costs a year's growth gives the same answer as our rougher rule, near 2 deer for half and 5 for a tenth. To be run again when every kind waits.
+Cost: rung 2, 12 jobs of 4 to 6 min on 2 cores, three seeds.

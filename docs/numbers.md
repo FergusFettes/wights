@@ -8,9 +8,9 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 
 |  | measured | published | adapted | assumed | fitted | all |
 |---|---|---|---|---|---|---|
-| rules | 6 | 4 | 17 | 24 | 6 | 57 |
+| rules | 6 | 4 | 17 | 25 | 6 | 58 |
 | constants | 12 | 38 | 44 | 73 | 22 | 189 |
-| tables | 4 | 6 | 25 | 35 | 12 | 82 |
+| tables | 4 | 6 | 26 | 37 | 12 | 85 |
 
 ## Red deer, `species.py`
 
@@ -228,6 +228,9 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | `wolves.PUP_EATS` | a pup's wants by month, of a grown wolf's | in the code | assumed |  |
 | `wolves.WORST` | least fed that deaths are reckoned from | 0.25 | assumed |  |
 | `wolves.FOUND` | wolves that make a pack; no kinship or sex told | 2 | assumed |  |
+| `homes.APART` | m; a quarter and a half of 79 hinds of the build part have winter and summer middles nearer than this (scripts/norway_seasons.py) | in the code | adapted, read there | norwaygps |
+| `homes.AUTUMN` | November, counted from 0 | 10 | assumed |  |
+| `homes.SPRING` | May, counted from 0 | 4 | assumed |  |
 | `snow.SPREAD` | degrees; daily means within a month, central England, by wold | 2.7 | adapted, as another quotes it | wold |
 | `snow.KEEPS` | leaves 0.70 from day to day within a month, by wold | 0.77 | adapted, as another quotes it | wold |
 | `snow.OFF` | degrees off the month's mean | in the code | adapted, as another quotes it | wold |
@@ -344,6 +347,7 @@ Whole numbers from 0 to 5, 10, 12, 100, 1000, a half and powers of ten inside a 
 | weald's plants as food | weald's ground layer by month; digestible as weald says | 30 years weald's plants grow first; 2000.0 mm of rain; 1e-30 guard; 0.95 most lost in a month; 0.45 digestible where weald has none standing; 0.48 the same for bramble; 0.3 digestible dead where none stands; 0.15 least digestible; 0.85 most digestible; 0.75 gut room of heather | adapted, read there | weald | weald e6bec75; the stand-in's woods count as heath | `wealdplants.WealdPlants.__init__`, `wealdplants.WealdPlants.standing`, `wealdplants.WealdPlants.food` |
 | a real place, its trees, plants and herd lived together | each January the trees tell shade, shelter and browse on offer; twelve months of plants and deer; each December the trees live the year with the share bitten of each kind | 300.0 least reach of seed in m; 1.5 the same in cells; 72 months until ungrazed twig is steady; 0.9 gut room of twig; 14 place in the draw of snow; 1e-12 guard; 1e-09 guard; 100.0 cm in a m; 10000.0 m2 in a ha | adapted, read there | weald | palimpsest's joining of deer, plants and trees, written again here; water and weather are the place's mean of about ten years under its own trees, and years differ by wights' own spreads alone | `arena.Ground.__init__`, `arena.Ground.static`, `arena.Ground.forcing`, `arena.Ground.accept`, `arena.Wood.__init__`, `arena.Wood.live`, `arena.Wood._stems`, `arena.Wood.young`, `arena.Wood.shade`, `arena.Wood.basal`, `arena.Plants.__init__`, `arena.Plants.lay`, `arena.Plants.settled`, `arena.Plants.air`, `arena.Plants.much`, `arena.Plants._month`, `arena.Plants.standing`, `arena.Plants.food`, `arena.Arena.__init__`, `arena.Arena.greet`, `arena.Arena.part`, `arena.Arena.month`, `arena.Arena.year` |
 | cold by place | the cold rule of the herd, told of the air of each cell in turn: half the day's cost at each of the two places | 0.75 weight's power, as the herd's; 0.25 weight's power, as the herd's | assumed |  | with one air for the land it is the old rule to the bit | `engine._cold` |
+| two homes a deer | on the first of November and of May each deer takes up its other home, no further than APART from the last; the young under two their mother's; each home drifts in its own half-year alone | 2 years a young deer still follows its mother's homes | assumed, read there | norwaygps | off unless a run calls it; how far apart is bounded by the build animals, how homes move is the one home's drift | `homes.TwoHomes.__init__`, `homes.TwoHomes.month` |
 | snow on the ground by day | days drawn round the month's mean, 0.77 of one handed to the next; snow's share of rain falls from all at -1 degree to none at 3; melt 3.51 mm a day per degree over 0 | 31 days in the longest month; 1e-09 guard; 100 cm in a m | adapted, read there | wold | off by default; wold''s rule, which at 37 stations lies a third too many days and is right in depth on hills; no drifts, no crust, no shade of trees | `snow.days`, `snow.month` |
 | bramble as a food | leaf = (leaf + LEAF x growth) (1 - share lost); live mass left = live - leaf eaten; December to April as readily as twig, or part = B / (B + G worth_grass / worth_bramble) of bramble B and live grass G | 0.95 most lost in a month; 1e-30 guard; 1.0 as in winter | adapted, as another quotes it | weald, dumont2005 | off by default; canes are never eaten; winter dung of wild red deer in Slovakia held 17 % of it, February to April (Smolko 2025) | `bramble.Thicket.standing`, `bramble.Thicket.bitten`, `bramble.Thicket.month`, `bramble.ready` |
 | wolves by the pack | found = wants x D / (D + half), D deer per km2 of its ground; deer drawn from there one after another by age and thinness until that is eaten; risks of death over how well fed | 11 key of a draw; 12 key of a draw and months; 50 rounds to even the grounds; 1e+06 m2 in a km2; 2.0 reach past its ground in area; 100 ha in a km2 | assumed, as another quotes it | hebblewhite2013, smith2004, nowakmyslajek2016 | the form of the kill rate is adapted from elk, the rest assumed. Off unless called. Leavers fill empty ground, on the mainland a pair from outside does. No fear, no other prey, no scavengers, no people | `wolves.Wolves.__post_init__`, `wolves.Wolves._spring`, `wolves.Wolves.month`, `wolves.Wolves._hunt` |

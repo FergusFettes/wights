@@ -3628,6 +3628,9 @@ Orch, 26 December (2d6a2211), after 137. wold's rule lays a third too many days 
 **Forecast:** they mostly go. March 0.006 to 0.012, the year 0.05 to 0.07 for 0.114 to 0.123 with all the snow and 0.041 with none; the herd 10 to 11.
 Cost: rung 2, 6 jobs of 1 to 3 min on 2 cores, last in the queue; the melt was found in 4 runs of under a minute.
 
+**Pulled before it ran and set again** (orch f2a3afb1): its jobs were tied to the weald whose bracken takes the hill (148). It runs on weald 96f58a4 with bracken off the mapped bog, and as that changes the food, the arms with all the snow run again beside it on the same ground; 136's and 137's own are not compared with. Marks stand. The runs: all the snow and a third fewer days, one home and two homes, three seeds, 12 jobs, to `out/mended/cold`.
+**Forecast, anew, before any run on this ground:** with a third more grass fewer die at the start: all the snow, March 0.008 to 0.02 and the year 0.06 to 0.09; a third fewer days, March 0.004 to 0.008, the year 0.04 to 0.06. The deaths go at two seeds of three.
+
 ## 138. How few deer let trees back on the open hill without a fence? Rannoch under today's cover (forecast)
 
 Orch, 26 December: one long batch as the code stands. `scripts/few_let_trees.py`; ground, seed, counting and deer as 129, on weald's measured crowns (9c55802), seed falling within 1,500 m; no sheep, no snow, one air, no bramble. (137 is the winter home, parked before its runs, on branch `cold`.)
@@ -3699,6 +3702,325 @@ Orch, 26 December, Fergus asking: the answer on deer is to be held against real 
 5. *Deer:* at the counted number, the model's herd stands within a fifth of it at four places in five.
 All five at both pickings: the deer answer holds on this half and may be asked of the kept one. 1 or 2 failed: the model does not know where young trees are, and says so.
 **Sheep** are not in the model, and the survey does not tell their bites from deer's. All marks are told over all places, and then apart for the half with the least and the half with the most improved and dry grass (as today's map has it), a stand-in for sheep; if the model only does well where grass is little, sheep are the likely reason and not shown to be.
+**Changed the same day, the survey's hectares and its own spread seen and no model run yet:** only 41 of the 78 places had 50 ha of such wood, too few for the sixty asked. A place now needs 20 ha, and two counted squares of four and not three. Marks, forecast and all else stand.
 *Told.* **It fails.** (1) 0.1 to 0.3, and no better than the count alone: fences, sheep, planting and the woods' own thin canopies drive the real numbers and none is here. (2) 0.3 to 0.5, even odds. (3) met, since the survey's range will be wide. (4) the model too low, by three to ten times, for wild wood is dark and real birch and pine woods are open. (5) fails: where 20 and more were counted, a quarter of the places, ours cannot stand on what they find.
 *What would undo it:* fenced and planted woods; deer counted on the open hill that never come near a given wood; woods that changed since; count and survey some years apart.
 Cost: rung 3 for its number of places; 90 woods of 5 min and some 450 runs of 1 to 2 min, the rented box, 60 cores, about an hour; short start two places.
+
+**Sheep put in, 26 December, before any run of this test** (orch f9a44a1f). The lines above that sheep are not in the model no longer hold.
+- *How many:* ewes by parish in 2023 (142), times 1.55 (half way between 1.19 and 1.90) for the years 1998 to 2012 in which the surveyed trees grew. On the hill and in the woods all the year, a lamb each May to September; fences unknown, so none.
+- *Twigs:* how readily a sheep takes them beside live grass is measured nowhere I could find for British hills (one look: trees a tenth of what sheep ate in north-east Portugal, against a quarter for goats; Scottish hill sheep live on grass and heather). So half as readily is the middle, as readily is the far end.
+- *Arms:* deer alone; **"even", the one judged: 1.55 times the ewes, spread by the live grass, half twig;** "hefts", the same in clumps of 20 kept to 19 ha, told beside it; "full", as even with full twig; "many", 1.90 times and full twig. High picking only for deer alone and "even". And none, once.
+- *Marks 1 to 5 stand,* now read on "even"; 1 must beat by 0.1 the best of three counts by themselves: deer, ewes, and both added. A place where over half the grass stands thinner than was measured is left out of that arm and the number told. 64 places have the wood, the deer and the sheep.
+- *Told, with sheep.* **It still fails.** (1) 0.1 to 0.3, sheep adding under 0.1 to deer alone; hefts lower than even, for where a heft falls is a lot drawn. (2) 0.2 to 0.4. (3) met. (4) too low, by five to twenty times, worse than without sheep. (5) fails, a little worse than deer alone, for sheep eat the deer's grass. Ten or more places are left out of "many" for thin grass, under five of "even".
+Cost, again: some 64 places of 8 arms; rung 3, the box, six places at a time on 2 cores, short start one place of five years.
+- **Seedlings take 12 years to 1.3 m, not the default 6** (orch db28596c). The box had been started on 6 and was stopped some minutes in, with no place finished and nothing read; begun again on 12. The forecast stands; 139 says bites then cost more, so (4) leans further to too few. Weald's own seedling stage was not in when this began.
+- **Bracken, looked at while the box ran** (orch 262af1d4): weald's bracken spreads for ever and shades out grass and tree seedlings (148, branch `seedlings`), and these runs last 40 years, ten still and thirty living. `scripts/real_bracken.py` counts the ground it is on at each place at the start, after 10 years and at the end. No arm is changed for it; it is told beside the verdict. **At the first 22 places:** on 0.46 of the ground at the start (0.43 to 0.48), 0.56 after ten years and 0.75 at the end (0.73 to 0.76), the grass grown a year falling by 0.14 (0.10 to 0.15) with nobody eating. It is the same share everywhere, being by lot, so it can shift the level of every wood and hardly their order. It shuts out no tree seedlings here; it acts through the deer's food alone.
+
+## 141. A flock that spreads to graze, bunches, and runs together from a dog: a bench of its own (what sets it and what judges it)
+
+Fergus, by orch, 26 December: sheep matter, and he would like them to herd as sheep do, tested small and alone before any hill. No trees, no hunger; a flat field, then a slope.
+**What is known before any paper is opened,** from memory: Ginelli et al. 2015 filmed Merinos in a pen, which drift apart grazing and close in sudden runs, and made a model of standing, walking and running sheep that copy each other; King et al. 2012 put positioning collars on a flock and sent a dog in, and each sheep made for the middle; Strömbom et al. 2014 wrote a dog's rule, gather the furthest or drive the middle, and sheep that shun the dog and crowd. No number of theirs is remembered well enough to use.
+**The rule for numbers, written before reading:**
+- *Sets a rule:* what one sheep does or sees: how fast it walks and runs, how often it starts and stops alone, how strongly it copies its neighbours and how many of them, how near is too near, from how far it shuns a dog; the dog's own speed, distance and rule.
+- *Judges, and is read only after the bench is committed and has made its forecast:* what a whole flock does: the room it takes and its packing while grazing; how often it bunches and how fast; how much it closes when a dog comes and how quickly; how many sheep one dog can move, and where that fails.
+- A number that a paper got by fitting its model to its own flock's spread or bunching sets a rule, and then that same paper's spread and bunching judge nothing: said beside the mark.
+- Papers are read by section for this, methods and tables of what one sheep does first; summaries, results and figures' words after.
+
+**The bench** (`src/wights/herding.py`, `scripts/herding.py`), one second a step, one sheep at a time. What sets it:
+- *Setting off and stopping by copying:* measured on Merino ewes in groups of 2, 3, 4 and 8 (arXiv 1712.05774): set off at 0.3 × (moving ahead)^0.6 / (the rest)^0.7 a second, stop at 0.4 × (stopped behind)^0.5 / (the rest)^0.5, stop unasked at 0.08 over their number. Setting off unasked, 0.0055 a second, is their estimate, which they say could hardly be measured. Held here to the ten nearest, assumed: they saw no limit in groups of 8.
+- *Turning, the dog's push, walking at 1 m a second, 2 m as too near:* the chosen settings of two models (Jadhav 2024, Strömbom 2014), not measurements. The dog and its rule: Strömbom's.
+- *How far off a sheep shuns the dog:* the two papers say 12 m and 65 m. Both are run; neither is picked.
+- *Running together when far apart:* the arm "copy and run". Ginelli's paper is shut to machines (pnas.org, europepmc.org and hal.science all refuse), so its form **and its four numbers (31.6 m, 6.3 m, 15, 4) are from memory and unchecked**. The line above, that no number was remembered well enough, was wrong when these were put in. They are to be checked at the paper before anything leans on them. They were fitted to Ginelli's own flock, so that flock can never judge this arm.
+- *Slope:* a rise of 1 in 5 slows a sheep by Tobler's rule for people, assumed. Nothing yet makes sheep choose up or down.
+
+**Marks.** Eight seeds each, all shown. An hour after half an hour's settling; "tight" is the mean distance to the flock's middle.
+1. *Holds together:* on open ground, no fence, a flock of 14, 46 and 100 is still one flock after 90 minutes: mean to the middle under 50 m in 7 of 8.
+2. *Bunches:* 100 sheep in a pen of 80 m close to under half their room inside two minutes at least once an hour in "copy and run", and less often in "copy only".
+3. *Closes on a dog:* 46 sheep end at two thirds or less of their mean distance to the middle before it came.
+4. *One dog's limit:* it brings 14 and 46 in at least 7 of 8, and some larger flock in fewer.
+5. *Slope* changes none of the four.
+Then, opened only after the runs are committed, the flock results of Strömbom (46 sheep, Kelpie) and Jadhav (14 sheep, collie): tightness before and while driven, and seconds to close, each within a factor of 1.5 passes, within 2 is near. Jadhav's settings were chosen to look like Jadhav's own flock, so agreement there is weak; Strömbom's 46 is the fairer judge.
+
+**Forecast.** (1) "Copy only" fails: nothing calls a stray back, so 100 on open ground drift apart; "copy and run" holds. (2) Passes, 1 to 6 an hour against 0 or 1. (3) Passes at 65 m; at 12 m the dog reaches only the near edge and 46 close less than asked. (4) 14 and 46 brought at 65 m; at 12 m it begins to fail at 100. (5) Slower uphill, otherwise the same.
+Cost: a laptop bench, minutes, no GPU, 8 seeds.
+
+*Told, first try.* **It fails.** Tables in `out/herding/`.
+1. *Holds together:* **passes**, both arms, spread 4, 9 and 12 m for 14, 46 and 100; the forecast that copying alone loses them was wrong. It passes for a bad reason: every grazing flock stands packed at the 2 m where sheep push apart.
+2. *Bunches:* **fails**, 0 an hour in either arm. A flock that never spreads has nothing to close.
+3. *Closes on a dog:* 46 sheep go from 8 to 5.7 m at 65 m (.70, just short) and 6.6 at 12 m (.8); in "copy and run" .58 and .75. **Fails**; and once driven at 65 m it bursts to 43 m.
+4. *One dog's limit:* 5 and 14 brought 8 of 8; 46, 100 and 200 almost never, at either distance (one flock of 200, on the slope). **Fails** its first half.
+5. *Slope* changes none of it: **passes**.
+
+**Two causes, read off one flock followed by the second and off the papers, not off any judge.**
+- *Grazing:* the pull between sheep worked all day. Jadhav's paper, where it comes from, has it only while the dog is near. My mistake.
+- *Driving:* the dog cuts the flock in 2 or 3 (seen by the 50th to 75th second), each sheep minds its ten nearest, and so a part cannot see the rest and never rejoins. King 2012's summary says each sheep under threat makes for the middle of the whole flock.
+
+**The second and last try** changes those two and nothing else: no pull without a dog or a run together; shunning the dog, a sheep makes for the middle of the flock. King is thereby a setter and judges nothing here. Same marks, same seeds. The judges are still unopened.
+**Forecast.** (1) "Copy only" now fails for 100, and perhaps 46: nothing brings a stray back. "Copy and run" passes, wider than before. (2) passes in "copy and run". (3) passes at 65 m, and at 12 m. (4) at 65 m 46 and 100 are brought; at 12 m 46 is and 200 is not. (5) passes.
+
+*Told, second try, before the judges were opened.* **Two of five fail, so it stays a bench; no third try.** Tables in `out/herding/second/`; range over eight seeds.
+1. *Holds together:* **passes.** Spread 17, 25 m (14, 46 sheep) by copying alone and 11, 22 m with running together; on the slope 100 the same. Nearest sheep 4 to 7 m off, not packed at 2 m. Told wrong again: copying alone does not lose a large flock in 90 minutes.
+2. *Bunches:* **fails**, 0 an hour for 100 in the pen in both arms, on the flat and on the slope. The remembered rule starts a run when neighbours are some 30 m off; here they are never more than about 5.
+3. *Closes on a dog:* **passes.** 46 sheep go from 20 m to 2.2 when they shun it from 65 m, half of that in 29 to 38 seconds; from 17 to 4.8 or 6.2 at 12 m (on the slope).
+4. *One dog's limit:* **fails** as written. At 65 m it brings every flock up to 200, 8 of 8, so no limit was met; at 12 m 14 are brought and 46, 100 and 200 never. The limit hangs wholly on how far off a sheep shuns a dog, for which the two papers give 12 and 65 m.
+5. *Slope:* **passes**, none of the marks changes.
+
+**The judges, opened after that was committed.**
+- *Jadhav, 14 real sheep and a collie, all drives:* mean distance to the middle while driven 1.21 m (SD 0.34). Ours, 14 sheep: 1.7 and 1.8 m in "copy and run" (1.4 and 1.5 times, **passes**, the second at the edge), 2.1 to 2.2 by copying alone (1.7 to 1.8 times, **near**). A weak judge, as told: its settings are ours.
+- *Strömbom, 46 real sheep and a Kelpie:* the paper prints no tightness and no seconds to close, only how far the dog stood from the middle, most often about 10 m. **So the fairer judge cannot judge these marks**, and nobody has judged how fast or how tightly 46 close.
+- Strömbom's own model gives the same reason for our first failure: one dog gathers a flock always when each sheep minds at least about half of the others, and rarely when it minds few.
+- How often sheep bunch while grazing is Ginelli's alone, and that paper is still unread: nothing here is said of it.
+
+**What is taken from A.** A dog can move sheep because each makes for the middle of the flock, and only if they give way from far off. Nothing of this reaches the hill runs: they step by the month on cells of 6 ha, and grazing flocks here cover half a hectare.
+
+## 142. Hill sheep that eat, and whether their clustering lets young trees through (what sets and what judges, written before reading)
+
+Orch 83ed3518, 26 December. Chosen from titles alone; the register names none of these.
+- *Sets how readily a sheep takes twigs, by season:* Hester et al. 1996, planted saplings under sheep by season and number in a British upland wood (10.1080/03746609608684841); Mysterud's Norwegian diets (10.1016/j.baae.2012.06.009, 10.1111/j.1469-7998.2006.00118.x), for the share of browse in what sheep eat only.
+- *Sets a heft's size:* Hewson & Wilson 1979, Lochaber (10.2307/2402850).
+- **KEPT, shut until the run is made and marked:** Speed et al. 2010 (10.1890/09-2300) and Speed et al. 2011 (10.1016/j.foreco.2011.01.017), young birch on a Norwegian mountainside fenced at set numbers of sheep: the judge of sheep on young trees. Mienna et al. 2022 (10.1007/s00442-022-05125-8) is by the same group and may be the same hillside, so it is shut with them. Also Speed 2011 (10.1111/j.1365-2435.2011.01877.x), 2013 (10.1657/1938-4246-45.4.584) and the 2025 birch paper (10.1002/eap.70115).
+- **KEPT:** Lawrence & Wood-Gush 1988 (10.2307/2403607) and its 1984 note (10.1016/0168-1591(84)90075-3), Blackface home ranges: the judge of the heft.
+- The two diet papers may be from the same fenced hillside as Speed's birch. They give what sheep ate; if one tells what became of birch, that part is not read.
+
+**How many sheep** (`scripts/sheep_density.py`): 93 of the 99 test places have half their land in parishes that tell their ewes. In 2023, median 11 ewes per km2, quartiles 7.5 and 18.5. The young trees counted in 2006 to 2012 grew up under more: 1.2 times (all Scotland) to 1.9 times (two Lochaber parishes) as many, mean of 1998 to 2012. The survey test carries both. The ewe is kept on the hill all year with her lamb May to September; ewes truly brought down in winter are not told apart.
+
+**Does clustering change where young trees get through?** `scripts/hefts.py`: Rannoch's ground laid open but for today's woods, no deer, 20 ewes per km2, twig taken as readily as live grass (128's upper end, for with none taken sheep change nothing), 30 years after 10 of settling, three seeds, five arms on each: no sheep; spread evenly; clumps of 20 ewes on 19 ha that move each month to anywhere; the same clumps moving within a heft of 1 km2; clumps that keep to one 19 ha for good. The clump of 20 is assumed; 19 ha is the middle of the group ranges Hewson & Wilson 1979 give for Lochaber, read secondhand. What sheep do by the second (141) is finer than a cell and a month, and cannot show here.
+*Seen of the judges, and to be told when they open:* a search tool's page named one figure from Lawrence's 1984 thesis, kin to the kept home-range paper: that ewes' ranges differ by as much as 40 ha.
+
+**Marks.** The rule for the big runs, set now: if stems past 2 m over the whole hill under either hefted arm are within a tenth of evenly spread sheep, mean of three seeds, the big runs spread sheep evenly; if they differ by more, they are hefted. Beside it, and whatever that says: the share of ground with under a third, and with over nine tenths, of the young trees it bears without sheep.
+**Forecast.** Even: 0.85 to 0.9 of no sheep everywhere, no ground under a third. Roaming clumps: as even, within 5 in 100. Clumps in wide hefts: the same. Small hefts: 0.92 to 0.97 over the hill, so more trees than under even sheep, by about a tenth, on the edge of the rule; inside them 0.2 to 0.4 are left, outside all; they cover some 15 in 100 of the open hill, and there the sheep go short of food.
+Cost: rung 2, some 15 min a seed on 2 cores, laptop, 3 seeds; short start 2 years.
+
+**What happened, 142: clustering moves the young trees, it hardly adds any; by the rule the big runs spread sheep evenly.** `out/hefts/table.md`, three seeds, mean (range). All 20 ewes per km2 of the whole square stood on its open half, so near 40 per km2 there: twice what the forecast had in mind.
+
+| ewes | stems past 2 m, of no sheep | of evenly spread | ground left under a third of its trees | ground left over nine tenths | sheep short of food |
+|---|---|---|---|---|---|
+| evenly | .68 (.67 to .69) | 1 | .09 | .00 | 0 |
+| clumps that roam | .68 | 1.00 (1.00 to 1.00) | .08 | .01 | 0 |
+| clumps in 1 km2 hefts | .70 | 1.04 (1.02 to 1.06) | .16 | .21 | .01 |
+| clumps kept to 19 ha | .74 (.73 to .76) | 1.10 (1.06 to 1.12) | .30 | .65 | .09 |
+
+- **The mark:** 1.04 and 1.099: both within a tenth, the second by a hair and with two seeds of three over it. The rule stands as written; it was not written to be met this closely, and a hill of small fixed hefts might be a tenth fuller than evenly spread sheep say.
+- **Where they get through is another matter.** Under small hefts two thirds of the open hill bears all its trees and a third bears an eighth (.12 inside, 1.00 outside). Evenly spread, nowhere is spared. So a map of where wood comes back, or any single place on it, needs hefts; a sum over many km2 does not.
+- *It is the keeping to one patch that does it, not the clumping:* clumps that roam are even sheep to within one in 200. So nothing of 141, which plays out in minutes, is needed on the hill, and deer groups that wander need no such rule. Deer that keep to a home already have one.
+- **Told right:** roaming as even; small hefts by about a tenth, on the edge; .12 inside and all outside, lower than the .2 to .4 told. **Told wrong:** even .68, told .85 to .9, and hefts cover .30, told .15, both because the ewes stood on half the ground; wide hefts do differ in where, told the same.
+- *What it hangs on:* twig taken as readily as grass, unmeasured; clumps of 20, assumed; one place; no deer beside them.
+
+**On 12 and 65 m (141).** Neither was measured. Strömbom: 46 merinos of 52 kg, a Kelpie told only to bring them home, a 5 ha field; 65 m is the model's usual value, 75 the one set to look like that flock. Jadhav: 14 merinos of 75 kg, a collie under a handler's orders, a pen of 80 by 50 m; 12 m, and that paper says its rule needs the distance to cover the whole flock. So they differ less than they seem: the dog must be felt across the flock. Fourteen stand well inside 12 m, 46 spread out grazing do not. Both stay as ends.
+
+## 143. How few deer let trees back, with seedlings that grow by the year (138 again, forecast)
+
+Orch, 26 December (db28596c, e8c24f73). Weald 664967d grows birch, pine and rowan from seed to 1.3 m through 13 classes of 0.1 m, at two ends that nothing yet judges: *hill* (1.3 m in the open at Rannoch in 10 to 14 years for pine, 18 to 24 for birch and rowan) and *lowland* (9 to 12, 4 to 5). This takes the place of our 6 to 18 years for those three.
+**The join** (`arena.Wood`, `tests/test_seedlings.py`): the share of a kind's shoots bitten cuts that year's height growth of its seedlings by as much, never below last year's height; 5 % of those wholly bitten die a year; and a seedling's shoots on offer go with its height to the power 1.5, meeting our 0.01 kg at half a metre and a stem of 1 cm at 1.4 m. One share for all heights of a kind. No bite takes from the seed's entry any more for these three; the other kinds keep the old way, at 12 years in the hill runs and 6 in the lowland. With the stage off weald lives our old woods to the last bit and a run with deer is the same to the last figure, so the woods stand as they are.
+**Else as 138:** Rannoch's ground under today's cover, 0, 1, 2, 3.5, 5, 7 and 10 deer (10 is the number counted there in 2011 and 2015), 100 years, three seeds, low and high picking, weald's crowded crowns.
+**Read:** stems past 2 m; the deer at which half and a tenth of each seed's own no-deer run come through; the same for pine, birch, rowan and the rest.
+**Marks:** (1) no deer: at the hill end fewer trees past 2 m at year 50 than 138 had (later and slower). (2) Half and a tenth point at the hill end below 138's at 12 years (2.1 and 4.7), at every seed. (3) The two ends' half points differ by less than 139's four paces do (0.9 deer).
+**Forecast.** (1) met: .4 to .6 of 138's at 50 years. (2) met: half at 1.0 to 1.6, a tenth at 3 to 4. (3) not met: lowland half at 2.5 to 3, a tenth at 5 to 6. By kind: pine leads at both ends without deer; under deer rowan goes first, then birch, and pine last, at the hill end by more. At 10 deer under .01 comes through at either end.
+*What would undo it:* neither end is judged; the hill birch had sheep among it in some years; deaths in the stage are our own unsourced guess, and weigh more the longer the stage; grass does not hold seedlings back; our deer bite two days' worth.
+Cost: rung 2, 12 runs of some 20 min on 2 cores, laptop; short start one run of ten years.
+
+**What happened, 143: half the trees come through at 1.8 deer per km2 at the hill end and 2.3 at the lowland, a tenth at 4.6 and 5.2; but most of these trees are kinds that do not yet wait as seedlings.** Three seeds, mean and range, low picking (high is the same within 0.1); `out/few-let/stages.md`.
+
+| | no deer, 50 years | no deer, 100 | half come through at, deer held per km2 | a tenth at |
+|---|---|---|---|---|
+| 6 to 18 years, 139 | 644 at 6 | 992 | 2.6 to 1.7 | 5.6 to 4.3 |
+| hill end | 457 (436 to 475) | 782 (767 to 805) | **1.8 (1.6 to 1.9)** | **4.6 (4.4 to 4.9)** |
+| lowland end | 524 (504 to 541) | 886 (869 to 906) | **2.3 (2.2 to 2.4)** | **5.2 (4.8 to 6.0)** |
+| hill, pine alone | 15 | 31 | 2.2 (1.8 to 2.5) | 5.7 (5.3 to 6.1) |
+| hill, birch alone | 18 | 36 | 1.3 (1.1 to 1.4) | 3.6 (3.4 to 4.0) |
+| hill, rowan alone | 1 | 2 | 1.1 (0.9 to 1.4) | 3.1 (2.7 to 3.5) |
+| lowland, pine alone | 17 | 34 | 2.5 (2.3 to 2.6) | 5.9 (5.5 to 6.8) |
+| lowland, birch alone | 76 | 124 | 2.4 (2.3 to 2.4) | 4.8 (4.6 to 5.0) |
+| lowland, rowan alone | 8 | 40 | 1.3 (1.1 to 1.5) | 3.4 (3.2 to 3.6) |
+
+Rannoch's counted 10 deer leave 0.002 at the hill end and 0.008 at the lowland.
+Marks: (1) met, 0.71 of 138's stems at 50 years. (2) met at every seed: 1.82, 1.86 and 1.58 for 2.22, 2.12 and 1.85; 4.87, 4.48 and 4.41 for 4.97, 4.59 and 4.51, by a hair. (3) met, 0.5 apart.
+**Told wrong:** I had the hill far lower (half at 1.0 to 1.6, a tenth at 3 to 4) and the two ends 1.5 apart; pine does not lead without deer at either end.
+**The fault, seen in the kinds:** willow, aspen, juniper, alder, holly and the rest have no seedling stage in weald and stand at 1.3 m in the year of their seed. They take the hill while pine, birch and rowan still wait: without deer pine falls from 122 stems to 31 and birch from 146 to 36, and 712 of the hill end's 782 stems are of the kinds that do not wait. Those still go by our 12 or 6 years, so **the total is mostly the old constant, which cannot retire yet**, and the marks passed on it. The shares by kind are the stage's own, in a wood that others got to first.
+**So:** no number of 143 takes the place of 139's range. What it does show: a bite that costs a year's growth gives the same answer as our rougher rule, near 2 deer for half and 5 for a tenth. To be run again when every kind waits.
+Cost: rung 2, 12 jobs of 4 to 6 min on 2 cores, three seeds.
+
+## 145. How few deer let trees back, when every kind waits as a seedling (143 again, forecast)
+
+Weald 425a46a gives every kind the seedling stage at both ends; orch, 26 December (9aab2458): rerun when it does. Nothing of 138's 6 to 18 years is left in it. Years to 1.3 m at full growth, hill and lowland: pine 9 and 8; birch, rowan, willow, aspen and alder 15.4 and 3; juniper and yew 13.5 and 12; oak and hazel 30.8 and 6; ash, elm and lime 51.3 and 10; beech and holly 56.5 and 11. Held by a measured figure: pine at both ends; birch at both; oak, ash and beech at the lowland end. The rest are weald's guesses by like kind, the hill end of oak, ash and beech among them.
+**Else as 143,** the same grounds, seeds and marks to read; `out/few-let/every`.
+**Marks:** (1) no deer, hill end: pine and birch each have more stems past 2 m at 100 years than in 143 (31 and 36), the unfair start being gone. (2) Hill half and tenth points at or below 143's at every seed. (3) The answer is told as new only if low and high picking agree within 0.3 deer at half.
+**Forecast.** No deer at 100 years: hill 250 to 400 in all, birch, willow, aspen and pine first, oak, ash and holly all but none; lowland 700 to 850. Half come through at 1.2 to 1.6 (hill) and 2.1 to 2.4 (lowland), a tenth at 3.3 to 4.2 and 4.7 to 5.2. Pine is the last to go at both ends.
+*Seen before this was written:* the ten-year short start: no tree past 2 m on the hill end with or without deer, 12 a ha at the lowland without.
+*What would undo it:* neither end is judged; willow's and aspen's suckers, which grow faster, are not built; deaths in the stage are our own guess and on the hill end the stage is long; 100 years is short for a slow hill, so shares there are of a wood half come; two days' bite.
+Cost: rung 2, 12 jobs of 4 to 6 min on 2 cores, laptop, three seeds.
+
+**What happened, 145: with every kind waiting, fewer deer are enough to stop the wood: half the trees come through at 0.8 deer per km2 at the hill end and 1.8 at the lowland, a tenth at 3.0 and 4.8.** Three seeds, mean and range, low picking (high within 0.2); `out/few-let/every/stages.md`.
+
+| stems past 2 m per ha, 100 years | hill end | of no deer's | lowland end | of no deer's |
+|---|---|---|---|---|
+| no deer | 330 (304 to 364) | 1 | 667 (648 to 695) | 1 |
+| 1 held | 125 | 0.38 (0.33 to 0.46) | 470 | 0.71 (0.69 to 0.73) |
+| 2 | 63 | 0.19 (0.15 to 0.25) | 307 | 0.46 (0.44 to 0.49) |
+| 3.5 | 19 | 0.06 (0.04 to 0.08) | 127 | 0.19 (0.16 to 0.25) |
+| 5 | 11 | 0.03 (0.01 to 0.05) | 55 | 0.08 (0.06 to 0.11) |
+| 7 | 1 | 0.003 | 17 | 0.03 (0.01 to 0.04) |
+| 10, as counted at Rannoch | 0 | 0.000 | 1 | 0.002 |
+| half come through at | **0.8 (0.7 to 0.9)** | | **1.8 (1.7 to 1.9)** | |
+| a tenth at | **3.0 (2.7 to 3.3)** | | **4.8 (4.4 to 5.3)** | |
+
+Half and tenth by kind, hill: pine 1.1 and 4.1, birch 0.8 and 2.8, juniper 0.9 and 2.9, willow 0.8 and 2.4, aspen 0.7 and 2.5, rowan 0.7 and 2.2. Lowland: pine 2.1 and 5.6, birch and willow 2.1 and 5.0, aspen and juniper 1.6 and 3.9, rowan 1.0 and 3.2.
+Marks: (1) met, pine 66 and birch 64 for 31 and 36. (2) met at every seed. (3) met, 0.8 and 0.8, 1.8 and 1.8.
+**Told right:** no deer's number and order at the hill end; pine last to go; the lowland tenth. **Told wrong:** half and a tenth lower than I said at the hill end (1.2 to 1.6 and 3.3 to 4.2), half lower at the lowland (2.1 to 2.4); fewer trees there without deer (700 to 850).
+*The hill's half point lies under the lowest number of deer we ran,* so 0.8 is a straight line between none and one; the curve bends, and the true crossing is likelier below 0.8 than above.
+*What it rests on, unjudged:* the two ends themselves, and our own guess of deaths, a tenth a year for each share of the pace lost, which counts most where the wait is long. A bitten seedling both waits longer and dies more by it. That is tried next (146).
+Cost: rung 2, 12 jobs of 4 to 6 min on 2 cores, three seeds.
+
+## 146. Does the deer number hang on our guess of how fast held-back seedlings die? (forecast)
+
+`rates.SEEDLING_DEATH` is 0.1 a year, our prior, with no source. **Runs:** 145's hill end, low picking, deer as before with 0.5 added, three seeds, at 0.05 and 0.2 (`DEATHS=`), and 0.5 deer alone at 0.1. Nothing else moves; it acts with and without deer.
+**Read:** half and tenth points against 145's. **Marks:** the answer *holds* if at both the half point stays within 0.3 deer and the tenth within 0.7 of 145's; else 145's hill end is told only as the span of the three.
+**Forecast:** it does not hold for the tenth. Half at 1.0 to 1.2 with 0.05 and 0.5 to 0.6 with 0.2; a tenth at 3.6 to 4.2 and 1.8 to 2.4. Without deer some 450 stems and 180.
+Cost: rung 2, 9 jobs of 1 to 6 min on 2 cores, laptop.
+
+**146 widened before any of it was read** (orch, 1fd10ad8): the other soft number, how much a deer bites. Ours feed in two places a day and may bite a whole day's worth in each. **Runs added:** the hill end, low picking, the same deer, three seeds, at one day's worth in all (`BITES=1`, the engine's `one_day`) and at four (`BITES=4`, `bite` doubled to 214 g); deaths at 0.1. One is what is thought right; four has nothing for it and only bounds.
+**Marks:** as above, half within 0.3 of a deer and a tenth within 0.7 of 145's. The span told covers all five.
+**Forecast:** one day's worth moves it little and not surely upward, since the bite binds on short grass and a hungrier deer turns to twigs: half at 0.7 to 1.0, a tenth at 2.8 to 3.6; four, half at 0.7 to 1.0, a tenth at 2.8 to 3.4. So the deaths decide the span and not the bites.
+*Seen before this was written:* ten years at 2 deer, seed 1: young trees left 0.011 a ha at one and 0.004 at four; twigs 1.4 and 1.2 % of what is eaten.
+Cost: 6 jobs more of 6 min on 2 cores.
+
+**The one look for a real rate** (26 December, after the forecasts, before any run of 146 was read). Our own notes: uncut seedlings in a clipping trial died at 0.01 to 0.05 a year, and 0.03 to 0.05 faster with every shoot cut (Harmer & Gill 2000); birch under 3 m at Creag Meagaidh, 0 to 0.25 (Tanentzap 2013). One search was made. **What it showed is struck** by orch (2fda9d83): it was of a place shut to us for deer and trees; no page was opened, and nothing of it is used anywhere. That place can judge no seedling deaths for us.
+So the rate rests on those two alone. Ours, on the hill at 0.75 of the full pace in full light: 0.025 a year unbitten; bitten by half 0.09, wholly 0.15; at a guess of 0.05, 0.06 and 0.10; at 0.2, 0.15 and 0.25.
+
+**What happened, 146: on a slow hill half the trees come through at 0.6 to 1.1 deer per km2 and a tenth at 3 to 4, by the deer that stood, over both guesses halved and doubled.** Hill end, low picking, three seeds, middle and range; `out/few-let/every/deaths.md`, `bites.md`.
+
+| | no deer, stems per ha | half at, held | a tenth at, held | half at, stood | a tenth at, stood |
+|---|---|---|---|---|---|
+| as 145, with 0.5 deer run too | 330 | 0.78 (0.70 to 0.92) | 3.0 (2.7 to 3.3) | 0.93 (0.83 to 1.12) | 3.5 (3.1 to 4.0) |
+| deaths 0.05 | 459 | 0.94 (0.81 to 1.10) | 3.1 (2.9 to 3.3) | 1.14 (0.98 to 1.31) | 3.7 (3.5 to 4.1) |
+| deaths 0.2 | 187 | 0.55 (0.50 to 0.58) | 2.4 (2.0 to 2.7) | 0.65 (0.59 to 0.68) | 2.9 (2.3 to 3.2) |
+| one day's worth of bites | 330 | 1.03 (0.92 to 1.11) | 5.1 (4.4 to 6.3) | 1.11 (0.94 to 1.20) | 4.0 (3.6 to 4.4) |
+| four days' worth | 330 | 0.68 (0.65 to 0.72) | 3.0 (2.9 to 3.1) | 0.81 (0.77 to 0.87) | 3.6 (3.4 to 3.8) |
+| *lowland end, 145* | 667 | 1.8 (1.7 to 1.9) | 4.8 (4.4 to 5.3) | 2.2 (2.1 to 2.4) | 5.5 (5.1 to 6.2) |
+
+**Marks,** by deer held as they were set: half within 0.3, met by all four; a tenth within 0.7, met by three and **failed at one day's worth**, by 2.1. So by the rule set down, the hill end is told only as the span.
+**Why that one fails:** there the herd cannot keep itself. Held at 5 and 7 it stood at 4.0 and 4.8 in the mean of the years, and near 2.5 at the end, a quarter dying each year for a tenth or so. The number held is then not the number that ate. *Reading by the deer that stood was settled on after seeing this;* by it all four lie within 0.3 and 0.7.
+**Told right:** four days' worth moves little; more deaths, fewer deer. **Told wrong:** the deaths move the tenth far less than I said (3.1 and 2.4 for 3.6 to 4.2 and 1.8 to 2.4 by deer held), and the bites as much as the deaths do. The half point without the run at 0.5 was right to 0.03 at our own guess, so no straight line misled us there; I had thought it would lie lower.
+**The span is less than the gap between the two ends:** how fast seedlings grow on the hill matters more than either guess.
+**The best argument against it.** (1) *Every seedling here can be found.* A birch of 5 cm loses the same share as one of 1 m, and on the hill end birch stands under 30 cm for some five years or more, where on a real hill heather and snow would hide it. That spares trees just where ours lose most, so real hills may bear more deer than this. (2) The hill end's pace for birch comes in part from a place with sheep inside in some years, so perhaps too slow; nothing judges it. (3) The herd that bites rightly cannot live on this hill above 2 to 3 deer, where 10 are counted: something about its food is still wrong, and the same food decides how much it turns to trees.
+Cost: rung 2, 15 jobs of 1 to 5 min on 2 cores, three seeds.
+
+**Ruled by orch, 26 December (2fda9d83):** deer that stood is the measure from now on, and the mark as set is recorded as missed. 146 stays open, told as *about 1, with bites and deaths guessed*.
+
+## 147. If heather hides the smallest seedlings, how many deer does the hill bear? (forecast)
+
+Orch, 26 December (2fda9d83), from the first argument against 146. **The arm:** no seedling under 0.3 m is found: it is not on offer, not bitten, not killed by deer (`HIDDEN=0.3`). **It is an end and not a rule:** real heather hides some, and on grass or in the open none. Hill end, low picking, deaths 0.1, two days' bites, deer at 0, 0.5, 1, 2, 3.5, 5 and 7, three seeds.
+**Read, by deer that stood:** half and tenth points beside 145's 0.9 and 3.5. **Mark:** the argument *holds* if half rises by 0.3 deer or more at every seed.
+**Forecast:** it holds, by little: half at 1.2 to 1.5, a tenth at 4.0 to 4.8. A birch spends 0.3 of its 1.3 m hidden, so a quarter of its bitten years go; but what is hidden is not on offer either, so the bites fall on fewer.
+Cost: rung 2, 3 jobs of 5 min on 2 cores.
+
+## 148. One year's food for Rannoch's hinds: which months fail, and for want of which plant? (forecast)
+
+Orch, 26 December (2fda9d83): a herd that bites rightly dies back to 2 or 3 per km2 where 10 were counted. `scripts/hind_food.py`: Rannoch under today's cover, trees standing still, ten put down and held at ten, one year to settle and four counted, so that they are still there to be fed; three seeds. By month: what stands, what a head eats of each plant, its worth, energy eaten against upkeep, cold, walking, womb and milk, hinds' fat and deaths; and one grown hind's own month from the diary.
+**One thing at a time,** each beside one day's bites: two days' bites (today's deer); 2 deer held for 10 (is it crowding, or the ground itself?); stags held at 0.5 (do they eat the hinds' food?); heather eaten by its worth and not only when grass runs short; the bite on thin grass as red deer hinds ate it on 701 kg per ha (`thin=3`); wold's snow. *No snow lies in the base,* nor did it in 146, so snow cannot be why that herd died back.
+**No fitting to the count:** 10 judges, and nothing here is taken up for coming near it.
+**Forecast.** The months that fail are January to April, March worst, by 0.08 to 0.15 MJ of about 0.55; summer and autumn too lay down less than they should. What binds is the bite on thin live grass: some 200 kg per ha stands in March, where the rule gives a fifth of a full bite. At 2 deer no month fails by over 0.03. Thin grass as hinds ate it closes over half the gap, heather by its worth a third, few stags a fifth; two days' bites nearly all; snow opens it wider.
+*Seen before this was written:* the 2 deer arm at seed 1: no month short by over 0.03, 190 kg of live grass in April, wet grass standing at 4 to 19 kg per ha of land, which is little for that moor.
+Cost: rung 1, 21 runs of some 10 s, 1 core.
+
+**148 went one step further than told,** on what the first table showed: ten deer do hold near ten for five years, and die back over decades. With no deer at all the year's growth of grass and heather falls by 27 to 31 % over a century at every seed. weald's bracken comes to a piece of ground by lot and never leaves it: on 0.45 of the box at the start, 0.92 after a hundred years, tallest and shading all else.
+**Runs:** `scripts/bracken.py`, one day's bites, held at 10, sixty years, trees still, three seeds: bracken *spreads* as now; *stays* where it stands at the start; *none*, an end and not a proposal. **Mark:** bracken is the cause of the slow dying back if, in the last ten years, *stays* holds 8 or more deer at every seed and *spreads* fewer.
+**Forecast:** met at two seeds of three: spreads 4 to 6, stays 7 to 9, none 11.
+*Seen before:* ten years at seed 1: grass grown 946, 996 and 1,330 kg per ha.
+
+**What happened, 148: the herd dies back because weald's bracken takes the hill, and the lean months are February to April.** `out/hind-food/table.md`, three seeds.
+
+*The year,* ten deer, one day's bites, MJ per kg^0.75 a day (first five years):
+
+| | eaten | needed, womb and milk in it | short | live grass standing, kg per ha | grass, heather, twig eaten, kg a head a day | hinds' fat |
+|---|---|---|---|---|---|---|
+| Dec | 0.53 | 0.51 | +0.02 | 287 | 1.31, 0.08, 0.01 | 8.2 % |
+| Jan | 0.49 | 0.51 | -0.01 | 229 | 1.19, 0.17, 0.02 | 7.6 |
+| Feb | 0.49 | 0.53 | **-0.03** | 191 | 1.02, 0.35, 0.03 | 6.6 |
+| Mar | 0.49 | 0.55 | **-0.06** | 166 | 0.88, 0.54, 0.04 | 5.2 |
+| Apr | 0.56 | 0.60 | **-0.03** | 158 | 0.90, 0.58, 0.18 | 4.4 |
+| May | 0.87 | 0.68 | +0.19 | 218 | 1.48, 0.53, 0.15 | 5.4 |
+| Jun to Sep | 0.72 to 1.05 | 0.66 to 0.78 | +0.05 to +0.28 | 404 to 670 | 1.8 to 2.1, 0 to 0.24, 0.05 | 7.3 to 9.2 |
+
+*The suspects,* March's shortfall, hinds of 2 to 8 dying a year, and deer at the end of five years:
+
+| | March | dying | deer |
+|---|---|---|---|
+| one day's bites | -0.06 | 0.089 | 9.1 |
+| two days' | 0.00 | 0.037 | 10.0 |
+| 2 deer held | -0.03 | 0.035 | 2.0 |
+| few stags | | 0.069 | 8.6 of 6.2 at first |
+| heather eaten by its worth | 0.00, on less upkeep, at 2.7 % fat | 0.139 | 5.6 |
+| thin grass as hinds ate it | -0.04, on less upkeep, at 1.9 % fat | 0.327 | 2.7 |
+| wold's snow | -0.03, January and February -0.06 | 0.201 | 5.7 |
+
+**Told right:** the months, March worst; what binds is the bite on thin live grass, and heather fills in for it; snow opens the gap. **Told wrong:** March is short by 0.06 and not 0.08 to 0.15; heather by its worth and thin grass as hinds ate it make it *worse*, not better: more slow food in the gut, less grass a day.
+**Not overeaten:** March's grass stands at 189 kg per ha with 2 deer and 166 with 10. The ground sets it. No snow lay in 146, so snow did not make that herd die back.
+
+*The slow part,* held at 10, sixty years, three seeds, the last ten years:
+
+| bracken | deer | grass grown a year, kg per ha | ground it is on |
+|---|---|---|---|
+| spreads, as now | 7.0, 4.4, 4.7 | 764, 700, 682 (from 946, 941, 877) | 0.45 to 0.82 |
+| stays | 10.3, 9.4, 9.5 | 1019, 897, 879 | 0.45 |
+| none | 11.3, 10.3, 10.7 | 1355, 1163, 1130 | 0 |
+
+**Mark met** at every seed; told for two of three. *Seen by its number:* every figure of weald's bracken is a prior, its coming (0.02 a year) and its growth (4 t) marked as gaps, and it never leaves.
+**What it touches.** Every century on Rannoch: 138, 139, 143, 145 and 146 with it, whose ground lost a quarter of its food, and more, bracken shuts out tree seedlings (0.95 where thick), so their stems without deer are too few by the end as well. The survey test (140) too: its runs last 40 years, not 12, which is the seedlings' pace in it.
+**Ruled by orch (262af1d4):** 145, 146 and 147 go again as one batch when weald's bracken is mended; 147 is taken out of the queue unrun, and March's shortfall waits till then.
+**Not a mend, and nothing is adopted.** *Stays* at 0.45 is no truer than *spreads*; how much bracken Rannoch truly bears is weald's to find. Ten standing where it stays is no proof of the food: two seeds of three lie a little under ten and the winter is still short.
+Cost: rung 1, 21 runs of 4 s and 9 of 60 to 90 s, 4 cores.
+
+**Corrected, 26 December, in 148:** *bracken shuts out no tree seedlings in our runs.* `arena.Wood` grows the trees with no ground plants beside them; the two meet only in the light and in what deer eat. So the stems without deer in 138 to 146 are not too few for bracken, and it reaches those numbers, and the survey test's, through the deer's food alone. The wood floor is wanting there the other way: grass, heather and bracken hold no seedling back.
+
+## 149. 145, 146 and 147 again with bracken frozen (forecast)
+
+Orch, 26 December (7d896bdc): do not wait for weald's mend. **Bracken frozen** (`BRACKEN=frozen`): it stays where it stands after the settling years, on some two fifths of the ground, and goes from cells that are bog on half or more (0.23 of the dry land) by the 2024 land cover map we start from (open licence; it starts runs and judges none; it cannot well tell bog from heather on Rannoch, and has no class for bracken in Scotland). Our own ground holds no peat: 0.014 wet in the mean. A stand-in and no truth; when weald's mend lands only the arms that decide are repeated.
+**Runs:** Rannoch as 145, weald 425a46a, three seeds, deer held at 0, 0.5, 1, 2, 3.5, 5, 7 and 10. Hill and lowland ends, low and high picking; and on the hill end, low picking: deaths 0.05 and 0.2, one and four days' bites, no bites under 0.3 m.
+**Read, by the deer that stood:** half and tenth points, beside those where it spreads (0.93 and 3.5 hill, 2.2 and 5.5 lowland; span 0.65 to 1.14 and 2.9 to 4.0). **Marks:** (1) at one day's bites, held at 7, 6 or more stand in the mean of the years at every seed. (2) The hill's half point moves by under 0.3 from spreading to frozen. (3) Hidden seedlings raise the hill's half by 0.3 or more at every seed.
+**Forecast.** (1) met: the herd with one day's bites stands. (2) met: more grass, a little less twig a deer; half at 0.9 to 1.1, a tenth at 3.6 to 4.2; lowland 2.2 to 2.5 and 5.5 to 6.2. (3) met by little: half at 1.2 to 1.6, a tenth at 4.2 to 5.
+Cost: rung 2, 27 jobs of some 5 min on 2 cores, laptop, one run of ten years first.
+
+**149 stopped short by order** (orch 80b53842): weald's bracken was mended before the batch had well begun. Only its hill end, low picking, runs through, for comparison; the rest is 150's.
+
+## 150. The deer number on weald's mended bracken (forecast)
+
+**weald 96f58a4:** bracken spreads by a slow front (0.40 m a year, Pakeman 2002), its growth fades with cold (none below 773 degree-days, full at 960), none on peat, and it leaves where it stays too thin. The woods live as before to the last bit with the seedling stage off (state faa5d5e3fa9ca430).
+**Checked first on our own ground** (`scripts/bracken_check.py`, no mouths, trees still, three seeds): on 0.02 of the open hill at the start and 0.071, 0.061 and 0.053 after 100 years, against orch's bound of about half; on the warm half off the bog 0.10 to 0.15, on the cold half none. **It did stand on mapped bog,** 0.03 to 0.06 of it after 100 years: our ground holds no peat for weald's rule to work on. So `BRACKEN=mended` bars it from cells half bog or more by the 2024 map, as 149 did. Trees still grow there.
+**Runs, marks as 149:** Rannoch, three seeds, held at 0, 0.5, 1, 2, 3.5, 5, 7, 10; hill and lowland ends, low and high picking; and on the hill end, low picking: deaths 0.05 and 0.2, one and four days' bites, no bites under 0.3 m. Read by the deer that stood.
+**Forecast.** Near 148's *none*, grass a third up on a hill of 0.45 bracken. (1) one day's bites, held at 7, 6 or more stand at every seed: met, 7 to 7.8. (2) the hill's half within 0.3 of 0.93: met, 0.95 to 1.2; a tenth 3.7 to 4.5; lowland 2.3 to 2.7 and 5.7 to 6.6. (3) hidden seedlings raise the hill's half by 0.3 or more at every seed: met by little, half 1.3 to 1.7.
+**Not in it:** grass, heather and bracken hold no seedling back. palimpsest-sim runs that at 0 and 2 deer.
+Cost: rung 2, 27 jobs of some 5 min on 2 cores, laptop.
+
+**What happened, 150 (with it 149's one arm).** Read by the deer that stood, per km2; mean of three seeds and range. `out/few-let/every-bracken-mended/{batch,stages}.md`.
+
+| run, low picking | half the stems come through at | a tenth at |
+|---|---|---|
+| hill end | 0.90 (0.75 to 0.99) | 4.3 (3.9 to 4.9) |
+| the same, bracken frozen | 0.93 (0.82 to 1.10) | 4.3 (3.9 to 5.0) |
+| one day's bites | 0.98 (0.88 to 1.18) | 4.5 (4.1 to 4.9) |
+| four days' bites | 0.95 (0.87 to 1.01) | 5.6 (4.0 to 7.0) |
+| deaths 0.05 | 1.33 (1.26 to 1.45) | 5.0 (4.1 to 5.9) |
+| deaths 0.2 | 0.69 (0.61 to 0.77) | 3.9 (3.6 to 4.1) |
+| no bites under 0.3 m | 1.22 (0.96 to 1.43) | 5.5 (5.0 to 6.3) |
+| lowland end | 2.67 (2.18 to 2.99) | 8.0 (7.7 to 8.3) |
+
+High picking: 0.98 and 4.5 on the hill, 2.71 and 7.8 in the lowland. Without deer 330 stems per ha on the hill, 667 in the lowland, as in 145.
+**Marks.** (1) *Met:* with one day's bites, held at 7, 7.7 to 7.9 stood in the mean of the years and 7.9 to 8.0 at the end; before the mend it ended at 1.4 to 4.2. (2) *Met:* the hill's half is 0.90, against 0.93 before the mend. (3) **Missed:** hidden seedlings raise the hill's half by 0.44, 0.21 and 0.33, seed by seed, and 0.3 was asked of every one.
+**Told against found.** Half on the hill 0.95 to 1.2, found 0.90; hidden 1.3 to 1.7, found 1.22: both a little too high. Lowland's tenth 5.7 to 6.6, found 8.0: wrong. The rest inside.
+**Found.** The bracken was the herd's trouble and not the trees': how it spreads hardly moves the half point. How many seedlings die by themselves moves it most (0.69 to 1.33), then whether small ones are hidden; how much a deer bites in a day hardly at all. The guesses were moved one at a time, never together, so 0.7 to 1.3 is no outer bound.
+**Best argument against.** Half and tenth are shares of our own run without deer, whose stems nobody has judged, and there no grass, heather or bracken holds a seedling back. If they do, the run without deer is thinner; whether the deer's share then moves is not known. Three seeds, one hill. The ground has no peat and trees grow on its mapped bog.
+Cost: rung 2, 30 jobs of 2 to 6 min on 2 cores, 51 min in all.
+
+**Ruled by orch (433575cf):** accepted as "about 1 on a hill, 0.7 to 1.3 on our guesses moved one at a time, up to 2.7 where seedlings grow fast", always with "judged by nothing yet".
+**One joint arm to close it (forecast).** The outer ends, hill end, low picking, three seeds: small seedlings found and deaths 0.2 is the run above, 0.69 and 3.9; small seedlings hidden *and* deaths 0.05 is new. **Forecast:** half at 1.6 to 2.0, a tenth at 6 to 7: if the two add up, 0.90 + 0.43 + 0.32 is 1.65. No mark; it is the end that will be quoted.
+
+**The second look for a real rate** (orch 433575cf; shut places read first). *Juntunen & Neuvonen 2006*, wild seedlings on fixed plots at 13 places by the tree line in Finnish Lapland, 5 to 199 cm tall in 1983 and sought again in 1999. Died in the 16 years: pine 32 % in the north (29 to 39 by place) and 78 % further south (51 to 94), spruce 48 % (30 to 55); that is 0.024, 0.095 and 0.041 a year, and 0.02 to 0.18 over all places. Small ones died faster.
+**What it says of ours:** 0.05 to 0.2 is a fair range, and 0.1 stands at its high side: the middle of the two pine regions is about 0.05, where half come through at 1.33 and not 0.90. **What it does not say:** what ate them (the paper is silent on browsing, and reindeer range there), nothing of birch, rowan or willow, colder than Rannoch, and years of a fungus among them. Ours counts only the deaths of the years a bitten seedling is held back, theirs all deaths. No default is changed on it. It sets a range and may never judge one.
+**A slip:** the same search showed a line of Mienna 2022, kept for the sheep; which way birch went, no figure. In the sealed register.
+
+**The joint arm, found:** small seedlings hidden and deaths 0.05 together: half come through at **1.56** (1.87, 1.46, 1.35 by seed), a tenth at 6.1 (6.55, 5.57, 6.11). Told 1.6 to 2.0, just missed, and 6 to 7, met. The two help add up nearly: 0.75 expected over 0.90, 0.66 found.
+**The ends to quote, hill end, Rannoch:** half at 0.7 to 1.6 deer per km2, a tenth at 3.9 to 6.1; by single seeds 0.6 to 1.9 and 3.6 to 6.6. At the ten counted, 1 to 3 % come through at the kindest end. Judged by nothing yet.
+
+**To be said with the number** (orch f2a3afb1, from the watchdog): Rannoch's kept wood was grown by weald 9c55802 on its older tree rules, without sunshine and with the older drought. Shares are each of their own run and do not lean on it much; the stems per ha do. To be regrown when the machines are free. From here `scripts/arena.sh` runs weald 96f58a4 unless told, and `open_hill` keeps bracken off mapped bog.

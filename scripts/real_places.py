@@ -1,6 +1,6 @@
-"""The places of the test against real woods (docs/predictions.md 140): squares of 10 km of the build half with three or four squares of 5 km counted for deer, their cover of today, and what the Native Woodland Survey of Scotland found there.
+"""The places of the test against real woods (docs/predictions.md 140): squares of 10 km of the build half with two to four squares of 5 km counted for deer, their cover of today, and what the Native Woodland Survey of Scotland found there.
 uv run python scripts/real_places.py list                                              out/real/places.json: place, deer per km2 of land, seasons
-python scripts/real_places.py cover                 data/raw/cover-highland/PLACE.npz, wood, felled and water alone
+python scripts/real_places.py cover                 data/raw/cover-highland/PLACE.npz, wood, felled, water, and dry and mesic grass
 uv run python scripts/real_places.py survey                                            data/raw/nwss/build.json, the build half alone; a wood is where its middle is
 Credit: NatureScot; Scottish Forestry; Space Intelligence; all Open Government Licence v3.0"""
 
@@ -18,7 +18,7 @@ from shut_squares import half, squares
 
 ROOT = Path(__file__).parents[1]
 OUT, COVER, SURVEY = ROOT / "out/real", ROOT / "data/raw/cover-highland", ROOT / "data/raw/nwss"
-LEAST = 3  # squares of 5 km counted, of four
+LEAST = 2  # squares of 5 km counted, of four
 NWSS = "https://services9.arcgis.com/RCPJF8Z8BrfjscvL/arcgis/rest/services"
 WOLD = Path("wold").expanduser()
 
@@ -47,10 +47,12 @@ def cover():
     import cover_today as c
 
     COVER.mkdir(parents=True, exist_ok=True)
-    kinds = dict(wood=(14, 15, 16, 17), native=(14, 16, 17), felled=(18, 24), water=(1,))
+    kinds = dict(wood=(14, 15, 16, 17), native=(14, 16, 17), felled=(18, 24), water=(1,), grass=(5, 6))  # grass: dry and mesic, where sheep are likeliest
     for name in places():
         if (COVER / f"{name}.npz").exists():
-            continue
+            with np.load(COVER / f"{name}.npz") as z:
+                if "grass" in z:
+                    continue
         x, y = int(name[1:4]) * 1000, int(name[5:]) * 1000
         box = [x, y, x + 10_000, y + 10_000]
         fine, n = c.scotland(box, "HLCM_2024_EUNIS_LEVEL2"), c.CELL // c.FINE
@@ -76,8 +78,8 @@ def ask(layer, **q):
 def survey():
     """First where each wood's middle is and nothing else; then what was found, only for woods whose middle is in a listed place."""
     SURVEY.mkdir(parents=True, exist_ok=True)
-    out = {}
-    for name in places():
+    out = json.loads((SURVEY / "build.json").read_text()) if (SURVEY / "build.json").exists() else {}
+    for name in [p for p in places() if p not in out]:
         x, y = int(name[1:4]) * 1000, int(name[5:]) * 1000
         assert half(x // 10_000, y // 10_000) == "build" and (x // 10_000, y // 10_000) not in squares()
         ids, skip = [], 0

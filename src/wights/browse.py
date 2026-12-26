@@ -12,6 +12,7 @@ TWIG = 0.3  # the year's new wood, kg per kg of leaf
 BITE = 0.5  # share of the year's shoots by weight that a mouth can get at
 KILL = 0.05  # a year, stems that die when all their new shoots are bitten
 SEEDLING_LEAF = 0.01  # kg dry on a seedling of half a metre, new wood with it
+SEEDLING_POWER = 1.5  # of height over 0.5 m, on that weight: joins it to the leaf and new wood of a stem of 1 cm at 1.4 m
 SEEDLING_YEARS = 6.0  # from seed to 1.3 m where nothing bites
 SEEDLING_DEATH = 0.1  # a year, over that time
 # Bites for the same plants on offer, birch 1: two studies that disagree, both to be run
@@ -38,6 +39,11 @@ def offer(stems, dbh, height, seedlings=0.0, reach=REACH, light=1.0, xp=np):
     """kg dry a year within reach and mouth, per tree (..., tree), leaf and new wood, for stems and seedlings under 1.3 m per ha."""
     leaf = (stems * within(height, reach, xp) * DRY * LEAF * light * xp.maximum(dbh, 0.0) ** LEAF_SIZE).sum(-1) * (1 + TWIG)
     return BITE * (leaf + SEEDLING_LEAF * xp.asarray(seedlings))
+
+
+def seedlings_offer(seedlings, height, xp=np):
+    """kg dry a year a mouth can get at, per tree (..., tree), of seedlings per ha by tree and height class (..., tree, class), at the classes' middle heights in m."""
+    return BITE * SEEDLING_LEAF * (xp.asarray(seedlings) * (xp.asarray(height) / 0.5) ** SEEDLING_POWER).sum(-1)
 
 
 def taken(deer, on_offer, crowns, floor, grass, grass_round, rule=HELD["middle"], xp=np):

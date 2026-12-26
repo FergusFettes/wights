@@ -14,7 +14,7 @@ import numpy as np
 os.environ["COVER"] = "today"
 OUT = Path(os.environ.get("WIGHTS_OUT", Path(__file__).parents[1] / "out")) / "cold"
 ARMS = {"one air": (0.0, 0.0), "air by place": (1.0, 0.0), "air and snow by place": (1.0, 1.0)}
-HELD, WARM, LAPSE = 10, 10, 6.5e-3  # deer per km2 each autumn; years before the counting; degrees a m, to tell warmth as height
+HELD, WARM, LAPSE = 10, int(os.environ.get("WARM", 10)), 6.5e-3  # deer per km2 each autumn; years before the counting; degrees a m, to tell warmth as height
 WINTER, SUMMER = [11, 0, 1, 2], [5, 6, 7, 8]
 
 

@@ -3550,6 +3550,28 @@ Orch, 26 December. Two by two: worth 0.48 (weald's, by the month 0.46 to 0.49) o
 *Told.* A gut full at 0.71 gives 0.65 MJ per kg^0.75 a day, over the upkeep of 0.5, so at 0.71 the box holds 4.8 to 5.5 at either growth. A third of the growth at 0.48 is better than all of it (box 4.2 to 5) for the grass left standing, and falls short at a seed or more. Breckland: 0.71 lives and stands above the arm without; a third at 0.48 stands at half to nine tenths of it. So: only 0.71 lives.
 Cost: rung 2, Breckland 3 jobs of 3 min, the box 9 of 3 min, 2 cores each, laptop queue.
 
+**What happened, 135: either number, put right alone, lets the deer live beside bramble; we know neither.** Three seeds, mean and range, last ten years; the middle two columns are the range over seeds.
+
+| | deer per km2 | of no bramble's | spring deaths of hinds, over no bramble's | bramble in the winter diet |
+|---|---|---|---|---|
+| box, no bramble | 5.6 (5.4 to 5.6) | | (0.015 a year) | |
+| 0.48, all the growth | 3.7 (3.3 to 4.2) | 0.61 to 0.75 | +0.059 to +0.077 | 0.59 |
+| **0.48, a third** | 5.6 (5.4 to 5.8) | **1.00 to 1.02** | **-0.002 to +0.006** | 0.35 |
+| 0.71, all | 5.9 (5.8 to 6.0) | 1.06 to 1.08 | -0.012 to -0.008 | 0.95 |
+| 0.71, a third | 5.9 (5.8 to 6.0) | 1.04 to 1.08 | -0.015 to -0.010 | 0.95 |
+| Breckland, no bramble | 2.4 (2.2 to 2.9) | | (0.104 a year) | |
+| 0.48, all | 0.4 (0.3 to 0.4) | 0.12 to 0.18 | +0.006 to +0.022 | 0.61 |
+| **0.48, a third** | 4.4 (3.8 to 5.0) | **1.7 to 2.0** | **-0.048 to -0.011** | 0.53 |
+| 0.71, all | 6.0 | 2.1 to 2.8 | -0.108 to -0.085 | 0.94 |
+| 0.71, a third | 6.0 | 2.1 to 2.8 | -0.109 to -0.085 | 0.93 |
+
+- **By the mark** three of four live: only weald's own two numbers together fail. The mark's words, "within a tenth", were loose: in Breckland the three stand far above and not within. Read here as "no more than a tenth below", which is what the forecast took it to mean; by the letter Breckland passes none.
+- **Told wrong:** "only 0.71 lives". A third of the growth at 0.48 lives at every seed in both places. Told right: 0.71 lives at either growth; Breckland's stand above the arm without.
+- So the rule written for "only 0.71" does not come in. But nothing here says which number is true: 0.71 is the "true" digesting and an upper end, and the third was picked to try and not measured. At 0.71 winter food is nineteen parts in twenty bramble, which is a lot to believe.
+- **Not adopted, bramble stays off, and there is no third try.** What would settle it is a measured growth of bramble under a closed wood, weald's number, or its worth in a deer.
+- Goes with it: two days' biting; the box on weald 7e4414a and Breckland on 9c55802; no snow.
+Cost: rung 2, 12 jobs of 1 to 2 min on 2 cores, three seeds.
+
 ## 136. Air and snow by place: do hinds come down for the winter, and does March kill fewer? (forecast)
 
 Orch, 25 December; before 135. Off, the deer feel one air for the whole land and no snow lies. **The rule** (`Supply.by_place`, `Supply.snow`, both 0): each cell's own air by the month, from wold; snow on each cell by the day by wold's own rule (`snow.py`), which buries grass by 110's rule and leaves what stands out. Not in it: the cost of walking in snow, crust, drifts, trees that keep snow off, wind by place.

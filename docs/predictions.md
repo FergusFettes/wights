@@ -4249,3 +4249,12 @@ Past 2011 the tall ones have left the seedlings' classes and nothing is told of 
 **Which rule is the better** is told apart from the pass: the one with the smaller mean gap on H, or if no bites are told for pine over 0.3 m, the one whose span of G lies nearer the paper's figure. If the paper lies between the two spans, 3.9 to 4.3, neither is chosen.
 **What I expect of the working case:** E and F met, G met, H met. *My doubt:* 0.4 was set on pines under 50 cm among heather; a taller pine stands clear of it all winter and may well be bitten more, not equally. Then H lies between the two rules.
 *Chance:* seeds differ by 0.01 in E and 0.1 cm in F and G; the marks are far wider.
+
+**Opened on 484ec00, Welch & Scott 2019: 158 is unjudged so far** (orch bb2a4a7d). G has no data, one pine alone passed 30 cm and died; H none, their bites are of heather. E and F wait for Mason, 484ec00 stays frozen for it, neither rule is chosen. Read secondhand from orch; the paper is not to be opened by me.
+**What it gives to build on:** six saplings on wet peaty gley in Glen Derry stood at 14.7 cm in 2003, 14.8 in 2006, 16.0 in 2009, 18.2 in 2012 and 20.0 in 2014: 0.2 cm a year while deer were many, 0.9 when few were left. On dry podsol in Glen Lui the plots' tallest gained 14 cm in the two years to 2015. Hares, grouse, voles and roe bit too. An end and not a mean.
+
+## 159. Can Rannoch tell wet ground from dry? No
+
+Looked at, seed 1 (orch's question). Of the 762 cells of open hill that every curve since 138 is read on, **0.41 is bog on the 2024 map.** Our ground does not know it: it calls 0.90 of that land upper or middle slope, wetness 0 to 0.05, water ten metres down, and the mapped bog lies on those as on any other. A pine of 15 cm, unbitten, gains 9 to 12 cm a year on every kind of ground, on mapped bog as off it (upper slope 10.1 and 9.8), where six real ones on wet peat gained 0.9.
+**So two fifths of the stems told in 138 to 157 stand, or may stand, on peat that would hold them almost still.** The share of no deer's is touched less than the stems a ha, but not surely little: trees on bog also seed the rest, and draw bites off it.
+**To be done:** what the map calls bog told as wet to weald's trees, not to the bracken alone; stems read on bog and off it apart. What pine's pace on it is, is weald's.

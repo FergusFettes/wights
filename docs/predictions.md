@@ -3880,3 +3880,12 @@ Orch, 26 December (2fda9d83), from the first argument against 146. **The arm:** 
 **Read, by deer that stood:** half and tenth points beside 145's 0.9 and 3.5. **Mark:** the argument *holds* if half rises by 0.3 deer or more at every seed.
 **Forecast:** it holds, by little: half at 1.2 to 1.5, a tenth at 4.0 to 4.8. A birch spends 0.3 of its 1.3 m hidden, so a quarter of its bitten years go; but what is hidden is not on offer either, so the bites fall on fewer.
 Cost: rung 2, 3 jobs of 5 min on 2 cores.
+
+## 148. One year's food for Rannoch's hinds: which months fail, and for want of which plant? (forecast)
+
+Orch, 26 December (2fda9d83): a herd that bites rightly dies back to 2 or 3 per km2 where 10 were counted. `scripts/hind_food.py`: Rannoch under today's cover, trees standing still, ten put down and held at ten, one year to settle and four counted, so that they are still there to be fed; three seeds. By month: what stands, what a head eats of each plant, its worth, energy eaten against upkeep, cold, walking, womb and milk, hinds' fat and deaths; and one grown hind's own month from the diary.
+**One thing at a time,** each beside one day's bites: two days' bites (today's deer); 2 deer held for 10 (is it crowding, or the ground itself?); stags held at 0.5 (do they eat the hinds' food?); heather eaten by its worth and not only when grass runs short; the bite on thin grass as red deer hinds ate it on 701 kg per ha (`thin=3`); wold's snow. *No snow lies in the base,* nor did it in 146, so snow cannot be why that herd died back.
+**No fitting to the count:** 10 judges, and nothing here is taken up for coming near it.
+**Forecast.** The months that fail are January to April, March worst, by 0.08 to 0.15 MJ of about 0.55; summer and autumn too lay down less than they should. What binds is the bite on thin live grass: some 200 kg per ha stands in March, where the rule gives a fifth of a full bite. At 2 deer no month fails by over 0.03. Thin grass as hinds ate it closes over half the gap, heather by its worth a third, few stags a fifth; two days' bites nearly all; snow opens it wider.
+*Seen before this was written:* the 2 deer arm at seed 1: no month short by over 0.03, 190 kg of live grass in April, wet grass standing at 4 to 19 kg per ha of land, which is little for that moor.
+Cost: rung 1, 21 runs of some 10 s, 1 core.

@@ -4229,3 +4229,23 @@ Orch, 26 December (e75c42e9). weald 1d28e7b: young trees a year = seed landed x 
 **Left as it is:** weald can weigh the turf by kind against the ground its counts came from (`entry_ground_ref` counted: pine 0.6, others 1.0, a guess). On our hill that would leave pine and take a third off birch and the rest. Orch has the hold off, and it is off.
 
 **Where 157 runs, and chance** (orch 3356029c and 5823198e): on the box, 42 runs of one core, one a deer number. On the box a run is the same to the digit at 1, 4 and 8 cores, and alone or after others; against the laptop the settled grass parts at the tenth digit, the first month's eating at the sixth, and by year 20 five deer leave 13.5 stems for 15.8 (none: 49.4 on both). So one run with deer carries chance of its own, by this one pair about 15 %. **No curve or pair is mixed between machines, and a difference under that is told as none.** How large it is at 100 years is to be measured on the box: the same seed again with the first grass nudged in its tenth digit, before the table is told.
+
+## 158. What is handed in for Mason 2024 and Welch & Scott 2019: two rules of biting, both forecast before the papers open
+
+Orch, 26 December. The footing: weald ffa0d5b, single trees, entry by seed (*low*; the marked pines are set by count and *high* gives them the same bites and a cm of height, seed 1), slow end with pine's pace by height, two days' bites, low picking, Rao's yearly count of deer, three seeds. **The working case is liking** (pine at 0.4, 156); **height** (`full` 0.45 m, 153) is told beside it. These take the place of the figures in 154, which were of height alone on the old footing; its marks E to H stand, and are asked of the working case.
+
+| | liking | height |
+|---|---|---|
+| **E** pine outside the fence over inside, height at the end of 2016, from 5 cm in 2009 | 0.91 (0.90 to 0.92) | 0.95 (0.94 to 0.95) |
+| birch, the same, told beside | 0.93 | 0.95 |
+| **F** pine inside, cm a year | 3.2 | 3.2 |
+| birch inside | 5.3 | 5.3 |
+| **G** pine of 40 and 80 cm, cm a year while deer fell from 6.3 to 1.7, *hold* to *open* | 4.3 to 6.3 | 2.2 to 3.9 |
+| pine of 20 cm, *hold* | 3.2 | 2.5 |
+| **H** leaders bitten a year, pine of 40 to 80 cm, 2003 to 2008 | 0.32, 0.26, 0.29, 0.29, 0.27, 0.18 | 0.72, 0.58, 0.67, 0.67, 0.62, 0.42 |
+| the same, 2009 to 2011, deer 3.2, 0.75, 0.3 | 0.20, 0.09, 0.05 | 0.47, 0.23, 0.13 |
+
+Past 2011 the tall ones have left the seedlings' classes and nothing is told of them.
+**Which rule is the better** is told apart from the pass: the one with the smaller mean gap on H, or if no bites are told for pine over 0.3 m, the one whose span of G lies nearer the paper's figure. If the paper lies between the two spans, 3.9 to 4.3, neither is chosen.
+**What I expect of the working case:** E and F met, G met, H met. *My doubt:* 0.4 was set on pines under 50 cm among heather; a taller pine stands clear of it all winter and may well be bitten more, not equally. Then H lies between the two rules.
+*Chance:* seeds differ by 0.01 in E and 0.1 cm in F and G; the marks are far wider.

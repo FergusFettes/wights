@@ -3530,6 +3530,18 @@ The six places grown again by palimpsest 75b17eb (weald 9c55802, wold 3af2e1d), 
 *Told.* Oak's and pine's crowns are half as wide and beech's wider while young, so a little less of the land is under crowns, 0.70 to 0.78, and a little more grass stands: Rannoch 1.5 to 2.5, Lakes 3 to 4.5, Arran 1 to 1.8. Prime hinds stay within 0.02: the herd grows to its food and not fatter. None holds 10.
 Cost: rung 2, 18 woods of 1 to 6 min and 18 herds of 1 to 4, 4 cores, laptop.
 
+**What happened, 134: far less of the land under crowns, and the deer do not notice.** Three seeds, `scripts/standing.py`.
+
+| | deer per km2 in October, old crowns | measured | prime hinds, old | measured | live winter grass, old | measured | under crowns, old | measured |
+|---|---|---|---|---|---|---|---|---|
+| Rannoch | 1.3 (0.8 to 1.7) | 1.0 (0.7 to 1.2) | 0.86 | 0.86 | 52 | 53 | 0.80 | 0.67 |
+| Lakes | 3.1 (2.6 to 3.4) | 2.9 (2.4 to 3.3) | 0.85 | 0.87 | 54 | 55 | 0.76 | 0.59 |
+| Arran | 0.9 (0.8 to 1.1) | 0.9 (0.8 to 1.1) | 0.86 | 0.86 | 33 | 33 | 0.79 | 0.56 |
+
+**Told wrong:** I said a little less crown and more grass and deer. The land under crowns falls by a sixth to a third, the grass by nothing, so the deer by nothing: weald's measured crowns are drawn narrower but its trees hold the same leaf, and the floor's light is reckoned from the leaf. Told right: prime hinds within 0.02, none holds 10.
+So what was found on the old crowns about deer and grass stands on the new ones; what rests on the share of ground under crowns does not come over so.
+Since then palimpsest fb2bc3c has made these crowns its default together with a harder drought, true sunshine and elm's own crown; these woods have the crowns alone.
+
 ## 135. Bramble as food, the second and last try: its worth by its growth (forecast)
 
 Orch, 26 December. Two by two: worth 0.48 (weald's, by the month 0.46 to 0.49) or 0.71, scaled alike in every month; growth 2,950 kg per ha a year (weald's) or a third of it, laid in weald's own plants, so that it shades and stands less as well. Eaten as twig only. Against ground with no bramble. Held at 5, three seeds, else as 131: Breckland's closed wood 30 years, on the new crowns; the Humber box 60 years. The box of 131 already stood on crowded crowns, so its two arms there (no bramble; as twig at weald's numbers) serve and are not run again; it keeps its older weald, 7e4414a, for all arms.

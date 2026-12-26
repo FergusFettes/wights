@@ -14,7 +14,7 @@ from ..wolves import Ways
 from .walk import STATUSES, Book
 
 HERE = Path(__file__).parent
-MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants", "browse", "pasture", "held", "flock", "arena", "wolves", "bramble", "snow")
+MODULES = ("engine", "species", "coarse", "passing", "reluctance", "herd", "start", "edge", "standin", "wealdplants", "browse", "pasture", "held", "flock", "arena", "singles", "wolves", "bramble", "snow")
 # Names, indices, and copies of recorded numbers.
 NOT_RULES = {
     "engine": {"ACCIDENT", "NEWBORN", "HUNGER", "LEFT", "DROWNED", "CAUSES", "EATEN", "KEEP", "COLD", "WALK", "WOMB_HEAT", "MILK_HEAT", "LAID_HEAT", "DEAD", "BOOK",
@@ -40,7 +40,7 @@ def _given():
     return out
 
 
-BOOK = Book("wights", MODULES, HERE / "records.yaml", not_rules=NOT_RULES, given=_given(), text_only=frozenset({"wealdplants", "arena"}), statuses=(*STATUSES, "fitted"))
+BOOK = Book("wights", MODULES, HERE / "records.yaml", not_rules=NOT_RULES, given=_given(), text_only=frozenset({"wealdplants", "arena", "singles"}), statuses=(*STATUSES, "fitted"))
 
 
 def sources() -> dict:

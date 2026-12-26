@@ -56,6 +56,7 @@ SAME = {
     "425a46ace20c67dbc14cc01751d2f89a33ac6358": "9c55802d724333d965b1f9464165d7da566a3346",
     "96f58a4435f9d57483e9a5480bf36eec1cfe7076": "9c55802d724333d965b1f9464165d7da566a3346",  # bracken mended
     "bd574c8c05dbf31925fb9483845f447ff4f55030": "9c55802d724333d965b1f9464165d7da566a3346",  # and pine seedlings slow while small, by pace
+    "1d28e7b1a30e796d03d08b26ac670edeb022ffc2": "9c55802d724333d965b1f9464165d7da566a3346",  # and entry by the seed that lands
 }
 
 
@@ -102,7 +103,7 @@ class Wood:
             self.staged, edges = np.array([t in rates.SEEDLING_YEARS for t in self.taxa]), np.array(rates.SEEDLING_EDGES)
             self.heights, self.hidden = (edges[1:] + edges[:-1]) / 2, 0.0  # hidden: m, under which no deer finds a seedling
             self.full = None  # m, over which a seedling is found as readily as a tree, less in step with its height below; None: all alike
-            self.liked = np.ones(len(self.taxa))  # by tree, how readily its seedlings are taken beside what `choice` says of its kind; under 1 the mouth is offered less too
+            self.liked = np.ones(len(self.taxa))  # by tree, how readily it is taken, seedlings and stems, beside what `choice` says of its kind; under 1 the mouth is offered less too
             self.enter = np.ones(len(self.taxa))  # by tree, share of the year's new seedlings let in: 0 to follow marked ones alone
             self.state["sdl"] = jnp.zeros((*grid.shape, len(classes), len(self.taxa), len(self.heights)), "f4")
 
@@ -127,9 +128,12 @@ class Wood:
                 self.ground.now |= {to: np.broadcast_to((part * seedlings)[:, :, None], by).astype("f4") for to, part in (("seedling_bitten", 1.0), ("seedling_killed", browse.KILL))}
         if let is not None:
             self.ground.now["est_scale"] = (self.ground.now["est_scale"] * let[..., None]).astype("f4")
-        self.state, raw, _ = self.runner.run(range(self.year, self.year + 1), seed=self.seed, state=self.state)
+        self.state, raw = self._run()
         self.year += 1
         return np.asarray(raw[0][..., self.raw["recruits"]].sum(2, dtype=float)) / self.ha
+
+    def _run(self):
+        return self.runner.run(range(self.year, self.year + 1), seed=self.seed, state=self.state)[:2]
 
     def _stems(self):
         m = self.runner.model
@@ -289,7 +293,7 @@ class Arena:
         """The first of January: what the trees shade and offer this year."""
         seedlings = browse.SEEDLING_YEARS * self.came / np.maximum(self.let, 1e-12)
         self.stems = self.wood.young()
-        self.offer = browse.offer(*self.stems, np.where(self.wood.staged, 0.0, seedlings))
+        self.offer = browse.offer(*self.stems, np.where(self.wood.staged, 0.0, seedlings)) * (self.wood.liked if self.wood.staged.any() else 1.0)
         if self.wood.staged.any():
             self.offer = self.offer + browse.seedlings_offer(self.wood.seedlings() * self.wood.seen(), self.wood.heights)
         self.plants.lay(*self.wood.shade(), self.offer.sum(-1))
@@ -298,7 +302,7 @@ class Arena:
     def part(self):
         """The last of December: the trees live the year they were bitten in."""
         if self.living:
-            keep, by_height = 1 - 1 / browse.SEEDLING_YEARS, bool(self.wood.staged.any() and self.wood.full)
+            keep, by_height = 1 - 1 / browse.SEEDLING_YEARS, bool(self.wood.staged.any() and (self.wood.full or (self.wood.liked != 1).any()))
             self.took = browse.effect(browse.split(self.eaten, self.offer, self.choice)) if not by_height else self._by_height()
             self.came, self.let = keep * self.came + self.wood.live(self.took, self.bitten if by_height else None, np.asarray(self.plants.state["gl_est"], float) if self.holds else None), keep * self.let + self.took["est_scale"]
 
@@ -308,7 +312,7 @@ class Arena:
         n, tall = s.shape[2], len(h)
         young = browse.BITE * browse.SEEDLING_LEAF * s * (h / 0.5) ** browse.SEEDLING_POWER
         trees = browse.offer(*self.stems, 0.0)
-        choice = np.concatenate([self.choice, np.maximum(self.choice[:, None] * self.wood.seen(), 1e-3).ravel()])
+        choice = np.concatenate([np.maximum(self.choice * self.wood.liked, 1e-3), np.maximum(self.choice[:, None] * self.wood.seen(), 1e-3).ravel()])
         bitten = browse.split(self.eaten, np.concatenate([trees, young.reshape(*s.shape[:2], n * tall)], -1), choice)
         self.bitten = bitten[..., n:].reshape(*s.shape[:2], n, tall)
         return browse.effect(bitten[..., :n])

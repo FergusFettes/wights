@@ -3,7 +3,8 @@ scripts/arena.sh scripts/open_hill.py grass PLACE SEED             how thick the
 scripts/arena.sh scripts/open_hill.py run PLACE SEED PICKS [YEARS] to out/hill/PLACE-SEED-PICKS.json; PICKS low or high, which study says what is picked among young trees
 uv run python scripts/open_hill.py tell
 COVER=today: Rannoch alone, wood where wold's map of today's cover has it (129), to out/cover
-BRACKEN=frozen beside it: bracken stays where it starts, and stands on no bog (148); unset, "mended": weald 96f58a4's, and none on bog (150); BRACKEN= : as weald has it"""
+BRACKEN=frozen beside it: bracken stays where it starts, and stands on no bog (148); unset, "mended": weald 96f58a4's, and none on bog (150); BRACKEN= : as weald has it
+ENTRY=low|high|flat: single trees, entering by the seed that lands (157)"""
 
 import itertools
 import json
@@ -51,6 +52,10 @@ def open_hill(place, seed, picks, seedlings=None):
     gone = lambda v: v * kept.reshape(kept.shape + (1,) * (v.ndim - 2)).astype(v.dtype)  # noqa: E731
     a.wood.state = s | {k: gone(s[k]) for k in ("n", "slow")}
     a.wood.ground.now["seed_in"] = a.wood.ground.now["seed_in"] * share
+    if entry := os.environ.get("ENTRY"):  # every tree by itself, entering by the seed that lands, weald's low or high count; flat: single trees on the old entry
+        from wights.singles import Singles
+
+        a.wood, a.holds = Singles(a.wood, None if entry == "flat" else entry, seedlings[0] if isinstance(seedlings, tuple) else seedlings, seedlings[1] if isinstance(seedlings, tuple) else None), a.holds and entry == "flat"  # the counts were made in grass, so its hold is in them
     a.greet()
     a.plants.settled()
     bracken = os.environ.get("BRACKEN", "mended")

@@ -8,7 +8,8 @@ BITES=1 or 4 beside STAGE (146): days' worth a deer may bite in a day, 2 unless 
 HIDDEN=0.3 beside STAGE (147): no seedling under so many m is found by a deer; `hidden` tells it
 BRACKEN=frozen beside any (149), to out/few-let/every-bracken-frozen; `batch` tells the lot
 FULL=0.45: seedlings found less below that height (153); PACED=hold|open: pine slow while small, weald's two ends (154); `mended` tells them
-HOLDS=0: ground plants hold no seedling back, as in every run before 155; else to a folder ending in -holds"""
+HOLDS=0: ground plants hold no seedling back, as in every run before 155; else to a folder ending in -holds
+ENTRY=low|high|flat: single trees, entering by the seed that lands (157); LIKED=0.4: pine liked less (156); `seeded NAME ...` tells them, with the deer at which 1,000 stems a ha get through"""
 
 import json
 import os
@@ -28,7 +29,7 @@ EVERY = BASE if os.environ.get("WEALD", "").startswith("664967d") else BASE / ("
 DEATHS = os.environ.get("DEATHS")
 BITES = {None: {}, "1": dict(one_day=1), "4": dict(bite=214.0)}[os.environ.get("BITES")]
 PACED = os.environ.get("PACED")
-OUT = EVERY / (STAGE + (f"-deaths-{DEATHS}" if DEATHS else "") + (f"-bites-{os.environ['BITES']}" if BITES else "") + (f"-hidden-{os.environ['HIDDEN']}" if "HIDDEN" in os.environ else "") + (f"-full-{os.environ['FULL']}" if "FULL" in os.environ else "") + (f"-{PACED}" if PACED else "") + ("" if os.environ.get("HOLDS", "1") == "0" else "-holds")) if STAGE else home(PACE)
+OUT = EVERY / (STAGE + (f"-deaths-{DEATHS}" if DEATHS else "") + (f"-bites-{os.environ['BITES']}" if BITES else "") + (f"-hidden-{os.environ['HIDDEN']}" if "HIDDEN" in os.environ else "") + (f"-full-{os.environ['FULL']}" if "FULL" in os.environ else "") + (f"-{PACED}" if PACED else "") + ("" if os.environ.get("HOLDS", "1") == "0" or os.environ.get("ENTRY", "flat") != "flat" else "-holds") + (f"-liked-{os.environ['LIKED']}" if "LIKED" in os.environ else "") + (f"-entry-{os.environ['ENTRY']}" if "ENTRY" in os.environ else "")) if STAGE else home(PACE)
 DEER, SEEDS, PICKS = (0, 1, 2, 3.5, 5, 7, 10), (1, 2, 3), ("low", "high")
 
 
@@ -46,6 +47,7 @@ def run(seed, picks, years=100, *deer):
     a.body = a.body._replace(**BITES)
     a.wood.hidden = float(os.environ.get("HIDDEN", 0))
     a.wood.full = float(os.environ.get("FULL", 0)) or None
+    a.wood.liked[a.wood.taxa.index("pine")] = float(os.environ.get("LIKED", 1))
     start, runs = (dict(a.wood.state), dict(a.plants.state)), {}
     for d in map(float, deer or DEER):
         r = runs[f"{d:g}"] = open_hill.one(a, where, start, d, 0, 0.0, int(years))
@@ -119,6 +121,32 @@ def deaths(names=("hill-deaths-0.05", "hill-deaths-0.1", "hill-deaths-0.2"), fil
     print("\n".join(head + out), flush=True)
 
 
+def seeded(*names, enough=1000.0):
+    """Stems past 2 m after the years run, and the share of no deer's, by the deer that stood; the deer at which half, a tenth and `enough` a ha get through, all kinds and each."""
+    for name in names:
+        got = [json.loads(f.read_text()) for f in sorted((EVERY / name).glob("[0-9]-low.json"))]
+        taxa, levels = got[0]["taxa"], sorted(got[0]["runs"], key=float)
+        n = np.array([[g["runs"][d]["rows"][-1]["tall"] for d in levels] for g in got])  # seed, deer, tree
+        x = np.array([[np.mean([y["deer"] for y in g["runs"][d]["rows"]]) for d in levels] for g in got])
+        say = lambda v, k=0: f"{np.mean(v):,.{k}f} ({np.min(v):,.{k}f} to {np.max(v):,.{k}f})"  # noqa: E731
+
+        def at(v, level):  # the last number of deer at which `level` still get through, straight between runs; every seed
+            out = []
+            for a, b in zip(x, v, strict=True):
+                b = np.minimum.accumulate(b)
+                out.append(np.nan if b[0] < level(b) else float(np.interp(-level(b), -b, a)) if b[-1] < level(b) else np.inf)
+            return "never" if np.isnan(out).all() else "past the last run" if np.isinf(out).all() else say(out, 1)
+
+        top = [i for i in np.argsort(-n[:, 0].mean(0)) if n[:, 0, i].mean() >= 10][:6]
+        lines = [f"\n{name}, {len(got)} seeds, after {got[0]['runs']['0']['rows'][-1]['year']} years", "| held | stood | stems past 2 m a ha | of no deer's | " + " | ".join(taxa[i] for i in top) + " |", "|" + "---|" * (4 + len(top))]
+        for j, d in enumerate(levels):
+            lines.append(f"| {d} | {x[:, j].mean():.1f} | {say(n[:, j].sum(-1))} | {np.mean(n[:, j].sum(-1) / n[:, 0].sum(-1)):.3f} | " + " | ".join(f"{n[:, j, i].mean():,.0f}" for i in top) + " |")
+        for what, level in (("half", lambda b: b[0] / 2), ("a tenth", lambda b: b[0] / 10), (f"{enough:,.0f} a ha", lambda b: enough)):
+            lines.append(f"{what} at, by deer that stood: all {at(n.sum(-1), level)}; " + "; ".join(f"{taxa[i]} {at(n[..., i], level)}" for i in top))
+        (EVERY / name / "seeded.md").write_text("\n".join(lines) + "\n")
+        print("\n".join(lines), flush=True)
+
+
 def tell():
     got = {(s, p): json.loads((OUT / f"{s}-{p}.json").read_text()) for s in SEEDS for p in PICKS}
     taxa, levels = got[1, "low"]["taxa"], [f"{d:g}" for d in DEER]
@@ -185,4 +213,4 @@ def draw(tall, levels, years):
 
 
 if __name__ == "__main__":
-    {"run": run, "tell": tell, "paces": paces, "stages": stages, "deaths": deaths, "bites": lambda: deaths(("hill-bites-1", "hill-deaths-0.1", "hill-bites-4"), "bites.md"), "hidden": lambda: deaths(("hill-deaths-0.1", "hill-hidden-0.3"), "hidden.md"), "mended": lambda: deaths(tuple(x for x in ("hill", "hill-full-0.45", "hill-hold", "hill-open", "hill-full-0.45-hold", "hill-full-0.45-open", "hill-full-0.45-hold-holds", "hill-full-0.45-open-holds") if (EVERY / x).exists()), "mended.md"), "batch": lambda: deaths(("hill", "hill-deaths-0.05", "hill-deaths-0.2", "hill-bites-1", "hill-bites-4", "hill-hidden-0.3", "lowland"), "batch.md")}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "tell": tell, "paces": paces, "stages": stages, "deaths": deaths, "bites": lambda: deaths(("hill-bites-1", "hill-deaths-0.1", "hill-bites-4"), "bites.md"), "hidden": lambda: deaths(("hill-deaths-0.1", "hill-hidden-0.3"), "hidden.md"), "seeded": seeded, "mended": lambda: deaths(tuple(x for x in ("hill", "hill-full-0.45", "hill-hold", "hill-open", "hill-full-0.45-hold", "hill-full-0.45-open", "hill-full-0.45-hold-holds", "hill-full-0.45-open-holds") if (EVERY / x).exists()), "mended.md"), "batch": lambda: deaths(("hill", "hill-deaths-0.05", "hill-deaths-0.2", "hill-bites-1", "hill-bites-4", "hill-hidden-0.3", "lowland"), "batch.md")}[sys.argv[1]](*sys.argv[2:])

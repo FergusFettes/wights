@@ -3620,6 +3620,14 @@ So the deer now do go down for the winter and up for the summer, three to four t
 *Not looked at:* whether the deaths are the want of a way down or the snow itself, which lies a third too many days by wold's rule. That comes before any other rule for moving.
 Cost: rung 2, 6 jobs of 1 to 5 min on 2 cores, three seeds.
 
+## 144. Do Rannoch's hinds die of too much snow? The same runs with a third fewer days of it (forecast)
+
+Orch, 26 December (2d6a2211), after 137. wold's rule lays a third too many days at stations. **The arm:** snow melts five times as fast (`THAW=5 scripts/cold.py`), which leaves it on 0.67 to 0.68 of the days it lay on from November to April (0.32 of days for 0.47), told by `cold.py days` before any deer. It is no better picture of snow: it also lies 12 cm deep for 40, where wold's depth is right on hills. So the arm is kinder than the fault it stands for: **deaths that stay clear the snow days; deaths that go do not yet tell days from depth.**
+**Runs:** Rannoch as 136 and 137, one home and two homes to 7 km, held at 10, thirty years counted, three seeds, against the same seeds with all the snow.
+**Read:** hinds of 2 to 8 dead in March and in the year. **Marks:** the deaths *go* if March is 0.007 or less at every seed (the most without snow); they *stay* if March is still over half of what the same seed had with all the snow; between the two is said as between.
+**Forecast:** they mostly go. March 0.006 to 0.012, the year 0.05 to 0.07 for 0.114 to 0.123 with all the snow and 0.041 with none; the herd 10 to 11.
+Cost: rung 2, 6 jobs of 1 to 3 min on 2 cores, last in the queue; the melt was found in 4 runs of under a minute.
+
 ## 138. How few deer let trees back on the open hill without a fence? Rannoch under today's cover (forecast)
 
 Orch, 26 December: one long batch as the code stands. `scripts/few_let_trees.py`; ground, seed, counting and deer as 129, on weald's measured crowns (9c55802), seed falling within 1,500 m; no sheep, no snow, one air, no bramble. (137 is the winter home, parked before its runs, on branch `cold`.)

@@ -4013,3 +4013,13 @@ Cost: rung 2, 30 jobs of 2 to 6 min on 2 cores, 51 min in all.
 **The ends to quote, hill end, Rannoch:** half at 0.7 to 1.6 deer per km2, a tenth at 3.9 to 6.1; by single seeds 0.6 to 1.9 and 3.6 to 6.6. At the ten counted, 1 to 3 % come through at the kindest end. Judged by nothing yet.
 
 **To be said with the number** (orch f2a3afb1, from the watchdog): Rannoch's kept wood was grown by weald 9c55802 on its older tree rules, without sunshine and with the older drought. Shares are each of their own run and do not lean on it much; the stems per ha do. To be regrown when the machines are free. From here `scripts/arena.sh` runs weald 96f58a4 unless told, and `open_hill` keeps bracken off mapped bog.
+
+## 151. Birch at set numbers of sheep: a fenced trial as judge (what the bench is, written before the trial's setting is known)
+
+Orch, 26 December (df5eea85), after 140: the next judge is a true experiment, Speed et al. 2010 and 2011, kept since 142. A neutral reader cuts their setting out; nobody here opens them. Marks and forecast follow when the setting is in; then the commit is frozen and orch opens the results, once.
+**Not blind:** from general knowledge I believe it had none, few and many sheep and that birch did worse under many; orch holds the same. So the marks are on the *size* of the ratios between treatments, not on which way they go.
+**The bench** (`scripts/sheep_birch.py`): 2.25 km2 of one open slope on Rannoch's coldest soil (0.5 m, poor, never dry), the trial's own air and rain; weald 96f58a4's ground plants and seedlings, slow and quick ends; our sheep in the trial's months, eating by what stands, birch 0.5 as readily as live grass (142's middle) and 1 (its far end); each treatment from the same start.
+**Found on made-up settings, before any real one:**
+- *Birch in weald is silver birch,* and grows nothing below 425 degree-days over 5.5. A mountain at the birch line may be colder than that, where downy birch grows. If the trial's is, the bench can only say so.
+- *Sheep hardly touch it:* 90 ewes per km2 for three summer months took some 9 % of the birch's shoots a year, for birch is bitten by its share of what stands, a few kg beside 2,000 of grass, and 8 years left 0.92 to 0.96 of the number there were with no sheep, and 0.93 to 1.0 of the height. That is the rule as it stands and it is not to be mended before the test.
+

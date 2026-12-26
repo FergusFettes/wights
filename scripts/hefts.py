@@ -17,9 +17,9 @@ SMALL, WIDE = 3, 16  # cells of 6.25 ha in a heft: 19 ha, the middle of the grou
 class Clumps:
     """Ewes per km2 of each cell, by month. size: cells a heft; within it by the live grass. roam: a new heft each month. clump: cells of a wide heft in use at a time, moved each month."""
 
-    def __init__(self, a, where, size, roam=False, clump=None):
+    def __init__(self, a, where, size, roam=False, clump=None, ewes=EWES):
         self.rng, self.where, self.size, self.roam, self.clump = np.random.default_rng([a.seed, 142]), where, size, roam, clump
-        self.n, self.cells = round(EWES * a.km2 / GROUP), np.argwhere(where)
+        self.n, self.cells = max(round(ewes * a.km2 / GROUP), 1), np.argwhere(where)
         self.km2 = a.wood.ha / 100
         self.lay()
 

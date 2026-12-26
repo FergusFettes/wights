@@ -3674,6 +3674,14 @@ All five at both pickings: the deer answer holds on this half and may be asked o
 *What would undo it:* fenced and planted woods; deer counted on the open hill that never come near a given wood; woods that changed since; count and survey some years apart.
 Cost: rung 3 for its number of places; 90 woods of 5 min and some 450 runs of 1 to 2 min, the rented box, 60 cores, about an hour; short start two places.
 
+**Sheep put in, 26 December, before any run of this test** (orch f9a44a1f). The lines above that sheep are not in the model no longer hold.
+- *How many:* ewes by parish in 2023 (142), times 1.55 (half way between 1.19 and 1.90) for the years 1998 to 2012 in which the surveyed trees grew. On the hill and in the woods all the year, a lamb each May to September; fences unknown, so none.
+- *Twigs:* how readily a sheep takes them beside live grass is measured nowhere I could find for British hills (one look: trees a tenth of what sheep ate in north-east Portugal, against a quarter for goats; Scottish hill sheep live on grass and heather). So half as readily is the middle, as readily is the far end.
+- *Arms:* deer alone; **"even", the one judged: 1.55 times the ewes, spread by the live grass, half twig;** "hefts", the same in clumps of 20 kept to 19 ha, told beside it; "full", as even with full twig; "many", 1.90 times and full twig. High picking only for deer alone and "even". And none, once.
+- *Marks 1 to 5 stand,* now read on "even"; 1 must beat by 0.1 the best of three counts by themselves: deer, ewes, and both added. A place where over half the grass stands thinner than was measured is left out of that arm and the number told. 64 places have the wood, the deer and the sheep.
+- *Told, with sheep.* **It still fails.** (1) 0.1 to 0.3, sheep adding under 0.1 to deer alone; hefts lower than even, for where a heft falls is a lot drawn. (2) 0.2 to 0.4. (3) met. (4) too low, by five to twenty times, worse than without sheep. (5) fails, a little worse than deer alone, for sheep eat the deer's grass. Ten or more places are left out of "many" for thin grass, under five of "even".
+Cost, again: some 64 places of 9 arms; rung 3, the box, six places at a time on 2 cores, short start one place of five years.
+
 ## 141. A flock that spreads to graze, bunches, and runs together from a dog: a bench of its own (what sets it and what judges it)
 
 Fergus, by orch, 26 December: sheep matter, and he would like them to herd as sheep do, tested small and alone before any hill. No trees, no hunger; a flat field, then a slope.

@@ -3894,3 +3894,45 @@ Cost: rung 1, 21 runs of some 10 s, 1 core.
 **Runs:** `scripts/bracken.py`, one day's bites, held at 10, sixty years, trees still, three seeds: bracken *spreads* as now; *stays* where it stands at the start; *none*, an end and not a proposal. **Mark:** bracken is the cause of the slow dying back if, in the last ten years, *stays* holds 8 or more deer at every seed and *spreads* fewer.
 **Forecast:** met at two seeds of three: spreads 4 to 6, stays 7 to 9, none 11.
 *Seen before:* ten years at seed 1: grass grown 946, 996 and 1,330 kg per ha.
+
+**What happened, 148: the herd dies back because weald's bracken takes the hill, and the lean months are February to April.** `out/hind-food/table.md`, three seeds.
+
+*The year,* ten deer, one day's bites, MJ per kg^0.75 a day (first five years):
+
+| | eaten | needed, womb and milk in it | short | live grass standing, kg per ha | grass, heather, twig eaten, kg a head a day | hinds' fat |
+|---|---|---|---|---|---|---|
+| Dec | 0.53 | 0.51 | +0.02 | 287 | 1.31, 0.08, 0.01 | 8.2 % |
+| Jan | 0.49 | 0.51 | -0.01 | 229 | 1.19, 0.17, 0.02 | 7.6 |
+| Feb | 0.49 | 0.53 | **-0.03** | 191 | 1.02, 0.35, 0.03 | 6.6 |
+| Mar | 0.49 | 0.55 | **-0.06** | 166 | 0.88, 0.54, 0.04 | 5.2 |
+| Apr | 0.56 | 0.60 | **-0.03** | 158 | 0.90, 0.58, 0.18 | 4.4 |
+| May | 0.87 | 0.68 | +0.19 | 218 | 1.48, 0.53, 0.15 | 5.4 |
+| Jun to Sep | 0.72 to 1.05 | 0.66 to 0.78 | +0.05 to +0.28 | 404 to 670 | 1.8 to 2.1, 0 to 0.24, 0.05 | 7.3 to 9.2 |
+
+*The suspects,* March's shortfall, hinds of 2 to 8 dying a year, and deer at the end of five years:
+
+| | March | dying | deer |
+|---|---|---|---|
+| one day's bites | -0.06 | 0.089 | 9.1 |
+| two days' | 0.00 | 0.037 | 10.0 |
+| 2 deer held | -0.03 | 0.035 | 2.0 |
+| few stags | | 0.069 | 8.6 of 6.2 at first |
+| heather eaten by its worth | 0.00, on less upkeep, at 2.7 % fat | 0.139 | 5.6 |
+| thin grass as hinds ate it | -0.04, on less upkeep, at 1.9 % fat | 0.327 | 2.7 |
+| wold's snow | -0.03, January and February -0.06 | 0.201 | 5.7 |
+
+**Told right:** the months, March worst; what binds is the bite on thin live grass, and heather fills in for it; snow opens the gap. **Told wrong:** March is short by 0.06 and not 0.08 to 0.15; heather by its worth and thin grass as hinds ate it make it *worse*, not better: more slow food in the gut, less grass a day.
+**Not overeaten:** March's grass stands at 189 kg per ha with 2 deer and 166 with 10. The ground sets it. No snow lay in 146, so snow did not make that herd die back.
+
+*The slow part,* held at 10, sixty years, three seeds, the last ten years:
+
+| bracken | deer | grass grown a year, kg per ha | ground it is on |
+|---|---|---|---|
+| spreads, as now | 7.0, 4.4, 4.7 | 764, 700, 682 (from 946, 941, 877) | 0.45 to 0.82 |
+| stays | 10.3, 9.4, 9.5 | 1019, 897, 879 | 0.45 |
+| none | 11.3, 10.3, 10.7 | 1355, 1163, 1130 | 0 |
+
+**Mark met** at every seed; told for two of three. *Seen by its number:* every figure of weald's bracken is a prior, its coming (0.02 a year) and its growth (4 t) marked as gaps, and it never leaves.
+**What it touches.** Every century on Rannoch: 138, 139, 143, 145 and 146 with it, whose ground lost a quarter of its food, and more, bracken shuts out tree seedlings (0.95 where thick), so their stems without deer are too few by the end as well. Runs of 12 years less, but they too start with bracken on near half of such ground.
+**Not a mend, and nothing is adopted.** *Stays* at 0.45 is no truer than *spreads*; how much bracken Rannoch truly bears is weald's to find. Ten standing where it stays is no proof of the food: two seeds of three lie a little under ten and the winter is still short.
+Cost: rung 1, 21 runs of 4 s and 9 of 60 to 90 s, 4 cores.

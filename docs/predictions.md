@@ -3635,3 +3635,18 @@ Orch, 26 December, from a weakness found with weald: `browse.SEEDLING_YEARS` is 
 *Told.* No deer: 992, the same to the stem. Half come through at 2.2 deer at 9 years, 1.9 at 12, 1.5 at 18, against 2.6; a tenth at 4.8, 4.2 and 3.5, against 5.6. At 5 deer 0.12 falls to 0.09, 0.06 and 0.03.
 *Seen before this was written:* one short arm, ten years, seed 1: at 5 deer 6.4 stems at 18 years for 9.5 at 6, without deer 58 at both.
 Cost: rung 2, 9 jobs of some 5 min on 2 cores, laptop queue; short start two jobs of ten years.
+
+**What happened, 139: slower young trees lower the number, by less than I said.** Three seeds, mean and range, low picking; `out/few-let/paces.md`.
+
+| years from seed to 1.3 m | half come through at, deer held per km2 | a tenth at | of no deer's at 2 deer | at 5 |
+|---|---|---|---|---|
+| 6 (138) | 2.6 (2.4 to 2.7) | 5.6 (5.2 to 6.1) | 0.62 | 0.12 |
+| 9 | 2.3 (2.1 to 2.5) | 5.0 (4.7 to 5.6) | 0.58 | 0.09 |
+| 12 | 2.1 (1.9 to 2.2) | 4.7 (4.5 to 5.0) | 0.51 | 0.08 |
+| 18 | 1.7 (1.5 to 1.8) | 4.3 (4.0 to 4.6) | 0.41 | 0.06 |
+
+- **138 is quoted from now on as a range: half the trees come through at 1.7 to 2.6 deer per km2 held, a tenth at 4.3 to 5.6**, for 6 to 18 years from seed to 1.3 m; with the seeds, 1.5 to 2.7 and 4.0 to 6.1. The deer that stood were a tenth over what was held.
+- Told right: no deer the same to the stem at all paces; the order. Told a little too strong at every pace, most for a tenth at 18 years (3.5 told, 4.3 found). More slow seedlings stand on offer and spread the bites, and from 1.3 to 2 m nothing was slowed; which of the two did more was not looked at.
+- **Still not in it:** the wait. Slow trees come no later here, so the shares hold against a wood without deer that is itself too quick to fill. Two days' biting pulls the other way: real trees may bear more deer.
+- **Our own notes** (one search, shut places left out): nothing on height by age of birch, pine or rowan on Scottish hill. Nearest is oak on a poor Welsh hill, 8 years or more to 1.3 m for 6 on fair ground (tree-lib `oak-by-age-3.md`). So 6 is likely too quick, and how much is not known.
+Cost: rung 2, 9 jobs of some 5 min on 2 cores, three seeds.

@@ -1,7 +1,8 @@
 """Pine seedlings at Mar Lodge as the deer were shot down (docs/predictions.md 152). The set-up alone is known here; what the seedlings did is shut.
 python scripts/mar_lodge.py cover     data/raw/cover-highland/e301n785.npz: today's cover, this box alone
 scripts/arena.sh scripts/mar_lodge.py run SEED STAGE [WARM [YEARS]]       out/mar-lodge/SEED-STAGE[-bites-N][-pines-N].json; STAGE hill or lowland, weald's slow or quick end of seedlings
-uv run python scripts/mar_lodge.py tell
+scripts/arena.sh scripts/mar_lodge.py follow SEED STAGE NAME     out/mar-lodge/follow/NAME-SEED.json: FULL=m, bites by height; PINNED=1, each January at the height Rao tells; pines of 10 cm in 2002 followed to 2016 under the deer counted each year (Rao 2017, opened 26 December: build, no judge now)
+uv run python scripts/mar_lodge.py tell | told NAME ...
 uv run python scripts/mar_lodge.py score PAPER.csv     deer,bitten,cm by year as the paper has them (bitten a share; blank where it tells none), against the judged arm: marks A, B and D
 BITES=1: one day's bites a day; PINES=500: seedlings per ha where they are read"""
 
@@ -80,6 +81,96 @@ def run(seed, stage, warm=10, years=6):
     (OUT / f"{seed}-{stage}{end}.json").write_text(json.dumps(dict(cells=int(where.sum()), versions=a.head["versions"], runs=out)))
 
 
+RAO = Path("mar-lodge-rao2017.csv").expanduser()  # one row a year from 2003, read off its figures by orch
+TALL = (9.3, 9.85, 11.4, 12.1, 12.7, 14.75, 15.45, 18.95, 21.45, 23.65, 26.1, 30.6, 38.15, 44.65, 50.45)  # cm, 2002 to 2016, mean of the two glens' medians
+
+
+def lay(place, seed, stage):
+    """The hill, the cells read, and the pines' number, all in one."""
+    os.environ["COVER"] = "today"
+    import open_hill
+
+    a, hill = open_hill.open_hill(place, seed, "low", stage)
+    with np.load(open_hill.HIGHLAND / f"{place}.npz") as z:
+        where = hill & near(z["native"] * a.dry >= 0.5, NEAR) & (z["bog"] < 0.5)
+    lies = np.asarray(a.wood.state["frac"], float)
+    lies = lies / np.maximum(lies.sum(-1, keepdims=True), 1e-9)
+    return a, where, where[..., None] * lies * PINES * a.wood.ha
+
+
+def follow(seed, stage, name, warm=10):
+    import csv
+
+    import jax.numpy as jnp
+
+    from wights import browse
+    from wights.herd import Herd
+    from wights.start import founders
+
+    t0, seed = time.time(), int(seed)
+    a, where, stand = lay(PLACE, seed, stage)
+    pine, tall, deer = a.wood.taxa.index("pine"), a.wood.heights, [float(r["deer"]) for r in csv.DictReader(open(RAO))]
+    a.wood.enter[pine] = 0
+    a.wood.full = float(os.environ.get("FULL", 0)) or None
+
+    def cohort(cm):  # split between the two classes either side
+        i = int(np.clip(cm / 10 - 0.5, 0, len(tall) - 2))
+        up = float(np.clip((cm / 100 - tall[i]) / (tall[i + 1] - tall[i]), 0, 1))
+        marked = np.zeros((*stand.shape, len(tall)), "f4")
+        marked[..., i], marked[..., i + 1] = stand * (1 - up), stand * up
+        return marked
+
+    marked, pinned = cohort(10), "PINNED" in os.environ
+    def bitten():
+        if not a.wood.full:
+            return float(np.asarray(a.took["browse_lost"])[..., pine][where].mean())
+        n = np.asarray(a.wood.state["sdl"], float)[..., pine, :].sum(2)[where]
+        return float((a.bitten[..., pine, :][where] * n).sum() / n.sum())
+
+    start, out = (dict(a.wood.state), dict(a.plants.state)), {}
+    for arm, held in dict(none=[0.0] * (warm + len(deer)), deer=[8.0] * (warm - 1) + deer + deer[-1:]).items():  # a winter's count is what the autumn before left
+        a.wood.state, a.plants.state = dict(start[0]), dict(start[1])
+        a.wood.state["sdl"] = a.wood.state["sdl"].at[..., pine, :].set(jnp.asarray(marked))
+        a.wood.year, a.plants.next, a.culled = 0, None, 0
+        a.took = browse.effect(np.zeros((*a.dry.shape, len(a.wood.taxa))))
+        a.greet()
+        a.herd = Herd(a.plants.land, a.plants.standing(), seed, species=a.body)
+        if arm == "deer":
+            founders(a.herd, round(1.2 * 8 * a.km2), seed=seed)
+        rows, was = [], 100 * float(tall[:2].mean())
+        for y, d in enumerate(held):
+            a.living = y >= warm
+            stood = a.herd.n / a.km2
+            if pinned and a.living:
+                a.wood.state = a.wood.state | {"sdl": a.wood.state["sdl"].at[..., pine, :].set(jnp.asarray(cohort(TALL[y - warm])))}
+                was = TALL[y - warm]
+            for _ in range(12):
+                a.month(d)
+            if a.living:
+                left = np.asarray(a.wood.state["sdl"], float)[..., pine, :].sum(2)[where].sum(0)
+                now = 100 * float(left @ tall / left.sum())
+                rows.append(dict(year=2003 + y - warm, stood=stood, bitten=bitten(), cm=now - was, height=now, left=float(left.sum() / marked[where].sum())))
+                was = now
+        out[arm] = rows
+    (OUT / "follow").mkdir(parents=True, exist_ok=True)
+    (OUT / "follow" / f"{name}-{seed}.json").write_text(json.dumps(out))
+    print(name, seed, "height in 2016", round(out["deer"][-1]["height"], 1), "without deer", round(out["none"][-1]["height"], 1), f"{time.time() - t0:.0f} s", flush=True)
+
+
+def told(*names):
+    import csv
+
+    paper = [{k: float(v) for k, v in r.items()} for r in csv.DictReader(open(RAO))]
+    for name in names:
+        runs = [json.loads(f.read_text()) for f in sorted((OUT / "follow").glob(f"{name}-[0-9].json"))]
+        g = lambda arm, k: np.mean([[x[k] for x in r[arm]] for r in runs], 0)  # noqa: B023, E731
+        print(f"\n{name}, {len(runs)} seeds\n| year | deer counted | ours stood | leaders bitten, Rao | ours | height, Rao | ours | ours without deer |\n|" + "---|" * 8)
+        for i, r in enumerate(paper):
+            print(f"| {2003 + i} | {r['deer']:g} | {g('deer', 'stood')[i]:.1f} | {r['bitten']:.2f} | {g('deer', 'bitten')[i]:.2f} | {TALL[i + 1]:.0f} | {g('deer', 'height')[i]:.0f} | {g('none', 'height')[i]:.0f} |")
+        gap = np.abs(g("deer", "bitten") - [r["bitten"] for r in paper])
+        print(f"mean gap in bites {gap.mean():.3f}; of 2003 to 2008 {g('deer', 'bitten')[:6].mean():.2f} for {np.mean([r['bitten'] for r in paper[:6]]):.2f}, 2011 to 2016 {g('deer', 'bitten')[8:].mean():.2f} for 0")
+
+
 def tell():
     say = lambda v, n: f"{np.mean(v):.{n}f} ({np.min(v):.{n}f} to {np.max(v):.{n}f})"  # noqa: E731
     print("| run | deer held | stood | leaders bitten a year | cm a year | of growth without deer |\n|" + "---|" * 6)
@@ -136,4 +227,4 @@ def cover():
 
 
 if __name__ == "__main__":
-    {"cover": cover, "run": run, "tell": tell, "score": score}[sys.argv[1]](*sys.argv[2:])
+    {"cover": cover, "run": run, "tell": tell, "score": score, "follow": follow, "told": told}[sys.argv[1]](*sys.argv[2:])

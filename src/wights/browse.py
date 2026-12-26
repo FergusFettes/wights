@@ -46,6 +46,12 @@ def seedlings_offer(seedlings, height, xp=np):
     return BITE * SEEDLING_LEAF * (xp.asarray(seedlings) * (xp.asarray(height) / 0.5) ** SEEDLING_POWER).sum(-1)
 
 
+
+def found(height, full, xp=np):
+    """How readily a mouth finds a seedling beside one that stands clear: by its height, straight up to 1 at `full` m, where it is over the heather."""
+    return xp.clip(xp.asarray(height) / full, 0.0, 1.0)
+
+
 def taken(deer, on_offer, crowns, floor, grass, grass_round, rule=HELD["middle"], xp=np):
     """kg dry per ha of LAND of browse a held herd eats in a year from a square of 1 km. Water is left out of every input and of the answer: times the square's land share for kg per ha of the square.
     deer: that truly stand, per km2 of land, the same over the country round. on_offer: offer() summed over trees, kg per ha of land. crowns, grass: shares of the land under trees, and of open grassland. floor: grass, not bramble, fern or herbs, grown in a year were it not grazed on the ground under crowns, kg dry per ha of that ground; no more than FLOOR counts. grass_round: mean of grass over the land of the 5 km round about, sea and lakes not counted, for deer gather where the grass is."""

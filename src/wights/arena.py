@@ -100,21 +100,29 @@ class Wood:
 
             self.staged, edges = np.array([t in rates.SEEDLING_YEARS for t in self.taxa]), np.array(rates.SEEDLING_EDGES)
             self.heights, self.hidden = (edges[1:] + edges[:-1]) / 2, 0.0  # hidden: m, under which no deer finds a seedling
+            self.full = None  # m, over which a seedling is found as readily as a tree, less in step with its height below; None: all alike
+            self.enter = np.ones(len(self.taxa))  # by tree, share of the year's new seedlings let in: 0 to follow marked ones alone
             self.state["sdl"] = jnp.zeros((*grid.shape, len(classes), len(self.taxa), len(self.heights)), "f4")
 
     def seedlings(self):
         """Seedlings per ha of cell by tree and height class, where weald grows them by the year; else None."""
         return np.asarray(self.state["sdl"], float).sum(2) / self.ha if self.staged.any() else None
 
-    def live(self, took):
-        """One year; took: browse.effect(), by cell and tree. Returns the young that came through, per ha of cell by tree."""
+    def seen(self):
+        """How readily each height of seedling is found."""
+        return (self.heights > self.hidden) * (browse.found(self.heights, self.full) if self.full else 1.0)
+
+    def live(self, took, seedlings=None):
+        """One year; took: browse.effect(), by cell and tree; seedlings: share bitten by cell, tree and height, where they are not all bitten alike. Returns the young that came through, per ha of cell by tree."""
         each = (*self.ground.grid.shape, len(self.ground.classes), len(self.taxa))
         self.ground.now |= {k: np.broadcast_to(v[:, :, None], each).astype("f4") for k, v in took.items()}
         if self.staged.any():  # those held back by the year are not thinned again on the way in
-            self.ground.now["est_scale"] = np.where(self.staged, 1.0, self.ground.now["est_scale"]).astype("f4")
+            self.ground.now["est_scale"] = np.where(self.staged, self.enter, self.ground.now["est_scale"]).astype("f4")
             by = (*each, len(self.heights))
             seen = (self.heights > self.hidden).astype("f4")
             self.ground.now |= {to: np.broadcast_to(self.ground.now[of][..., None] * seen, by) for to, of in (("seedling_bitten", "browse_lost"), ("seedling_killed", "browsed"))}
+            if seedlings is not None:
+                self.ground.now |= {to: np.broadcast_to((part * seedlings)[:, :, None], by).astype("f4") for to, part in (("seedling_bitten", 1.0), ("seedling_killed", browse.KILL))}
         self.state, raw, _ = self.runner.run(range(self.year, self.year + 1), seed=self.seed, state=self.state)
         self.year += 1
         return np.asarray(raw[0][..., self.raw["recruits"]].sum(2, dtype=float)) / self.ha
@@ -279,16 +287,27 @@ class Arena:
         self.stems = self.wood.young()
         self.offer = browse.offer(*self.stems, np.where(self.wood.staged, 0.0, seedlings))
         if self.wood.staged.any():
-            self.offer = self.offer + browse.seedlings_offer(self.wood.seedlings() * (self.wood.heights > self.wood.hidden), self.wood.heights)
+            self.offer = self.offer + browse.seedlings_offer(self.wood.seedlings() * self.wood.seen(), self.wood.heights)
         self.plants.lay(*self.wood.shade(), self.offer.sum(-1))
         self.eaten = np.zeros(self.dry.shape)
 
     def part(self):
         """The last of December: the trees live the year they were bitten in."""
         if self.living:
-            keep = 1 - 1 / browse.SEEDLING_YEARS
-            self.took = browse.effect(browse.split(self.eaten, self.offer, self.choice))
-            self.came, self.let = keep * self.came + self.wood.live(self.took), keep * self.let + self.took["est_scale"]
+            keep, by_height = 1 - 1 / browse.SEEDLING_YEARS, bool(self.wood.staged.any() and self.wood.full)
+            self.took = browse.effect(browse.split(self.eaten, self.offer, self.choice)) if not by_height else self._by_height()
+            self.came, self.let = keep * self.came + self.wood.live(self.took, self.bitten if by_height else None), keep * self.let + self.took["est_scale"]
+
+    def _by_height(self):
+        """What was eaten, shared out among trees and each height of seedling: those hard to find are bitten less for the same mouths."""
+        s, h = self.wood.seedlings(), self.wood.heights
+        n, tall = s.shape[2], len(h)
+        young = browse.BITE * browse.SEEDLING_LEAF * s * (h / 0.5) ** browse.SEEDLING_POWER
+        trees = browse.offer(*self.stems, 0.0)
+        choice = np.concatenate([self.choice, (self.choice[:, None] * np.maximum(self.wood.seen(), 1e-3)).ravel()])
+        bitten = browse.split(self.eaten, np.concatenate([trees, young.reshape(*s.shape[:2], n * tall)], -1), choice)
+        self.bitten = bitten[..., n:].reshape(*s.shape[:2], n, tall)
+        return browse.effect(bitten[..., :n])
 
     def month(self, held=None, first=None):
         """One month: held is the most deer per km2 left each autumn, None for none taken. first: called before the deer feed, as Wolves.month."""

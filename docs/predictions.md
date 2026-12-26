@@ -4060,3 +4060,20 @@ Half the growth without deer at 1.8 per km2. **Deer falling from 8 to 0.7 over 2
 **Told right:** all within 0.05 of the short start; half growth inside 1.5 to 2.
 
 **151, Hol, cannot be run as it stands.** By the neutral cut (summer 7.9 to 8.4 degrees, winter -8.5, or -1.6 the year round) that mountain has 156 to 228 degree-days over 5.5, by a smooth year drawn through those means. weald's one birch is silver birch and needs 425: with and without sheep it would not grow a cm. That is no test of the sheep. It needs mountain birch's own warmth, from a source that is not one of the shut ones.
+
+**Judged, 152: it fails** (orch opened Rao 2017 once on 6a7f453, 17:07; Mason 2024 and Welch & Scott 2019 stay shut and judge the next version). By the frozen script, on 14 years of deer, leaders bitten and cm:
+- **A failed:** the mean gap is 0.32 where 0.15 was asked; at the most deer, 6.3, we bite 2.5 times too often (0.80 for 0.32); at 3 to 4 deer some three times; from 2011, at 0.1 to 1.2 deer, theirs were none and ours 0.04 to 0.4. *A fault of my mark:* 1.5 times nought cannot be met; it fails without it.
+- **B failed:** 7.5 cm for 4.0 under 3 deer, 1.9 for 0.6 at the most.
+- **D met:** theirs never lost height. I had told that it would fail. **C** was not opened.
+- Told right: that A fails, and how.
+- In the two fences pine grew 3.5 cm a year unbitten, where ours grow 9.9. The marked pines were 9 to 10 cm tall in 2002 and 50 in 2016, not 40 to 50 as run.
+- *Read with it:* roe were there uncounted, and deer use wood more than the zone's mean, so our excess is larger than told; a median of 17 plots shows nought where a few were bitten; a leader is told in July or August as bitten in the current year, which may miss some.
+**Two faults that pull apart:** we bite small pines about three times too often, and ours grow two to three times too fast while small. Until both are mended 150's "about 1" is not to be quoted. Rao is from here on BUILD.
+
+## 153. Mending the bites: a small plant is found less (forecast)
+
+Orch, 26 December (e40ae4f8): one thing at a time. **First, the same run from 10 cm** (`mar_lodge.py follow`, pines followed 2003 to 2016 under each winter's count, two seeds): the mean gap goes from 0.32 to 0.27, and in 2003 to 2008 ours are bitten 0.66 for 0.27. So the start was not the fault.
+**The rule** (`Wood.full`, off by default): a seedling is found as readily as a tree from a height `full` up, and below it in step with its height, h / full. What a mouth finds less it is also offered less. One number.
+**Set how:** on Rao's bites of 2003 to 2008 alone, the mean of six years, 0.27, with the pines set each January at the height Rao tells, so that our growth does not enter. 2009 to 2016 is told and sets nothing.
+**Stop:** if no `full` from 0.2 to 1.3 m gives 0.27, height is not the reason and the rule goes. If it does but 2009 to 2016 is bitten over 0.10 in the mean (Rao 0.02), the rule mends the size and not the fall with deer, and that is said.
+**Forecast:** full at 0.4 to 0.5 m, about the height of heather; 2003 to 2008 met by making; 2009 to 2016 at 0.08 to 0.12, still too many, for ours bite in step with deer when few are left and Rao's stop.

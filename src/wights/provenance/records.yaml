@@ -488,6 +488,8 @@ constants:
   wolf.litter: {status: published, read: unread, cite: [nowakmyslajek2016], range: '4 to 6', how: 'western Poland, May; ends assumed'}
   wolf.pups_live: {status: published, read: unread, cite: [nowakmyslajek2016], range: '0.3 to 0.7', how: 'the same, May to the end of November; ends assumed'}
   wolf.lives: {status: adapted, read: unread, cite: [marucco2009], range: '0.67 to 0.90', how: '0.82 in the western Alps, 0.78 and 0.67 in two studies in Minnesota, met on a search page'}
+  wolf.plenty: {status: prior, read: none, cite: [], range: '0 or 3', how: 'deer per km2; Fergus and orch: with 10 to 30 deer a km2 wolves take what they need; where that begins is assumed'}
+  wolf.lost: {status: adapted, read: secondhand, cite: [vucetich2004], range: '0.17 to 0.37', how: 'a pack of six and a pair, moose on Isle Royale, as a University of Alaska page tells it; off (0) unless killing by appetite'}
   wolf.leaves: {status: prior, read: none, cite: [], range: '0.3 to 0.8', how: 'most have left by two years'}
   default_read: {species.Species: none, coarse.Leaving: none, reluctance.Water: none, standin.Supply: none}
   species.keep_summer: {status: published, read: source, cite: [haggarty1998, fennessy1981], range: '0.63 to 0.80', how: 'five free hinds, doubly labelled water; low end stags fed outdoors'}

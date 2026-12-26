@@ -3,7 +3,7 @@ import numpy as np
 from wights import RED_DEER, Herd
 from wights.standin import Square
 from wights.start import founders
-from wights.wolves import FEW, MANY, Ways, Wolves
+from wights.wolves import APPETITE, FEW, MANY, Ways, Wolves
 
 
 def world(deer=2000, seed=0, **more):
@@ -106,3 +106,22 @@ def test_nearly_grown_pups_want_as_much_in_january_as_in_december():
         w.month()
         got.append(kg - h.kg.sum())
     assert max(got) - min(got) < 0.1 * got[0]
+
+
+def test_by_appetite_wolves_take_what_they_need_until_deer_are_few():
+    got = {}
+    for deer in (8000, 4000, 400):  # 20, 10 and 1 a km2
+        _, h, w = world(deer, ways=Ways(**APPETITE["least"]))
+        w.month()
+        got[deer] = w.fed
+    assert got[8000] > 0.97 and got[4000] > 0.97 and got[400] < 0.9
+
+
+def test_what_others_take_is_killed_for():
+    kg = []
+    for lost in (0.0, 0.5):
+        _, h, w = world(8000, ways=Ways(plenty=3.0, lost=lost))
+        had = h.kg.sum()
+        w.month()
+        kg.append(had - h.kg.sum())
+    assert 1.6 < kg[1] / kg[0] < 2.4

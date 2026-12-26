@@ -22,12 +22,16 @@ class Ways:
     pups_live: float = 0.5  # of them, by the end of November, where the pack is fed
     lives: float = 0.80  # a grown wolf's chance of a year, where fed
     leaves: float = 0.5  # of the young after their first winter; the rest go a year later, but for those who fill the pair
+    plenty: float = 0.0  # deer per km2 from which a pack finds all it wants, and `half` rules only below; 0: `half` rules everywhere
+    lost: float = 0.0  # share of the meat that ravens, foxes and others take, killed for on top
 
 
 LIMITS = {"ground": (120.0, 350.0), "eats": (2.4, 5.0), "half": (0.2, 1.5), "calf": (2.0, 6.0), "old": (1.5, 6.0), "thin": (1.0, 8.0), "litter": (4.0, 6.0), "pups_live": (0.3, 0.7), "lives": (0.67, 0.90), "leaves": (0.3, 0.8)}
 FEW = {"ground": 350.0, "eats": 2.4, "half": 1.5}  # the end that takes fewest deer, and the end that takes most
 MANY = {"ground": 120.0, "eats": 5.0, "half": 0.2}
 OLD_AT, FAT = 10, 0.10  # years; fat share of a deer in good order
+# killing by appetite (161): what a wolf needs a day, and what others take of it
+APPETITE = {"least": {"plenty": 3.0, "eats": 2.4, "lost": 0.17}, "most": {"plenty": 3.0, "eats": 5.0, "lost": 0.37}}
 MAY, NOVEMBER, APRIL = 4, 10, 3
 TO_NOVEMBER = 6  # months from a pup's first to the end of November
 PUP_EATS = np.array([1.0, 1.0, 1.0, 1.0, 0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.0, 1.0])  # of a grown wolf's wants, by month; those of last May are pups till April
@@ -139,7 +143,7 @@ class Wolves:
             here = np.flatnonzero((home == k) & near)
             wants = (p.old + p.young + PUP_EATS[m] * p.pups) * w.eats * MONTH_DAYS[m] * self.share
             per_km2 = len(here) / (w.ground * self.share)
-            finds = wants * per_km2 / (per_km2 + w.half)
+            finds = wants * min(per_km2 / (per_km2 + w.half) * (1 + w.half / w.plenty if w.plenty else 1.0), 1.0)
             p.owed += finds
             if len(here):
                 order = here[np.argsort(-np.log(1 - rng.random(len(here))) / weight[here])]  # drawn one after another, each by its weight among those left
@@ -147,7 +151,7 @@ class Wolves:
                     if p.owed <= 0:
                         break
                     gone.append(i)
-                    p.owed -= kg[i] * w.edible  # the last one feeds them into the next month
+                    p.owed -= kg[i] * w.edible * (1 - w.lost)  # the last one feeds them into the next month
             p.owed = min(p.owed, finds)  # hunger past a month's finds is not made good later
             self.each.append((finds - max(p.owed, 0.0)) / wants if wants else 1.0)
         self.fed = float(np.mean(self.each))

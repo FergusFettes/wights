@@ -329,8 +329,8 @@ rules:
     how: weald e6bec75; the stand-in's woods count as heath
     numbers: {30: years weald's plants grow first, 2000.0: mm of rain, 1.0e-30: guard, 0.95: most lost in a month, 0.45: digestible where weald has none standing, 0.48: the same for bramble, 0.3: digestible dead where none stands, 0.15: least digestible, 0.85: most digestible, 0.75: gut room of heather}
   a real place, its trees, plants and herd lived together:
-    code: [arena.Ground.__init__, arena.Ground.static, arena.Ground.forcing, arena.Ground.accept, arena.Wood.__init__, arena.Wood.live, arena.Wood._stems, arena.Wood.young, arena.Wood.shade, arena.Wood.basal,
-           arena.Plants.__init__, arena.Plants.lay, arena.Plants.settled, arena.Plants.air, arena.Plants.much, arena.Plants._month, arena.Plants.standing, arena.Plants.food,
+    code: [arena.Ground.__init__, arena.Ground.static, arena.Ground.forcing, arena.Ground.accept, arena.Wood.__init__, arena.Wood.live, arena.Wood._stems, arena.Wood.young, arena.Wood.seedlings, arena.Wood.shade, arena.Wood.basal,
+           arena.Plants.__init__, arena.Plants.lay, arena.Plants.settled, arena.Plants.air, arena.Plants.much, arena.Plants.bar_bracken, arena.Plants.freeze_bracken, arena.Plants._month, arena.Plants.standing, arena.Plants.food,
            arena.Arena.__init__, arena.Arena.greet, arena.Arena.part, arena.Arena.month, arena.Arena.year]
     equation: 'each January the trees tell shade, shelter and browse on offer; twelve months of plants and deer; each December the trees live the year with the share bitten of each kind'
     status: adapted
@@ -395,8 +395,8 @@ rules:
     how: off unless called. How many ewes, lambs and where are settings, assumed until counts by place and year are held; spread by live grass is assumed. No browse, no hunger or death, no feed bought, no dung, and deer do not shun them
     numbers: {100: ha in a km2, 1.0e-9: guard, 1.0: lambs for each ewe}
   food on small trees:
-    code: [browse.within, browse.offer]
-    equation: 'BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each'
+    code: [browse.within, browse.offer, browse.seedlings_offer]
+    equation: 'BITE x (1 + TWIG) x leaf under REACH, leaf dry = DRY x LEAF x dbh^LEAF_SIZE, the crown even over the top CROWN of the height; seedlings add SEEDLING_LEAF each, or by height x (height / 0.5)^SEEDLING_POWER where weald grows them'
     status: adapted
     cite: [huber2019]
     read: secondhand
@@ -660,6 +660,7 @@ tables:
   arena.CROWNS: {status: prior, read: source, cite: [weald], what: 'words of weald for its measured crowns, and the leaf over a hazel stool, as palimpsest has them'}
   arena.ROUND_M: {status: prior, read: none, cite: [], what: 'm round water a deer walks sooner than swim, as palimpsest has it'}
   arena.TODAY: {status: prior, read: none, cite: [], what: 'the working body, on or off by name; its numbers are recorded under species'}
+  arena.SAME: {status: measured, read: source, cite: [weald], what: 'wealds that live the kept woods of an older one to the last bit while their new parts are off, tried by scripts/same_wood.py'}
   wolves.LIMITS: {status: prior, read: none, cite: [], what: 'the two ends of each number of a pack; those with a source stand under wolf'}
   wolves.FEW: {status: prior, read: none, cite: [], what: 'the ends that take fewest deer'}
   wolves.MANY: {status: prior, read: none, cite: [], what: 'the ends that take most'}
@@ -726,6 +727,7 @@ tables:
   browse.BITE: {status: prior, read: none, cite: [], what: 'share of the years shoots by weight that a mouth can get at; range 0.3 to 0.8'}
   browse.KILL: {status: adapted, read: source, cite: [harmergill2000], what: 'a year, stems that die when all their new shoots are bitten; range 0.03 to 0.15; oak, beech, ash; five years, in shade, by eye off fig. 1'}
   browse.SEEDLING_LEAF: {status: prior, read: none, cite: [], what: 'kg dry on a seedling of half a metre, new wood with it; range 0.003 to 0.03'}
+  browse.SEEDLING_POWER: {status: prior, read: none, cite: [], what: 'of height over 0.5 m; the one power that joins our seedling of half a metre to the leaf and new wood of a stem of 1 cm at 1.4 m (docs/predictions.md 143)'}
   browse.SEEDLING_YEARS: {status: prior, read: none, cite: [], what: 'from seed to 1.3 m where nothing bites; range 4 to 15'}
   browse.SEEDLING_DEATH: {status: prior, read: none, cite: [], what: 'a year, over that time; range 0.02 to 0.25; the clipping trial lost 0.01 to 0.05 a year uncut; Creag Meagaidh 0 to 0.25'}
   browse.HELD: {status: fitted, read: none, cite: [], what: 'a rule for 1 km fitted to the mean of those of our own 18 bodies that kept half their deer or more, on five grounds, by the deer that stood, one day of biting a day. low, middle, high: the 10th, 50th and 90th place of bodies and of twig_mix 0.6 and 2.0 (docs/predictions.md 87)'}

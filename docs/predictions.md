@@ -4120,3 +4120,10 @@ weald bd574c8, `seedling_pace`, off by default: pine under 0.2 m grows at 0.25 o
 Passed if G is met and no more than one of the others fails. Without G in the papers, H takes its place; without either, the pair stays unjudged over 0.45 m and Rannoch's number unquoted. The 1.5 times is asked of figures over nought only.
 **What I expect:** E and F met; H failed, for ours over 0.45 m are still bitten as in 152, 0.6 to 0.7 at 3 to 6 deer; G even.
 *Leaks:* Rao is the same estate, the same years and the same deer as both, so a pass is of the pair on that hill and not of another hill.
+
+## 155. Grass, heather and bracken hold seedlings back, on by default (forecast)
+
+Orch's order, by palimpsest-sim (e9d6244d), who runs the same. Until now our trees seeded in as if nothing grew on the ground. Now the share weald's own ground plants let in, by cell and kind of ground over the year just gone (its `gl_est`), multiplies the year's new seedlings and young. `Arena(..., holds=True)`; `HOLDS=0` in the scripts has it as before, to the last bit. On Rannoch's open hill it lets in 0.58 to 0.64 a year (seed 1, no deer, six years); palimpsest finds 0.60.
+Grazing opens the ground, so deer both bite seedlings and let more in. *A doubt, orch's:* the slow growth of the hill end was measured among turf, so a part of the hold may be counted twice; it touches how many come, not how fast they grow.
+**Mar Lodge is not touched:** its marked pines are set, not seeded.
+**Rannoch's number, both mends, both paces, three seeds, with the hold beside without. Forecast:** a third to a half fewer stems without deer; half and a tenth at the same deer within 0.3 and 1, for the hold takes the same share at every number of deer, a little less where they graze hard. If the number moves more than that, grazing opens the ground more than I think, and that is said.

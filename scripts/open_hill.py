@@ -31,7 +31,7 @@ def open_hill(place, seed, picks, seedlings=None):
     from wights.arena import Arena
     from wights.standin import Supply
 
-    a = Arena(place, seed, browsing=picks, supply=Supply(thick=1.0), seedlings=seedlings)
+    a = Arena(place, seed, browsing=picks, supply=Supply(thick=1.0), seedlings=seedlings, holds=os.environ.get("HOLDS", "1") != "0")
     warm = a.plants.tas.mean(-1)
     low = a.dry & (warm >= np.median(warm[a.dry]))
     kept = np.zeros(a.dry.shape, bool)

@@ -21,7 +21,7 @@ from .held import hold
 from .herd import MONTH_DAYS, Herd, Land
 from .reluctance import WATER
 from .species import RED_DEER
-from .standin import AIR_SD, DIGEST, GROW, LOSS, SHELTER, Square, Supply
+from .standin import AIR_SD, DIGEST, GROW, LOSS, SHELTER, Supply
 from .start import founders
 from .wealdplants import WealdPlants
 
@@ -113,8 +113,8 @@ class Wood:
         """How readily each height of seedling is found."""
         return (self.heights > self.hidden) * (browse.found(self.heights, self.full) if self.full else 1.0)
 
-    def live(self, took, seedlings=None):
-        """One year; took: browse.effect(), by cell and tree; seedlings: share bitten by cell, tree and height, where they are not all bitten alike. Returns the young that came through, per ha of cell by tree."""
+    def live(self, took, seedlings=None, let=None):
+        """One year; took: browse.effect(), by cell and tree; seedlings: share bitten by cell, tree and height, where they are not all bitten alike; let: share of the year's new trees the ground plants let in, by cell and kind of ground (weald's gl_est). Returns the young that came through, per ha of cell by tree."""
         each = (*self.ground.grid.shape, len(self.ground.classes), len(self.taxa))
         self.ground.now |= {k: np.broadcast_to(v[:, :, None], each).astype("f4") for k, v in took.items()}
         if self.staged.any():  # those held back by the year are not thinned again on the way in
@@ -124,6 +124,8 @@ class Wood:
             self.ground.now |= {to: np.broadcast_to(self.ground.now[of][..., None] * seen, by) for to, of in (("seedling_bitten", "browse_lost"), ("seedling_killed", "browsed"))}
             if seedlings is not None:
                 self.ground.now |= {to: np.broadcast_to((part * seedlings)[:, :, None], by).astype("f4") for to, part in (("seedling_bitten", 1.0), ("seedling_killed", browse.KILL))}
+        if let is not None:
+            self.ground.now["est_scale"] = (self.ground.now["est_scale"] * let[..., None]).astype("f4")
         self.state, raw, _ = self.runner.run(range(self.year, self.year + 1), seed=self.seed, state=self.state)
         self.year += 1
         return np.asarray(raw[0][..., self.raw["recruits"]].sum(2, dtype=float)) / self.ha
@@ -256,8 +258,8 @@ class Plants(WealdPlants):
 class Arena:
     """A place, its wood, its plants and a herd. `year()` or `month()` live them together; or take `plants` and `herd` and write the loop yourself, with the wood standing still."""
 
-    def __init__(self, place, seed=1, browsing="low", wood=True, supply=None, body=None, seedlings=None):
-        """browsing: which of the two studies says what deer pick among young trees. wood: False holds the trees as they stand, so nothing the deer do reaches them."""
+    def __init__(self, place, seed=1, browsing="low", wood=True, supply=None, body=None, seedlings=None, holds=True):
+        """browsing: which of the two studies says what deer pick among young trees. wood: False holds the trees as they stand, so nothing the deer do reaches them. holds: False lets seedlings in as if nothing grew on the ground beside them."""
         # seedlings: None, or weald's stage at its "hill" or "lowland" end, or that and pine's pace by height, ("hill", "hold") or ("hill", "open")
         from weald.ground.contract import Grid, SiteClass
 
@@ -270,7 +272,7 @@ class Arena:
         have = json.loads(distribution("weald").read_text("direct_url.json") or "{}").get("vcs_info", {}).get("commit_id", "unknown")
         if have != head["versions"]["weald"] and SAME.get(have) != head["versions"]["weald"]:
             raise ValueError(f"{place} was grown by weald {head['versions']['weald']} and this is {have}: run with that one, or grow the place again")
-        self.name, self.seed, self.browsing, self.living = place, seed, browsing, wood
+        self.name, self.seed, self.browsing, self.living, self.holds = place, seed, browsing, wood, holds
         fields = _under(z, "now")
         grid, classes = Grid(*z["land"].shape, head["cell"], land=z["land"]), tuple(SiteClass(**c) for c in head["classes"])
         self.wood = Wood(z, head, grid, classes, dict(fields), *(seedlings if isinstance(seedlings, tuple) else (seedlings,)))
@@ -297,7 +299,7 @@ class Arena:
         if self.living:
             keep, by_height = 1 - 1 / browse.SEEDLING_YEARS, bool(self.wood.staged.any() and self.wood.full)
             self.took = browse.effect(browse.split(self.eaten, self.offer, self.choice)) if not by_height else self._by_height()
-            self.came, self.let = keep * self.came + self.wood.live(self.took, self.bitten if by_height else None), keep * self.let + self.took["est_scale"]
+            self.came, self.let = keep * self.came + self.wood.live(self.took, self.bitten if by_height else None, np.asarray(self.plants.state["gl_est"], float) if self.holds else None), keep * self.let + self.took["est_scale"]
 
     def _by_height(self):
         """What was eaten, shared out among trees and each height of seedling: those hard to find are bitten less for the same mouths."""

@@ -3701,3 +3701,12 @@ Then, opened only after the runs are committed, the flock results of Strömbom (
 
 **Forecast.** (1) "Copy only" fails: nothing calls a stray back, so 100 on open ground drift apart; "copy and run" holds. (2) Passes, 1 to 6 an hour against 0 or 1. (3) Passes at 65 m; at 12 m the dog reaches only the near edge and 46 close less than asked. (4) 14 and 46 brought at 65 m; at 12 m it begins to fail at 100. (5) Slower uphill, otherwise the same.
 Cost: a laptop bench, minutes, no GPU, 8 seeds.
+
+## 142. Hill sheep that eat, and whether their clustering lets young trees through (what sets and what judges, written before reading)
+
+Orch 83ed3518, 26 December. Chosen from titles alone; the register names none of these.
+- *Sets how readily a sheep takes twigs, by season:* Hester et al. 1996, planted saplings under sheep by season and number in a British upland wood (10.1080/03746609608684841); Mysterud's Norwegian diets (10.1016/j.baae.2012.06.009, 10.1111/j.1469-7998.2006.00118.x), for the share of browse in what sheep eat only.
+- *Sets a heft's size:* Hewson & Wilson 1979, Lochaber (10.2307/2402850).
+- **KEPT, shut until the run is made and marked:** Speed et al. 2010 (10.1890/09-2300) and Speed et al. 2011 (10.1016/j.foreco.2011.01.017), young birch on a Norwegian mountainside fenced at set numbers of sheep: the judge of sheep on young trees. Mienna et al. 2022 (10.1007/s00442-022-05125-8) is by the same group and may be the same hillside, so it is shut with them. Also Speed 2011 (10.1111/j.1365-2435.2011.01877.x), 2013 (10.1657/1938-4246-45.4.584) and the 2025 birch paper (10.1002/eap.70115).
+- **KEPT:** Lawrence & Wood-Gush 1988 (10.2307/2403607) and its 1984 note (10.1016/0168-1591(84)90075-3), Blackface home ranges: the judge of the heft.
+- The two diet papers may be from the same fenced hillside as Speed's birch. They give what sheep ate; if one tells what became of birch, that part is not read.

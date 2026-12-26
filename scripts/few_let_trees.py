@@ -1,6 +1,7 @@
 """How few deer let trees back on the open hill without a fence: Rannoch under today's cover (docs/predictions.md 138).
 scripts/arena.sh scripts/few_let_trees.py run SEED PICKS [YEARS] [DEER ...]   to out/few-let/SEED-PICKS.json; the last of the six to end makes the table and the picture
-uv run python scripts/few_let_trees.py tell                                  out/few-let/table.md and few-let.png"""
+uv run python scripts/few_let_trees.py tell                                  out/few-let/table.md and few-let.png
+PACE=9 (139): years from seed to 1.3 m where nothing bites, 6 unless given; to out/few-let/pace-9, and the last of 9, 12 and 18 makes out/few-let/paces.md; `paces` tells it again"""
 
 import json
 import os
@@ -12,11 +13,17 @@ import numpy as np
 os.environ["COVER"] = "today"
 import open_hill
 
-OUT = open_hill.OUT.parent / "few-let"
+BASE = open_hill.OUT.parent / "few-let"
+PACE, PACES = float(os.environ.get("PACE", 6)), (6, 9, 12, 18)
+home = lambda pace: BASE if pace == 6 else BASE / f"pace-{pace:g}"  # noqa: E731
+OUT = home(PACE)
 DEER, SEEDS, PICKS = (0, 1, 2, 3.5, 5, 7, 10), (1, 2, 3), ("low", "high")
 
 
 def run(seed, picks, years=100, *deer):
+    from wights import browse
+
+    browse.SEEDLING_YEARS = PACE  # read anew at every use, by browse.effect and by the arena's seedlings
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     a, where = open_hill.open_hill("rannoch", int(seed), picks)
@@ -25,10 +32,29 @@ def run(seed, picks, years=100, *deer):
         r = runs[f"{d:g}"] = open_hill.one(a, where, start, d, 0, 0.0, int(years))
         print(f"{seed} {picks}, held at {d:g}: {sum(r['rows'][-1]['tall']) if r['rows'] else -1:.1f} per ha past 2 m, stood {r['rows'][-1]['deer'] if r['rows'] else -1:.1f}, {time.time() - t0:.0f} s", flush=True)
     part = OUT / f".{seed}-{picks}.part"
-    part.write_text(json.dumps(dict(taxa=a.wood.taxa, versions=a.head["versions"], open=int(where.sum()), runs=runs)))
+    part.write_text(json.dumps(dict(taxa=a.wood.taxa, versions=a.head["versions"], pace=PACE, open=int(where.sum()), runs=runs)))
     part.rename(OUT / f"{seed}-{picks}.json")
-    if all((OUT / f"{s}-{p}.json").exists() for s in SEEDS for p in PICKS):
+    if PACE != 6:
+        if all((home(y) / f"{s}-low.json").exists() for y in PACES for s in SEEDS):
+            paces()
+    elif all((OUT / f"{s}-{p}.json").exists() for s in SEEDS for p in PICKS):
         tell()
+
+
+def paces():
+    """Low picking alone: at each pace the deer at which half and a tenth come through, each seed against its own run without deer."""
+    say = lambda v, n: f"{np.mean(v):.{n}f} ({np.min(v):.{n}f} to {np.max(v):.{n}f})"  # noqa: E731
+    levels = [f"{d:g}" for d in DEER]
+    out = ["Low picking, three seeds, mean and range; stems past 2 m per ha of open ground after 100 years.", "",
+           "| years from seed to 1.3 m | no deer | " + " | ".join(f"of it at {d}" for d in levels[1:]) + " | half come through at, deer held per km2 | a tenth at |", "|" + "---|" * 10]
+    for y in PACES:
+        runs = [json.loads((home(y) / f"{s}-low.json").read_text())["runs"] for s in SEEDS]
+        n = np.array([[sum(r[d]["rows"][-1]["tall"]) for d in levels] for r in runs])
+        left = n / n[:, :1]
+        at = lambda share: [np.interp(-share, -np.minimum.accumulate(v), DEER) for v in left]  # noqa: B023, E731
+        out.append(f"| {y} | {say(n[:, 0], 0)} | " + " | ".join(say(v, 3) for v in left[:, 1:].T) + f" | {say(at(0.5), 1)} | {say(at(0.1), 1)} |")
+    (BASE / "paces.md").write_text("\n".join(out) + "\n")
+    print("\n".join(out), flush=True)
 
 
 def tell():
@@ -97,4 +123,4 @@ def draw(tall, levels, years):
 
 
 if __name__ == "__main__":
-    {"run": run, "tell": tell}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "tell": tell, "paces": paces}[sys.argv[1]](*sys.argv[2:])

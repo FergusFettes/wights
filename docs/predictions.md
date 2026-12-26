@@ -3625,3 +3625,13 @@ Cost: rung 2, 6 jobs of some 10 to 20 min on 2 cores, laptop queue, no turns; sh
 - Told right: no deer; 1, 3.5, 5, 7 and 10; the tenth; pine and juniper left. **Told wrong:** 2 deer leave 0.62 and not 0.4 to 0.6, so half is at 2.6 and not 2; willow and aspen come first without deer, not birch and pine; high picking takes no more; and it is at 1 to 5 that the herd stands a tenth over what was asked.
 - **Goes with every number:** our deer bite two days' worth, so real trees may bear more deer than this; no snow, sheep, hares, burning or bramble; plenty of seed within 1,500 m. It is what the model says and is checked against no real hill.
 Cost: rung 2, 6 jobs of 4 to 5 min on 2 cores, three seeds.
+
+## 139. The same hill if young trees are slower: 9, 12 and 18 years from seed to 1.3 m (forecast)
+
+Orch, 26 December, from a weakness found with weald: `browse.SEEDLING_YEARS` is 6 and assumed; oak takes 6 years in the open, ash 10 and beech 11 in woodland openings (weald's figures), and for birch, pine and rowan on poor wet hill nothing is held, where slower is likely. So 138's 2.6 deer may be too kind.
+**Runs:** 138 again at 9, 12 and 18 years, low picking, deer at 0, 1, 2, 3.5, 5, 7 and 10, three seeds, 100 years, nothing else moved; `PACE=9 scripts/few_let_trees.py`. 6 is 138's own. **Read:** the deer at which half and a tenth come through, each seed against its own run without deer; `out/few-let/paces.md`.
+**What slower does in the code, looked at before any run:** it is no mere delay. A seedling stays among its dangers that many years, over 1 less the share bitten, and each year more is a year's chance of death: bitten by a fifth it comes through at 0.80, 0.71, 0.64 and 0.51 for 6, 9, 12 and 18 years; by two fifths at 0.55, 0.41, 0.30 and 0.16.
+**What it leaves out:** the wait itself. weald lets the young in at 1.3 m in the year of their seed, so without deer all four paces are one and the same wood, and none comes later for being slow. Real slow trees would be fewer after 100 years with or without deer. More seedlings also stand on offer when they are slow, which spreads the bites. From 1.3 to 2 m nothing changes.
+*Told.* No deer: 992, the same to the stem. Half come through at 2.2 deer at 9 years, 1.9 at 12, 1.5 at 18, against 2.6; a tenth at 4.8, 4.2 and 3.5, against 5.6. At 5 deer 0.12 falls to 0.09, 0.06 and 0.03.
+*Seen before this was written:* one short arm, ten years, seed 1: at 5 deer 6.4 stems at 18 years for 9.5 at 6, without deer 58 at both.
+Cost: rung 2, 9 jobs of some 5 min on 2 cores, laptop queue; short start two jobs of ten years.

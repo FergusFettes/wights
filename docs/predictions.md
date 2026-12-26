@@ -3419,7 +3419,7 @@ Cost: rung 3 for its length, 12 jobs of about 8 min on 2 cores; short start 12 y
 | most taken | 3 of 3 | 17 to 20, four packs, lowest 8 | 10.0 to 14.6 | 0.10 to 0.11 | 0.61 to 0.67 | 0.10, 0.14 and 0.23 |
 
 - **Beside 124** (grown wood: gone by year 8 to 11 in every seed, deer eaten down to 0.2 to 0.4 a km2): what failed there was the food under the trees. Not all of the change is the ground: two faults in the wolves were mended between, though both press the deer harder.
-- Where wolves died out there were 17 to 25 deer a km2 round them: one or two packs, and the dice.
+- In the years wolves died out there were 21 to 32 deer a km2: one or two packs, and the dice.
 - Hungry years go on in the middle: 17 to 20 years of eighty with prime hinds under 0.85, against 18 to 23 without wolves. At most taken the worst are milder and the count much the same, 17 to 19. Wood comes back only there, late and in two seeds of three.
 - Told right: few wolves change nothing; the middle alive in two of three; loss by chance and not for want of deer; no wolves, still open. **Told wrong:** the middle takes 0.03 and not 0.05 to 0.12, and deer stand at 0.93 to 0.95 of none and not 0.6 to 0.9; few die out in all three; the most-taking end neither eats the deer out nor starves, and wood does not pass 0.4.
 - The spread between the two ends of the wolves' numbers is still from nothing to almost half the deer, so this says that wolves CAN live here, not what they do. Wolves stay off and unadopted. **The kept papers are not asked yet:** the forecast of 124 is to be asked again on grounds and crowns that will stay, and once.

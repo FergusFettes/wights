@@ -3683,3 +3683,21 @@ Fergus, by orch, 26 December: sheep matter, and he would like them to herd as sh
 - *Judges, and is read only after the bench is committed and has made its forecast:* what a whole flock does: the room it takes and its packing while grazing; how often it bunches and how fast; how much it closes when a dog comes and how quickly; how many sheep one dog can move, and where that fails.
 - A number that a paper got by fitting its model to its own flock's spread or bunching sets a rule, and then that same paper's spread and bunching judge nothing: said beside the mark.
 - Papers are read by section for this, methods and tables of what one sheep does first; summaries, results and figures' words after.
+
+**The bench** (`src/wights/herding.py`, `scripts/herding.py`), one second a step, one sheep at a time. What sets it:
+- *Setting off and stopping by copying:* measured on Merino ewes in groups of 2, 3, 4 and 8 (arXiv 1712.05774): set off at 0.3 × (moving ahead)^0.6 / (the rest)^0.7 a second, stop at 0.4 × (stopped behind)^0.5 / (the rest)^0.5, stop unasked at 0.08 over their number. Setting off unasked, 0.0055 a second, is their estimate, which they say could hardly be measured. Held here to the ten nearest, assumed: they saw no limit in groups of 8.
+- *Turning, the dog's push, walking at 1 m a second, 2 m as too near:* the chosen settings of two models (Jadhav 2024, Strömbom 2014), not measurements. The dog and its rule: Strömbom's.
+- *How far off a sheep shuns the dog:* the two papers say 12 m and 65 m. Both are run; neither is picked.
+- *Running together when far apart:* the arm "copy and run". Ginelli's paper is shut to machines (pnas.org, europepmc.org and hal.science all refuse), so its form **and its four numbers (31.6 m, 6.3 m, 15, 4) are from memory and unchecked**. The line above, that no number was remembered well enough, was wrong when these were put in. They are to be checked at the paper before anything leans on them. They were fitted to Ginelli's own flock, so that flock can never judge this arm.
+- *Slope:* a rise of 1 in 5 slows a sheep by Tobler's rule for people, assumed. Nothing yet makes sheep choose up or down.
+
+**Marks.** Eight seeds each, all shown. An hour after half an hour's settling; "tight" is the mean distance to the flock's middle.
+1. *Holds together:* on open ground, no fence, a flock of 14, 46 and 100 is still one flock after 90 minutes: mean to the middle under 50 m in 7 of 8.
+2. *Bunches:* 100 sheep in a pen of 80 m close to under half their room inside two minutes at least once an hour in "copy and run", and less often in "copy only".
+3. *Closes on a dog:* 46 sheep end at two thirds or less of their mean distance to the middle before it came.
+4. *One dog's limit:* it brings 14 and 46 in at least 7 of 8, and some larger flock in fewer.
+5. *Slope* changes none of the four.
+Then, opened only after the runs are committed, the flock results of Strömbom (46 sheep, Kelpie) and Jadhav (14 sheep, collie): tightness before and while driven, and seconds to close, each within a factor of 1.5 passes, within 2 is near. Jadhav's settings were chosen to look like Jadhav's own flock, so agreement there is weak; Strömbom's 46 is the fairer judge.
+
+**Forecast.** (1) "Copy only" fails: nothing calls a stray back, so 100 on open ground drift apart; "copy and run" holds. (2) Passes, 1 to 6 an hour against 0 or 1. (3) Passes at 65 m; at 12 m the dog reaches only the near edge and 46 close less than asked. (4) 14 and 46 brought at 65 m; at 12 m it begins to fail at 100. (5) Slower uphill, otherwise the same.
+Cost: a laptop bench, minutes, no GPU, 8 seeds.

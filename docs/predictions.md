@@ -4153,3 +4153,16 @@ By the mark, liking goes on as the working case: 0.03 better after 2008, where s
 
 **Orch on 156 and 155** (20201497, 26 December): liking is the working case with height beside it, both off until the frozen version, and both forecasts for the sealed pair are written before it. weald's new entry by seed has the turf's hold already in its counts of young: when it comes, 155's hold follows weald's switch and does not cut twice. Rannoch is then told by kind, for liking moves the bites from pine to birch.
 **Rannoch's wood is not grown again yet.** It may be, on single trees; but weald's entry is about to change (9795950 holds its marks), and a wood grown today on the flat entry would be old on that day. Once, after it.
+
+**154 at Rannoch, what had ended when it was held** (flat entry, so for the shape alone and never to be quoted; *open* without 153's height is one seed; table in `out/few-let/every-bracken-mended/mended.md`):
+
+| | stems without deer | half, by deer that stood | a tenth |
+|---|---|---|---|
+| as 150 | 330 | 0.90 (0.75 to 0.99) | 4.3 |
+| found less under 0.45 m | 330 | 1.03 (0.89 to 1.19) | 5.1 |
+| pine slow while small, *hold* | 294 | 0.89 (0.79 to 0.98) | 4.2 |
+| the same, *open* (seed 1) | 337 | 0.99 | 5.5 |
+| both, *hold* | 294 | 1.03 (0.97 to 1.06) | 4.6 |
+| both, *open* | 302 | 1.08 (1.05 to 1.10) | 5.0 |
+
+**Told wrong:** 1.6 to 2.2 for the height and 1.5 to 2.1 for both; it is about 1.0. Bites on small pine cut to under half at Mar Lodge move Rannoch's number by a tenth. **Told right:** the pace alone hardly moves it. So on this entry the number does not hang on how small pines are bitten. What it does hang on is not shown here: one reading is that young trees are so few that any deer finds all that stand over 0.45 m, and then many more seedlings would move it, which the new entry tries.

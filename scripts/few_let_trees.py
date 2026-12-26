@@ -104,7 +104,7 @@ def deaths(names=("hill-deaths-0.05", "hill-deaths-0.1", "hill-deaths-0.2"), fil
     crossing = lambda x, v, share: float(np.interp(-share, -np.minimum.accumulate(v[np.argsort(x)]), np.sort(x)))  # noqa: E731
     levels, out = (0, 0.5, *DEER[1:-1]), []
     for rate in names:
-        runs = [json.loads((EVERY / rate / f"{s}-low.json").read_text())["runs"] for s in SEEDS]
+        runs = [json.loads(f.read_text())["runs"] for s in SEEDS if (f := EVERY / rate / f"{s}-low.json").exists()]
         if rate == "hill-deaths-0.1":
             runs = [r | json.loads((EVERY / "hill" / f"{s}-low.json").read_text())["runs"] for r, s in zip(runs, SEEDS, strict=True)]
         n = np.array([[sum(r[f"{d:g}"]["rows"][-1]["tall"]) for d in levels] for r in runs])
@@ -185,4 +185,4 @@ def draw(tall, levels, years):
 
 
 if __name__ == "__main__":
-    {"run": run, "tell": tell, "paces": paces, "stages": stages, "deaths": deaths, "bites": lambda: deaths(("hill-bites-1", "hill-deaths-0.1", "hill-bites-4"), "bites.md"), "hidden": lambda: deaths(("hill-deaths-0.1", "hill-hidden-0.3"), "hidden.md"), "mended": lambda: deaths(("hill", "hill-full-0.45", "hill-hold", "hill-open", "hill-full-0.45-hold", "hill-full-0.45-open", "hill-full-0.45-hold-holds", "hill-full-0.45-open-holds"), "mended.md"), "batch": lambda: deaths(("hill", "hill-deaths-0.05", "hill-deaths-0.2", "hill-bites-1", "hill-bites-4", "hill-hidden-0.3", "lowland"), "batch.md")}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "tell": tell, "paces": paces, "stages": stages, "deaths": deaths, "bites": lambda: deaths(("hill-bites-1", "hill-deaths-0.1", "hill-bites-4"), "bites.md"), "hidden": lambda: deaths(("hill-deaths-0.1", "hill-hidden-0.3"), "hidden.md"), "mended": lambda: deaths(tuple(x for x in ("hill", "hill-full-0.45", "hill-hold", "hill-open", "hill-full-0.45-hold", "hill-full-0.45-open", "hill-full-0.45-hold-holds", "hill-full-0.45-open-holds") if (EVERY / x).exists()), "mended.md"), "batch": lambda: deaths(("hill", "hill-deaths-0.05", "hill-deaths-0.2", "hill-bites-1", "hill-bites-4", "hill-hidden-0.3", "lowland"), "batch.md")}[sys.argv[1]](*sys.argv[2:])

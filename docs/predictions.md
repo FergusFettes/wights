@@ -3575,3 +3575,11 @@ Told right: air alone does nothing, being nothing to a hind by our rule; March n
 *Before it is used:* wold's rule lays a third too many days with snow, so the deaths are the high end; no tree keeps snow off here; the herd bites two days' worth.
 **Both stay off, not adopted.** One air for all was not why the deer shun the wood, and no snow was a good part of it. What would be next, not begun: a winter home beside the summer one, or a look down the hill when the food at home is buried.
 Cost: rung 2, 6 jobs of 3 to 7 min on 2 cores, three seeds.
+
+## 138. How few deer let trees back on the open hill without a fence? Rannoch under today's cover (forecast)
+
+Orch, 26 December: one long batch as the code stands. `scripts/few_let_trees.py`; ground, seed, counting and deer as 129, on weald's measured crowns (9c55802), seed falling within 1,500 m; no sheep, no snow, one air, no bramble. (137 is the winter home, parked before its runs, on branch `cold`.)
+**Runs:** deer held at 0, 1, 2, 3.5, 5, 7 and 10 per km2 of all walkable land each autumn, low and high picking, three seeds, ten years with the trees still and a hundred living. **Read:** stems past 2 m per ha of open ground after 100 years, by kind; the share of no deer's at the same seed; the number of deer at which half and a tenth of them come through, by a line between the levels.
+*Told.* No deer: 700 to 1,100 stems, birch and pine first, against 588 after fifty years in 129. Of these 1 deer leaves 0.65 to 0.85, 2 leave 0.4 to 0.6, 3.5 leave 0.2 to 0.35, 5 leave 0.08 to 0.2, 7 leave 0.02 to 0.06 and 10 under 0.01. So half come through at about 2 deer and a tenth at 5 to 6. High picking takes a little more than low, under a quarter of what is left. Kinds deer like (aspen, willow, rowan) go first; what comes through at 5 is pine, birch and juniper. All levels hold, but for 7 and 10 standing up to a tenth over.
+*What would undo it:* our deer bite two days' worth; no snow, which would send them down off the hill and kill some; the real hill's trees have fewer seed trees and more heather in their way; hares, sheep and burning are not here.
+Cost: rung 2, 6 jobs of some 10 to 20 min on 2 cores, laptop queue, no turns; short start one job of ten years at 0 and 5.

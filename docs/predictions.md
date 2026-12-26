@@ -3933,6 +3933,7 @@ Cost: rung 1, 21 runs of some 10 s, 1 core.
 | none | 11.3, 10.3, 10.7 | 1355, 1163, 1130 | 0 |
 
 **Mark met** at every seed; told for two of three. *Seen by its number:* every figure of weald's bracken is a prior, its coming (0.02 a year) and its growth (4 t) marked as gaps, and it never leaves.
-**What it touches.** Every century on Rannoch: 138, 139, 143, 145 and 146 with it, whose ground lost a quarter of its food, and more, bracken shuts out tree seedlings (0.95 where thick), so their stems without deer are too few by the end as well. Runs of 12 years less, but they too start with bracken on near half of such ground.
+**What it touches.** Every century on Rannoch: 138, 139, 143, 145 and 146 with it, whose ground lost a quarter of its food, and more, bracken shuts out tree seedlings (0.95 where thick), so their stems without deer are too few by the end as well. The survey test (140) too: its runs last 40 years, not 12, which is the seedlings' pace in it.
+**Ruled by orch (262af1d4):** 145, 146 and 147 go again as one batch when weald's bracken is mended; 147 is taken out of the queue unrun, and March's shortfall waits till then.
 **Not a mend, and nothing is adopted.** *Stays* at 0.45 is no truer than *spreads*; how much bracken Rannoch truly bears is weald's to find. Ten standing where it stays is no proof of the food: two seeds of three lie a little under ten and the winter is still short.
 Cost: rung 1, 21 runs of 4 s and 9 of 60 to 90 s, 4 cores.

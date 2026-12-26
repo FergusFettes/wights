@@ -3673,3 +3673,13 @@ All five at both pickings: the deer answer holds on this half and may be asked o
 *Told.* **It fails.** (1) 0.1 to 0.3, and no better than the count alone: fences, sheep, planting and the woods' own thin canopies drive the real numbers and none is here. (2) 0.3 to 0.5, even odds. (3) met, since the survey's range will be wide. (4) the model too low, by three to ten times, for wild wood is dark and real birch and pine woods are open. (5) fails: where 20 and more were counted, a quarter of the places, ours cannot stand on what they find.
 *What would undo it:* fenced and planted woods; deer counted on the open hill that never come near a given wood; woods that changed since; count and survey some years apart.
 Cost: rung 3 for its number of places; 90 woods of 5 min and some 450 runs of 1 to 2 min, the rented box, 60 cores, about an hour; short start two places.
+
+## 141. A flock that spreads to graze, bunches, and runs together from a dog: a bench of its own (what sets it and what judges it)
+
+Fergus, by orch, 26 December: sheep matter, and he would like them to herd as sheep do, tested small and alone before any hill. No trees, no hunger; a flat field, then a slope.
+**What is known before any paper is opened,** from memory: Ginelli et al. 2015 filmed Merinos in a pen, which drift apart grazing and close in sudden runs, and made a model of standing, walking and running sheep that copy each other; King et al. 2012 put positioning collars on a flock and sent a dog in, and each sheep made for the middle; Strömbom et al. 2014 wrote a dog's rule, gather the furthest or drive the middle, and sheep that shun the dog and crowd. No number of theirs is remembered well enough to use.
+**The rule for numbers, written before reading:**
+- *Sets a rule:* what one sheep does or sees: how fast it walks and runs, how often it starts and stops alone, how strongly it copies its neighbours and how many of them, how near is too near, from how far it shuns a dog; the dog's own speed, distance and rule.
+- *Judges, and is read only after the bench is committed and has made its forecast:* what a whole flock does: the room it takes and its packing while grazing; how often it bunches and how fast; how much it closes when a dog comes and how quickly; how many sheep one dog can move, and where that fails.
+- A number that a paper got by fitting its model to its own flock's spread or bunching sets a rule, and then that same paper's spread and bunching judge nothing: said beside the mark.
+- Papers are read by section for this, methods and tables of what one sheep does first; summaries, results and figures' words after.

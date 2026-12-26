@@ -3748,3 +3748,20 @@ Orch 83ed3518, 26 December. Chosen from titles alone; the register names none of
 **Marks.** The rule for the big runs, set now: if stems past 2 m over the whole hill under either hefted arm are within a tenth of evenly spread sheep, mean of three seeds, the big runs spread sheep evenly; if they differ by more, they are hefted. Beside it, and whatever that says: the share of ground with under a third, and with over nine tenths, of the young trees it bears without sheep.
 **Forecast.** Even: 0.85 to 0.9 of no sheep everywhere, no ground under a third. Roaming clumps: as even, within 5 in 100. Clumps in wide hefts: the same. Small hefts: 0.92 to 0.97 over the hill, so more trees than under even sheep, by about a tenth, on the edge of the rule; inside them 0.2 to 0.4 are left, outside all; they cover some 15 in 100 of the open hill, and there the sheep go short of food.
 Cost: rung 2, some 15 min a seed on 2 cores, laptop, 3 seeds; short start 2 years.
+
+**What happened, 142: clustering moves the young trees, it hardly adds any; by the rule the big runs spread sheep evenly.** `out/hefts/table.md`, three seeds, mean (range). All 20 ewes per km2 of the whole square stood on its open half, so near 40 per km2 there: twice what the forecast had in mind.
+
+| ewes | stems past 2 m, of no sheep | of evenly spread | ground left under a third of its trees | ground left over nine tenths | sheep short of food |
+|---|---|---|---|---|---|
+| evenly | .68 (.67 to .69) | 1 | .09 | .00 | 0 |
+| clumps that roam | .68 | 1.00 (1.00 to 1.00) | .08 | .01 | 0 |
+| clumps in 1 km2 hefts | .70 | 1.04 (1.02 to 1.06) | .16 | .21 | .01 |
+| clumps kept to 19 ha | .74 (.73 to .76) | 1.10 (1.06 to 1.12) | .30 | .65 | .09 |
+
+- **The mark:** 1.04 and 1.099: both within a tenth, the second by a hair and with two seeds of three over it. The rule stands as written; it was not written to be met this closely, and a hill of small fixed hefts might be a tenth fuller than evenly spread sheep say.
+- **Where they get through is another matter.** Under small hefts two thirds of the open hill bears all its trees and a third bears an eighth (.12 inside, 1.00 outside). Evenly spread, nowhere is spared. So a map of where wood comes back, or any single place on it, needs hefts; a sum over many km2 does not.
+- *It is the keeping to one patch that does it, not the clumping:* clumps that roam are even sheep to within one in 200. So nothing of 141, which plays out in minutes, is needed on the hill, and deer groups that wander need no such rule. Deer that keep to a home already have one.
+- **Told right:** roaming as even; small hefts by about a tenth, on the edge; .12 inside and all outside, lower than the .2 to .4 told. **Told wrong:** even .68, told .85 to .9, and hefts cover .30, told .15, both because the ewes stood on half the ground; wide hefts do differ in where, told the same.
+- *What it hangs on:* twig taken as readily as grass, unmeasured; clumps of 20, assumed; one place; no deer beside them.
+
+**On 12 and 65 m (141).** Neither was measured. Strömbom: 46 merinos of 52 kg, a Kelpie told only to bring them home, a 5 ha field; 65 m is the model's usual value, 75 the one set to look like that flock. Jadhav: 14 merinos of 75 kg, a collie under a handler's orders, a pen of 80 by 50 m; 12 m, and that paper says its rule needs the distance to cover the whole flock. So they differ less than they seem: the dog must be felt across the flock. Fourteen stand well inside 12 m, 46 spread out grazing do not. Both stay as ends.

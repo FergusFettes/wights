@@ -4102,3 +4102,21 @@ weald bd574c8, `seedling_pace`, off by default: pine under 0.2 m grows at 0.25 o
 
 **What happened, Mar Lodge from 10 cm with both** (three seeds): bitten 0.25 for 0.27 in 2003 to 2008, 0.07 for 0 from 2011. Height in 2016 56 cm (*hold*) and 62 (*open*) for Rao's 50. **Told wrong, a little:** 45 to 55 was told for the height, and 1.5 to 2 cm a year for 2003 to 2008 where ours gain 2.2 and Rao's 1.0. The surplus comes early: ours stand at 23 cm in 2008 for 15, and gain about as much as his after. Rao's bitten pines gain less than ours bitten as often, so either a bite costs a small pine more than its share of the year, or the two classes under 0.2 m are still too quick. Nothing is moved for it: both ends go to the judges as they are.
 **Rannoch:** 15 runs queued (`08-wights-both-*`), main's 4f1ebd8, weald bd574c8.
+
+**The next judges: Mason 2024 and Welch & Scott 2019, shut. Marks and forecast, written before either is opened.** Rao's yearly count of deer, `full` 0.45, both paces, slow end, three seeds.
+*Mason, the fence:* pine and birch of 5 cm in January 2009 followed through 2016. Pine 28 cm outside and 30 inside, birch 43 and 47: **outside over inside 0.93 for both** (0.93 to 0.94 by seed), 4 to 12 leaders in a hundred bitten a year, 5 % fewer standing outside.
+*Welch & Scott, taller pine under the falling count,* cm a year, *hold* and *open*:
+
+| height in January 2003 | 2003 to 2008, deer 6.3 to 1.7 | bitten a year | 2011 to 2013, deer under 0.5 |
+|---|---|---|---|
+| 20 cm | 2.3, no *open* run | 0.35 to 0.46 | 5 |
+| 40 cm | 2.3, 2.9 | 0.44 to 0.70 | 5, 7 |
+| 80 cm | 2.3, 3.3 | 0.44 to 0.73 | not to be read: the tall ones have left the class |
+
+- **E, the fence.** Height outside over inside at the end, untreated ground, pine: within 0.15 of the paper's; birch told by itself. *A weak mark, and said so:* with so few deer anything near 1 passes, a model with no bites too.
+- **F, growth inside.** Pine inside the fence, cm a year: within 1.5 times of our 3.1. Weald's pace is judged here, on small pine.
+- **G, taller pine while deer were many.** Growth in cm a year of pine of 0.3 to 1 m, while over 1.5 deer stood: the paper's within 1.5 times of the span of the two ends, 2.3 to 3.3. This is the mark that counts, for pine over 0.45 m is where `full` mends nothing and where Rao says least.
+- **H, bitten.** Share of leaders bitten on pine over 0.3 m, wherever either paper gives it for a year with a known count: mean gap at most 0.15.
+Passed if G is met and no more than one of the others fails. Without G in the papers, H takes its place; without either, the pair stays unjudged over 0.45 m and Rannoch's number unquoted. The 1.5 times is asked of figures over nought only.
+**What I expect:** E and F met; H failed, for ours over 0.45 m are still bitten as in 152, 0.6 to 0.7 at 3 to 6 deer; G even.
+*Leaks:* Rao is the same estate, the same years and the same deer as both, so a pass is of the pair on that hill and not of another hill.

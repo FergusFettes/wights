@@ -3,6 +3,7 @@ python scripts/mar_lodge.py cover     data/raw/cover-highland/e301n785.npz: toda
 scripts/arena.sh scripts/mar_lodge.py run SEED STAGE [WARM [YEARS]]       out/mar-lodge/SEED-STAGE[-bites-N][-pines-N].json; STAGE hill or lowland, weald's slow or quick end of seedlings
 scripts/arena.sh scripts/mar_lodge.py follow SEED STAGE NAME     out/mar-lodge/follow/NAME-SEED.json: FULL=m, bites by height; LIKED=0.3 beside FULL, pine seedlings taken less at every height; PINNED=1, each January at the height Rao tells; pines of 10 cm in 2002 followed to 2016 (FROM=2009 CM=5 KIND=birch: from another year, height or kind) under the deer counted each year (Rao 2017, opened 26 December: build, no judge now)
 uv run python scripts/mar_lodge.py tell | told NAME ...
+scripts/arena.sh scripts/mar_lodge.py bites SEED EARLY NAME      out/mar-lodge/for-weald/NAME-EARLY-SEED.npz: bites by height class, 1985 to 2015, EARLY deer per km2 to 1995
 uv run python scripts/mar_lodge.py score PAPER.csv     deer,bitten,cm by year as the paper has them (bitten a share; blank where it tells none), against the judged arm: marks A, B and D
 BITES=1: one day's bites a day; PINES=500: seedlings per ha where they are read; FULL=0.45 and PACED=hold|open: the mends of 153 and 154; CLASS=4: which 0.1 m of height they stand in"""
 
@@ -98,6 +99,7 @@ def lay(place, seed, stage):
         where = hill & near(z["native"] * a.dry >= 0.5, NEAR) & (z["bog"] < 0.5)
     lies = a.wood.ground_share()
     lies = lies / np.maximum(lies.sum(-1, keepdims=True), 1e-9)
+    a.hill = hill
     return a, where, where[..., None] * lies * PINES * a.wood.ha
 
 
@@ -160,6 +162,51 @@ def follow(seed, stage, name, warm=10):
     (OUT / "follow").mkdir(parents=True, exist_ok=True)
     (OUT / "follow" / f"{name}-{seed}.json").write_text(json.dumps(out))
     print(name, seed, "height in 2016", round(out["deer"][-1]["height"], 1), "without deer", round(out["none"][-1]["height"], 1), f"{time.time() - t0:.0f} s", flush=True)
+
+
+def bites(seed, early, name, warm=10):
+    """For weald: the share of pine seedlings bitten by height class, year by year, 1985 to 2015, dry ground and bog apart, with `early` deer per km2 until 1995."""
+    import csv
+
+    from wights import browse
+    from wights.herd import Herd
+    from wights.start import founders
+
+    t0, seed, early = time.time(), int(seed), float(early)
+    rao = [float(r["deer"]) for r in csv.DictReader(open(RAO))][:13]
+    years = np.arange(1985, 2016)
+    count = np.interp(years, [1985, 1995, 1998, 2001, *range(2003, 2016)], [early, early, 8, 8, *rao])
+    a, dry, stand = lay(PLACE, seed, "hill")
+    sys.path.insert(0, str(Path(__file__).parent))
+    import open_hill
+
+    with np.load(open_hill.HIGHLAND / f"{PLACE}.npz") as z:
+        wet = a.hill & near(z["native"] * a.dry >= 0.5, NEAR) & (z["bog"] >= 0.5)
+    pine = a.wood.taxa.index("pine")
+    a.wood.enter[pine] = 0
+    a.wood.full = float(os.environ.get("FULL", 0)) or None
+    a.wood.liked[pine] = float(os.environ.get("LIKED", 1))
+    lies = a.wood.ground_share()
+    here = np.zeros((*stand.shape, len(a.wood.heights)), "f4")
+    here[..., 1] = (dry | wet)[..., None] * lies / np.maximum(lies.sum(-1, keepdims=True), 1e-9) * PINES * a.wood.ha
+    a.took = browse.effect(np.zeros((*a.dry.shape, len(a.wood.taxa))))
+    a.greet()
+    a.herd = Herd(a.plants.land, a.plants.standing(), seed, species=a.body)
+    founders(a.herd, round(1.2 * early * a.km2), seed=seed)
+    stood, share = [], []
+    for y, d in enumerate([early] * (warm - 1) + [*count, count[-1]]):  # a winter's count is what the autumn before left
+        a.living = y >= warm
+        now = a.herd.n / a.km2
+        a.wood.mark(pine, here)
+        for _ in range(12):
+            a.month(d)
+        if a.living:
+            stood.append(now)
+            share.append([a.bitten[..., pine, :][on].mean(0) for on in (dry, wet)])
+    share = np.array(share, "f4")
+    (OUT / "for-weald").mkdir(parents=True, exist_ok=True)
+    np.savez(OUT / "for-weald" / f"{name}-{early:g}-{seed}.npz", year=years, counted=count, stood=stood, ground=["dry", "bog"], cells=[dry.sum(), wet.sum()], seedling_bitten=share, seedling_killed=share * browse.KILL)
+    print(name, early, seed, "cells", dry.sum(), wet.sum(), "bitten at 0.1 to 0.2 m, dry", share[::5, 0, 1].round(2), "bog", share[::5, 1, 1].round(2), f"{time.time() - t0:.0f} s", flush=True)
 
 
 def told(*names):
@@ -232,4 +279,4 @@ def cover():
 
 
 if __name__ == "__main__":
-    {"cover": cover, "run": run, "tell": tell, "score": score, "follow": follow, "told": told}[sys.argv[1]](*sys.argv[2:])
+    {"cover": cover, "run": run, "tell": tell, "score": score, "follow": follow, "bites": bites, "told": told}[sys.argv[1]](*sys.argv[2:])

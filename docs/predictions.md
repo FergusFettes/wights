@@ -3559,3 +3559,19 @@ Orch, 25 December; before 135. Off, the deer feel one air for the whole land and
 **Marks:** (1) hinds come down: with snow the herd stands at least 50 m lower from December to March than from June to September, at every seed on Rannoch, and at least 30 m lower than with one air; (2) March kills fewer: hinds of 2 to 8 dying in March fall by a quarter or more against one air. (3) On treeless Arran the herd stays within a tenth and hinds' deaths within 0.02.
 *Told.* Air alone moves nothing (under 10 m) and calves' deaths by under 0.03. With snow the herd stands 40 to 100 m lower in winter on Rannoch, for homes are near and a deer looks at six places round its own; so (1) is even odds. **(2) fails:** snow takes food and gives none, so March kills as many or more, by up to 0.02. Rannoch's herd falls by 5 to 15 %, Arran's by under 5. Time in wood goes from 0.11 to 0.13 to 0.18 in winter, only because the wood lies lower.
 Cost: rung 2, 6 jobs of 3 to 5 min on 2 cores, laptop queue; short start one job of five years.
+
+**What happened, 136: snow brings the herd down the hill for good and not for the winter, and it kills hinds.** Three seeds, middle and range.
+
+| | deer per km2, October | m over the land's mean, Dec to Mar | Jun to Sep | time in wood, winter | hinds of 2 to 8 dead a year | in March | calves dead a year |
+|---|---|---|---|---|---|---|---|
+| Rannoch, one air | 11.4 (11.2 to 11.6) | +36 | +36 | 0.09 | 0.041 (0.032 to 0.047) | 0.004 | 0.44 |
+| air by place | 11.4 | +35 | +35 | 0.09 | 0.040 | 0.005 | 0.43 |
+| air and snow | **8.6 (7.7 to 9.9)** | **-28** | **-14** | **0.18 (0.16 to 0.19)** | **0.123 (0.079 to 0.152)** | 0.033 (0.015 to 0.052) | 0.52 |
+| treeless Arran, all three | 11.8 | within 4 of summer's | | | 0.025 to 0.026 | 0.002 | 0.41 |
+
+Marks: (1) **fails:** with snow they stand 13 to 17 m lower in winter than in summer, for 50 asked; its other half holds, some 65 m lower than with one air. (2) **fails, and the wrong way:** March kills eight times as many. (3) met: Arran does not move.
+Told right: air alone does nothing, being nothing to a hind by our rule; March no kinder. **Told wrong:** the herd falls by a quarter and not 5 to 15 %; hinds' deaths rise by 0.08 a year and not 0.02; time in wood doubles, a little past what I said.
+*Why:* a home moves slowly and a deer thinks of places round its own, so what snow does is empty the high homes over the years; nobody goes down in December and back up in May. Those caught high in a long lie starve. Real hinds do come down within the season, so this is a want in how ours move and not in the snow.
+*Before it is used:* wold's rule lays a third too many days with snow, so the deaths are the high end; no tree keeps snow off here; the herd bites two days' worth.
+**Both stay off, not adopted.** One air for all was not why the deer shun the wood, and no snow was a good part of it. What would be next, not begun: a winter home beside the summer one, or a look down the hill when the food at home is buried.
+Cost: rung 2, 6 jobs of 3 to 7 min on 2 cores, three seeds.

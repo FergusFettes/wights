@@ -2,6 +2,7 @@
 python scripts/mar_lodge.py cover     data/raw/cover-highland/e301n785.npz: today's cover, this box alone
 scripts/arena.sh scripts/mar_lodge.py run SEED STAGE [WARM [YEARS]]       out/mar-lodge/SEED-STAGE[-bites-N][-pines-N].json; STAGE hill or lowland, weald's slow or quick end of seedlings
 uv run python scripts/mar_lodge.py tell
+uv run python scripts/mar_lodge.py score PAPER.csv     deer,bitten,cm by year as the paper has them (bitten a share; blank where it tells none), against the judged arm: marks A, B and D
 BITES=1: one day's bites a day; PINES=500: seedlings per ha where they are read"""
 
 import json
@@ -90,6 +91,34 @@ def tell():
                 print(f"| {end} | {d} | {say([mean(r, d, 'stood') for r in runs], 1)} | {say([mean(r, d, 'bitten') for r in runs], 3)} | {say([mean(r, d, 'cm') for r in runs], 1)} | {say([mean(r, d, 'cm') / mean(r, '0', 'cm') for r in runs], 2)} |")
 
 
+
+def ours(deer, end="hill"):
+    """Share of leaders bitten and cm a year at a number of deer: by log of the number held, mean of the seeds; under 0.7 straight to none."""
+    runs = [json.loads(f.read_text())["runs"] for f in sorted(OUT.glob(f"[0-9]-{end}.json"))]
+    held = np.array(HELD, float)
+    at = lambda d: np.log(np.maximum(d, held[1])) + np.minimum(d / held[1] - 1, 0)  # noqa: E731
+    return [float(np.interp(at(deer), at(held), [np.mean([x[k] for r in runs for x in r[f"{d:g}"]]) for d in HELD])) for k in ("bitten", "cm")]
+
+
+def score(path):
+    import csv
+
+    rows = [{k: float(v) if (v or "").strip() else np.nan for k, v in r.items()} for r in csv.DictReader(open(path))]
+    d, b, c = (np.array([r[k] for r in rows]) for k in ("deer", "bitten", "cm"))
+    mb, mc = np.array([ours(x) for x in d]).T
+    within = lambda m, p, by=1.5: bool(p > 0 and 1 / by <= m / p <= by)  # noqa: E731
+    for i in range(len(d)):
+        print(f"deer {d[i]:.1f}: bitten {mb[i]:.2f} for {b[i]:.2f}; cm {mc[i]:.1f} for {c[i]:.1f}")
+    if (k := np.flatnonzero(np.isfinite(b))).size:
+        lo, hi, gap = k[d[k].argmin()], k[d[k].argmax()], np.abs(mb - b)[k].mean()
+        print(f"A: mean gap {gap:.3f}; fewest deer {mb[lo] / b[lo]:.2f} times, most {mb[hi] / b[hi]:.2f}:", "met" if gap <= 0.15 and within(mb[lo], b[lo]) and within(mb[hi], b[hi]) else "FAILED")
+    if (k := np.flatnonzero(np.isfinite(c))).size:
+        few, hi = k[d[k] < 3], k[d[k].argmax()]
+        low = within(mc[few].mean(), c[few].mean()) if few.size else None
+        print(f"B: under 3 deer {mc[few].mean() if few.size else np.nan:.1f} cm for {c[few].mean() if few.size else np.nan:.1f}; at the most {mc[hi]:.1f} for {c[hi]:.1f}:", "met" if low is not False and abs(mc[hi] - c[hi]) <= 3 else "FAILED")
+        print("D:", "FAILED" if (c[k][d[k] <= 8] <= 0).any() else "met", "(does the paper's pine stand still or lose height at any number up to 8?)")
+
+
 def cover():
     sys.path[:0] = [str(Path(__file__).parent), str(Path("experiments").expanduser())]
     import cover_today as c
@@ -107,4 +136,4 @@ def cover():
 
 
 if __name__ == "__main__":
-    {"cover": cover, "run": run, "tell": tell}[sys.argv[1]](*sys.argv[2:])
+    {"cover": cover, "run": run, "tell": tell, "score": score}[sys.argv[1]](*sys.argv[2:])

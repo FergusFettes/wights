@@ -4043,3 +4043,20 @@ A paper that does not give a measure leaves that mark out, and it is then two of
 **Seen before this was written:** a short start, two years at each number, seed 1 slow and seed 2 quick: bitten 0.31, 0.56, 0.71, 0.86 and 0.94 at 0.7, 2, 4, 8 and 17 deer, and 7.0, 4.4, 2.9, 1.4 and 0.6 cm a year for 10.1 with none. **Not blind either:** I recall that Mar Lodge's young pines came on as the deer went down to a few per km2, and no figure of it.
 **Forecast for the long runs:** as the short ones within 0.05, half growth at 1.5 to 2 deer. **What I expect when it opens:** A fails, by too many bites at the low numbers, for ours find any seedling anywhere; B met at the low end and doubtful at the high; C met; D fails.
 Cost: rung 2, 15 runs of 1 to 2 min on 2 cores, laptop.
+
+**The long runs, and what is handed in** (three seeds, mean and range; 440 cells read). The marks and the judged arm are as written above; nothing was changed after these were seen but the scoring put into code (`mar_lodge.py score`). The number of deer is the number held, as left after the shooting, for the papers count in winter; in October a fifth more stand.
+
+| deer per km2 | leaders bitten a year | cm a year | of growth without deer |
+|---|---|---|---|
+| 0 | 0 | 9.9 (9.7 to 10.1) | 1 |
+| 0.7 | 0.27 (0.22 to 0.31) | 7.1 (6.8 to 7.7) | 0.72 |
+| 2 | 0.52 (0.48 to 0.56) | 4.7 (4.4 to 5.1) | 0.47 |
+| 4 | 0.71 (0.70 to 0.73) | 2.8 (2.7 to 2.9) | 0.28 |
+| 8 | 0.85 (0.84 to 0.86) | 1.5 (1.4 to 1.6) | 0.15 |
+| 17 | 0.94 (0.93 to 0.94) | 0.6 (0.6 to 0.7) | 0.06 |
+
+Half the growth without deer at 1.8 per km2. **Deer falling from 8 to 0.7 over 2001 to 2016:** bitten 0.85, 0.68 in 2007, 0.44 in 2013 and 0.34 in 2016; 1.5, 3.1, 5.5 and 6.5 cm a year. **The fence (mark C):** growth outside over inside is the last column at the trial's own number.
+*Beside it:* quick seedlings 11.1 cm without deer and the same shares; one day's bites 0.27, 0.52, 0.68 and 0.83; 100 pines per ha 0.30, 0.59, 0.74 and 0.85; 1,900 per ha 0.20, 0.42, 0.62 and 0.81, at 0.7, 2, 4 and 8 deer.
+**Told right:** all within 0.05 of the short start; half growth inside 1.5 to 2.
+
+**151, Hol, cannot be run as it stands.** By the neutral cut (summer 7.9 to 8.4 degrees, winter -8.5, or -1.6 the year round) that mountain has 156 to 228 degree-days over 5.5, by a smooth year drawn through those means. weald's one birch is silver birch and needs 425: with and without sheep it would not grow a cm. That is no test of the sheep. It needs mountain birch's own warmth, from a source that is not one of the shut ones.

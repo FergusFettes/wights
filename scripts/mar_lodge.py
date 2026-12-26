@@ -4,7 +4,7 @@ scripts/arena.sh scripts/mar_lodge.py run SEED STAGE [WARM [YEARS]]       out/ma
 scripts/arena.sh scripts/mar_lodge.py follow SEED STAGE NAME     out/mar-lodge/follow/NAME-SEED.json: FULL=m, bites by height; PINNED=1, each January at the height Rao tells; pines of 10 cm in 2002 followed to 2016 under the deer counted each year (Rao 2017, opened 26 December: build, no judge now)
 uv run python scripts/mar_lodge.py tell | told NAME ...
 uv run python scripts/mar_lodge.py score PAPER.csv     deer,bitten,cm by year as the paper has them (bitten a share; blank where it tells none), against the judged arm: marks A, B and D
-BITES=1: one day's bites a day; PINES=500: seedlings per ha where they are read"""
+BITES=1: one day's bites a day; PINES=500: seedlings per ha where they are read; FULL=0.45 and PACED=hold|open: the mends of 153 and 154; CLASS=4: which 0.1 m of height they stand in"""
 
 import json
 import os
@@ -19,7 +19,7 @@ PLACE, BOX = "e301n785", [301_000, 785_000, 311_000, 795_000]  # Glens Derry, Lu
 OUT = Path(os.environ.get("WIGHTS_OUT", Path(__file__).parents[1] / "out")) / "mar-lodge"
 HELD = (0, 0.7, 2, 4, 8, 17)  # deer per km2 each autumn: Rao's last, two between, his 2001, and the middle of his 1990 to 1995
 FALL = 8 * (0.7 / 8) ** (np.arange(16) / 15)  # 2001 to 2016, evenly by share; the years between are not told
-CLASS = 4  # the seedlings read stand at 0.4 to 0.5 m each January, for how tall the marked ones were is not told
+CLASS = int(os.environ.get("CLASS", 4))  # the seedlings read stand at 0.4 to 0.5 m each January, for how tall the marked ones were is not told
 PINES = float(os.environ.get("PINES", 500))  # per ha of the cells read; the 319 marked alone make 1,900 on their plots
 NEAR = 2  # cells: open ground within 500 m of native wood is read
 
@@ -40,7 +40,8 @@ def run(seed, stage, warm=10, years=6):
     from wights.start import founders
 
     t0, seed, warm, years = time.time(), int(seed), int(warm), int(years)
-    a, hill = open_hill.open_hill(PLACE, seed, "low", stage)
+    a, hill = open_hill.open_hill(PLACE, seed, "low", (stage, os.environ["PACED"]) if os.environ.get("PACED") else stage)
+    a.wood.full = float(os.environ.get("FULL", 0)) or None
     if os.environ.get("BITES") == "1":
         a.body = a.body._replace(one_day=1)
     with np.load(open_hill.HIGHLAND / f"{PLACE}.npz") as z:
@@ -63,6 +64,7 @@ def run(seed, stage, warm=10, years=6):
         for y, d in enumerate(held):
             sdl = a.wood.state["sdl"].at[..., pine, :].set(0)
             a.wood.state = a.wood.state | {"sdl": sdl.at[..., pine, CLASS].set(stand)}
+            a.wood.enter[pine] = 0
             a.living = y >= warm
             october = 0.0
             for m in range(12):
@@ -71,13 +73,14 @@ def run(seed, stage, warm=10, years=6):
                 a.month(d)
             if a.living:
                 left = np.asarray(a.wood.state["sdl"], float)[..., pine, CLASS:].sum(2)[where]
-                rows.append(dict(held=d, stood=october, bitten=float(np.asarray(a.took["browse_lost"])[..., pine][where].mean()), cm=float(100 * ((left @ tall[CLASS:]) / left.sum(-1) - tall[CLASS]).mean()),
+                bitten = a.bitten[..., pine, CLASS] if a.wood.full else np.asarray(a.took["browse_lost"])[..., pine]
+                rows.append(dict(held=d, stood=october, bitten=float(bitten[where].mean()), cm=float(100 * ((left @ tall[CLASS:]) / left.sum(-1) - tall[CLASS]).mean()),
                                  left=float(left.sum(-1).mean() / a.wood.ha / PINES), eaten=float(a.eaten[where].mean()), offer=float(a.offer.sum(-1)[where].mean()), grass=float(a.herd.standing[..., 0][where].mean())))
         out[name] = rows
         r = {k: np.mean([x[k] for x in rows]) for k in rows[0]}
         print(f"{seed} {stage} {name}: stood {r['stood']:.1f}, leaders bitten {r['bitten']:.3f}, {r['cm']:.1f} cm a year, {r['left']:.2f} left, twig {r['eaten']:.2f} of {r['offer']:.1f} kg per ha, {time.time() - t0:.0f} s", flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    end = "".join(f"-{k.lower()}-{os.environ[k]}" for k in ("BITES", "PINES") if k in os.environ)
+    end = "".join(f"-{k.lower()}-{os.environ[k]}" for k in ("BITES", "PINES", "FULL", "PACED", "CLASS") if k in os.environ)
     (OUT / f"{seed}-{stage}{end}.json").write_text(json.dumps(dict(cells=int(where.sum()), versions=a.head["versions"], runs=out)))
 
 
@@ -86,6 +89,7 @@ TALL = (9.3, 9.85, 11.4, 12.1, 12.7, 14.75, 15.45, 18.95, 21.45, 23.65, 26.1, 30
 
 
 def lay(place, seed, stage):
+    stage = (stage, os.environ["PACED"]) if os.environ.get("PACED") else stage
     """The hill, the cells read, and the pines' number, all in one."""
     os.environ["COVER"] = "today"
     import open_hill

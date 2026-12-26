@@ -55,6 +55,7 @@ def _under(z, head: str) -> dict:
 SAME = {
     "425a46ace20c67dbc14cc01751d2f89a33ac6358": "9c55802d724333d965b1f9464165d7da566a3346",
     "96f58a4435f9d57483e9a5480bf36eec1cfe7076": "9c55802d724333d965b1f9464165d7da566a3346",  # bracken mended
+    "bd574c8c05dbf31925fb9483845f447ff4f55030": "9c55802d724333d965b1f9464165d7da566a3346",  # and pine seedlings slow while small, by pace
 }
 
 
@@ -79,8 +80,8 @@ class Ground:
 class Wood:
     """The trees, a year at a time."""
 
-    def __init__(self, z, head, grid, classes, fields, stage=None):
-        """stage: weald's seedlings, year by year to 1.3 m, at its "hill" or its "lowland" end; None for none."""
+    def __init__(self, z, head, grid, classes, fields, stage=None, pace=None):
+        """stage: weald's seedlings, year by year to 1.3 m, at its "hill" or its "lowland" end; None for none. pace: weald's seedling_pace, "hold" or "open"; None for even."""
         from weald.core.model import RAW
         from weald.run import recipe
         from weald.run.runner import make
@@ -88,7 +89,7 @@ class Wood:
         self.raw = {k: i for i, k in enumerate(RAW)}
         self.ground, self.seed, self.year = Ground(grid, classes, fields | {"seed_in": z["seed_in"]}), head["seed"], 0
         self.runner = make(recipe.load("forclim-like"), self.ground, dtype="float32", observe="stand", seed_rain=0.0, chunk=1, dispersal="two_dt", support_m=REACH, disturbance="reset",
-                           n_bins=10, bin_move="mean", wet_rule="limits", **CROWNS[head["rules"].get("crowns", "today")], **(dict(seedling_stage=True, seedling_end=stage) if stage else {}))
+                           n_bins=10, bin_move="mean", wet_rule="limits", **CROWNS[head["rules"].get("crowns", "today")], **(dict(seedling_stage=True, seedling_end=stage) if stage else {}), **(dict(seedling_pace=pace) if pace else {}))
         cfg = {k: str(getattr(self.runner.model.cfg, k, None)) for k in head["rules"]}
         if odd := {k: (v, cfg[k]) for k, v in head["rules"].items() if cfg[k] != v}:
             raise ValueError(f"weald here has other rules than grew this wood: {odd}")
@@ -257,7 +258,7 @@ class Arena:
 
     def __init__(self, place, seed=1, browsing="low", wood=True, supply=None, body=None, seedlings=None):
         """browsing: which of the two studies says what deer pick among young trees. wood: False holds the trees as they stand, so nothing the deer do reaches them."""
-        # seedlings: None, or weald's stage at its "hill" or "lowland" end
+        # seedlings: None, or weald's stage at its "hill" or "lowland" end, or that and pine's pace by height, ("hill", "hold") or ("hill", "open")
         from weald.ground.contract import Grid, SiteClass
 
         path = HOME / f"{place}-{seed}-ground.npz"
@@ -272,7 +273,7 @@ class Arena:
         self.name, self.seed, self.browsing, self.living = place, seed, browsing, wood
         fields = _under(z, "now")
         grid, classes = Grid(*z["land"].shape, head["cell"], land=z["land"]), tuple(SiteClass(**c) for c in head["classes"])
-        self.wood = Wood(z, head, grid, classes, dict(fields), seedlings)
+        self.wood = Wood(z, head, grid, classes, dict(fields), *(seedlings if isinstance(seedlings, tuple) else (seedlings,)))
         self.plants = Plants(z, head, grid, classes, dict(fields), seed, replace(supply or Supply(), chill=0.0))
         self.dry, self.km2 = z["dry"], float(z["dry"].sum()) * head["cell"] ** 2 / 1e6
         self.choice = np.array([EATERS[browsing][t] for t in self.wood.taxa])

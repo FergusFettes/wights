@@ -4091,3 +4091,11 @@ Orch, 26 December (e40ae4f8): one thing at a time. **First, the same run from 10
 **What it leans on:** one hill, one kind of tree, figures read by eye; 0.45 is set together with pine eaten half as readily as birch, with 500 pines per ha and with the straight line below it: any of these could take its place. *It is no measure of heather.* Off by default until the growth is mended and Mason and Welch & Scott have judged both.
 Cost: rung 2, 8 runs of 30 s on 2 cores.
 
+
+## 154. Both mends together: Mar Lodge again, then Rannoch's number (forecast)
+
+weald bd574c8, `seedling_pace`, off by default: pine under 0.2 m grows at 0.25 of its even pace, 0.44 at 0.2 to 0.3 m, 0.62 at 0.3 to 0.5, set by weald on Rao's unbitten years; past 0.5 m nobody knows, so two ends, *hold* (0.62) and *open* (1). With `full` 0.45 m (153) nothing else changes. The kept woods live on it to the last bit with both off.
+**Mar Lodge, 2003 to 2016 from 10 cm** (`follow`, three seeds): both were set on it, so this is a check of the joining and no judge. **Forecast:** bitten as 153; height in 2016 45 to 55 cm for Rao's 50; growth in 2003 to 2008 1.5 to 2 cm a year for 1.0.
+**Rannoch, as 150,** three seeds, low picking, slow end: bites by height alone, pace alone (both ends), and both (both ends). Birch and the rest are found by the same 0.45 m, which nothing has shown, and keep their even pace, which weald has no data against.
+**Forecast,** half the stems and a tenth, by the deer that stood, for 0.90 and 4.3: bites alone 1.6 to 2.2 and 7 to 9; pace alone 0.85 to 0.9, for pine is a fifth of the stems; both 1.5 to 2.1. Pine by itself, 1.3 held in 150: 1.5 to 2 with both, its own count without deer down by a third to a half.
+**No number of these is quoted** until Mason 2024 and Welch & Scott 2019 have judged the pair.

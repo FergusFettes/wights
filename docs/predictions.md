@@ -4077,3 +4077,17 @@ Orch, 26 December (e40ae4f8): one thing at a time. **First, the same run from 10
 **Set how:** on Rao's bites of 2003 to 2008 alone, the mean of six years, 0.27, with the pines set each January at the height Rao tells, so that our growth does not enter. 2009 to 2016 is told and sets nothing.
 **Stop:** if no `full` from 0.2 to 1.3 m gives 0.27, height is not the reason and the rule goes. If it does but 2009 to 2016 is bitten over 0.10 in the mean (Rao 0.02), the rule mends the size and not the fall with deer, and that is said.
 **Forecast:** full at 0.4 to 0.5 m, about the height of heather; 2003 to 2008 met by making; 2009 to 2016 at 0.08 to 0.12, still too many, for ours bite in step with deer when few are left and Rao's stop.
+
+**What happened, 153: one number does it for the size, and not for how bites end when deer are few.** Bitten in the mean of 2003 to 2008, for Rao's 0.27: full at 0.3 m 0.40, 0.45 m 0.28 (three seeds: 0.28, 0.27, 0.28), 0.7 m 0.19, 1.1 m 0.12 (one seed each). **Set: `full` 0.45 m.** All years together the mean gap falls from 0.27 to 0.07.
+
+| | 2003 | 2005 | 2007 | 2008 | 2009 | 2010 | 2011 | 2013 | 2015 |
+|---|---|---|---|---|---|---|---|---|---|
+| deer counted | 6.3 | 5.3 | 3.7 | 1.7 | 3.2 | 0.75 | 0.3 | 0.45 | 1.2 |
+| leaders bitten, Rao | 0.32 | 0.35 | 0.21 | 0.26 | 0.03 | 0.09 | 0 | 0 | 0 |
+| ours | 0.30 | 0.29 | 0.29 | 0.23 | 0.26 | 0.15 | 0.09 | 0.11 | 0.04 |
+
+**Not mended, by the line drawn beforehand:** 2009 to 2016 is bitten 0.104 in the mean (0.10 to 0.11 by seed), over 0.10, for Rao's 0.02. His stop short in 2009 while the winter count still stood at 3.2, and ours fall in step with the deer. A median over plots hides a few bites, so nought there may be a little; 0.26 for 0.03 in 2009 is not that.
+**Told right:** full at 0.4 to 0.5 m, and 2009 to 2016 still too many.
+**What it leans on:** one hill, one kind of tree, figures read by eye; 0.45 is set together with pine eaten half as readily as birch, with 500 pines per ha and with the straight line below it: any of these could take its place. *It is no measure of heather.* Off by default until the growth is mended and Mason and Welch & Scott have judged both.
+Cost: rung 2, 8 runs of 30 s on 2 cores.
+

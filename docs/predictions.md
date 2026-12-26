@@ -3844,3 +3844,9 @@ Cost: rung 2, 12 jobs of 4 to 6 min on 2 cores, three seeds.
 **Read:** half and tenth points against 145's. **Marks:** the answer *holds* if at both the half point stays within 0.3 deer and the tenth within 0.7 of 145's; else 145's hill end is told only as the span of the three.
 **Forecast:** it does not hold for the tenth. Half at 1.0 to 1.2 with 0.05 and 0.5 to 0.6 with 0.2; a tenth at 3.6 to 4.2 and 1.8 to 2.4. Without deer some 450 stems and 180.
 Cost: rung 2, 9 jobs of 1 to 6 min on 2 cores, laptop.
+
+**146 widened before any of it was read** (orch, 1fd10ad8): the other soft number, how much a deer bites. Ours feed in two places a day and may bite a whole day's worth in each. **Runs added:** the hill end, low picking, the same deer, three seeds, at one day's worth in all (`BITES=1`, the engine's `one_day`) and at four (`BITES=4`, `bite` doubled to 214 g); deaths at 0.1. One is what is thought right; four has nothing for it and only bounds.
+**Marks:** as above, half within 0.3 of a deer and a tenth within 0.7 of 145's. The span told covers all five.
+**Forecast:** one day's worth moves it little and not surely upward, since the bite binds on short grass and a hungrier deer turns to twigs: half at 0.7 to 1.0, a tenth at 2.8 to 3.6; four, half at 0.7 to 1.0, a tenth at 2.8 to 3.4. So the deaths decide the span and not the bites.
+*Seen before this was written:* ten years at 2 deer, seed 1: young trees left 0.011 a ha at one and 0.004 at four; twigs 1.4 and 1.2 % of what is eaten.
+Cost: 6 jobs more of 6 min on 2 cores.

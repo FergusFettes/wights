@@ -3853,3 +3853,21 @@ Cost: 6 jobs more of 6 min on 2 cores.
 
 **The one look for a real rate** (26 December, after the forecasts, before any run of 146 was read). Our own notes: uncut seedlings in a clipping trial died at 0.01 to 0.05 a year, and 0.03 to 0.05 faster with every shoot cut (Harmer & Gill 2000); birch under 3 m at Creag Meagaidh, 0 to 0.25 (Tanentzap 2013). One search gave, on the search page alone, browsed young trees at Glen Feshie dying at 0.07 a year for birch, 0.05 for rowan and 0.20 for pine (Kinnaird, unpublished, told in a newsletter of 1998), and in another Cairngorms paper birch at 0.15 with 0.06 for a kind more browsed. **No page was opened:** they are of the Cairngorms, where Glenmore and Abernethy are kept, and our leave for Glen Feshie is one number of deer. So years, sizes and how bitten are not known, and nothing is fitted to them.
 Ours, on the hill at 0.75 of the full pace in full light: 0.025 a year unbitten; bitten by half 0.09, wholly 0.15; at a guess of 0.05, 0.06 and 0.10; at 0.2, 0.15 and 0.25. So birch's and rowan's 0.05 to 0.07 sit with the lower guess or our own, and pine's 0.20 with the higher. If that is so our birch and rowan die too readily and our pine not readily enough, and pine's place as last to go is the part to doubt.
+
+**What happened, 146: on a slow hill half the trees come through at 0.6 to 1.1 deer per km2 and a tenth at 3 to 4, by the deer that stood, over both guesses halved and doubled.** Hill end, low picking, three seeds, middle and range; `out/few-let/every/deaths.md`, `bites.md`.
+
+| | no deer, stems per ha | half at, held | a tenth at, held | half at, stood | a tenth at, stood |
+|---|---|---|---|---|---|
+| as 145, with 0.5 deer run too | 330 | 0.78 (0.70 to 0.92) | 3.0 (2.7 to 3.3) | 0.93 (0.83 to 1.12) | 3.5 (3.1 to 4.0) |
+| deaths 0.05 | 459 | 0.94 (0.81 to 1.10) | 3.1 (2.9 to 3.3) | 1.14 (0.98 to 1.31) | 3.7 (3.5 to 4.1) |
+| deaths 0.2 | 187 | 0.55 (0.50 to 0.58) | 2.4 (2.0 to 2.7) | 0.65 (0.59 to 0.68) | 2.9 (2.3 to 3.2) |
+| one day's worth of bites | 330 | 1.03 (0.92 to 1.11) | 5.1 (4.4 to 6.3) | 1.11 (0.94 to 1.20) | 4.0 (3.6 to 4.4) |
+| four days' worth | 330 | 0.68 (0.65 to 0.72) | 3.0 (2.9 to 3.1) | 0.81 (0.77 to 0.87) | 3.6 (3.4 to 3.8) |
+| *lowland end, 145* | 667 | 1.8 (1.7 to 1.9) | 4.8 (4.4 to 5.3) | 2.2 (2.1 to 2.4) | 5.5 (5.1 to 6.2) |
+
+**Marks,** by deer held as they were set: half within 0.3, met by all four; a tenth within 0.7, met by three and **failed at one day's worth**, by 2.1. So by the rule set down, the hill end is told only as the span.
+**Why that one fails:** there the herd cannot keep itself. Held at 5 and 7 it stood at 4.0 and 4.8 in the mean of the years, and near 2.5 at the end, a quarter dying each year for a tenth or so. The number held is then not the number that ate. *Reading by the deer that stood was settled on after seeing this;* by it all four lie within 0.3 and 0.7.
+**Told right:** four days' worth moves little; more deaths, fewer deer. **Told wrong:** the deaths move the tenth far less than I said (3.1 and 2.4 for 3.6 to 4.2 and 1.8 to 2.4 by deer held), and the bites as much as the deaths do. The half point without the run at 0.5 was right to 0.03 at our own guess, so no straight line misled us there; I had thought it would lie lower.
+**The span is less than the gap between the two ends:** how fast seedlings grow on the hill matters more than either guess.
+**The best argument against it.** (1) *Every seedling here can be found.* A birch of 5 cm loses the same share as one of 1 m, and on the hill end birch stands under 30 cm for some five years or more, where on a real hill heather and snow would hide it. That spares trees just where ours lose most, so real hills may bear more deer than this. (2) The hill end's pace for birch comes in part from a place with sheep inside in some years, so perhaps too slow; nothing judges it. (3) The herd that bites rightly cannot live on this hill above 2 to 3 deer, where 10 are counted: something about its food is still wrong, and the same food decides how much it turns to trees.
+Cost: rung 2, 15 jobs of 1 to 5 min on 2 cores, three seeds.

@@ -346,6 +346,14 @@ rules:
     read: none
     how: with one air for the land it is the old rule to the bit
     numbers: {0.75: 'weight''s power, as the herd''s', 0.25: 'weight''s power, as the herd''s'}
+  two homes a deer:
+    code: [homes.TwoHomes.month]
+    equation: 'on the first of November and of May each deer takes up its other home, no further than APART from the last; the young under two their mother''s; each home drifts in its own half-year alone'
+    status: prior
+    cite: [norwaygps]
+    read: data
+    how: off unless a run calls it; how far apart is bounded by the build animals, how homes move is the one home's drift
+    numbers: {2: years a young deer still follows its mother's homes}
   snow on the ground by day:
     code: [snow.days, snow.month]
     equation: 'days drawn round the month''s mean, 0.77 of one handed to the next; snow''s share of rain falls from all at -1 degree to none at 3; melt 3.51 mm a day per degree over 0'
@@ -668,6 +676,9 @@ tables:
   wolves.PUP_EATS: {status: prior, read: none, cite: [], what: 'a pup''s wants by month, of a grown wolf''s'}
   wolves.WORST: {status: prior, read: none, cite: [], what: 'least fed that deaths are reckoned from'}
   wolves.FOUND: {status: prior, read: none, cite: [], what: 'wolves that make a pack; no kinship or sex told'}
+  homes.APART: {status: adapted, read: data, cite: [norwaygps], what: 'm; a quarter and a half of 79 hinds of the build part have winter and summer middles nearer than this (scripts/norway_seasons.py)'}
+  homes.AUTUMN: {status: prior, read: none, cite: [], what: 'November, counted from 0'}
+  homes.SPRING: {status: prior, read: none, cite: [], what: 'May, counted from 0'}
   snow.SPREAD: {status: adapted, read: secondhand, cite: [wold], what: 'degrees; daily means within a month, central England, by wold'}
   snow.KEEPS: {status: adapted, read: secondhand, cite: [wold], what: 'leaves 0.70 from day to day within a month, by wold'}
   snow.OFF: {status: adapted, read: secondhand, cite: [wold], what: 'degrees off the month''s mean'}

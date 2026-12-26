@@ -4313,3 +4313,23 @@ Fergus's wish, 26 December, by orch 9c0adcf5: with 10 to 30 deer a km2 wolves ta
 Half of no deer's, by deer that stood: 3.2 (3.1 to 3.4) on *low*, 6.7 (5.6 to 7.7) on *high*; birch 1.8 and 2.1, pine 6.4 and never. All dry it was 4.8 and 7.3, of 1,091 and 4,657 stems. On peat deer halve what little there is at 1.7 to 1.9.
 **By its marks** nothing undoes it: 0.04 and 0.07 of the stems stand on peat, and the ends are 2.1 times apart. **Told right:** stems off the peat with no deer, both ends; a little under half of that over all; 1,000 a ha off the peat never on *low*. **Told wrong:** 121 on peat on *high*, for under 30; half at 7.7 off the peat on *high*, for 3 to 6; 1,000 a ha up to 9.4 deer there, for 3 to 7; 0.39 left at 10.
 **As in 157, no number above 5 deer is to be read for pine:** 0.9 of what stands at 10 is pine that our cap keeps from the deer. Birch is not under the cap: 2 deer a km2 leave it a third to under a half, 5 an eighth.
+
+## 161, what happened: two packs of wolves change next to nothing on Arran
+
+**In plain words.** We put two packs of wolves on an Arran full of deer, for 200 years. They ate well, but Arran has room for only two packs by our rule, some ten wolves among 13,000 to 20,000 deer. They took 1 to 4 deer in a hundred a year, and the herd stood at most an eighth lower for it. The wood did the same with wolves as without. In six runs of twelve the wolves died out by chance. On the drier island pine did come back late, over more than a quarter of the land, but it did so without wolves too, and our model is too kind to pine: that return is not to be believed yet.
+
+18 runs on the box, 200 years. Each run beside the same seed without wolves; range over three seeds. Deer, wolves and the share taken are of years 101 to 200, the last two only of years with wolves.
+
+| bog | wolves' need | deer per km2 | of none's | wolves | share of deer taken a year | wolves gone in year | land wooded, year 200 | of none's |
+|---|---|---|---|---|---|---|---|---|
+| drier | none | 33 to 35 | 1 | | | | 0.28 to 0.29 | 1 |
+| drier | least | 31 to 34 | 0.96 to 0.99 | 7 to 10 | 0.010 to 0.015 | 167, never, never | 0.28 to 0.29 | 1.00 to 1.01 |
+| drier | most | 30 to 33 | 0.88 to 1.00 | 9 to 10 | 0.035 to 0.043 | never, 76, never | 0.28 to 0.31 | 1.01 to 1.06 |
+| wetter | none | 43 to 47 | 1 | | | | 0.055 to 0.057 | 1 |
+| wetter | least | 42 to 47 | 0.98 to 1.00 | 10 | 0.011 | 84, never, 29 | 0.054 to 0.057 | 0.99 to 1.01 |
+| wetter | most | 43 to 44 | 0.93 to 1.00 | 8 to 10 | 0.024 to 0.027 | 163, 20, never | 0.056 to 0.057 | 1.00 to 1.02 |
+
+**Marks: neither is met, in any seed.** The lowest herd is 0.88 of none's, for a mark of 0.8; the most wood 1.06, for 1.5. Twice the appetite brings no more wolves: ground to a pack is what binds, as the rule is written. That 200 km2 a pack was not varied here, so this says what follows from it and not that it is right where deer stand this thick.
+**Told right:** the number of wolves; the deer and the take with *least*; wolves gone in one or two seeds of three in each arm; nearly all pine; the wetter bog has a fifth of the drier's stems. **Told wrong:** wooded land under 0.12 in every arm: on the drier bog it is 0.28 to 0.31, wolves or none. The take with *most*, 0.024 to 0.043 for 0.04 to 0.08; its deer stand at the top of what was told or over it. Prime hinds do not die less.
+**The wood on the drier bog** first falls, from 0.05 of the land to 0.01 at year 100 to 120, then doubles and more every 20 years, and 0.99 of its stems are pine, under 30 deer a km2 and more. Our cap lets deer bite no more than 0.4 of the pines in a year whatever their number, so how much of this is real cannot be told until liking is a rate. The two bogs, five times apart in wooded land, matter far more here than the wolves.
+**Labels:** our own tree settings, not weald's preset; seed at the low end; two days' bites; no fear of wolves; the wetter bog has too much on slopes; the deer's number is nobody's count, and Arran's own was not looked at. The two kept wolf papers stay unopened.

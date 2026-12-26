@@ -1,7 +1,7 @@
 """Pine seedlings at Mar Lodge as the deer were shot down (docs/predictions.md 152). The set-up alone is known here; what the seedlings did is shut.
 python scripts/mar_lodge.py cover     data/raw/cover-highland/e301n785.npz: today's cover, this box alone
 scripts/arena.sh scripts/mar_lodge.py run SEED STAGE [WARM [YEARS]]       out/mar-lodge/SEED-STAGE[-bites-N][-pines-N].json; STAGE hill or lowland, weald's slow or quick end of seedlings
-scripts/arena.sh scripts/mar_lodge.py follow SEED STAGE NAME     out/mar-lodge/follow/NAME-SEED.json: FULL=m, bites by height; PINNED=1, each January at the height Rao tells; pines of 10 cm in 2002 followed to 2016 under the deer counted each year (Rao 2017, opened 26 December: build, no judge now)
+scripts/arena.sh scripts/mar_lodge.py follow SEED STAGE NAME     out/mar-lodge/follow/NAME-SEED.json: FULL=m, bites by height; PINNED=1, each January at the height Rao tells; pines of 10 cm in 2002 followed to 2016 (FROM=2009 CM=5 KIND=birch: from another year, height or kind) under the deer counted each year (Rao 2017, opened 26 December: build, no judge now)
 uv run python scripts/mar_lodge.py tell | told NAME ...
 uv run python scripts/mar_lodge.py score PAPER.csv     deer,bitten,cm by year as the paper has them (bitten a share; blank where it tells none), against the judged arm: marks A, B and D
 BITES=1: one day's bites a day; PINES=500: seedlings per ha where they are read; FULL=0.45 and PACED=hold|open: the mends of 153 and 154; CLASS=4: which 0.1 m of height they stand in"""
@@ -103,6 +103,7 @@ def lay(place, seed, stage):
 
 
 def follow(seed, stage, name, warm=10):
+    first, cm, kind = int(os.environ.get("FROM", 2003)), float(os.environ.get("CM", 10)), os.environ.get("KIND", "pine")
     import csv
 
     import jax.numpy as jnp
@@ -113,7 +114,8 @@ def follow(seed, stage, name, warm=10):
 
     t0, seed = time.time(), int(seed)
     a, where, stand = lay(PLACE, seed, stage)
-    pine, tall, deer = a.wood.taxa.index("pine"), a.wood.heights, [float(r["deer"]) for r in csv.DictReader(open(RAO))]
+    count = [8.0, *(float(r["deer"]) for r in csv.DictReader(open(RAO)))]  # from 2002, whose own is not told apart from 2001
+    pine, tall, deer = a.wood.taxa.index(kind), a.wood.heights, count[first - 2002 :]
     a.wood.enter[pine] = 0
     a.wood.full = float(os.environ.get("FULL", 0)) or None
 
@@ -124,7 +126,7 @@ def follow(seed, stage, name, warm=10):
         marked[..., i], marked[..., i + 1] = stand * (1 - up), stand * up
         return marked
 
-    marked, pinned = cohort(10), "PINNED" in os.environ
+    marked, pinned = cohort(cm), "PINNED" in os.environ
     def bitten():
         if not a.wood.full:
             return float(np.asarray(a.took["browse_lost"])[..., pine][where].mean())
@@ -132,7 +134,7 @@ def follow(seed, stage, name, warm=10):
         return float((a.bitten[..., pine, :][where] * n).sum() / n.sum())
 
     start, out = (dict(a.wood.state), dict(a.plants.state)), {}
-    for arm, held in dict(none=[0.0] * (warm + len(deer)), deer=[8.0] * (warm - 1) + deer + deer[-1:]).items():  # a winter's count is what the autumn before left
+    for arm, held in dict(none=[0.0] * (warm + len(deer)), deer=[8.0] * (warm - 1 - (first - 2003)) + count[1 : first - 2002] + deer + deer[-1:]).items():  # a winter's count is what the autumn before left
         a.wood.state, a.plants.state = dict(start[0]), dict(start[1])
         a.wood.state["sdl"] = a.wood.state["sdl"].at[..., pine, :].set(jnp.asarray(marked))
         a.wood.year, a.plants.next, a.culled = 0, None, 0
@@ -141,7 +143,7 @@ def follow(seed, stage, name, warm=10):
         a.herd = Herd(a.plants.land, a.plants.standing(), seed, species=a.body)
         if arm == "deer":
             founders(a.herd, round(1.2 * 8 * a.km2), seed=seed)
-        rows, was = [], 100 * float(tall[:2].mean())
+        rows, was = [], cm
         for y, d in enumerate(held):
             a.living = y >= warm
             stood = a.herd.n / a.km2
@@ -153,7 +155,7 @@ def follow(seed, stage, name, warm=10):
             if a.living:
                 left = np.asarray(a.wood.state["sdl"], float)[..., pine, :].sum(2)[where].sum(0)
                 now = 100 * float(left @ tall / left.sum())
-                rows.append(dict(year=2003 + y - warm, stood=stood, bitten=bitten(), cm=now - was, height=now, left=float(left.sum() / marked[where].sum())))
+                rows.append(dict(year=first + y - warm, stood=stood, bitten=bitten(), cm=now - was, height=now, left=float(left.sum() / marked[where].sum())))
                 was = now
         out[arm] = rows
     (OUT / "follow").mkdir(parents=True, exist_ok=True)

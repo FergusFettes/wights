@@ -3851,8 +3851,8 @@ Cost: rung 2, 9 jobs of 1 to 6 min on 2 cores, laptop.
 *Seen before this was written:* ten years at 2 deer, seed 1: young trees left 0.011 a ha at one and 0.004 at four; twigs 1.4 and 1.2 % of what is eaten.
 Cost: 6 jobs more of 6 min on 2 cores.
 
-**The one look for a real rate** (26 December, after the forecasts, before any run of 146 was read). Our own notes: uncut seedlings in a clipping trial died at 0.01 to 0.05 a year, and 0.03 to 0.05 faster with every shoot cut (Harmer & Gill 2000); birch under 3 m at Creag Meagaidh, 0 to 0.25 (Tanentzap 2013). One search gave, on the search page alone, browsed young trees at Glen Feshie dying at 0.07 a year for birch, 0.05 for rowan and 0.20 for pine (Kinnaird, unpublished, told in a newsletter of 1998), and in another Cairngorms paper birch at 0.15 with 0.06 for a kind more browsed. **No page was opened:** they are of the Cairngorms, where Glenmore and Abernethy are kept, and our leave for Glen Feshie is one number of deer. So years, sizes and how bitten are not known, and nothing is fitted to them.
-Ours, on the hill at 0.75 of the full pace in full light: 0.025 a year unbitten; bitten by half 0.09, wholly 0.15; at a guess of 0.05, 0.06 and 0.10; at 0.2, 0.15 and 0.25. So birch's and rowan's 0.05 to 0.07 sit with the lower guess or our own, and pine's 0.20 with the higher. If that is so our birch and rowan die too readily and our pine not readily enough, and pine's place as last to go is the part to doubt.
+**The one look for a real rate** (26 December, after the forecasts, before any run of 146 was read). Our own notes: uncut seedlings in a clipping trial died at 0.01 to 0.05 a year, and 0.03 to 0.05 faster with every shoot cut (Harmer & Gill 2000); birch under 3 m at Creag Meagaidh, 0 to 0.25 (Tanentzap 2013). One search was made. **What it showed is struck** by orch (2fda9d83): it was of a place shut to us for deer and trees; no page was opened, and nothing of it is used anywhere. That place can judge no seedling deaths for us.
+So the rate rests on those two alone. Ours, on the hill at 0.75 of the full pace in full light: 0.025 a year unbitten; bitten by half 0.09, wholly 0.15; at a guess of 0.05, 0.06 and 0.10; at 0.2, 0.15 and 0.25.
 
 **What happened, 146: on a slow hill half the trees come through at 0.6 to 1.1 deer per km2 and a tenth at 3 to 4, by the deer that stood, over both guesses halved and doubled.** Hill end, low picking, three seeds, middle and range; `out/few-let/every/deaths.md`, `bites.md`.
 
@@ -3871,3 +3871,12 @@ Ours, on the hill at 0.75 of the full pace in full light: 0.025 a year unbitten;
 **The span is less than the gap between the two ends:** how fast seedlings grow on the hill matters more than either guess.
 **The best argument against it.** (1) *Every seedling here can be found.* A birch of 5 cm loses the same share as one of 1 m, and on the hill end birch stands under 30 cm for some five years or more, where on a real hill heather and snow would hide it. That spares trees just where ours lose most, so real hills may bear more deer than this. (2) The hill end's pace for birch comes in part from a place with sheep inside in some years, so perhaps too slow; nothing judges it. (3) The herd that bites rightly cannot live on this hill above 2 to 3 deer, where 10 are counted: something about its food is still wrong, and the same food decides how much it turns to trees.
 Cost: rung 2, 15 jobs of 1 to 5 min on 2 cores, three seeds.
+
+**Ruled by orch, 26 December (2fda9d83):** deer that stood is the measure from now on, and the mark as set is recorded as missed. 146 stays open, told as *about 1, with bites and deaths guessed*.
+
+## 147. If heather hides the smallest seedlings, how many deer does the hill bear? (forecast)
+
+Orch, 26 December (2fda9d83), from the first argument against 146. **The arm:** no seedling under 0.3 m is found: it is not on offer, not bitten, not killed by deer (`HIDDEN=0.3`). **It is an end and not a rule:** real heather hides some, and on grass or in the open none. Hill end, low picking, deaths 0.1, two days' bites, deer at 0, 0.5, 1, 2, 3.5, 5 and 7, three seeds.
+**Read, by deer that stood:** half and tenth points beside 145's 0.9 and 3.5. **Mark:** the argument *holds* if half rises by 0.3 deer or more at every seed.
+**Forecast:** it holds, by little: half at 1.2 to 1.5, a tenth at 4.0 to 4.8. A birch spends 0.3 of its 1.3 m hidden, so a quarter of its bitten years go; but what is hidden is not on offer either, so the bites fall on fewer.
+Cost: rung 2, 3 jobs of 5 min on 2 cores.

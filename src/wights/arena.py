@@ -96,7 +96,7 @@ class Wood:
             from weald.processes import rates
 
             self.staged, edges = np.array([t in rates.SEEDLING_YEARS for t in self.taxa]), np.array(rates.SEEDLING_EDGES)
-            self.heights = (edges[1:] + edges[:-1]) / 2
+            self.heights, self.hidden = (edges[1:] + edges[:-1]) / 2, 0.0  # hidden: m, under which no deer finds a seedling
             self.state["sdl"] = jnp.zeros((*grid.shape, len(classes), len(self.taxa), len(self.heights)), "f4")
 
     def seedlings(self):
@@ -110,7 +110,8 @@ class Wood:
         if self.staged.any():  # those held back by the year are not thinned again on the way in
             self.ground.now["est_scale"] = np.where(self.staged, 1.0, self.ground.now["est_scale"]).astype("f4")
             by = (*each, len(self.heights))
-            self.ground.now |= {to: np.broadcast_to(self.ground.now[of][..., None], by) for to, of in (("seedling_bitten", "browse_lost"), ("seedling_killed", "browsed"))}
+            seen = (self.heights > self.hidden).astype("f4")
+            self.ground.now |= {to: np.broadcast_to(self.ground.now[of][..., None] * seen, by) for to, of in (("seedling_bitten", "browse_lost"), ("seedling_killed", "browsed"))}
         self.state, raw, _ = self.runner.run(range(self.year, self.year + 1), seed=self.seed, state=self.state)
         self.year += 1
         return np.asarray(raw[0][..., self.raw["recruits"]].sum(2, dtype=float)) / self.ha
@@ -256,7 +257,7 @@ class Arena:
         self.stems = self.wood.young()
         self.offer = browse.offer(*self.stems, np.where(self.wood.staged, 0.0, seedlings))
         if self.wood.staged.any():
-            self.offer = self.offer + browse.seedlings_offer(self.wood.seedlings(), self.wood.heights)
+            self.offer = self.offer + browse.seedlings_offer(self.wood.seedlings() * (self.wood.heights > self.wood.hidden), self.wood.heights)
         self.plants.lay(*self.wood.shade(), self.offer.sum(-1))
         self.eaten = np.zeros(self.dry.shape)
 

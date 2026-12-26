@@ -36,6 +36,16 @@ def test_bites_hold_them():
     assert np.allclose(tall(shut)[some], 0.05)  # held, not shortened
 
 
+def test_the_hidden_are_let_be():
+    """Wholly bitten above 0.3 m: they come up to there as if no deer were, and stop where that year leaves them."""
+    a = Arena("rannoch", 1, seedlings="lowland")
+    a.wood.hidden = 0.3
+    for _ in range(8):
+        came = a.wood.live(browse.effect(np.full((*a.dry.shape, len(a.wood.taxa)), 1.0)))
+    s = a.wood.seedlings()[a.dry].sum((0, 1))
+    assert s[:4].min() > 0 and s[8:].sum() == 0 and came.sum() == 0  # the last hidden year may carry one 0.43 m
+
+
 def test_quicker_in_the_lowland():
     a, hill = grown("hill", 0.0)
     _, low = grown("lowland", 0.0)

@@ -4,7 +4,8 @@ uv run python scripts/few_let_trees.py tell                                  out
 PACE=9 (139): years from seed to 1.3 m where nothing bites, 6 unless given; to out/few-let/pace-9, and the last of 9, 12 and 18 makes out/few-let/paces.md; `paces` tells it again
 STAGE=hill or lowland (143): weald's own seedlings of every kind (145), WEALD=425a46a...; to out/few-let/every/hill; at WEALD=664967d (143) birch, pine and rowan alone, to out/few-let/hill; `stages` tells both
 DEATHS=0.05 beside STAGE (146): deaths a year of seedlings for each share of their pace lost, 0.1 unless given; `deaths` tells them
-BITES=1 or 4 beside STAGE (146): days' worth a deer may bite in a day, 2 unless given; `bites` tells them"""
+BITES=1 or 4 beside STAGE (146): days' worth a deer may bite in a day, 2 unless given; `bites` tells them
+HIDDEN=0.3 beside STAGE (147): no seedling under so many m is found by a deer; `hidden` tells it"""
 
 import json
 import os
@@ -23,7 +24,7 @@ home = lambda pace: BASE if pace == 6 else BASE / f"pace-{pace:g}"  # noqa: E731
 EVERY = BASE if os.environ.get("WEALD", "").startswith("664967d") else BASE / "every"
 DEATHS = os.environ.get("DEATHS")
 BITES = {None: {}, "1": dict(one_day=1), "4": dict(bite=214.0)}[os.environ.get("BITES")]
-OUT = EVERY / (STAGE + (f"-deaths-{DEATHS}" if DEATHS else "") + (f"-bites-{os.environ['BITES']}" if BITES else "")) if STAGE else home(PACE)
+OUT = EVERY / (STAGE + (f"-deaths-{DEATHS}" if DEATHS else "") + (f"-bites-{os.environ['BITES']}" if BITES else "") + (f"-hidden-{os.environ['HIDDEN']}" if "HIDDEN" in os.environ else "")) if STAGE else home(PACE)
 DEER, SEEDS, PICKS = (0, 1, 2, 3.5, 5, 7, 10), (1, 2, 3), ("low", "high")
 
 
@@ -39,6 +40,7 @@ def run(seed, picks, years=100, *deer):
     t0 = time.time()
     a, where = open_hill.open_hill("rannoch", int(seed), picks, STAGE)
     a.body = a.body._replace(**BITES)
+    a.wood.hidden = float(os.environ.get("HIDDEN", 0))
     start, runs = (dict(a.wood.state), dict(a.plants.state)), {}
     for d in map(float, deer or DEER):
         r = runs[f"{d:g}"] = open_hill.one(a, where, start, d, 0, 0.0, int(years))
@@ -94,6 +96,7 @@ def stages():
 def deaths(names=("hill-deaths-0.05", "hill-deaths-0.1", "hill-deaths-0.2"), file="deaths.md"):
     """The hill end at three rates of seedling death, or of bites, low picking: the deer at which half and a tenth come through, with and without the run at half a deer; and the deer that stood."""
     say = lambda v, n: f"{np.mean(v):.{n}f} ({np.min(v):.{n}f} to {np.max(v):.{n}f})"  # noqa: E731
+    crossing = lambda x, v, share: float(np.interp(-share, -np.minimum.accumulate(v[np.argsort(x)]), np.sort(x)))  # noqa: E731
     levels, out = (0, 0.5, *DEER[1:-1]), []
     for rate in names:
         runs = [json.loads((EVERY / rate / f"{s}-low.json").read_text())["runs"] for s in SEEDS]
@@ -102,9 +105,11 @@ def deaths(names=("hill-deaths-0.05", "hill-deaths-0.1", "hill-deaths-0.2"), fil
         n = np.array([[sum(r[f"{d:g}"]["rows"][-1]["tall"]) for d in levels] for r in runs])
         left = n / n[:, :1]
         at = lambda share, on: [np.interp(-share, -np.minimum.accumulate(v[on]), np.array(levels)[on]) for v in left]  # noqa: B023, E731
+        x = np.array([[np.mean([y["deer"] for y in r[f"{d:g}"]["rows"]]) for d in levels] for r in runs])
+        stood = [[crossing(a, b, share) for a, b in zip(x, left, strict=True)] for share in (0.5, 0.1)]
         every, whole = np.arange(len(levels)), np.delete(np.arange(len(levels)), 1)
-        out.append(f"| {rate} | {say(n[:, 0], 0)} | " + " | ".join(say(v, 3) for v in left[:, 1:].T) + f" | {say(at(0.5, every), 2)} | {say(at(0.5, whole), 2)} | {say(at(0.1, every), 1)} | " + ", ".join(f"{np.mean([r[f'{d:g}']['rows'][-1]['deer'] for r in runs]):.1f}" for d in levels[1:]) + " |")
-    head = ["| run | no deer | " + " | ".join(f"of it at {d:g}" for d in levels[1:]) + " | half at | half at, without the run at 0.5 | a tenth at | stood |", "|" + "---|" * (len(levels) + 5)]
+        out.append(f"| {rate} | {say(n[:, 0], 0)} | " + " | ".join(say(v, 3) for v in left[:, 1:].T) + f" | {say(at(0.5, every), 2)} | {say(at(0.5, whole), 2)} | {say(at(0.1, every), 1)} | " + ", ".join(f"{v:.1f}" for v in x.mean(0)[1:]) + f" | {say(stood[0], 2)} | {say(stood[1], 1)} |")
+    head = ["| run | no deer | " + " | ".join(f"of it at {d:g}" for d in levels[1:]) + " | half at | half at, without the run at 0.5 | a tenth at | stood, mean of the years | half at, by deer that stood | a tenth at, by deer that stood |", "|" + "---|" * (len(levels) + 7)]
     (EVERY / file).write_text("\n".join(head + out) + "\n")
     print("\n".join(head + out), flush=True)
 
@@ -175,4 +180,4 @@ def draw(tall, levels, years):
 
 
 if __name__ == "__main__":
-    {"run": run, "tell": tell, "paces": paces, "stages": stages, "deaths": deaths, "bites": lambda: deaths(("hill-bites-1", "hill-deaths-0.1", "hill-bites-4"), "bites.md")}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "tell": tell, "paces": paces, "stages": stages, "deaths": deaths, "bites": lambda: deaths(("hill-bites-1", "hill-deaths-0.1", "hill-bites-4"), "bites.md"), "hidden": lambda: deaths(("hill-deaths-0.1", "hill-hidden-0.3"), "hidden.md")}[sys.argv[1]](*sys.argv[2:])

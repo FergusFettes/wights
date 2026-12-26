@@ -4127,3 +4127,12 @@ Orch's order, by palimpsest-sim (e9d6244d), who runs the same. Until now our tre
 Grazing opens the ground, so deer both bite seedlings and let more in. *A doubt, orch's:* the slow growth of the hill end was measured among turf, so a part of the hold may be counted twice; it touches how many come, not how fast they grow.
 **Mar Lodge is not touched:** its marked pines are set, not seeded.
 **Rannoch's number, both mends, both paces, three seeds, with the hold beside without. Forecast:** a third to a half fewer stems without deer; half and a tenth at the same deer within 0.3 and 1, for the hold takes the same share at every number of deer, a little less where they graze hard. If the number moves more than that, grazing opens the ground more than I think, and that is said.
+
+**154 and 155, Rannoch held** (orch 7e077fc8, 26 December): weald's trees enter at a flat 3.6 a ha a year whatever seed lands, where fields near a wood give tens to thousands. With many more seedlings the bites are shared out, so every deer number so far, 138 to 155, may move a lot; none is quoted. The runs still waiting were taken out of the queue; those that ended are told only beside the next. Mason 2024 and Welch & Scott 2019 stay shut until the new entry is in. Rao's marked pines are set by count, so the bites go on.
+
+## 156. Is it the height, or is pine liked less? (forecast)
+
+Orch asked it with 152. 153's rule, found less when small, hits Rao's 0.27 for 2003 to 2008 and leaves 0.10 for 0.02 in 2009 to 2016. A second rule can hit the same 0.27: pine seedlings taken less at any height (`Wood.liked`), for a wood floor of heather is better winter food than a pine's needles. The two part afterwards: Rao's pines rise from 15 to 50 cm, so by height they are found more and more as the deer fall, and by liking they are not.
+**Run:** as 153, pines set each January at the height Rao tells, seed 1; `liked` 0.15, 0.25 and 0.4 with height off, then the one nearest 0.27 at three seeds; and one middle pair, full 0.3 m with the liking that gives 0.27.
+**Mark:** the rule with the smaller mean gap in 2009 to 2016 is the better one, if by more than the spread of the seeds, and it goes to the judges as the working case with the other beside it. Rao is one hill and both have one number set on it: this chooses between them, it proves neither.
+**Forecast:** liked about 0.25; 2009 to 2016 at 0.05 to 0.07 by liking for 0.10 by height, so liking wins; still not Rao's 0.02, and 2009, 0.03 at 3.2 deer, is met by neither.

@@ -1,7 +1,7 @@
 """Pine seedlings at Mar Lodge as the deer were shot down (docs/predictions.md 152). The set-up alone is known here; what the seedlings did is shut.
 python scripts/mar_lodge.py cover     data/raw/cover-highland/e301n785.npz: today's cover, this box alone
 scripts/arena.sh scripts/mar_lodge.py run SEED STAGE [WARM [YEARS]]       out/mar-lodge/SEED-STAGE[-bites-N][-pines-N].json; STAGE hill or lowland, weald's slow or quick end of seedlings
-scripts/arena.sh scripts/mar_lodge.py follow SEED STAGE NAME     out/mar-lodge/follow/NAME-SEED.json: FULL=m, bites by height; PINNED=1, each January at the height Rao tells; pines of 10 cm in 2002 followed to 2016 (FROM=2009 CM=5 KIND=birch: from another year, height or kind) under the deer counted each year (Rao 2017, opened 26 December: build, no judge now)
+scripts/arena.sh scripts/mar_lodge.py follow SEED STAGE NAME     out/mar-lodge/follow/NAME-SEED.json: FULL=m, bites by height; LIKED=0.3 beside FULL, pine seedlings taken less at every height; PINNED=1, each January at the height Rao tells; pines of 10 cm in 2002 followed to 2016 (FROM=2009 CM=5 KIND=birch: from another year, height or kind) under the deer counted each year (Rao 2017, opened 26 December: build, no judge now)
 uv run python scripts/mar_lodge.py tell | told NAME ...
 uv run python scripts/mar_lodge.py score PAPER.csv     deer,bitten,cm by year as the paper has them (bitten a share; blank where it tells none), against the judged arm: marks A, B and D
 BITES=1: one day's bites a day; PINES=500: seedlings per ha where they are read; FULL=0.45 and PACED=hold|open: the mends of 153 and 154; CLASS=4: which 0.1 m of height they stand in"""
@@ -118,6 +118,7 @@ def follow(seed, stage, name, warm=10):
     pine, tall, deer = a.wood.taxa.index(kind), a.wood.heights, count[first - 2002 :]
     a.wood.enter[pine] = 0
     a.wood.full = float(os.environ.get("FULL", 0)) or None
+    a.wood.liked[pine] = float(os.environ.get("LIKED", 1))
 
     def cohort(cm):  # split between the two classes either side
         i = int(np.clip(cm / 10 - 0.5, 0, len(tall) - 2))

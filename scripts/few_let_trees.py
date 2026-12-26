@@ -1,7 +1,8 @@
 """How few deer let trees back on the open hill without a fence: Rannoch under today's cover (docs/predictions.md 138).
 scripts/arena.sh scripts/few_let_trees.py run SEED PICKS [YEARS] [DEER ...]   to out/few-let/SEED-PICKS.json; the last of the six to end makes the table and the picture
 uv run python scripts/few_let_trees.py tell                                  out/few-let/table.md and few-let.png
-PACE=9 (139): years from seed to 1.3 m where nothing bites, 6 unless given; to out/few-let/pace-9, and the last of 9, 12 and 18 makes out/few-let/paces.md; `paces` tells it again"""
+PACE=9 (139): years from seed to 1.3 m where nothing bites, 6 unless given; to out/few-let/pace-9, and the last of 9, 12 and 18 makes out/few-let/paces.md; `paces` tells it again
+STAGE=hill or lowland (143): weald's own seedlings of birch, pine and rowan, WEALD=664967d...; the other kinds keep 12 years at the hill end and 6 at the lowland; to out/few-let/hill; `stages` tells both"""
 
 import json
 import os
@@ -14,9 +15,10 @@ os.environ["COVER"] = "today"
 import open_hill
 
 BASE = open_hill.OUT.parent / "few-let"
-PACE, PACES = float(os.environ.get("PACE", 6)), (6, 9, 12, 18)
+STAGE = os.environ.get("STAGE")
+PACE, PACES = float(os.environ.get("PACE", 12 if STAGE == "hill" else 6)), (6, 9, 12, 18)
 home = lambda pace: BASE if pace == 6 else BASE / f"pace-{pace:g}"  # noqa: E731
-OUT = home(PACE)
+OUT = BASE / STAGE if STAGE else home(PACE)
 DEER, SEEDS, PICKS = (0, 1, 2, 3.5, 5, 7, 10), (1, 2, 3), ("low", "high")
 
 
@@ -26,14 +28,16 @@ def run(seed, picks, years=100, *deer):
     browse.SEEDLING_YEARS = PACE  # read anew at every use, by browse.effect and by the arena's seedlings
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    a, where = open_hill.open_hill("rannoch", int(seed), picks)
+    a, where = open_hill.open_hill("rannoch", int(seed), picks, STAGE)
     start, runs = (dict(a.wood.state), dict(a.plants.state)), {}
     for d in map(float, deer or DEER):
         r = runs[f"{d:g}"] = open_hill.one(a, where, start, d, 0, 0.0, int(years))
         print(f"{seed} {picks}, held at {d:g}: {sum(r['rows'][-1]['tall']) if r['rows'] else -1:.1f} per ha past 2 m, stood {r['rows'][-1]['deer'] if r['rows'] else -1:.1f}, {time.time() - t0:.0f} s", flush=True)
     part = OUT / f".{seed}-{picks}.part"
-    part.write_text(json.dumps(dict(taxa=a.wood.taxa, versions=a.head["versions"], pace=PACE, open=int(where.sum()), runs=runs)))
+    part.write_text(json.dumps(dict(taxa=a.wood.taxa, versions=a.head["versions"], pace=PACE, stage=STAGE, lived_by=os.environ.get("WEALD"), open=int(where.sum()), runs=runs)))
     part.rename(OUT / f"{seed}-{picks}.json")
+    if STAGE:
+        return
     if PACE != 6:
         if all((home(y) / f"{s}-low.json").exists() for y in PACES for s in SEEDS):
             paces()
@@ -54,6 +58,26 @@ def paces():
         at = lambda share: [np.interp(-share, -np.minimum.accumulate(v), DEER) for v in left]  # noqa: B023, E731
         out.append(f"| {y} | {say(n[:, 0], 0)} | " + " | ".join(say(v, 3) for v in left[:, 1:].T) + f" | {say(at(0.5), 1)} | {say(at(0.1), 1)} |")
     (BASE / "paces.md").write_text("\n".join(out) + "\n")
+    print("\n".join(out), flush=True)
+
+
+def stages():
+    """Both ends of weald's seedlings: the deer at which half and a tenth come through, of all trees and of each kind that matters, each seed against its own run without deer."""
+    say = lambda v, n: f"{np.mean(v):.{n}f} ({np.min(v):.{n}f} to {np.max(v):.{n}f})"  # noqa: E731
+    levels = [f"{d:g}" for d in DEER]
+    out = ["Three seeds, mean and range; stems past 2 m per ha of open ground after 100 years, deer held per km2 each autumn.", "",
+           "| seedlings | picks | kind | no deer, 50 years | no deer | " + " | ".join(f"of it at {d}" for d in levels[1:]) + " | half come through at | a tenth at |", "|" + "---|" * 13]
+    for end in ("hill", "lowland"):
+        for p in PICKS:
+            got = [json.loads((BASE / end / f"{s}-{p}.json").read_text()) for s in SEEDS]
+            taxa = got[0]["taxa"]
+            for kind in ("all", "pine", "birch", "rowan", "others"):
+                on = [i for i, t in enumerate(taxa) if kind == "all" or t == kind or (kind == "others" and t not in ("pine", "birch", "rowan"))]
+                n = np.array([[[np.array(g["runs"][d]["rows"][k]["tall"])[on].sum() for d in levels] for g in got] for k in (4, -1)])
+                left = n[1] / np.maximum(n[1][:, :1], 1e-9)
+                at = lambda share: [np.interp(-share, -np.minimum.accumulate(v), DEER) for v in left]  # noqa: B023, E731
+                out.append(f"| {end} | {p} | {kind} | {say(n[0][:, 0], 0)} | {say(n[1][:, 0], 0)} | " + " | ".join(say(v, 3) for v in left[:, 1:].T) + f" | {say(at(0.5), 1)} | {say(at(0.1), 1)} |")
+    (BASE / "stages.md").write_text("\n".join(out) + "\n")
     print("\n".join(out), flush=True)
 
 
@@ -123,4 +147,4 @@ def draw(tall, levels, years):
 
 
 if __name__ == "__main__":
-    {"run": run, "tell": tell, "paces": paces}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "tell": tell, "paces": paces, "stages": stages}[sys.argv[1]](*sys.argv[2:])

@@ -26,11 +26,11 @@ if TODAY:
 WARM, OCTOBER, MARCH, BROWSE = 10, 9, 2, 4
 
 
-def open_hill(place, seed, picks):
+def open_hill(place, seed, picks, seedlings=None):
     from wights.arena import Arena
     from wights.standin import Supply
 
-    a = Arena(place, seed, browsing=picks, supply=Supply(thick=1.0))
+    a = Arena(place, seed, browsing=picks, supply=Supply(thick=1.0), seedlings=seedlings)
     warm = a.plants.tas.mean(-1)
     low = a.dry & (warm >= np.median(warm[a.dry]))
     kept = np.zeros(a.dry.shape, bool)

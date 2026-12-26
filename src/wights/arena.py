@@ -51,6 +51,10 @@ def _under(z, head: str) -> dict:
     return {k.removeprefix(head + "/"): z[k] for k in z if k.startswith(head + "/")}
 
 
+# A weald that lives the older one's woods to the last bit while its new parts are off (scripts/same_wood.py)
+SAME = {"664967d8479763eef5062e3574dc3903977345cb": "9c55802d724333d965b1f9464165d7da566a3346"}
+
+
 class Ground:
     """weald's Ground from a kept place: every year its usual one, with what browsers took of the trees."""
 
@@ -72,7 +76,8 @@ class Ground:
 class Wood:
     """The trees, a year at a time."""
 
-    def __init__(self, z, head, grid, classes, fields):
+    def __init__(self, z, head, grid, classes, fields, stage=None):
+        """stage: weald's seedlings of birch, pine and rowan, year by year to 1.3 m, at its "hill" or its "lowland" end; None for none."""
         from weald.core.model import RAW
         from weald.run import recipe
         from weald.run.runner import make
@@ -80,17 +85,32 @@ class Wood:
         self.raw = {k: i for i, k in enumerate(RAW)}
         self.ground, self.seed, self.year = Ground(grid, classes, fields | {"seed_in": z["seed_in"]}), head["seed"], 0
         self.runner = make(recipe.load("forclim-like"), self.ground, dtype="float32", observe="stand", seed_rain=0.0, chunk=1, dispersal="two_dt", support_m=REACH, disturbance="reset",
-                           n_bins=10, bin_move="mean", wet_rule="limits", **CROWNS[head["rules"].get("crowns", "today")])
+                           n_bins=10, bin_move="mean", wet_rule="limits", **CROWNS[head["rules"].get("crowns", "today")], **(dict(seedling_stage=True, seedling_end=stage) if stage else {}))
         cfg = {k: str(getattr(self.runner.model.cfg, k, None)) for k in head["rules"]}
         if odd := {k: (v, cfg[k]) for k, v in head["rules"].items() if cfg[k] != v}:
             raise ValueError(f"weald here has other rules than grew this wood: {odd}")
         self.taxa, self.ha = list(self.runner.lib.names), grid.cell_m**2 / 1e4
         self.state = {k: jnp.asarray(v) for k, v in _under(z, "trees").items()}
+        self.staged = np.zeros(len(self.taxa), bool)
+        if stage:
+            from weald.processes import rates
+
+            self.staged, edges = np.array([t in rates.SEEDLING_YEARS for t in self.taxa]), np.array(rates.SEEDLING_EDGES)
+            self.heights = (edges[1:] + edges[:-1]) / 2
+            self.state["sdl"] = jnp.zeros((*grid.shape, len(classes), len(self.taxa), len(self.heights)), "f4")
+
+    def seedlings(self):
+        """Seedlings per ha of cell by tree and height class, where weald grows them by the year; else None."""
+        return np.asarray(self.state["sdl"], float).sum(2) / self.ha if self.staged.any() else None
 
     def live(self, took):
         """One year; took: browse.effect(), by cell and tree. Returns the young that came through, per ha of cell by tree."""
         each = (*self.ground.grid.shape, len(self.ground.classes), len(self.taxa))
         self.ground.now |= {k: np.broadcast_to(v[:, :, None], each).astype("f4") for k, v in took.items()}
+        if self.staged.any():  # those held back by the year are not thinned again on the way in
+            self.ground.now["est_scale"] = np.where(self.staged, 1.0, self.ground.now["est_scale"]).astype("f4")
+            by = (*each, len(self.heights))
+            self.ground.now |= {to: np.broadcast_to(self.ground.now[of][..., None], by) for to, of in (("seedling_bitten", "browse_lost"), ("seedling_killed", "browsed"))}
         self.state, raw, _ = self.runner.run(range(self.year, self.year + 1), seed=self.seed, state=self.state)
         self.year += 1
         return np.asarray(raw[0][..., self.raw["recruits"]].sum(2, dtype=float)) / self.ha
@@ -204,8 +224,9 @@ class Plants(WealdPlants):
 class Arena:
     """A place, its wood, its plants and a herd. `year()` or `month()` live them together; or take `plants` and `herd` and write the loop yourself, with the wood standing still."""
 
-    def __init__(self, place, seed=1, browsing="low", wood=True, supply=None, body=None):
+    def __init__(self, place, seed=1, browsing="low", wood=True, supply=None, body=None, seedlings=None):
         """browsing: which of the two studies says what deer pick among young trees. wood: False holds the trees as they stand, so nothing the deer do reaches them."""
+        # seedlings: None, or weald's stage at its "hill" or "lowland" end
         from weald.ground.contract import Grid, SiteClass
 
         path = HOME / f"{place}-{seed}-ground.npz"
@@ -215,12 +236,12 @@ class Arena:
         z = np.load(path)
         self.head = head = json.loads(str(z["head"]))
         have = json.loads(distribution("weald").read_text("direct_url.json") or "{}").get("vcs_info", {}).get("commit_id", "unknown")
-        if have != head["versions"]["weald"]:
+        if have != head["versions"]["weald"] and SAME.get(have) != head["versions"]["weald"]:
             raise ValueError(f"{place} was grown by weald {head['versions']['weald']} and this is {have}: run with that one, or grow the place again")
         self.name, self.seed, self.browsing, self.living = place, seed, browsing, wood
         fields = _under(z, "now")
         grid, classes = Grid(*z["land"].shape, head["cell"], land=z["land"]), tuple(SiteClass(**c) for c in head["classes"])
-        self.wood = Wood(z, head, grid, classes, dict(fields))
+        self.wood = Wood(z, head, grid, classes, dict(fields), seedlings)
         self.plants = Plants(z, head, grid, classes, dict(fields), seed, replace(supply or Supply(), chill=0.0))
         self.dry, self.km2 = z["dry"], float(z["dry"].sum()) * head["cell"] ** 2 / 1e6
         self.choice = np.array([EATERS[browsing][t] for t in self.wood.taxa])
@@ -233,7 +254,9 @@ class Arena:
         """The first of January: what the trees shade and offer this year."""
         seedlings = browse.SEEDLING_YEARS * self.came / np.maximum(self.let, 1e-12)
         self.stems = self.wood.young()
-        self.offer = browse.offer(*self.stems, seedlings)
+        self.offer = browse.offer(*self.stems, np.where(self.wood.staged, 0.0, seedlings))
+        if self.wood.staged.any():
+            self.offer = self.offer + browse.seedlings_offer(self.wood.seedlings(), self.wood.heights)
         self.plants.lay(*self.wood.shade(), self.offer.sum(-1))
         self.eaten = np.zeros(self.dry.shape)
 

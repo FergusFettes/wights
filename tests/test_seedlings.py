@@ -1,4 +1,4 @@
-"""Weald's seedlings under our bites. Needs Rannoch's ground and WEALD=003aec8...: WEALD=... scripts/arena.sh -m pytest tests/test_seedlings.py"""
+"""Weald's seedlings under our bites. Needs Rannoch's ground and WEALD=425a46a...: WEALD=... scripts/arena.sh -m pytest tests/test_seedlings.py"""
 
 import json
 from importlib.metadata import distribution
@@ -27,12 +27,13 @@ def test_bites_hold_them():
     held, few = grown("hill", 0.6)
     shut, zero = grown("hill", 1.0)
     on = free.wood.staged
-    assert {t for t, s in zip(free.wood.taxa, on, strict=True) if s} == {"birch", "pine", "rowan"}
+    assert on.all()  # every kind waits
     assert zero[:, on].sum() == 0  # wholly bitten, none gets out
     assert none[:, on].sum() > few[:, on].sum()
     tall = lambda a: (a.wood.seedlings()[a.dry].mean(0)[on] * a.wood.heights).sum(-1) / a.wood.seedlings()[a.dry].mean(0)[on].sum(-1)  # noqa: E731
-    assert (tall(free) > tall(held)).all() and (tall(held) > tall(shut)).all()
-    assert np.allclose(tall(shut), 0.05)  # held, not shortened
+    some = shut.wood.seedlings()[shut.dry].mean(0)[on].sum(-1) > 0
+    assert (tall(free) > tall(held))[some].all() and (tall(held) > tall(shut))[some].all()
+    assert np.allclose(tall(shut)[some], 0.05)  # held, not shortened
 
 
 def test_quicker_in_the_lowland():

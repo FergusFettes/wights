@@ -52,7 +52,7 @@ def _under(z, head: str) -> dict:
 
 
 # A weald that lives the older one's woods to the last bit while its new parts are off (scripts/same_wood.py)
-SAME = {"664967d8479763eef5062e3574dc3903977345cb": "9c55802d724333d965b1f9464165d7da566a3346"}
+SAME = {"425a46ace20c67dbc14cc01751d2f89a33ac6358": "9c55802d724333d965b1f9464165d7da566a3346"}
 
 
 class Ground:
@@ -77,7 +77,7 @@ class Wood:
     """The trees, a year at a time."""
 
     def __init__(self, z, head, grid, classes, fields, stage=None):
-        """stage: weald's seedlings of birch, pine and rowan, year by year to 1.3 m, at its "hill" or its "lowland" end; None for none."""
+        """stage: weald's seedlings, year by year to 1.3 m, at its "hill" or its "lowland" end; None for none."""
         from weald.core.model import RAW
         from weald.run import recipe
         from weald.run.runner import make

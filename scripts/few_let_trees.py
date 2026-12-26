@@ -2,7 +2,7 @@
 scripts/arena.sh scripts/few_let_trees.py run SEED PICKS [YEARS] [DEER ...]   to out/few-let/SEED-PICKS.json; the last of the six to end makes the table and the picture
 uv run python scripts/few_let_trees.py tell                                  out/few-let/table.md and few-let.png
 PACE=9 (139): years from seed to 1.3 m where nothing bites, 6 unless given; to out/few-let/pace-9, and the last of 9, 12 and 18 makes out/few-let/paces.md; `paces` tells it again
-STAGE=hill or lowland (143): weald's own seedlings of birch, pine and rowan, WEALD=664967d...; the other kinds keep 12 years at the hill end and 6 at the lowland; to out/few-let/hill; `stages` tells both"""
+STAGE=hill or lowland (143): weald's own seedlings of every kind (145), WEALD=425a46a...; to out/few-let/every/hill; at WEALD=664967d (143) birch, pine and rowan alone, to out/few-let/hill; `stages` tells both"""
 
 import json
 import os
@@ -18,7 +18,8 @@ BASE = open_hill.OUT.parent / "few-let"
 STAGE = os.environ.get("STAGE")
 PACE, PACES = float(os.environ.get("PACE", 12 if STAGE == "hill" else 6)), (6, 9, 12, 18)
 home = lambda pace: BASE if pace == 6 else BASE / f"pace-{pace:g}"  # noqa: E731
-OUT = BASE / STAGE if STAGE else home(PACE)
+EVERY = BASE if os.environ.get("WEALD", "").startswith("664967d") else BASE / "every"
+OUT = EVERY / STAGE if STAGE else home(PACE)
 DEER, SEEDS, PICKS = (0, 1, 2, 3.5, 5, 7, 10), (1, 2, 3), ("low", "high")
 
 
@@ -69,15 +70,15 @@ def stages():
            "| seedlings | picks | kind | no deer, 50 years | no deer | " + " | ".join(f"of it at {d}" for d in levels[1:]) + " | half come through at | a tenth at |", "|" + "---|" * 13]
     for end in ("hill", "lowland"):
         for p in PICKS:
-            got = [json.loads((BASE / end / f"{s}-{p}.json").read_text()) for s in SEEDS]
+            got = [json.loads((EVERY / end / f"{s}-{p}.json").read_text()) for s in SEEDS]
             taxa = got[0]["taxa"]
-            for kind in ("all", "pine", "birch", "rowan", "others"):
-                on = [i for i, t in enumerate(taxa) if kind == "all" or t == kind or (kind == "others" and t not in ("pine", "birch", "rowan"))]
+            for kind in ("all", "pine", "birch", "rowan", "willow", "aspen", "juniper", "others"):
+                on = [i for i, t in enumerate(taxa) if kind == "all" or t == kind or (kind == "others" and t not in ("pine", "birch", "rowan", "willow", "aspen", "juniper"))]
                 n = np.array([[[np.array(g["runs"][d]["rows"][k]["tall"])[on].sum() for d in levels] for g in got] for k in (4, -1)])
                 left = n[1] / np.maximum(n[1][:, :1], 1e-9)
                 at = lambda share: [np.interp(-share, -np.minimum.accumulate(v), DEER) for v in left]  # noqa: B023, E731
                 out.append(f"| {end} | {p} | {kind} | {say(n[0][:, 0], 0)} | {say(n[1][:, 0], 0)} | " + " | ".join(say(v, 3) for v in left[:, 1:].T) + f" | {say(at(0.5), 1)} | {say(at(0.1), 1)} |")
-    (BASE / "stages.md").write_text("\n".join(out) + "\n")
+    (EVERY / "stages.md").write_text("\n".join(out) + "\n")
     print("\n".join(out), flush=True)
 
 

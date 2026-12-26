@@ -18,10 +18,21 @@ SHUT = {  # km: west, south, east, north
 }
 NO_DEER = {"Glen Feshie": (276, 783, 296, 805)}
 
+FAR = 15  # km from a kept wood's middle, wold's rule for its maps of cover (its cover_today.yaml, whose middles these are)
+MIDDLES = {(299.585, 816.8), (298.0, 810.0), (223.719, 797.812), (187.0, 804.0), (212.688, 790.408), (222.722, 824.319), (201.331, 855.391), (181.427, 853.794), (191.412, 871.326), (315.935, 613.884)}
+
 
 def squares(deer=False):
-    """(east // 10, north // 10) in km, every square that touches a shut place."""
-    out = set()
+    """(east // 10, north // 10) in km, every square that touches a shut place or comes within FAR of a kept wood's middle."""
+    near = lambda x, y, e, n: max(x * 10 - e, 0, e - x * 10 - 10) ** 2 + max(y * 10 - n, 0, n - y * 10 - 10) ** 2 <= FAR**2  # noqa: E731
+    out = {(x, y) for x in range(66) for y in range(123) if any(near(x, y, *m) for m in MIDDLES)}
     for w, s, e, n in (SHUT | (NO_DEER if deer else {})).values():
         out |= {(x, y) for x in range((w - M) // 10, (e + M) // 10 + 1) for y in range((s - M) // 10, (n + M) // 10 + 1)}
     return out
+
+
+def half(x, y):
+    """Which half of the wood survey a 10 km square is in, by the first figure of a hash of its corner in km: build or kept. No value enters."""
+    import hashlib
+
+    return "build" if int(hashlib.sha256(f"nwss {x * 10} {y * 10}".encode()).hexdigest()[0], 16) < 8 else "kept"

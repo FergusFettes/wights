@@ -3650,3 +3650,25 @@ Cost: rung 2, 9 jobs of some 5 min on 2 cores, laptop queue; short start two job
 - **Still not in it:** the wait. Slow trees come no later here, so the shares hold against a wood without deer that is itself too quick to fill. Two days' biting pulls the other way: real trees may bear more deer.
 - **Our own notes** (one search, shut places left out): nothing on height by age of birch, pine or rowan on Scottish hill. Nearest is oak on a poor Welsh hill, 8 years or more to 1.3 m for 6 on fair ground (tree-lib `oak-by-age-3.md`). So 6 is likely too quick, and how much is not known.
 Cost: rung 2, 9 jobs of some 5 min on 2 cores, three seeds.
+
+## 140. Does the model put young trees where they really are? 78 Highland places, each at its counted deer (forecast)
+
+Orch, 26 December, Fergus asking: the answer on deer is to be held against real counts and real woods. **This is the build half; nothing here is a final score.**
+
+**Deer.** NatureScot's counts of red deer, points, the part set aside for building (seasons 2004 to 2017; Open Government Licence), by square of 5 km: a square's seasons averaged, then the squares of a place. Most were counted from January to March, after the season's shooting. A square with no deer in it cannot be told from one that lies in the kept half, so only squares with deer count, which leans high; animals missed by the counters lean low. Rannoch, south of the loch: 17.0, 9.3 and 9.8 per km2 in March 2008, 2011 and 2015. Over 683 squares: middle 8.2, a quarter under 4.1, a quarter over 14.4.
+**Woods.** The Native Woodland Survey of Scotland (walked 2006 to 2012; Open Government Licence): of every native wood, stems per ha of *established regeneration* by kind, 1 m tall to 7 cm thick, in bands, and browsing in four classes.
+**Shut, before a value was opened** (`scripts/shut_squares.py`): every square of 10 km that touches or comes within 15 km of the middle of one of the nine kept pinewoods or Carrifran; Arran; Rum; for deer Glen Feshie too. The rest is halved by a hash of the square's corner. A place is a square of the build half with three or four of its 5 km squares counted: 78. *Seen before this was written:* the survey's own national table of what puts woods out of condition, by kind of wood, in which one line pools all the old pinewoods, unnamed; no wood and no place.
+**The model.** As 138: today's deer, wild wood grown 600 years by weald 9c55802, kept standing on as much of the land as is wooded today and on its most wooded cells, the rest cleared; ten years with the trees still and thirty living; deer held each autumn at the counted number; low and high picking; and once with none. One seed, for the places are the repeats; six places with three seeds to know chance's share.
+**Read:** stems of 1.3 m to 7 cm per ha in the wooded cells, each weighed by its share of native wood; the share of their shoots bitten there; how many deer stood. Of the survey: woods called native and at least half semi-natural, by area, bands at their middles (under 100 as 50, over 2,500 as 3,500), native kinds alone; places with 50 ha of them or more.
+
+**Marks:**
+1. *Where:* rank correlation of model and survey stems over places at least 0.4, and at least 0.1 better than that of the count of deer alone.
+2. *Browsing:* rank correlation of the share bitten with the share of wood, by area, called high or very high, at least 0.4.
+3. *What a deer costs:* the fall of log stems for each deer per km2 lies in the survey's 95 % range, drawn over places.
+4. *Level:* the middle place within a factor of two.
+5. *Deer:* at the counted number, the model's herd stands within a fifth of it at four places in five.
+All five at both pickings: the deer answer holds on this half and may be asked of the kept one. 1 or 2 failed: the model does not know where young trees are, and says so.
+**Sheep** are not in the model, and the survey does not tell their bites from deer's. All marks are told over all places, and then apart for the half with the least and the half with the most improved and dry grass (as today's map has it), a stand-in for sheep; if the model only does well where grass is little, sheep are the likely reason and not shown to be.
+*Told.* **It fails.** (1) 0.1 to 0.3, and no better than the count alone: fences, sheep, planting and the woods' own thin canopies drive the real numbers and none is here. (2) 0.3 to 0.5, even odds. (3) met, since the survey's range will be wide. (4) the model too low, by three to ten times, for wild wood is dark and real birch and pine woods are open. (5) fails: where 20 and more were counted, a quarter of the places, ours cannot stand on what they find.
+*What would undo it:* fenced and planted woods; deer counted on the open hill that never come near a given wood; woods that changed since; count and survey some years apart.
+Cost: rung 3 for its number of places; 90 woods of 5 min and some 450 runs of 1 to 2 min, the rented box, 60 cores, about an hour; short start two places.

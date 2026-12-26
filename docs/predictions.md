@@ -4270,3 +4270,22 @@ Looked at, seed 1 (orch's question). Of the 762 cells of open hill that every cu
 **Doubtful beforehand:** over two fifths of the stems at 10 deer again. Real hills at 10 deer show few young pines, by common report and no source read; such an answer is told as a fault of ours to look for, first in what the deer eat instead.
 
 **Bites handed to weald for the kept half of Welch & Scott, pine's entry** (weald 017b5d8f; set-up only, neither of us has seen it). `mar_lodge.py bites`, three seeds, 1985 to 2015, 13 and 21 deer per km2 to 1995, then down to 8, then Rao's: pine bitten 0.37 to 0.38 a year at every height by liking until 1995, 0.34 in 2001, 0.29 in 2005, 0.11 in 2010, 0.04 in 2015. By height, 0.31, 0.26, 0.21, 0.07 and 0.02 at 0.1 to 0.2 m and 0.67, 0.59, 0.51, 0.20 and 0.06 from 0.4 m. Our bog parts from dry ground by 0.03 at the most. **By liking no number of deer bites more than 0.4 of the pines in a year,** for it scales what birch loses; 13 deer and 21 bite alike, and even 4 bite nearly as many. That is a limit of the rule and not a finding. No hares, grouse or voles.
+
+## 157, what happened: Rannoch as if all its ground were dry
+
+42 runs on the box, 100 years, stems past 2 m a ha, mean of three seeds. *Too many by the peat (0.57 of this ground) and by pine without its slow start; the dry arm of 160 and not Rannoch's number.*
+
+| held at | low: all | of no deer's | pine | high: all | of no deer's | pine |
+|---|---|---|---|---|---|---|
+| 0 | 1,091 (1,027 to 1,170) | 1 | 761 | 4,657 (4,577 to 4,741) | 1 | 3,529 |
+| 1 | 813 | 0.75 | 641 | 4,005 | 0.86 | 3,433 |
+| 2 | 703 | 0.64 | 580 | 3,464 | 0.74 | 3,092 |
+| 3.5 | 576 | 0.53 | 514 | 2,937 | 0.63 | 2,746 |
+| 5 | 463 | 0.43 | 439 | 2,552 | 0.55 | 2,456 |
+| 7 | 413 | 0.38 | 397 | 2,175 | 0.47 | 2,136 |
+| 10 | 332 (310 to 350) | 0.31 | 327 | 1,988 (1,930 to 2,099) | 0.43 | 1,971 |
+
+Half of no deer's, by deer that stood: 4.8 (4.4 to 5.4) on *low*, 7.3 (7.1 to 7.6) on *high*. By kind, low and high: rowan 0.9 and 0.8, juniper 1.1 and 1.4, birch 1.5 and 1.2, willow 1.7 and 2.5, pine 9 and never. 1,000 a ha get through at 0.4 on *low*, and at every number run on *high*, by pine alone.
+**Told wrong:** half at 1 to 2.5 and at 3 to 5; 1,000 a ha at 5 to 8 on *high*; and the break: it is a slope, no two neighbours three times apart. **Told right:** 1,000 a ha at under 0.5 on *low*; pine keeps the largest share. The two ends are 1.5 times apart, so the seed does not decide alone.
+**Pine's floor is our rule's, not the deer's.** Liking 0.4 lays only 0.4 of each pine's shoots before the deer, so at any number of deer 0.6 of the pines go unbitten each year. From 5 to 10 deer, pine falls only by a fifth to a quarter, and what stands at 10 is pine by 0.98. 0.4 was set where 0.7 to 1.7 and 3 to 6 deer stood (156), where the cap hardly shows. **No answer above 5 deer is to be read for pine.**
+**A form without the cap,** to be asked of orch: liking as how *often* a pine is taken for each time a birch would be, bitten = 1 - (1 - birch's)^liking. The same at few deer; at many, nearly all pines are bitten. It would need its own number on Rao, since at 3 to 6 deer it bites more. 484ec00 stays as handed in for Mason.

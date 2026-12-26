@@ -3958,3 +3958,23 @@ Cost: rung 2, 27 jobs of some 5 min on 2 cores, laptop, one run of ten years fir
 **Forecast.** Near 148's *none*, grass a third up on a hill of 0.45 bracken. (1) one day's bites, held at 7, 6 or more stand at every seed: met, 7 to 7.8. (2) the hill's half within 0.3 of 0.93: met, 0.95 to 1.2; a tenth 3.7 to 4.5; lowland 2.3 to 2.7 and 5.7 to 6.6. (3) hidden seedlings raise the hill's half by 0.3 or more at every seed: met by little, half 1.3 to 1.7.
 **Not in it:** grass, heather and bracken hold no seedling back. palimpsest-sim runs that at 0 and 2 deer.
 Cost: rung 2, 27 jobs of some 5 min on 2 cores, laptop.
+
+**What happened, 150 (with it 149's one arm).** Read by the deer that stood, per km2; mean of three seeds and range. `out/few-let/every-bracken-mended/{batch,stages}.md`.
+
+| run, low picking | half the stems come through at | a tenth at |
+|---|---|---|
+| hill end | 0.90 (0.75 to 0.99) | 4.3 (3.9 to 4.9) |
+| the same, bracken frozen | 0.93 (0.82 to 1.10) | 4.3 (3.9 to 5.0) |
+| one day's bites | 0.98 (0.88 to 1.18) | 4.5 (4.1 to 4.9) |
+| four days' bites | 0.95 (0.87 to 1.01) | 5.6 (4.0 to 7.0) |
+| deaths 0.05 | 1.33 (1.26 to 1.45) | 5.0 (4.1 to 5.9) |
+| deaths 0.2 | 0.69 (0.61 to 0.77) | 3.9 (3.6 to 4.1) |
+| no bites under 0.3 m | 1.22 (0.96 to 1.43) | 5.5 (5.0 to 6.3) |
+| lowland end | 2.67 (2.18 to 2.99) | 8.0 (7.7 to 8.3) |
+
+High picking: 0.98 and 4.5 on the hill, 2.71 and 7.8 in the lowland. Without deer 330 stems per ha on the hill, 667 in the lowland, as in 145.
+**Marks.** (1) *Met:* with one day's bites, held at 7, 7.7 to 7.9 stood in the mean of the years and 7.9 to 8.0 at the end; before the mend it ended at 1.4 to 4.2. (2) *Met:* the hill's half is 0.90, against 0.93 before the mend. (3) **Missed:** hidden seedlings raise the hill's half by 0.44, 0.21 and 0.33, seed by seed, and 0.3 was asked of every one.
+**Told against found.** Half on the hill 0.95 to 1.2, found 0.90; hidden 1.3 to 1.7, found 1.22: both a little too high. Lowland's tenth 5.7 to 6.6, found 8.0: wrong. The rest inside.
+**Found.** The bracken was the herd's trouble and not the trees': how it spreads hardly moves the half point. How many seedlings die by themselves moves it most (0.69 to 1.33), then whether small ones are hidden; how much a deer bites in a day hardly at all. The guesses were moved one at a time, never together, so 0.7 to 1.3 is no outer bound.
+**Best argument against.** Half and tenth are shares of our own run without deer, whose stems nobody has judged, and there no grass, heather or bracken holds a seedling back. If they do, the run without deer is thinner; whether the deer's share then moves is not known. Three seeds, one hill. The ground has no peat and trees grow on its mapped bog.
+Cost: rung 2, 30 jobs of 2 to 6 min on 2 cores, 51 min in all.

@@ -193,7 +193,17 @@ class Plants(WealdPlants):
     def much(self, y):
         return self.year(y)
 
+    frozen = None  # by cell and class, 1 where bracken stands and shall stay; None: weald's own, which spreads and never leaves (docs/predictions.md 148)
+
+    def freeze_bracken(self, never=None):
+        """From now on bracken stays where it is, and goes from the cells `never`."""
+        b = list(self.plants.model.gl_names).index("bracken")
+        self.frozen = b, self.state["gl_here"][..., b] * (1.0 if never is None else jnp.asarray(~never[..., None], "f4"))
+
     def _month(self, t, air, much=1.0):
+        if self.frozen:
+            b, here = self.frozen
+            self.state = self.state | {"gl_here": self.state["gl_here"].at[..., b].set(here)} | {k: self.state[k].at[..., b].multiply(here > 0) for k in ("gl_live", "gl_dead", "gl_ref")}
         y, m = divmod(t, 12)
         self.state, table = self.plants.ground_month(self.state, m, y, seed=self.seed, tas_m=self.tas[..., m] + air - self.mean_air[m], much=much)
         return table

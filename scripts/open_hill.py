@@ -2,7 +2,8 @@
 scripts/arena.sh scripts/open_hill.py grass PLACE SEED             how thick the grass stands, before any mouth
 scripts/arena.sh scripts/open_hill.py run PLACE SEED PICKS [YEARS] to out/hill/PLACE-SEED-PICKS.json; PICKS low or high, which study says what is picked among young trees
 uv run python scripts/open_hill.py tell
-COVER=today: Rannoch alone, wood where wold's map of today's cover has it (129), to out/cover"""
+COVER=today: Rannoch alone, wood where wold's map of today's cover has it (129), to out/cover
+BRACKEN=frozen beside it: bracken stays where it starts, and stands on no bog (148)"""
 
 import itertools
 import json
@@ -52,6 +53,9 @@ def open_hill(place, seed, picks, seedlings=None):
     a.wood.ground.now["seed_in"] = a.wood.ground.now["seed_in"] * share
     a.greet()
     a.plants.settled()
+    if os.environ.get("BRACKEN") == "frozen":  # a stand-in till weald's is mended: where it stands after the settling, and none where the map has bog on half the cell
+        with np.load(MAP if place == "rannoch" else HIGHLAND / f"{place}.npz") as z:
+            a.plants.freeze_bracken(z["bog"] >= 0.5)
     return a, a.dry & ~kept & ~out
 
 

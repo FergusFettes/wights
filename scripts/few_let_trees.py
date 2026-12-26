@@ -5,7 +5,8 @@ PACE=9 (139): years from seed to 1.3 m where nothing bites, 6 unless given; to o
 STAGE=hill or lowland (143): weald's own seedlings of every kind (145), WEALD=425a46a...; to out/few-let/every/hill; at WEALD=664967d (143) birch, pine and rowan alone, to out/few-let/hill; `stages` tells both
 DEATHS=0.05 beside STAGE (146): deaths a year of seedlings for each share of their pace lost, 0.1 unless given; `deaths` tells them
 BITES=1 or 4 beside STAGE (146): days' worth a deer may bite in a day, 2 unless given; `bites` tells them
-HIDDEN=0.3 beside STAGE (147): no seedling under so many m is found by a deer; `hidden` tells it"""
+HIDDEN=0.3 beside STAGE (147): no seedling under so many m is found by a deer; `hidden` tells it
+BRACKEN=frozen beside any (149), to out/few-let/every-bracken-frozen; `batch` tells the lot"""
 
 import json
 import os
@@ -21,7 +22,7 @@ BASE = open_hill.OUT.parent / "few-let"
 STAGE = os.environ.get("STAGE")
 PACE, PACES = float(os.environ.get("PACE", 12 if STAGE == "hill" else 6)), (6, 9, 12, 18)
 home = lambda pace: BASE if pace == 6 else BASE / f"pace-{pace:g}"  # noqa: E731
-EVERY = BASE if os.environ.get("WEALD", "").startswith("664967d") else BASE / "every"
+EVERY = BASE if os.environ.get("WEALD", "").startswith("664967d") else BASE / ("every-bracken-frozen" if os.environ.get("BRACKEN") == "frozen" else "every")
 DEATHS = os.environ.get("DEATHS")
 BITES = {None: {}, "1": dict(one_day=1), "4": dict(bite=214.0)}[os.environ.get("BITES")]
 OUT = EVERY / (STAGE + (f"-deaths-{DEATHS}" if DEATHS else "") + (f"-bites-{os.environ['BITES']}" if BITES else "") + (f"-hidden-{os.environ['HIDDEN']}" if "HIDDEN" in os.environ else "")) if STAGE else home(PACE)
@@ -180,4 +181,4 @@ def draw(tall, levels, years):
 
 
 if __name__ == "__main__":
-    {"run": run, "tell": tell, "paces": paces, "stages": stages, "deaths": deaths, "bites": lambda: deaths(("hill-bites-1", "hill-deaths-0.1", "hill-bites-4"), "bites.md"), "hidden": lambda: deaths(("hill-deaths-0.1", "hill-hidden-0.3"), "hidden.md")}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "tell": tell, "paces": paces, "stages": stages, "deaths": deaths, "bites": lambda: deaths(("hill-bites-1", "hill-deaths-0.1", "hill-bites-4"), "bites.md"), "hidden": lambda: deaths(("hill-deaths-0.1", "hill-hidden-0.3"), "hidden.md"), "batch": lambda: deaths(("hill", "hill-deaths-0.05", "hill-deaths-0.2", "hill-bites-1", "hill-bites-4", "hill-hidden-0.3", "lowland"), "batch.md")}[sys.argv[1]](*sys.argv[2:])

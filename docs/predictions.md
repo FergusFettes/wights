@@ -3937,3 +3937,13 @@ Cost: rung 1, 21 runs of some 10 s, 1 core.
 **Ruled by orch (262af1d4):** 145, 146 and 147 go again as one batch when weald's bracken is mended; 147 is taken out of the queue unrun, and March's shortfall waits till then.
 **Not a mend, and nothing is adopted.** *Stays* at 0.45 is no truer than *spreads*; how much bracken Rannoch truly bears is weald's to find. Ten standing where it stays is no proof of the food: two seeds of three lie a little under ten and the winter is still short.
 Cost: rung 1, 21 runs of 4 s and 9 of 60 to 90 s, 4 cores.
+
+**Corrected, 26 December, in 148:** *bracken shuts out no tree seedlings in our runs.* `arena.Wood` grows the trees with no ground plants beside them; the two meet only in the light and in what deer eat. So the stems without deer in 138 to 146 are not too few for bracken, and it reaches those numbers, and the survey test's, through the deer's food alone. The wood floor is wanting there the other way: grass, heather and bracken hold no seedling back.
+
+## 149. 145, 146 and 147 again with bracken frozen (forecast)
+
+Orch, 26 December (7d896bdc): do not wait for weald's mend. **Bracken frozen** (`BRACKEN=frozen`): it stays where it stands after the settling years, on some two fifths of the ground, and goes from cells that are bog on half or more (0.23 of the dry land) by the 2024 land cover map we start from (open licence; it starts runs and judges none; it cannot well tell bog from heather on Rannoch, and has no class for bracken in Scotland). Our own ground holds no peat: 0.014 wet in the mean. A stand-in and no truth; when weald's mend lands only the arms that decide are repeated.
+**Runs:** Rannoch as 145, weald 425a46a, three seeds, deer held at 0, 0.5, 1, 2, 3.5, 5, 7 and 10. Hill and lowland ends, low and high picking; and on the hill end, low picking: deaths 0.05 and 0.2, one and four days' bites, no bites under 0.3 m.
+**Read, by the deer that stood:** half and tenth points, beside those where it spreads (0.93 and 3.5 hill, 2.2 and 5.5 lowland; span 0.65 to 1.14 and 2.9 to 4.0). **Marks:** (1) at one day's bites, held at 7, 6 or more stand in the mean of the years at every seed. (2) The hill's half point moves by under 0.3 from spreading to frozen. (3) Hidden seedlings raise the hill's half by 0.3 or more at every seed.
+**Forecast.** (1) met: the herd with one day's bites stands. (2) met: more grass, a little less twig a deer; half at 0.9 to 1.1, a tenth at 3.6 to 4.2; lowland 2.2 to 2.5 and 5.5 to 6.2. (3) met by little: half at 1.2 to 1.6, a tenth at 4.2 to 5.
+Cost: rung 2, 27 jobs of some 5 min on 2 cores, laptop, one run of ten years first.

@@ -3947,3 +3947,14 @@ Orch, 26 December (7d896bdc): do not wait for weald's mend. **Bracken frozen** (
 **Read, by the deer that stood:** half and tenth points, beside those where it spreads (0.93 and 3.5 hill, 2.2 and 5.5 lowland; span 0.65 to 1.14 and 2.9 to 4.0). **Marks:** (1) at one day's bites, held at 7, 6 or more stand in the mean of the years at every seed. (2) The hill's half point moves by under 0.3 from spreading to frozen. (3) Hidden seedlings raise the hill's half by 0.3 or more at every seed.
 **Forecast.** (1) met: the herd with one day's bites stands. (2) met: more grass, a little less twig a deer; half at 0.9 to 1.1, a tenth at 3.6 to 4.2; lowland 2.2 to 2.5 and 5.5 to 6.2. (3) met by little: half at 1.2 to 1.6, a tenth at 4.2 to 5.
 Cost: rung 2, 27 jobs of some 5 min on 2 cores, laptop, one run of ten years first.
+
+**149 stopped short by order** (orch 80b53842): weald's bracken was mended before the batch had well begun. Only its hill end, low picking, runs through, for comparison; the rest is 150's.
+
+## 150. The deer number on weald's mended bracken (forecast)
+
+**weald 96f58a4:** bracken spreads by a slow front (0.40 m a year, Pakeman 2002), its growth fades with cold (none below 773 degree-days, full at 960), none on peat, and it leaves where it stays too thin. The woods live as before to the last bit with the seedling stage off (state faa5d5e3fa9ca430).
+**Checked first on our own ground** (`scripts/bracken_check.py`, no mouths, trees still, three seeds): on 0.02 of the open hill at the start and 0.071, 0.061 and 0.053 after 100 years, against orch's bound of about half; on the warm half off the bog 0.10 to 0.15, on the cold half none. **It did stand on mapped bog,** 0.03 to 0.06 of it after 100 years: our ground holds no peat for weald's rule to work on. So `BRACKEN=mended` bars it from cells half bog or more by the 2024 map, as 149 did. Trees still grow there.
+**Runs, marks as 149:** Rannoch, three seeds, held at 0, 0.5, 1, 2, 3.5, 5, 7, 10; hill and lowland ends, low and high picking; and on the hill end, low picking: deaths 0.05 and 0.2, one and four days' bites, no bites under 0.3 m. Read by the deer that stood.
+**Forecast.** Near 148's *none*, grass a third up on a hill of 0.45 bracken. (1) one day's bites, held at 7, 6 or more stand at every seed: met, 7 to 7.8. (2) the hill's half within 0.3 of 0.93: met, 0.95 to 1.2; a tenth 3.7 to 4.5; lowland 2.3 to 2.7 and 5.7 to 6.6. (3) hidden seedlings raise the hill's half by 0.3 or more at every seed: met by little, half 1.3 to 1.7.
+**Not in it:** grass, heather and bracken hold no seedling back. palimpsest-sim runs that at 0 and 2 deer.
+Cost: rung 2, 27 jobs of some 5 min on 2 cores, laptop.

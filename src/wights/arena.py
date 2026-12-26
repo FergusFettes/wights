@@ -52,7 +52,10 @@ def _under(z, head: str) -> dict:
 
 
 # A weald that lives the older one's woods to the last bit while its new parts are off (scripts/same_wood.py)
-SAME = {"425a46ace20c67dbc14cc01751d2f89a33ac6358": "9c55802d724333d965b1f9464165d7da566a3346"}
+SAME = {
+    "425a46ace20c67dbc14cc01751d2f89a33ac6358": "9c55802d724333d965b1f9464165d7da566a3346",
+    "96f58a4435f9d57483e9a5480bf36eec1cfe7076": "9c55802d724333d965b1f9464165d7da566a3346",  # bracken mended
+}
 
 
 class Ground:
@@ -195,6 +198,12 @@ class Plants(WealdPlants):
 
     frozen = None  # by cell and class, 1 where bracken stands and shall stay; None: weald's own, which spreads and never leaves (docs/predictions.md 148)
 
+    barred = None  # cells where bracken never stands
+
+    def bar_bracken(self, cells):
+        """From now on no bracken stands on `cells`, whatever weald's rule lets in."""
+        self.barred = list(self.plants.model.gl_names).index("bracken"), jnp.asarray(~cells[..., None], "f4")
+
     def freeze_bracken(self, never=None):
         """From now on bracken stays where it is, and goes from the cells `never`."""
         b = list(self.plants.model.gl_names).index("bracken")
@@ -204,6 +213,9 @@ class Plants(WealdPlants):
         if self.frozen:
             b, here = self.frozen
             self.state = self.state | {"gl_here": self.state["gl_here"].at[..., b].set(here)} | {k: self.state[k].at[..., b].multiply(here > 0) for k in ("gl_live", "gl_dead", "gl_ref")}
+        if self.barred:
+            b, may = self.barred
+            self.state = self.state | {k: self.state[k].at[..., b].multiply(may) for k in ("gl_here", "gl_live", "gl_dead", "gl_ref")}
         y, m = divmod(t, 12)
         self.state, table = self.plants.ground_month(self.state, m, y, seed=self.seed, tas_m=self.tas[..., m] + air - self.mean_air[m], much=much)
         return table

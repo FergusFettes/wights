@@ -277,6 +277,18 @@ def _heath(a, b, share, worth, fill, able, g, h):
     fill[z, h], fill[y, g] = x, min(grass, 1 - x)
 
 
+@njit(cache=True, inline="always")
+def _cold(s, i, a, b, air, chill, W, base, shelter):
+    """MJ a day that cold costs animal i between cells a and b."""
+    if air.size == 1:
+        return chill[i] * (1 - 0.5 * (shelter[a] + shelter[b]))
+    out = 0.0
+    for c in (a, b):
+        t = s.warm - air[c]
+        out += 0.5 * W[i] ** 0.75 * max(0.0, s.heat * t * W[i] ** -0.25 - max(base[i], s.heat * t * s.hardy**-0.25)) * (1 - shelter[c])
+    return out
+
+
 @njit(cache=True)
 def _early(a, b, K, order, share, per_gut, fill, able, grass, h):
     """Give kind h at least the share of the diet that sheep gave heather with this much herbage standing on the pasture, green and dead (kg/ha)."""
@@ -489,10 +501,11 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 _thin(c, K, stock, share, per_gut, into, h, twig, s, ha, over)
             if s.sward > 0:
                 first = _sward(c, K, stock, share, worth, order, per_gut, digest, part, into, h, twig, s, ha, s.sward * ((s.sward_june or s.sward) / s.sward) ** (0.5 + 0.5 * sun), over)
-            if snow[d] > 0:
+            lies = snow[c if snow.shape[0] > 1 else 0, d]
+            if lies > 0:
                 for k in range(K):
                     if k != twig:
-                        share[c, k] *= under_snow(s, snow[d], s.shrub_tall if k == h else 0.0)
+                        share[c, k] *= under_snow(s, lies, s.shrub_tall if k == h else 0.0)
         # bodies as they stand this morning
         sires[:] = 0
         for i in range(n):
@@ -526,7 +539,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             if s.vary > 0:
                 a, b = _pair(draw(seed, ident[i], 0, 60), draw(seed, ident[i], 0, 61))
                 base[i] *= np.exp(s.vary * a)
-            chill[i] = w75 * max(0.0, s.heat * (s.warm - air) * w**-0.25 - max(base[i], s.heat * (s.warm - air) * s.hardy**-0.25))
+            chill[i] = w75 * max(0.0, s.heat * (s.warm - air[0]) * w**-0.25 - max(base[i], s.heat * (s.warm - air[0]) * s.hardy**-0.25))
         for i in range(n):
             if alive[i] and calf[i] >= 0:
                 j = calf[i]
@@ -585,11 +598,11 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                             continue
                 u = draw(seed, ident[i], day, 3 * q + 2)
                 look[q] = c
-                toll[q] = chill[i] * (1 - shelter[c]) + s.fickle * np.log(-np.log(u))
+                toll[q] = _cold(s, i, c, c, air, chill, W, base, shelter) + s.fickle * np.log(-np.log(u))
                 gets = _feed(c, c, K, order, share, worth, fill, able) * G[i]
                 score = gets - toll[q] - s.walk * W[i] * dist
                 if telling:
-                    cold = chill[i] * (1 - shelter[c])
+                    cold = _cold(s, i, c, c, air, chill, W, base, shelter)
                     wide = width(seen, wet, ny, nx, size, c0, c, swim[5]) if water and c != c0 else 0.0
                     _note(told_places[d, 0, q], c, WEIGHED, gets, -cold, -s.walk * W[i] * dist, cold - toll[q], score, wide)
                 if score > best:
@@ -607,7 +620,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
             alone = gets - toll[bq]
             c2 = bc
             if telling and away_at < 0:
-                cold = chill[i] * (1 - shelter[bc])
+                cold = _cold(s, i, bc, bc, air, chill, W, base, shelter)
                 _note(told_places[d, 1, s.looks + 1], bc, WEIGHED, gets, -cold, 0.0, cold - toll[bq], alone, 0.0)
             for q in range(s.looks + 1):
                 c = look[q]
@@ -625,7 +638,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                 gets = _feed(bc, c, K, order, share, worth, fill, able * half) * G[i]
                 score = gets - 0.5 * (toll[bq] + toll[q]) - s.walk * W[i] * dist
                 if telling:
-                    cold = chill[i] * (1 - 0.5 * (shelter[bc] + shelter[c]))
+                    cold = _cold(s, i, bc, c, air, chill, W, base, shelter)
                     wide = width(seen, wet, ny, nx, size, bc, c, swim[5]) if water else 0.0
                     _note(told_places[d, 1, q], c, WEIGHED, gets, -cold, -s.walk * W[i] * dist, cold - 0.5 * (toll[bq] + toll[q]), score, wide)
                 if score > alone:
@@ -731,7 +744,7 @@ def month(s, seed, day0, doy0, days, A, n, next_id, land, food, stock, eaten, pr
                     gain += np.int64(req[i, q, k] * 0.93 * digest[c, k] * s.me)
             rut = sex[i] == 1 and years >= s.rut_age and s.rut_from <= doy < s.rut_to
             k1 = np.int64(base[i] * W[i] ** 0.75 * (s.rut_keep if rut else 1.0) * J)
-            k2 = np.int64(chill[i] * (1 - 0.5 * (shelter[spots[i, 0]] + shelter[spots[i, 1]])) * J)
+            k2 = np.int64(_cold(s, i, spots[i, 0], spots[i, 1], air, chill, W, base, shelter) * J)
             book[EATEN] += gain
             book[KEEP] += k1
             book[COLD] += k2

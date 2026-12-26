@@ -16,9 +16,9 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from . import bramble, browse, wealdplants
+from . import bramble, browse, snow, wealdplants
 from .held import hold
-from .herd import Herd, Land
+from .herd import MONTH_DAYS, Herd, Land
 from .reluctance import WATER
 from .species import RED_DEER
 from .standin import AIR_SD, DIGEST, GROW, LOSS, SHELTER, Square, Supply
@@ -144,6 +144,7 @@ class Plants(WealdPlants):
                            wet_rule="limits", ground_layer="simple", ground_step="months", ground_fields=("live", "growth", "cover"), **({"ground_kinds": "ground5"} if supply.bramble else {}))
         names = list(self.plants.model.gl_names)
         self.shrub, self.k = names.index("dwarf_shrub"), [names.index(n) for n in ("grass", "dwarf_shrub", "bracken", "wet_grass")]
+        self.rain, self.pack = fields["pr"].astype(float), np.zeros(dry.shape)
         self.names = KINDS
         if supply.bramble:
             self.names, self.thicket, self.thorn = (*KINDS, "bramble"), bramble.Thicket(), names.index("bramble")
@@ -183,6 +184,12 @@ class Plants(WealdPlants):
             self.leaf_left = stock[..., BROWSE + 1]
         f, m = super().food(month, stock[..., :BROWSE]), month % 12
         add = lambda v, x: np.concatenate([v, np.broadcast_to(np.asarray(x, float)[..., None], (*self.land.shape, 1))], -1)  # noqa: E731
+        near = self.tas[..., m] - self.mean_air[m]
+        if self.p.snow:
+            self.pack, lies = snow.month(self.pack, self.air(month) + near, self.rain[..., m], MONTH_DAYS[m], np.random.default_rng([self.seed, 14, month]))
+            f = replace(f, snow=lies)
+        if self.p.by_place:
+            f = replace(f, air=f.air + near)
         f = replace(f, names=KINDS, growth=add(f.growth, self.offer * GROW[m]), loss=add(f.loss, LOSS[3, m]), digest=add(f.digest, DIGEST[3, m]), into=np.append(f.into, -1), gut=np.append(f.gut, 0.9),
                        over=f.over if np.ndim(f.over) == 0 else add(f.over, 1.0), twig=BROWSE)
         if not self.thicket:

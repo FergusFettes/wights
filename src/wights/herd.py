@@ -71,13 +71,13 @@ class Food:
     into: np.ndarray  # kind that the loss becomes, or -1
     digest: np.ndarray  # digestible share of organic matter, (kind,) or (ny, nx, kind)
     gut: np.ndarray  # how much of it fits, against grass
-    air: float  # degrees C as a deer feels it in the open, wind counted
+    air: float  # degrees C as a deer feels it in the open, wind counted; or (ny, nx), by cell
     shrub: int = -1  # the kind taken early if Species.early; any other that dies into litter, and that litter, are then the pasture
     twig: int = -1  # the kind on shrubs and trees, bitten plant by plant and mixed into the diet
     bramble: int = -1  # the kind that is leaf of bramble
     ready: float = 1.0  # how readily that is taken this month, against winter
     over: np.ndarray = 1.0  # share of the cell each kind stands on, (ny, nx, kind) or 1, by which its thickness for a bite is told
-    snow: np.ndarray = ()  # cm lying on each day of the month, the same everywhere; none given, none lies
+    snow: np.ndarray = ()  # cm lying on each day of the month, (days,) the same everywhere or (ny, nx, days) by cell; none given, none lies
 
 
 @dataclass
@@ -179,14 +179,15 @@ class Herd:
         wide = lambda x: np.ascontiguousarray(np.broadcast_to(np.asarray(x, float), (ny, nx, K)).reshape(-1, K))
         grow = np.round(f(food.growth).reshape(-1, K) * self.ha * MG).astype(np.int64)
         told = Diary.blank(int(tell), day_of(self.month), MONTH_DAYS[m], self.s.looks) if tell >= 0 else None
-        snow = np.zeros(31)
-        snow[: len(food.snow)] = food.snow
+        lies = np.atleast_1d(np.asarray(food.snow, float))
+        snow = np.zeros((lies[..., 0].size if lies.ndim > 1 else 1, 31))
+        snow[:, : lies.shape[-1]] = lies.reshape(len(snow), -1)
         n, next_id, dead = engine.month(
             self.s, self.seed, day_of(self.month), int(FIRST_DAY[m]), MONTH_DAYS[m], tuple(cols), n0, self.next_id,
             (ny, nx, float(self.land.size), f(self.land.shelter).ravel(), f(self.land.walkable, bool).ravel(),
              np.empty((0, 0)) if self.land.path is None else f(self.land.path), np.empty((0, 0), np.int64) if self.land.path is None else self.land.trips,
              np.empty(0) if self.land.wet is None else f(self.land.wet).ravel(), self.land.water.month(m), self.land.swims, self.land.seen()),
-            (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), float(food.air), food.shrub, food.twig, wide(food.over), snow, food.bramble, float(food.ready)),
+            (grow, wide(food.loss), f(food.into, np.int64), wide(food.digest), f(food.gut), np.atleast_1d(f(food.air)).ravel(), food.shrub, food.twig, wide(food.over), snow, food.bramble, float(food.ready)),
             self.stock, eaten, presence, self.book, self.food_book, log, (told.ident, told.places, told.days) if told else OFF,
         )  # fmt: skip
         if n < 0:

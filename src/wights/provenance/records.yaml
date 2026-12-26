@@ -337,7 +337,23 @@ rules:
     cite: [weald]
     read: source
     how: palimpsest's joining of deer, plants and trees, written again here; water and weather are the place's mean of about ten years under its own trees, and years differ by wights' own spreads alone
-    numbers: {300.0: least reach of seed in m, 1.5: the same in cells, 72: months until ungrazed twig is steady, 0.9: gut room of twig, 1.0e-12: guard, 1.0e-9: guard, 100.0: cm in a m, 1.0e+4: m2 in a ha}
+    numbers: {300.0: least reach of seed in m, 1.5: the same in cells, 72: months until ungrazed twig is steady, 0.9: gut room of twig, 14: place in the draw of snow, 1.0e-12: guard, 1.0e-9: guard, 100.0: cm in a m, 1.0e+4: m2 in a ha}
+  cold by place:
+    code: [engine._cold]
+    equation: 'the cold rule of the herd, told of the air of each cell in turn: half the day''s cost at each of the two places'
+    status: reckoning
+    cite: []
+    read: none
+    how: with one air for the land it is the old rule to the bit
+    numbers: {}
+  snow on the ground by day:
+    code: [snow.days, snow.month]
+    equation: 'days drawn round the month''s mean, 0.77 of one handed to the next; snow''s share of rain falls from all at -1 degree to none at 3; melt 3.51 mm a day per degree over 0'
+    status: adapted
+    cite: [wold]
+    read: source
+    how: off by default; wold''s rule, which at 37 stations lies a third too many days and is right in depth on hills; no drifts, no crust, no shade of trees
+    numbers: {31: days in the longest month, 1.0e-9: guard, 100: cm in a m}
   bramble as a food:
     code: [bramble.Thicket.standing, bramble.Thicket.bitten, bramble.Thicket.month, bramble.ready]
     equation: 'leaf = (leaf + LEAF x growth) (1 - share lost); live mass left = live - leaf eaten; December to April as readily as twig, or part = B / (B + G worth_grass / worth_bramble) of bramble B and live grass G'
@@ -625,6 +641,8 @@ constants:
   supply.thick: {status: prior, read: none, cite: [], range: '0 or 1', how: 'a switch, off; reckoning, not a number: a food''s thickness is its mass over the ground it grows on, weighed by mass where it grows on several'}
   supply.berry: {status: adapted, read: secondhand, cite: [osipov2023], range: '0 or 325', how: 'off; one pine wood in north-east Russia held 497 kg/ha of bilberry, 375 without leaves, and 264 of cowberry'}
   supply.bare: {status: adapted, read: secondhand, cite: [winterfloor], range: '0 or 1', how: 'a switch, off; closed broadleaved woods hold 15 to 100 kg/ha of live grass, sedge and herbs in late winter, by the librarian'}
+  supply.by_place: {status: prior, read: none, cite: [], range: '0 or 1', how: 'a switch, off'}
+  supply.snow: {status: prior, read: none, cite: [], range: '0 or 1', how: 'a switch, off'}
   supply.bramble: {status: adapted, read: source, cite: [weald], range: '0 or 1', how: 'a switch, off; weald''s ground5'}
   supply.stand: {status: adapted, read: source, cite: [macarthur2011], range: '0 or 1', how: 'a switch, off; HEATHER on heath and wet ground; none on greens is assumed'}
   supply.worth: {status: adapted, read: secondhand, cite: [grant1985, hodgson1991, eadie1968], range: '0 or 1', how: 'a switch, off; live and dead grass worth what was measured (standin.WORTH)'}
@@ -648,6 +666,14 @@ tables:
   wolves.PUP_EATS: {status: prior, read: none, cite: [], what: 'a pup''s wants by month, of a grown wolf''s'}
   wolves.WORST: {status: prior, read: none, cite: [], what: 'least fed that deaths are reckoned from'}
   wolves.FOUND: {status: prior, read: none, cite: [], what: 'wolves that make a pack; no kinship or sex told'}
+  snow.SPREAD: {status: adapted, read: secondhand, cite: [wold], what: 'degrees; daily means within a month, central England, by wold'}
+  snow.KEEPS: {status: adapted, read: secondhand, cite: [wold], what: 'leaves 0.70 from day to day within a month, by wold'}
+  snow.OFF: {status: adapted, read: secondhand, cite: [wold], what: 'degrees off the month''s mean'}
+  snow.SHARE: {status: adapted, read: secondhand, cite: [wold], what: 'a day''s rain over the mean day''s, by its warmth, measured by wold'}
+  snow.ALL_SNOW: {status: adapted, read: secondhand, cite: [wold], what: 'degrees, ForClim''s'}
+  snow.ALL_RAIN: {status: adapted, read: secondhand, cite: [wold], what: 'degrees, ForClim''s'}
+  snow.MELT: {status: adapted, read: secondhand, cite: [wold], what: 'mm a day per degree, open ground, mean of 12 Finnish stations (Kuusisto 1980, as wold quotes it)'}
+  snow.DENSITY: {status: adapted, read: secondhand, cite: [wold], what: 'kg per m3, five Scottish stations (Spencer 2016, as wold quotes it)'}
   bramble.LEAF: {status: adapted, read: secondhand, cite: [taylor1980, taylor2005], what: 'share of a year''s growth: 27 g a m2 of leaf in July against 40 to 52 grown, two better soils at Meathop; ours'}
   bramble.GUT: {status: prior, read: none, cite: [], what: 'as grass, assumed'}
   bramble.ELSE: {status: adapted, read: secondhand, cite: [dumont2005], what: '0.16, 0.01 and 0.16 of its share of what stood in spring, summer and autumn, 1.7 in winter'}

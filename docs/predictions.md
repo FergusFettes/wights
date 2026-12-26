@@ -3321,6 +3321,8 @@ Cost: rung 2, 9 jobs of about 3 min on 2 cores, laptop queue.
 
 ## 128. Britain now: young trees on open hill under red deer and sheep (forecast)
 
+**Old crowns:** woods grown and lived by weald 4bd8eb6, before its crowns were mended.
+
 Orch, 25 December: how many young trees pass 2 m in fifty years at 0, 5, 10 and 20 red deer per km2, and what do sheep change beside them? `scripts/open_hill.py`, Rannoch and Lakes, 10 km at 250 m.
 
 **What is real and what is assumed.** Relief, soils, water and weather are wold's cut. **That the hill is open is assumed, for no map of today's plants is held in any of our packages:** the kept wild wood is cleared but for a tenth of the dry land, whole cells of the warmer half by lot, and seed from outside is cut to a tenth. Soil water stays what it was under wood. No fence, fire, planting, drain or cutting. Grass and heather are weald's, 30 years settled in the open. No count of trees at Rannoch was looked at, and none of the nine pinewoods.
@@ -3359,6 +3361,8 @@ Told right: 20 deer; high picks within a quarter; 20 and 150 ewes alone; that tw
 **Not checked against any real hill.** The numbers of trees are too high (grass does not hold seedlings back here) and the open ground is assumed; what may be used is one arm against another.
 
 ## 129. Rannoch as it is covered today: young trees on the open ground, and where the deer spend their time (forecast)
+
+**Old crowns:** woods grown and lived by weald 4bd8eb6, before its crowns were mended.
 
 Orch, 25 December. wold's map of today's cover at the arena's own grid (`cover-today/rannoch.npz`, wold fda9f82; Scotland Habitat and Land Cover Map 2024): of dry land 0.39 wood, 0.08 felled or very young, 0.41 heather and bog, 0.11 grass. 128 left a tenth under wood, by lot. No map of the Lakes is opened: 128's stays as it was.
 
@@ -3426,3 +3430,53 @@ Cost: rung 2; box 12 jobs of about 2 min and two woods to grow; Breckland 3 jobs
 1. **Worth.** 0.48 is what goat's rumen fluid took in the test, "apparent"; the same leaves gave 0.71 "true" (bramble-1.md, 3). What an animal gets lies between, and nearer 0.6 if the usual rule for grasses holds (from memory, to be sourced). Digested by deer, or beside heather or hay in one test: not held.
 2. **How much stands.** weald grows it at the most measured in any wood, 2,950 kg a ha a year at a fifth of full light; Meathop's three gave 100 to 520 and Wytham's darkest 1,070. Real thickets are in patches; ours stands everywhere and takes the grass everywhere. That number is weald's.
 Off by default, not adopted.
+
+## 132. Bare Arran, seed blowing in, and deer that nobody holds: do they keep the wood down, and live well by it? (forecast)
+
+**Old crowns:** woods grown and lived by weald 4bd8eb6, before its crowns were mended.
+
+Fergus, 25 December. Treeless Arran (130) feeds deer well; there the trees were not let back. Here they are. Every tree gone in January of year 1; seed from outside as in the wild run, none standing on the island; 100 years; no cull, no wolves, no sheep. **Arms:** no deer; 0.9 a km2 let loose; 5 a km2 let loose. Picks low, three seeds; picks high, seed 1. Today's deer, who bite two days' worth; `thick` off.
+
+*Told.* Without deer the island is wood (crowns over half the cell) on three quarters or more by year 60. **From 0.9** the herd grows by a fifth a year and passes 5 only about year 10, so a first wave of trees is over 2 m by then: wood on a third to two thirds of the land by year 100, and deer falling back after a top of 10 to 20 about year 20. **From 5** the trees are held: under a fifth of the land wooded at year 100, deer swinging between 5 and 20, prime hinds living at 0.88 to 0.95, below the 0.98 of the first years, for they come to the end of their own grass. So: they keep the wood down if they are there first, and hunger, not wood, is then what they die of.
+*What would undo it:* an island eaten bare, and a crash to so few that the wood gets away; seed too thin for any wood in 100 years.
+Not checked on any real island; the peak is a herd without shooting, and says nothing of how many should live there.
+Cost: rung 2, 11 jobs, guessed 4 to 10 min each on 2 cores.
+
+**What happened, 132: deer that nobody holds keep the island open for a hundred years, from few as well as from many; what they pay is hunger, not wood.** Old crowns. Three seeds, low picks; high picks, seed 1, the same within the spread.
+
+| | land under wood, year 50 | year 100 | stems over 2 m per ha, year 100 | deer per km2, mean of years 51 to 100 | prime hinds through a year, from year 40 |
+|---|---|---|---|---|---|
+| no deer | 0.70 (0.63 to 0.78) | 0.92 | 804 (750 to 846) | | |
+| from 0.9 a km2 | 0.00 | 0.01 | 14 (12 to 17) | 18.6 to 20.7 | 0.88 |
+| from 5 a km2 | 0.00 | 0.00 | 3 (2 to 3) | 19.3 to 21.8 | 0.88 |
+
+- The herd grows to a top of 34 to 42 a km2 between years 16 and 34, then swings between 11 and about 35. Hinds live at 0.97 to 0.98 while it grows and 0.88 on average after; in 19 to 26 years of the hundred under 0.85, in the worst 0.42 to 0.58.
+- **Beside the wild wood of the same island** (130), where few deer grow by 0.05 to 0.07 a year and lose 0.10 to 0.12 of prime hinds before they are many: the open island feeds some 20 a km2. One island, two states, and which it is hangs on who is there first. That the wood holds against deer from its side is not shown: 130's trees stood still.
+- Told right: no deer, wooded; from 5, held open; hunger the price. **Told wrong:** from 0.9 no wave of trees gets away (told a third to two thirds wooded): seedlings pass 2 m slowly, 5 stems a ha by year 10 without any deer, and deer are 5 a km2 by then and 24 by year 20. The top is higher than told (10 to 20).
+- **What it leans on:** seed from outside the island alone, a thin even rain with no standing trees; with old trees on it the first wave would be greater. Grass does not hold seedlings back. Deer bite two days' worth (`one_day=0`). No shooting, no snow, one air for the island. The number of deer is not a claim about Arran.
+
+## 133. Half-bare Arran with deer, trees and wolves together: do the wolves live, and what do they change? (forecast)
+
+**Old crowns:** woods by weald 4bd8eb6.
+
+Fergus, 25 December. 124 failed because few deer in a grown wood cannot bear wolves; on open ground the same deer grow by 0.19 a year (130). Arran with a tenth of its old wood left by lot, whole cells of the warmer half, and seed from it and from outside; deer let loose at 5 a km2 with nobody holding them; in year 6 two packs or so (a pair and two young on each ground), and no wolf comes from outside after. 100 years, three seeds, low picks. **Arms:** no wolves; wolves at the end that takes fewest, in the middle, at the end that takes most. Their numbers are as in 124 but for the two faults mended since; none is tuned here. Neither kept wolf paper is opened.
+
+*Told.* **No wolves:** deer about 20 a km2 as in 132, wood still under a fifth of the land at year 100. **Few:** wolves alive at year 100 in one or two seeds of three, one pack of 4 to 7; deer within a tenth of none. **Middle:** alive in two seeds of three, 10 to 18 wolves in two packs; they take 0.05 to 0.12 of the deer a year; deer at 0.6 to 0.9 of none, worst years milder, prime hinds' mean up by 0.02 to 0.05. **Many:** wolves at 20 to 40 early, deer pulled under 5 a km2, trees away with it, wooded over 0.4 by year 100, and wolves gone or going as the wood closes. Where wolves die out it is by chance in small packs and not for want of deer.
+*What would undo it:* wolves on an island with nowhere to go: kin that will not breed, which we do not have, would end them sooner than ours; fear, which we do not have, may help trees with no deer killed.
+Cost: rung 3 for its length, 12 jobs of about 8 min on 2 cores; short start 12 years.
+
+**What happened, 133: on open ground our deer feed wolves for a hundred years, where in the grown wood they could not; but wolves in the middle change next to nothing, and small packs die by chance.** Three seeds, each a line of its own where they part:
+
+| wolves | alive at year 100 | wolves, years 51 to 100, where alive | deer per km2, the same years | taken a year | worst year for prime hinds | land under wood, year 100 |
+|---|---|---|---|---|---|---|
+| none | | | 17.0 to 19.1 | | 0.43 to 0.56 | 0.08 |
+| fewest taken | 0 of 3: gone in years 13, 29 and 52 | | 17.0 to 19.0 | | 0.41 to 0.55 | 0.08 to 0.09 |
+| middle | 2 of 3: third gone in year 12 | 10, two packs, lowest 4 | 15.8 and 18.1, against 17.0 and 19.1 | 0.03 | 0.56, as with none | 0.08 to 0.09 |
+| most taken | 3 of 3 | 17 to 20, four packs, lowest 8 | 10.0 to 14.6 | 0.10 to 0.11 | 0.61 to 0.67 | 0.10, 0.14 and 0.23 |
+
+- **Beside 124** (grown wood: gone by year 8 to 11 in every seed, deer eaten down to 0.2 to 0.4 a km2): what failed there was the food under the trees. Not all of the change is the ground: two faults in the wolves were mended between, though both press the deer harder.
+- In the years wolves died out there were 21 to 32 deer a km2: one or two packs, and the dice.
+- Hungry years go on in the middle: 17 to 20 years of eighty with prime hinds under 0.85, against 18 to 23 without wolves. At most taken the worst are milder and the count much the same, 17 to 19. Wood comes back only there, late and in two seeds of three.
+- Told right: few wolves change nothing; the middle alive in two of three; loss by chance and not for want of deer; no wolves, still open. **Told wrong:** the middle takes 0.03 and not 0.05 to 0.12, and deer stand at 0.93 to 0.95 of none and not 0.6 to 0.9; few die out in all three; the most-taking end neither eats the deer out nor starves, and wood does not pass 0.4.
+- The spread between the two ends of the wolves' numbers is still from nothing to almost half the deer, so this says that wolves CAN live here, not what they do. Wolves stay off and unadopted. **The kept papers are not asked yet:** the forecast of 124 is to be asked again on grounds and crowns that will stay, and once.
+- Left out: kin that will not breed, which on an island of ten wolves would count; fear; other prey; people.

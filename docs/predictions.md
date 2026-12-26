@@ -3682,6 +3682,7 @@ Cost: rung 3 for its number of places; 90 woods of 5 min and some 450 runs of 1 
 - *Told, with sheep.* **It still fails.** (1) 0.1 to 0.3, sheep adding under 0.1 to deer alone; hefts lower than even, for where a heft falls is a lot drawn. (2) 0.2 to 0.4. (3) met. (4) too low, by five to twenty times, worse than without sheep. (5) fails, a little worse than deer alone, for sheep eat the deer's grass. Ten or more places are left out of "many" for thin grass, under five of "even".
 Cost, again: some 64 places of 8 arms; rung 3, the box, six places at a time on 2 cores, short start one place of five years.
 - **Seedlings take 12 years to 1.3 m, not the default 6** (orch db28596c). The box had been started on 6 and was stopped some minutes in, with no place finished and nothing read; begun again on 12. The forecast stands; 139 says bites then cost more, so (4) leans further to too few. Weald's own seedling stage was not in when this began.
+- **Bracken, looked at while the box ran** (orch 262af1d4): weald's bracken spreads for ever and shades out grass and tree seedlings (148, branch `seedlings`), and these runs last 40 years, ten still and thirty living. `scripts/real_bracken.py` counts the ground it is on at each place at the start, after 10 years and at the end. No arm is changed for it; it is told beside the verdict.
 
 ## 141. A flock that spreads to graze, bunches, and runs together from a dog: a bench of its own (what sets it and what judges it)
 

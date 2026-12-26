@@ -3375,6 +3375,19 @@ Orch, 25 December. wold's map of today's cover at the arena's own grid (`cover-t
 *What would undo it:* what grows under the real wood; heather, if our open ground is much grassier than the map.
 Cost: rung 2, 6 jobs of about 4 min on 2 cores, laptop queue; short start one job of ten years.
 
+**What happened, 129 (old crowns): the deer bite harder on the real map, and hardly use its woods.** Three seeds, middle and range; stems past 2 m per ha of open ground after fifty years.
+
+| deer per km2 | stems, low picking | high picking | left of no deer's | 128 | time in wood |
+|---|---|---|---|---|---|
+| 0 | 588 (570 to 604) | the same | 1 | 1 | |
+| 5 | 66 (56 to 73) | 55 (46 to 69) | 0.11, 0.09 | 0.17 | 0.11 |
+| 10 | 4 (2 to 7) | 3 (2 to 4) | 0.006, 0.005 | 0.02 | 0.12 |
+
+Told right: 5 deer leave a tenth to a fifth, at the low edge; 10 hold (10.3 to 10.7 stood). **Told wrong:** without mouths 588 and not 900 to 1,300, fewer than 128's 658, so more seeding wood did not mean more trees; 10 leave a third of the least I told; time in wood 0.11 and not 0.15 to 0.25, on 0.39 of the land; and no more in winter (November to April 0.11, May to October 0.12).
+That deer do not come in for the winter is a fault to look at and not a finding about Rannoch: ours feel one air for the whole square, no snow lies, and our woods are the wild, dark ones with little grass. The next work is air and snow by place.
+Every herd here bites two days' worth (one_day 0). Real young woods there are often fenced; ours are not.
+Cost: rung 2, 6 jobs of 1 to 4 min on 2 cores, three seeds.
+
 ## 132. Bare Arran, seed blowing in, and deer that nobody holds: do they keep the wood down, and live well by it? (forecast)
 
 **Old crowns:** woods grown and lived by weald 4bd8eb6, before its crowns were mended.

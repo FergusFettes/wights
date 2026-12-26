@@ -56,7 +56,7 @@ for i, (at, does, dog, say) in enumerate(frames):
     words.set_text(say)
     fig.canvas.draw()
     pipe.stdin.write(bytes(fig.canvas.buffer_rgba()))
-    if i in (100, len(frames) // 2 + 20, len(frames) - 60):
+    if i in (100, 190, 240, len(frames) - 60):
         fig.savefig(OUT / f"flock-{i}.png")
 pipe.stdin.close()
 pipe.wait()

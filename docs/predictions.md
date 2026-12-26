@@ -3723,6 +3723,14 @@ Cost: a laptop bench, minutes, no GPU, 8 seeds.
 4. *One dog's limit:* **fails** as written. At 65 m it brings every flock up to 200, 8 of 8, so no limit was met; at 12 m 14 are brought and 46, 100 and 200 never. The limit hangs wholly on how far off a sheep shuns a dog, for which the two papers give 12 and 65 m.
 5. *Slope:* **passes**, none of the marks changes.
 
+**The judges, opened after that was committed.**
+- *Jadhav, 14 real sheep and a collie, all drives:* mean distance to the middle while driven 1.21 m (SD 0.34). Ours, 14 sheep: 1.7 and 1.8 m in "copy and run" (1.4 and 1.5 times, **passes**, the second at the edge), 2.1 to 2.2 by copying alone (1.7 to 1.8 times, **near**). A weak judge, as told: its settings are ours.
+- *Strömbom, 46 real sheep and a Kelpie:* the paper prints no tightness and no seconds to close, only how far the dog stood from the middle, most often about 10 m. **So the fairer judge cannot judge these marks**, and nobody has judged how fast or how tightly 46 close.
+- Strömbom's own model gives the same reason for our first failure: one dog gathers a flock always when each sheep minds at least about half of the others, and rarely when it minds few.
+- How often sheep bunch while grazing is Ginelli's alone, and that paper is still unread: nothing here is said of it.
+
+**What is taken from A.** A dog can move sheep because each makes for the middle of the flock, and only if they give way from far off. Nothing of this reaches the hill runs: they step by the month on cells of 6 ha, and grazing flocks here cover half a hectare.
+
 ## 142. Hill sheep that eat, and whether their clustering lets young trees through (what sets and what judges, written before reading)
 
 Orch 83ed3518, 26 December. Chosen from titles alone; the register names none of these.

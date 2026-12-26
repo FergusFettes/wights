@@ -3716,6 +3716,13 @@ Cost: a laptop bench, minutes, no GPU, 8 seeds.
 **The second and last try** changes those two and nothing else: no pull without a dog or a run together; shunning the dog, a sheep makes for the middle of the flock. King is thereby a setter and judges nothing here. Same marks, same seeds. The judges are still unopened.
 **Forecast.** (1) "Copy only" now fails for 100, and perhaps 46: nothing brings a stray back. "Copy and run" passes, wider than before. (2) passes in "copy and run". (3) passes at 65 m, and at 12 m. (4) at 65 m 46 and 100 are brought; at 12 m 46 is and 200 is not. (5) passes.
 
+*Told, second try, before the judges were opened.* **Two of five fail, so it stays a bench; no third try.** Tables in `out/herding/second/`; range over eight seeds.
+1. *Holds together:* **passes.** Spread 17, 25 m (14, 46 sheep) by copying alone and 11, 22 m with running together; on the slope 100 the same. Nearest sheep 4 to 7 m off, not packed at 2 m. Told wrong again: copying alone does not lose a large flock in 90 minutes.
+2. *Bunches:* **fails**, 0 an hour for 100 in the pen in both arms, on the flat and on the slope. The remembered rule starts a run when neighbours are some 30 m off; here they are never more than about 5.
+3. *Closes on a dog:* **passes.** 46 sheep go from 20 m to 2.2 when they shun it from 65 m, half of that in 29 to 38 seconds; from 17 to 4.8 or 6.2 at 12 m (on the slope).
+4. *One dog's limit:* **fails** as written. At 65 m it brings every flock up to 200, 8 of 8, so no limit was met; at 12 m 14 are brought and 46, 100 and 200 never. The limit hangs wholly on how far off a sheep shuns a dog, for which the two papers give 12 and 65 m.
+5. *Slope:* **passes**, none of the marks changes.
+
 ## 142. Hill sheep that eat, and whether their clustering lets young trees through (what sets and what judges, written before reading)
 
 Orch 83ed3518, 26 December. Chosen from titles alone; the register names none of these.

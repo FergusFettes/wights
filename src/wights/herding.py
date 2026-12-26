@@ -25,6 +25,8 @@ class Sheep(NamedTuple):
     push: float = 2.0  # from any nearer than `near`
     noise: float = 0.5
     near: float = 2.0  # m
+    calm_draw: bool = False  # a walker with no dog near is drawn to its neighbours too; Jadhav has the draw only under the dog
+    to_all: bool = True  # shunning the dog, it makes for the middle of the whole flock (King 2012), not for five of its nearest
     fear: float = 1.0  # from the dog
     sees_dog: float = 12.0  # m; Jadhav 12, Strombom 65
     # Running together, in the form of Ginelli 2015 but FROM MEMORY, the paper unread: chance grows with the distance to neighbours, and by copying
@@ -103,6 +105,10 @@ class Flock:
         some = np.take_along_axis(mind, rng.random(mind.shape).argsort(1)[:, : min(5, k)], 1)
         on = np.where(scared | (does == RUN), 1, 0)[:, None] | moving[some]  # a walker is drawn only by those that move
         pull = unit((unit(apart[rows, some]) * on[..., None]).sum(1)) * (on.any(1))[:, None]
+        if s.to_all:
+            pull = np.where(scared[:, None], unit(at.mean(0) - at), pull)
+        if not s.calm_draw:
+            pull = pull * (scared | (does == RUN))[:, None]
         with_ = self.face[some[:, 0]] * moving[some[:, 0]][:, None]
         crowd = far < s.near
         push = -(unit(apart) * crowd[..., None]).sum(1) / np.maximum(crowd.sum(1), 1)[:, None]

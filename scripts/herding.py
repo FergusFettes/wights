@@ -1,6 +1,6 @@
 """The bench of the flock (docs/predictions.md 141).
-uv run python scripts/herding.py graze | dog | slope      tables, to out/herding/
-uv run --with matplotlib python scripts/herding.py film   out/herding/flock.mp4"""
+uv run python scripts/herding.py graze | graze-slope | dog-12 | dog-65 | dog-slope-12 | dog-slope-65      tables
+uv run --with matplotlib python scripts/herding_film.py      a film"""
 
 import json
 import sys
@@ -10,8 +10,9 @@ import numpy as np
 
 from wights.herding import RUN, Flock, Sheep
 
-OUT = Path(__file__).parents[1] / "out/herding"
+OUT = Path(__file__).parents[1] / "out/herding/second"  # the first try, of FIRST below, is in out/herding
 ARMS = {"copy only": Sheep(), "copy and run": Sheep(runs=True)}
+FIRST = dict(calm_draw=True, to_all=False)
 SEEDS = range(8)
 SETTLE, HOUR = 1800, 3600  # seconds
 
@@ -104,16 +105,15 @@ def driven(n, seed, sheep, hill=0.0, longest=1800):
     return dict(done=done, seconds=t + 1, before=before, low=float(low), half=half, driving=float(np.median(after)))
 
 
-def dog(hill=0.0):
+def dog(hill=0.0, far=65.0):
     out = ["| sheep | shuns the dog from | rule | brought to the gate, of 8 | seconds, where brought | mean m to the middle before | tightest in five minutes | seconds to half of that closing | while driven |", "|" + "---|" * 9]
-    for far in (12.0, 65.0):
-        for n in (5, 14, 46, 100, 200):
-            for arm, s in ARMS.items():
-                r = [driven(n, seed, s._replace(sees_dog=far), hill) for seed in SEEDS]
-                ok = [x["seconds"] for x in r if x["done"]]
-                out.append(f"| {n} | {far:.0f} m | {arm} | {len(ok)} | {say(ok) if ok else ''} | {say([x['before'] for x in r], 1)} | {say([x['low'] for x in r], 1)} | {say([x['half'] for x in r])} | {say([x['driving'] for x in r], 1)} |")
-                print(out[-1], flush=True)
-    write("dog-slope" if hill else "dog", out)
+    for n in (5, 14, 46, 100, 200):
+        for arm, s in ARMS.items():
+            r = [driven(n, seed, s._replace(sees_dog=far), hill) for seed in SEEDS]
+            ok = [x["seconds"] for x in r if x["done"]]
+            out.append(f"| {n} | {far:.0f} m | {arm} | {len(ok)} | {say(ok) if ok else ''} | {say([x['before'] for x in r], 1)} | {say([x['low'] for x in r], 1)} | {say([x['half'] for x in r])} | {say([x['driving'] for x in r], 1)} |")
+            print(out[-1], flush=True)
+    write(f"{'dog-slope' if hill else 'dog'}-{far:.0f}", out)
 
 
 def write(name, rows):
@@ -123,4 +123,4 @@ def write(name, rows):
 
 
 if __name__ == "__main__":
-    {"graze": graze, "dog": dog, "slope": lambda: (graze(0.2), dog(0.2))}[sys.argv[1]]()
+    {"graze": graze, "graze-slope": lambda: graze(0.2)}.get(sys.argv[1], lambda: dog(0.2 if "slope" in sys.argv[1] else 0.0, float(sys.argv[1].split("-")[-1])))()

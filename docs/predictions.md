@@ -3702,6 +3702,20 @@ Then, opened only after the runs are committed, the flock results of Strömbom (
 **Forecast.** (1) "Copy only" fails: nothing calls a stray back, so 100 on open ground drift apart; "copy and run" holds. (2) Passes, 1 to 6 an hour against 0 or 1. (3) Passes at 65 m; at 12 m the dog reaches only the near edge and 46 close less than asked. (4) 14 and 46 brought at 65 m; at 12 m it begins to fail at 100. (5) Slower uphill, otherwise the same.
 Cost: a laptop bench, minutes, no GPU, 8 seeds.
 
+*Told, first try.* **It fails.** Tables in `out/herding/`.
+1. *Holds together:* **passes**, both arms, spread 4, 9 and 12 m for 14, 46 and 100; the forecast that copying alone loses them was wrong. It passes for a bad reason: every grazing flock stands packed at the 2 m where sheep push apart.
+2. *Bunches:* **fails**, 0 an hour in either arm. A flock that never spreads has nothing to close.
+3. *Closes on a dog:* 46 sheep go from 8 to 5.7 m at 65 m (.70, just short) and 6.6 at 12 m (.8); in "copy and run" .58 and .75. **Fails**; and once driven at 65 m it bursts to 43 m.
+4. *One dog's limit:* 5 and 14 brought 8 of 8; 46, 100 and 200 almost never, at either distance (one flock of 200, on the slope). **Fails** its first half.
+5. *Slope* changes none of it: **passes**.
+
+**Two causes, read off one flock followed by the second and off the papers, not off any judge.**
+- *Grazing:* the pull between sheep worked all day. Jadhav's paper, where it comes from, has it only while the dog is near. My mistake.
+- *Driving:* the dog cuts the flock in 2 or 3 (seen by the 50th to 75th second), each sheep minds its ten nearest, and so a part cannot see the rest and never rejoins. King 2012's summary says each sheep under threat makes for the middle of the whole flock.
+
+**The second and last try** changes those two and nothing else: no pull without a dog or a run together; shunning the dog, a sheep makes for the middle of the flock. King is thereby a setter and judges nothing here. Same marks, same seeds. The judges are still unopened.
+**Forecast.** (1) "Copy only" now fails for 100, and perhaps 46: nothing brings a stray back. "Copy and run" passes, wider than before. (2) passes in "copy and run". (3) passes at 65 m, and at 12 m. (4) at 65 m 46 and 100 are brought; at 12 m 46 is and 200 is not. (5) passes.
+
 ## 142. Hill sheep that eat, and whether their clustering lets young trees through (what sets and what judges, written before reading)
 
 Orch 83ed3518, 26 December. Chosen from titles alone; the register names none of these.

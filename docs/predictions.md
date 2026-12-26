@@ -3682,7 +3682,29 @@ Cost: rung 3 for its number of places; 90 woods of 5 min and some 450 runs of 1 
 - *Told, with sheep.* **It still fails.** (1) 0.1 to 0.3, sheep adding under 0.1 to deer alone; hefts lower than even, for where a heft falls is a lot drawn. (2) 0.2 to 0.4. (3) met. (4) too low, by five to twenty times, worse than without sheep. (5) fails, a little worse than deer alone, for sheep eat the deer's grass. Ten or more places are left out of "many" for thin grass, under five of "even".
 Cost, again: some 64 places of 8 arms; rung 3, the box, six places at a time on 2 cores, short start one place of five years.
 - **Seedlings take 12 years to 1.3 m, not the default 6** (orch db28596c). The box had been started on 6 and was stopped some minutes in, with no place finished and nothing read; begun again on 12. The forecast stands; 139 says bites then cost more, so (4) leans further to too few. Weald's own seedling stage was not in when this began.
-- **Bracken, looked at while the box ran** (orch 262af1d4): weald's bracken spreads for ever and shades out grass and tree seedlings (148, branch `seedlings`), and these runs last 40 years, ten still and thirty living. `scripts/real_bracken.py` counts the ground it is on at each place at the start, after 10 years and at the end. No arm is changed for it; it is told beside the verdict. **At the first 22 places:** on 0.46 of the ground at the start (0.43 to 0.48), 0.56 after ten years and 0.75 at the end (0.73 to 0.76), the grass grown a year falling by 0.14 (0.10 to 0.15) with nobody eating. It is the same share everywhere, being by lot, so it can shift the level of every wood and hardly their order. It shuts out no tree seedlings here; it acts through the deer's food alone.
+- **Bracken, looked at while the box ran** (orch 262af1d4): weald's bracken spreads for ever and shades out grass (148), and these runs last 40 years, ten still and thirty living. `scripts/real_bracken.py` counts the ground it is on at each place at the start, after 10 years and at the end. No arm is changed for it; it is told beside the verdict. **At the first 22 places:** on 0.46 of the ground at the start (0.43 to 0.48), 0.56 after ten years and 0.75 at the end (0.73 to 0.76), the grass grown a year falling by 0.14 (0.10 to 0.15) with nobody eating. It is the same share everywhere, being by lot, so it can shift the level of every wood and hardly their order. It shuts out no tree seedlings here; it acts through the deer's food alone.
+
+**What happened, 140: it fails.** 64 places, 128 files, scored once by the marks as written; "even" sheep, low picking, is the judged row (50 places; 14 left out, over half their grass standing thinner than was measured). High picking is the same to within 0.02. `out/real/table.md`, `real.png`.
+
+| mark | asked | found | |
+|---|---|---|---|
+| 1 where: rank correlation of young stems | 0.4, and 0.1 over the best count alone | -0.08 (-0.38 to 0.24); the best count alone 0.01 | **failed** |
+| 2 browsing: share bitten and wood called high impact | 0.4 | 0.00; the deer count alone -0.09 | **failed** |
+| 3 log stems for each deer per km2 | inside the survey's range | -0.007; survey 0.005 (-0.038 to 0.046) | met, and worth little: the range holds nought |
+| 4 the middle place within a factor of two | 0.5 to 2 | 39 stems per ha against 573, 0.07 | **failed** |
+| 5 the herd stands within a fifth of the count | 0.8 of places | 0.94; with deer alone 1.00 | met |
+
+No arm does better: deer alone -0.10, hefts -0.09, full twig -0.11, many -0.20.
+**Told right:** that it fails, (3), and (4) five to twenty times too low (fourteen). **Told wrong:** (1) and (2), told at 0.1 to 0.4, are nought; (5) was told to fail and is met.
+**So the model does not know where young trees are.**
+
+**Looked at after the score, and to be read as such:**
+- *Too few young trees is first the wood's fault.* With no mouths at all the middle place ends at 125 stems per ha, 0.22 of the survey's 560, and it started its run at 133. Deer leave 0.41 of that, deer and sheep 0.34. No deer rule can mend a factor of four and a half that is there without deer.
+- *The survey shows no mark of the deer counted.* Its young stems against deer -0.02, against ewes 0.06; its own browsing classes against deer 0.04, and against its young stems -0.09. So a model with every deer right could not have passed 1 on these counts, squares and dates. Which of these hides it is not known: fences and planting, deer that never enter a given wood, counts and survey years apart, bands for numbers.
+- It therefore **neither backs nor breaks** the number of 150. That stays judged by nothing.
+**Said beside it:** bracken on 0.46 of the ground at the start and 0.75 at the end, the same at all 64 places; two days' bites a day; 12 years to 1.3 m for every kind and not weald's own seedlings; the wild wood starts closed, where surveyed woods have 69 % under crowns.
+**The kept half stays shut.** By 140's own words it may be asked only when all five are met.
+Cost: rung 3, some 4 h of 12 cores on the rented box, 0 gpu-min, 64 places of one seed.
 
 ## 141. A flock that spreads to graze, bunches, and runs together from a dog: a bench of its own (what sets it and what judges it)
 

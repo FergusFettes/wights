@@ -91,7 +91,7 @@ def stages():
 def deaths():
     """The hill end at three rates of seedling death, low picking: the deer at which half and a tenth come through, with and without the run at half a deer."""
     say = lambda v, n: f"{np.mean(v):.{n}f} ({np.min(v):.{n}f} to {np.max(v):.{n}f})"  # noqa: E731
-    levels, out = (0, 0.5, *DEER[1:]), []
+    levels, out = (0, 0.5, *DEER[1:-1]), []
     for rate in ("0.05", "0.1", "0.2"):
         runs = [json.loads((EVERY / f"hill-deaths-{rate}" / f"{s}-low.json").read_text())["runs"] for s in SEEDS]
         if rate == "0.1":

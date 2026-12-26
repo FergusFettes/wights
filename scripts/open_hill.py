@@ -109,7 +109,7 @@ def one(a, where, start, deer, ewes, twig, years):
 
     def flock():
         if ewes:
-            g = graze(h, ewes, names=KINDS, twig=twig)
+            g = graze(h, ewes(h) if callable(ewes) else ewes, names=KINDS, twig=twig)
             a.eaten += g.eaten[..., BROWSE] / h.ha
             for i, v in enumerate((g.eaten[..., BROWSE].sum(), g.short, g.eaten.sum())):
                 sheep[i] += v

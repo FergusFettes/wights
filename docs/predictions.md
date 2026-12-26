@@ -3403,3 +3403,26 @@ Orch, 25 December. weald's bramble takes the light from the grass and our deer c
 Cost: rung 2; box 12 jobs of about 2 min and two woods to grow; Breckland 3 jobs of about 4 min; laptop queue.
 
 *Short start, seen after the lines above were written:* three years, seed 1. Breckland, prime hinds through a year: 0.85 no bramble, 0.50 not eaten, 0.80 as twig, 0.72 as grass. Box, as grass: 98 deer after three winters, bramble 0.67 of the winter diet. So bramble in the diet is told too low above; the lines stay as told.
+
+**What happened, 131: failed; eating bramble helps against leaving it, and does not make good the grass it shades out.** Old crowns, three seeds.
+
+| | deer per km2, first ten years | last ten | prime hinds through a year | bramble in the winter diet |
+|---|---|---|---|---|
+| box, no bramble | 5.7 | 5.6 (5.4 to 5.6) | 0.965 | |
+| box, not eaten | 3.4 | 0.2 (0.1 to 0.3) | 0.82 | 0 |
+| box, as twig | 4.8 | **3.7 (3.3 to 4.2)** | 0.88 | 0.59 |
+| box, as grass | 3.7 | **0.2 (0.1 to 0.2)** | 0.79 | 0.71 |
+| Breckland, no bramble | 3.0 | 2.5 (2.3 to 2.8) | 0.84 | |
+| Breckland, not eaten | 1.1 | 0.1 | 0.75 | 0 |
+| Breckland, as twig | 2.2 | 0.5 (0.4 to 0.6) | 0.80 | 0.61 |
+| Breckland, as grass | 1.7 | 0.2 (0.1 to 0.3) | 0.79 | 0.68 |
+
+- The mark was 5 a km2 held within a tenth at all seeds: neither end does. Breckland's wood does not hold 5 without bramble either. The deaths fall in February to May as before.
+- **The more readily it is eaten the worse they do,** and the reckoning says why: a gut full of it gives 59 g x 0.48 x 15.7 kJ, or 0.44 MJ per kg^0.75 a day, under a hind's winter upkeep of about 0.5. It fills her and thins her; at the ready end it takes the room of better grass.
+- They hardly touch the bramble as a stand: 1,500 to 1,600 kg a ha at first and at the end in the box, 1,000 and 950 in Breckland, and live grass goes from 113 to 24 in the box beside it, eaten or not. So thickets are not opened by deer at these numbers.
+- Told right: not eaten, the herd goes; as twig 3 to 5 held in the box; no better than ground without bramble. **Told wrong:** as grass the best of the two (it is the worst); Breckland falls by less (it falls by more); bramble cut to a half or three quarters.
+
+**Two numbers to look at before a second try, both named now and neither chosen by which saves the deer:**
+1. **Worth.** 0.48 is what goat's rumen fluid took in the test, "apparent"; the same leaves gave 0.71 "true" (bramble-1.md, 3). What an animal gets lies between, and nearer 0.6 if the usual rule for grasses holds (from memory, to be sourced). Digested by deer, or beside heather or hay in one test: not held.
+2. **How much stands.** weald grows it at the most measured in any wood, 2,950 kg a ha a year at a fifth of full light; Meathop's three gave 100 to 520 and Wytham's darkest 1,070. Real thickets are in patches; ours stands everywhere and takes the grass everywhere. That number is weald's.
+Off by default, not adopted.

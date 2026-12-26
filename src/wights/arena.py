@@ -111,6 +111,18 @@ class Wood:
         """Seedlings per ha of cell by tree and height class, where weald grows them by the year; else None."""
         return np.asarray(self.state["sdl"], float).sum(2) / self.ha if self.staged.any() else None
 
+    def ground_share(self):
+        """Share of each cell by kind of ground."""
+        return np.asarray(self.state["frac"], float)
+
+    def marked(self, kind):
+        """One tree's seedlings by cell, kind of ground and height class, in all."""
+        return np.asarray(self.state["sdl"], float)[..., kind, :]
+
+    def mark(self, kind, many):
+        """Sets that tree's seedlings, as marked() tells them."""
+        self.state = self.state | {"sdl": self.state["sdl"].at[..., kind, :].set(jnp.asarray(many, "f4"))}
+
     def seen(self):
         """How readily each tree's seedlings are found and taken, by height."""
         return self.liked[:, None] * (self.heights > self.hidden) * (browse.found(self.heights, self.full) if self.full else 1.0)

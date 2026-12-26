@@ -90,6 +90,21 @@ class Singles(Wood):
         with jax.enable_x64(False):
             return np.asarray(self.lay(self.state["sdl"] * m.speaks(self.state["frac"])[..., None, None]), float).sum(2) / self.ha
 
+    def ground_share(self):
+        return np.asarray(self.lay(self.state["frac"]), float)
+
+    def _speaks(self):
+        return self.runner.model.speaks(self.state["frac"])[..., None]
+
+    def marked(self, kind):
+        with jax.enable_x64(False):
+            return np.asarray(self.lay(self.state["sdl"][..., kind, :] * self._speaks()), float)
+
+    def mark(self, kind, many):
+        with jax.enable_x64(False):
+            here = self.lay.gather(jnp.asarray(many, "f4")) / jnp.maximum(self._speaks(), 1e-9)
+            self.state = self.state | {"sdl": self.state["sdl"].at[..., kind, :].set(here)}
+
     def young(self):
         t = self._now()
         return t["stems"] / self.ha, t["d"], t["h"]

@@ -329,7 +329,7 @@ rules:
     how: weald e6bec75; the stand-in's woods count as heath
     numbers: {30: years weald's plants grow first, 2000.0: mm of rain, 1.0e-30: guard, 0.95: most lost in a month, 0.45: digestible where weald has none standing, 0.48: the same for bramble, 0.3: digestible dead where none stands, 0.15: least digestible, 0.85: most digestible, 0.75: gut room of heather}
   a real place, its trees, plants and herd lived together:
-    code: [arena.Ground.__init__, arena.Ground.static, arena.Ground.forcing, arena.Ground.accept, arena.Wood.__init__, arena.Wood.live, arena.Wood._run, arena.Wood._stems, arena.Wood.young, arena.Wood.seedlings, arena.Wood.seen, arena.Arena._by_height, arena.Wood.shade, arena.Wood.basal,
+    code: [arena.Ground.__init__, arena.Ground.static, arena.Ground.forcing, arena.Ground.accept, arena.Wood.__init__, arena.Wood.live, arena.Wood._run, arena.Wood._stems, arena.Wood.young, arena.Wood.seedlings, arena.Wood.seen, arena.Wood.ground_share, arena.Wood.marked, arena.Wood.mark, arena.Arena._by_height, arena.Wood.shade, arena.Wood.basal,
            arena.Plants.__init__, arena.Plants.lay, arena.Plants.settled, arena.Plants.air, arena.Plants.much, arena.Plants.bar_bracken, arena.Plants.freeze_bracken, arena.Plants._month, arena.Plants.standing, arena.Plants.food,
            arena.Arena.__init__, arena.Arena.greet, arena.Arena.part, arena.Arena.month, arena.Arena.year]
     equation: 'each January the trees tell shade, shelter and browse on offer; twelve months of plants and deer; each December the trees live the year with the share bitten of each kind'
@@ -339,7 +339,7 @@ rules:
     how: palimpsest's joining of deer, plants and trees, written again here; water and weather are the place's mean of about ten years under its own trees, and years differ by wights' own spreads alone
     numbers: {300.0: least reach of seed in m, 1.5: the same in cells, 72: months until ungrazed twig is steady, 0.9: gut room of twig, 14: place in the draw of snow, 1.0e-12: guard, 1.0e-9: guard, 100.0: cm in a m, 1.0e+4: m2 in a ha}
   the arena's trees one by one:
-    code: [singles.Singles.__init__, singles.Singles._set_down, singles.Singles._run, singles.Singles._tell, singles.Singles._now, singles.Singles.seedlings, singles.Singles.young, singles.Singles.shade, singles.Singles.basal]
+    code: [singles.Singles.__init__, singles.Singles._set_down, singles.Singles._run, singles.Singles._tell, singles.Singles._now, singles.Singles.seedlings, singles.Singles.ground_share, singles.Singles._speaks, singles.Singles.marked, singles.Singles.mark, singles.Singles.young, singles.Singles.shade, singles.Singles.basal]
     equation: 'each kind of ground of a cell is one patch that speaks for all of it; stems of a size class over what the patch speaks for, whole trees by chance; every reading is times that share'
     status: adapted
     cite: [weald]

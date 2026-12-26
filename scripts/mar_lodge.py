@@ -32,7 +32,6 @@ def near(what, cells):
 
 def run(seed, stage, warm=10, years=6):
     os.environ["COVER"] = "today"
-    import jax.numpy as jnp
     import open_hill
 
     from wights import browse
@@ -47,9 +46,10 @@ def run(seed, stage, warm=10, years=6):
     with np.load(open_hill.HIGHLAND / f"{PLACE}.npz") as z:
         where = hill & near(z["native"] * a.dry >= 0.5, NEAR) & (z["bog"] < 0.5)
     pine, tall = a.wood.taxa.index("pine"), a.wood.heights
-    lies = np.asarray(a.wood.state["frac"], float)
+    lies = a.wood.ground_share()
     lies = lies / np.maximum(lies.sum(-1, keepdims=True), 1e-9)
-    stand = jnp.asarray(where[..., None] * lies * PINES * a.wood.ha, "f4")
+    stand = np.zeros((*lies.shape, len(tall)))
+    stand[..., CLASS] = where[..., None] * lies * PINES * a.wood.ha
     start = dict(a.wood.state), dict(a.plants.state)
     out = {}
     for name, held in {**{f"{d:g}": [d] * (warm + years) for d in HELD}, "fall": [8] * warm + list(FALL)}.items():
@@ -62,8 +62,7 @@ def run(seed, stage, warm=10, years=6):
             founders(a.herd, round(1.2 * held[0] * a.km2), seed=seed)
         rows = []
         for y, d in enumerate(held):
-            sdl = a.wood.state["sdl"].at[..., pine, :].set(0)
-            a.wood.state = a.wood.state | {"sdl": sdl.at[..., pine, CLASS].set(stand)}
+            a.wood.mark(pine, stand)
             a.wood.enter[pine] = 0
             a.living = y >= warm
             october = 0.0
@@ -72,8 +71,8 @@ def run(seed, stage, warm=10, years=6):
                     october = a.herd.n / a.km2
                 a.month(d)
             if a.living:
-                left = np.asarray(a.wood.state["sdl"], float)[..., pine, CLASS:].sum(2)[where]
-                bitten = a.bitten[..., pine, CLASS] if a.wood.full else np.asarray(a.took["browse_lost"])[..., pine]
+                left = a.wood.marked(pine)[..., CLASS:].sum(2)[where]
+                bitten = a.bitten[..., pine, CLASS] if hasattr(a, "bitten") else np.asarray(a.took["browse_lost"])[..., pine]
                 rows.append(dict(held=d, stood=october, bitten=float(bitten[where].mean()), cm=float(100 * ((left @ tall[CLASS:]) / left.sum(-1) - tall[CLASS]).mean()),
                                  left=float(left.sum(-1).mean() / a.wood.ha / PINES), eaten=float(a.eaten[where].mean()), offer=float(a.offer.sum(-1)[where].mean()), grass=float(a.herd.standing[..., 0][where].mean())))
         out[name] = rows
@@ -97,7 +96,7 @@ def lay(place, seed, stage):
     a, hill = open_hill.open_hill(place, seed, "low", stage)
     with np.load(open_hill.HIGHLAND / f"{place}.npz") as z:
         where = hill & near(z["native"] * a.dry >= 0.5, NEAR) & (z["bog"] < 0.5)
-    lies = np.asarray(a.wood.state["frac"], float)
+    lies = a.wood.ground_share()
     lies = lies / np.maximum(lies.sum(-1, keepdims=True), 1e-9)
     return a, where, where[..., None] * lies * PINES * a.wood.ha
 
@@ -106,7 +105,6 @@ def follow(seed, stage, name, warm=10):
     first, cm, kind = int(os.environ.get("FROM", 2003)), float(os.environ.get("CM", 10)), os.environ.get("KIND", "pine")
     import csv
 
-    import jax.numpy as jnp
 
     from wights import browse
     from wights.herd import Herd
@@ -129,15 +127,15 @@ def follow(seed, stage, name, warm=10):
 
     marked, pinned = cohort(cm), "PINNED" in os.environ
     def bitten():
-        if not a.wood.full:
+        if not hasattr(a, "bitten"):
             return float(np.asarray(a.took["browse_lost"])[..., pine][where].mean())
-        n = np.asarray(a.wood.state["sdl"], float)[..., pine, :].sum(2)[where]
+        n = a.wood.marked(pine).sum(2)[where]
         return float((a.bitten[..., pine, :][where] * n).sum() / n.sum())
 
     start, out = (dict(a.wood.state), dict(a.plants.state)), {}
     for arm, held in dict(none=[0.0] * (warm + len(deer)), deer=[8.0] * (warm - 1 - (first - 2003)) + count[1 : first - 2002] + deer + deer[-1:]).items():  # a winter's count is what the autumn before left
         a.wood.state, a.plants.state = dict(start[0]), dict(start[1])
-        a.wood.state["sdl"] = a.wood.state["sdl"].at[..., pine, :].set(jnp.asarray(marked))
+        a.wood.mark(pine, marked)
         a.wood.year, a.plants.next, a.culled = 0, None, 0
         a.took = browse.effect(np.zeros((*a.dry.shape, len(a.wood.taxa))))
         a.greet()
@@ -149,12 +147,12 @@ def follow(seed, stage, name, warm=10):
             a.living = y >= warm
             stood = a.herd.n / a.km2
             if pinned and a.living:
-                a.wood.state = a.wood.state | {"sdl": a.wood.state["sdl"].at[..., pine, :].set(jnp.asarray(cohort(TALL[y - warm])))}
+                a.wood.mark(pine, cohort(TALL[y - warm]))
                 was = TALL[y - warm]
             for _ in range(12):
                 a.month(d)
             if a.living:
-                left = np.asarray(a.wood.state["sdl"], float)[..., pine, :].sum(2)[where].sum(0)
+                left = a.wood.marked(pine).sum(2)[where].sum(0)
                 now = 100 * float(left @ tall / left.sum())
                 rows.append(dict(year=first + y - warm, stood=stood, bitten=bitten(), cm=now - was, height=now, left=float(left.sum() / marked[where].sum())))
                 was = now

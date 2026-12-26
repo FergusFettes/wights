@@ -1,13 +1,93 @@
 """Pine seedlings at Mar Lodge as the deer were shot down (docs/predictions.md 152). The set-up alone is known here; what the seedlings did is shut.
-python scripts/mar_lodge.py cover     data/raw/cover-highland/e301n785.npz: today's cover, this box alone"""
+python scripts/mar_lodge.py cover     data/raw/cover-highland/e301n785.npz: today's cover, this box alone
+scripts/arena.sh scripts/mar_lodge.py run SEED STAGE [WARM [YEARS]]       out/mar-lodge/SEED-STAGE[-bites-N][-pines-N].json; STAGE hill or lowland, weald's slow or quick end of seedlings
+uv run python scripts/mar_lodge.py tell
+BITES=1: one day's bites a day; PINES=500: seedlings per ha where they are read"""
 
 import json
+import os
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
 
 PLACE, BOX = "e301n785", [301_000, 785_000, 311_000, 795_000]  # Glens Derry, Lui and Quoich; its nearest corner 15.3 km from the middle of a kept pinewood
+
+OUT = Path(os.environ.get("WIGHTS_OUT", Path(__file__).parents[1] / "out")) / "mar-lodge"
+HELD = (0, 0.7, 2, 4, 8, 17)  # deer per km2 each autumn: Rao's last, two between, his 2001, and the middle of his 1990 to 1995
+FALL = 8 * (0.7 / 8) ** (np.arange(16) / 15)  # 2001 to 2016, evenly by share; the years between are not told
+CLASS = 4  # the seedlings read stand at 0.4 to 0.5 m each January, for how tall the marked ones were is not told
+PINES = float(os.environ.get("PINES", 500))  # per ha of the cells read; the 319 marked alone make 1,900 on their plots
+NEAR = 2  # cells: open ground within 500 m of native wood is read
+
+
+def near(what, cells):
+    """Cells at most so many from one of `what`, corners counted."""
+    p = np.pad(what, cells)
+    return np.any([p[cells + i : p.shape[0] - cells + i, cells + j : p.shape[1] - cells + j] for i in range(-cells, cells + 1) for j in range(-cells, cells + 1)], 0)
+
+
+def run(seed, stage, warm=10, years=6):
+    os.environ["COVER"] = "today"
+    import jax.numpy as jnp
+    import open_hill
+
+    from wights import browse
+    from wights.herd import Herd
+    from wights.start import founders
+
+    t0, seed, warm, years = time.time(), int(seed), int(warm), int(years)
+    a, hill = open_hill.open_hill(PLACE, seed, "low", stage)
+    if os.environ.get("BITES") == "1":
+        a.body = a.body._replace(one_day=1)
+    with np.load(open_hill.HIGHLAND / f"{PLACE}.npz") as z:
+        where = hill & near(z["native"] * a.dry >= 0.5, NEAR) & (z["bog"] < 0.5)
+    pine, tall = a.wood.taxa.index("pine"), a.wood.heights
+    lies = np.asarray(a.wood.state["frac"], float)
+    lies = lies / np.maximum(lies.sum(-1, keepdims=True), 1e-9)
+    stand = jnp.asarray(where[..., None] * lies * PINES * a.wood.ha, "f4")
+    start = dict(a.wood.state), dict(a.plants.state)
+    out = {}
+    for name, held in {**{f"{d:g}": [d] * (warm + years) for d in HELD}, "fall": [8] * warm + list(FALL)}.items():
+        a.wood.state, a.plants.state = dict(start[0]), dict(start[1])
+        a.wood.year, a.plants.next, a.culled = 0, None, 0
+        a.took = browse.effect(np.zeros((*a.dry.shape, len(a.wood.taxa))))
+        a.greet()
+        a.herd = Herd(a.plants.land, a.plants.standing(), seed, species=a.body)
+        if held[0]:
+            founders(a.herd, round(1.2 * held[0] * a.km2), seed=seed)
+        rows = []
+        for y, d in enumerate(held):
+            sdl = a.wood.state["sdl"].at[..., pine, :].set(0)
+            a.wood.state = a.wood.state | {"sdl": sdl.at[..., pine, CLASS].set(stand)}
+            a.living = y >= warm
+            october = 0.0
+            for m in range(12):
+                if m == 10:
+                    october = a.herd.n / a.km2
+                a.month(d)
+            if a.living:
+                left = np.asarray(a.wood.state["sdl"], float)[..., pine, CLASS:].sum(2)[where]
+                rows.append(dict(held=d, stood=october, bitten=float(np.asarray(a.took["browse_lost"])[..., pine][where].mean()), cm=float(100 * ((left @ tall[CLASS:]) / left.sum(-1) - tall[CLASS]).mean()),
+                                 left=float(left.sum(-1).mean() / a.wood.ha / PINES), eaten=float(a.eaten[where].mean()), offer=float(a.offer.sum(-1)[where].mean()), grass=float(a.herd.standing[..., 0][where].mean())))
+        out[name] = rows
+        r = {k: np.mean([x[k] for x in rows]) for k in rows[0]}
+        print(f"{seed} {stage} {name}: stood {r['stood']:.1f}, leaders bitten {r['bitten']:.3f}, {r['cm']:.1f} cm a year, {r['left']:.2f} left, twig {r['eaten']:.2f} of {r['offer']:.1f} kg per ha, {time.time() - t0:.0f} s", flush=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    end = "".join(f"-{k.lower()}-{os.environ[k]}" for k in ("BITES", "PINES") if k in os.environ)
+    (OUT / f"{seed}-{stage}{end}.json").write_text(json.dumps(dict(cells=int(where.sum()), versions=a.head["versions"], runs=out)))
+
+
+def tell():
+    say = lambda v, n: f"{np.mean(v):.{n}f} ({np.min(v):.{n}f} to {np.max(v):.{n}f})"  # noqa: E731
+    print("| run | deer held | stood | leaders bitten a year | cm a year | of growth without deer |\n|" + "---|" * 6)
+    for end in sorted({f.stem.split("-", 1)[1] for f in OUT.glob("*.json")}):
+        runs = [json.loads(f.read_text())["runs"] for f in sorted(OUT.glob(f"[0-9]-{end}.json"))]
+        mean = lambda r, d, k: np.mean([x[k] for x in r[d]])  # noqa: E731
+        for d in runs[0]:
+            if d != "fall":
+                print(f"| {end} | {d} | {say([mean(r, d, 'stood') for r in runs], 1)} | {say([mean(r, d, 'bitten') for r in runs], 3)} | {say([mean(r, d, 'cm') for r in runs], 1)} | {say([mean(r, d, 'cm') / mean(r, '0', 'cm') for r in runs], 2)} |")
 
 
 def cover():
@@ -27,4 +107,4 @@ def cover():
 
 
 if __name__ == "__main__":
-    {"cover": cover}[sys.argv[1]](*sys.argv[2:])
+    {"cover": cover, "run": run, "tell": tell}[sys.argv[1]](*sys.argv[2:])

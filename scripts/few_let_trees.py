@@ -2,7 +2,8 @@
 scripts/arena.sh scripts/few_let_trees.py run SEED PICKS [YEARS] [DEER ...]   to out/few-let/SEED-PICKS.json; the last of the six to end makes the table and the picture
 uv run python scripts/few_let_trees.py tell                                  out/few-let/table.md and few-let.png
 PACE=9 (139): years from seed to 1.3 m where nothing bites, 6 unless given; to out/few-let/pace-9, and the last of 9, 12 and 18 makes out/few-let/paces.md; `paces` tells it again
-STAGE=hill or lowland (143): weald's own seedlings of every kind (145), WEALD=425a46a...; to out/few-let/every/hill; at WEALD=664967d (143) birch, pine and rowan alone, to out/few-let/hill; `stages` tells both"""
+STAGE=hill or lowland (143): weald's own seedlings of every kind (145), WEALD=425a46a...; to out/few-let/every/hill; at WEALD=664967d (143) birch, pine and rowan alone, to out/few-let/hill; `stages` tells both
+DEATHS=0.05 beside STAGE (146): deaths a year of seedlings for each share of their pace lost, 0.1 unless given; `deaths` tells them"""
 
 import json
 import os
@@ -19,7 +20,8 @@ STAGE = os.environ.get("STAGE")
 PACE, PACES = float(os.environ.get("PACE", 12 if STAGE == "hill" else 6)), (6, 9, 12, 18)
 home = lambda pace: BASE if pace == 6 else BASE / f"pace-{pace:g}"  # noqa: E731
 EVERY = BASE if os.environ.get("WEALD", "").startswith("664967d") else BASE / "every"
-OUT = EVERY / STAGE if STAGE else home(PACE)
+DEATHS = os.environ.get("DEATHS")
+OUT = EVERY / (STAGE + (f"-deaths-{DEATHS}" if DEATHS else "")) if STAGE else home(PACE)
 DEER, SEEDS, PICKS = (0, 1, 2, 3.5, 5, 7, 10), (1, 2, 3), ("low", "high")
 
 
@@ -27,6 +29,10 @@ def run(seed, picks, years=100, *deer):
     from wights import browse
 
     browse.SEEDLING_YEARS = PACE  # read anew at every use, by browse.effect and by the arena's seedlings
+    if DEATHS:
+        from weald.processes import rates
+
+        rates.SEEDLING_DEATH = float(DEATHS)  # read when the year is first compiled
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     a, where = open_hill.open_hill("rannoch", int(seed), picks, STAGE)
@@ -80,6 +86,24 @@ def stages():
                 out.append(f"| {end} | {p} | {kind} | {say(n[0][:, 0], 0)} | {say(n[1][:, 0], 0)} | " + " | ".join(say(v, 3) for v in left[:, 1:].T) + f" | {say(at(0.5), 1)} | {say(at(0.1), 1)} |")
     (EVERY / "stages.md").write_text("\n".join(out) + "\n")
     print("\n".join(out), flush=True)
+
+
+def deaths():
+    """The hill end at three rates of seedling death, low picking: the deer at which half and a tenth come through, with and without the run at half a deer."""
+    say = lambda v, n: f"{np.mean(v):.{n}f} ({np.min(v):.{n}f} to {np.max(v):.{n}f})"  # noqa: E731
+    levels, out = (0, 0.5, *DEER[1:]), []
+    for rate in ("0.05", "0.1", "0.2"):
+        runs = [json.loads((EVERY / f"hill-deaths-{rate}" / f"{s}-low.json").read_text())["runs"] for s in SEEDS]
+        if rate == "0.1":
+            runs = [r | json.loads((EVERY / "hill" / f"{s}-low.json").read_text())["runs"] for r, s in zip(runs, SEEDS, strict=True)]
+        n = np.array([[sum(r[f"{d:g}"]["rows"][-1]["tall"]) for d in levels] for r in runs])
+        left = n / n[:, :1]
+        at = lambda share, on: [np.interp(-share, -np.minimum.accumulate(v[on]), np.array(levels)[on]) for v in left]  # noqa: B023, E731
+        every, whole = np.arange(len(levels)), np.delete(np.arange(len(levels)), 1)
+        out.append(f"| {rate} | {say(n[:, 0], 0)} | " + " | ".join(say(v, 3) for v in left[:, 1:].T) + f" | {say(at(0.5, every), 2)} | {say(at(0.5, whole), 2)} | {say(at(0.1, every), 1)} |")
+    head = ["| deaths a year | no deer | " + " | ".join(f"of it at {d:g}" for d in levels[1:]) + " | half at | half at, without the run at 0.5 | a tenth at |", "|" + "---|" * (len(levels) + 4)]
+    (EVERY / "deaths.md").write_text("\n".join(head + out) + "\n")
+    print("\n".join(head + out), flush=True)
 
 
 def tell():
@@ -148,4 +172,4 @@ def draw(tall, levels, years):
 
 
 if __name__ == "__main__":
-    {"run": run, "tell": tell, "paces": paces, "stages": stages}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "tell": tell, "paces": paces, "stages": stages, "deaths": deaths}[sys.argv[1]](*sys.argv[2:])

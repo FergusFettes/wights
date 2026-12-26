@@ -3816,3 +3816,31 @@ Weald 425a46a gives every kind the seedling stage at both ends; orch, 26 Decembe
 *Seen before this was written:* the ten-year short start: no tree past 2 m on the hill end with or without deer, 12 a ha at the lowland without.
 *What would undo it:* neither end is judged; willow's and aspen's suckers, which grow faster, are not built; deaths in the stage are our own guess and on the hill end the stage is long; 100 years is short for a slow hill, so shares there are of a wood half come; two days' bite.
 Cost: rung 2, 12 jobs of 4 to 6 min on 2 cores, laptop, three seeds.
+
+**What happened, 145: with every kind waiting, fewer deer are enough to stop the wood: half the trees come through at 0.8 deer per km2 at the hill end and 1.8 at the lowland, a tenth at 3.0 and 4.8.** Three seeds, mean and range, low picking (high within 0.2); `out/few-let/every/stages.md`.
+
+| stems past 2 m per ha, 100 years | hill end | of no deer's | lowland end | of no deer's |
+|---|---|---|---|---|
+| no deer | 330 (304 to 364) | 1 | 667 (648 to 695) | 1 |
+| 1 held | 125 | 0.38 (0.33 to 0.46) | 470 | 0.71 (0.69 to 0.73) |
+| 2 | 63 | 0.19 (0.15 to 0.25) | 307 | 0.46 (0.44 to 0.49) |
+| 3.5 | 19 | 0.06 (0.04 to 0.08) | 127 | 0.19 (0.16 to 0.25) |
+| 5 | 11 | 0.03 (0.01 to 0.05) | 55 | 0.08 (0.06 to 0.11) |
+| 7 | 1 | 0.003 | 17 | 0.03 (0.01 to 0.04) |
+| 10, as counted at Rannoch | 0 | 0.000 | 1 | 0.002 |
+| half come through at | **0.8 (0.7 to 0.9)** | | **1.8 (1.7 to 1.9)** | |
+| a tenth at | **3.0 (2.7 to 3.3)** | | **4.8 (4.4 to 5.3)** | |
+
+Half and tenth by kind, hill: pine 1.1 and 4.1, birch 0.8 and 2.8, juniper 0.9 and 2.9, willow 0.8 and 2.4, aspen 0.7 and 2.5, rowan 0.7 and 2.2. Lowland: pine 2.1 and 5.6, birch and willow 2.1 and 5.0, aspen and juniper 1.6 and 3.9, rowan 1.0 and 3.2.
+Marks: (1) met, pine 66 and birch 64 for 31 and 36. (2) met at every seed. (3) met, 0.8 and 0.8, 1.8 and 1.8.
+**Told right:** no deer's number and order at the hill end; pine last to go; the lowland tenth. **Told wrong:** half and a tenth lower than I said at the hill end (1.2 to 1.6 and 3.3 to 4.2), half lower at the lowland (2.1 to 2.4); fewer trees there without deer (700 to 850).
+*The hill's half point lies under the lowest number of deer we ran,* so 0.8 is a straight line between none and one; the curve bends, and the true crossing is likelier below 0.8 than above.
+*What it rests on, unjudged:* the two ends themselves, and our own guess of deaths, a tenth a year for each share of the pace lost, which counts most where the wait is long. A bitten seedling both waits longer and dies more by it. That is tried next (146).
+Cost: rung 2, 12 jobs of 4 to 6 min on 2 cores, three seeds.
+
+## 146. Does the deer number hang on our guess of how fast held-back seedlings die? (forecast)
+
+`rates.SEEDLING_DEATH` is 0.1 a year, our prior, with no source. **Runs:** 145's hill end, low picking, deer as before with 0.5 added, three seeds, at 0.05 and 0.2 (`DEATHS=`), and 0.5 deer alone at 0.1. Nothing else moves; it acts with and without deer.
+**Read:** half and tenth points against 145's. **Marks:** the answer *holds* if at both the half point stays within 0.3 deer and the tenth within 0.7 of 145's; else 145's hill end is told only as the span of the three.
+**Forecast:** it does not hold for the tenth. Half at 1.0 to 1.2 with 0.05 and 0.5 to 0.6 with 0.2; a tenth at 3.6 to 4.2 and 1.8 to 2.4. Without deer some 450 stems and 180.
+Cost: rung 2, 9 jobs of 1 to 6 min on 2 cores, laptop.

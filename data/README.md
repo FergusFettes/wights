@@ -36,6 +36,7 @@ The files of `checks/data/` that are also in `data/` are the same to the byte: c
 - **Results of checks:** `checks/results/`.
 - **Tables and a film of the sheep benches:** `out/hefts/`, `out/herding/`. The film is drawn from a run by `scripts/herding_film.py`.
 - **Lists of sources and ranges:** `data/sources.tsv`, `docs/sources.tsv`, `docs/ranges.tsv`.
+- **Commit ids from before the history was cleaned:** `docs/old-commits.txt`, old beside new.
 
 ## Fetched, never in git
 

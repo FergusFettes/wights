@@ -23,9 +23,9 @@ Nothing else blocks it. No code was found that was copied or translated from a G
 
 ## Should be mended
 
-### 2. The protocol is not public
+### 2. The protocol was not public
 
-`AGENTS.md` sends its reader to `../wold/docs/protocol.md`. That file is in wold's local main, in commits not yet pushed, and so not in the public wold; weald's `AGENTS.md` has the same gap. The same push carries f5c5b21, which `tests/test_provenance.py` names as the source of `walk.py`. Pushing wold's main clears both.
+`AGENTS.md` sends its reader to `../wold/docs/protocol.md`. That file was only in wold's local main, as was f5c5b21, which `tests/test_provenance.py` names as the source of `walk.py`. Both were pushed on 27 December 2026.
 
 ### 3. Kept runs go stale
 
@@ -35,13 +35,13 @@ Standing places also name the weald that grew them by its old commit id, and `ar
 
 ### 4. Old pins stay as written
 
-Today's scripts take weald from its public address at the new ids of the same commits; the code under `src/` is the same at all four, but for words in one records file. Older commits, and old text in `docs/predictions.md`, name weald's and wights' old ids, which cannot be fetched.
+Today's scripts take weald from its public address at the new ids of the same commits; the code under `src/` is the same at all four, but for words in one records file. Older commits, and old text in `docs/predictions.md`, name weald's and wights' old ids, which cannot be fetched; `docs/old-commits.txt` pairs wights' old ids with the new.
 
 ### 5. One test fails against a newer weald
 
 `test_ungrazed_months_match_wealds_own_run` fails with weald 146bcce, the pin of `scripts/arena.sh`, and passes with fdb8344, the pin in the README. It did so before today's changes.
 
-The suite also has two tests that can fail when pytest-xdist splits it by test, for another sets numba's thread count in the same process. In one process, or split by file, all pass: `pytest -n 4 --dist loadfile`.
+Some tests can fail when pytest-xdist splits the suite, by test or by file: `checks/card5.py` sets numba's thread count as it is imported, and a numba test later in the same process then refuses ("Cannot set NUMBA_NUM_THREADS"). Whether it happens depends on which files share a process. Run in one process, or run the failed files again by themselves.
 
 ### 6. Names only we understand
 

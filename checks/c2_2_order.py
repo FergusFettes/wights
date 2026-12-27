@@ -3,7 +3,7 @@
 import numpy as np
 from rum import winters
 
-CHECK = dict(id="2.2", mark="in at least 15 of 18 draws, the share asked of 14 and of 17 before", data=["checks/data/rum_rates_building.csv"], licence="Coulson and others 2004, read off figures; look at before a release", kind="open", expected="6 to 12 of 14", levels=["full"], minutes=1)
+CHECK = dict(id="2.2", mark="in at least 15 of 18 draws, the share asked of 14 and of 17 before", data=["checks/data/rum_rates_building.csv"], licence="Coulson and others 2004, facts read off figures", kind="open", expected="6 to 12 of 14", levels=["full"], minutes=1)
 
 
 def run(level, data):

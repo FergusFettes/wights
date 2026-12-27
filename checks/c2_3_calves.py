@@ -5,7 +5,7 @@ Right on average, blind to the bad years: Rum's calves fell to under a half for 
 import numpy as np
 from rum import runs
 
-CHECK = dict(id="2.3", mark="within 0.1 of Rum's middle year", data=["checks/data/rum_rates_building.csv"], licence="Coulson and others 2004, read off figures; look at before a release", kind="spent", expected="not told: the column was read anew after the old card was scored", levels=["full"], minutes=1)
+CHECK = dict(id="2.3", mark="within 0.1 of Rum's middle year", data=["checks/data/rum_rates_building.csv"], licence="Coulson and others 2004, facts read off figures", kind="spent", expected="not told: the column was read anew after the old card was scored", levels=["full"], minutes=1)
 
 
 def run(level, data):

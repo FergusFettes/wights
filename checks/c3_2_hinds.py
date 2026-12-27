@@ -3,7 +3,7 @@
 import numpy as np
 from rum import runs
 
-CHECK = dict(id="3.2", mark="Rum inside the middle 80 % of draws", data=["checks/data/rum_counts_building.csv"], licence="Coulson and others 2004, read off a figure; look at before a release", kind="open", expected="1.2 to 1.6 in the middle, Rum inside", levels=["full"], minutes=1)
+CHECK = dict(id="3.2", mark="Rum inside the middle 80 % of draws", data=["checks/data/rum_counts_building.csv"], licence="Coulson and others 2004, facts read off a figure", kind="open", expected="1.2 to 1.6 in the middle, Rum inside", levels=["full"], minutes=1)
 
 
 def run(level, data):

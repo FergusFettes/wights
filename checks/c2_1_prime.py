@@ -4,7 +4,7 @@ import numpy as np
 from bodies import DRAWS
 from rum import winters
 
-CHECK = dict(id="2.1", mark="0.85 or more, the level docs/kept-test.md holds them to", data=["checks/data/rum_rates_building.csv"], licence="Coulson and others 2004, read off figures; look at before a release", kind="open", expected="0.65 to 0.80", levels=["full"], minutes=1)
+CHECK = dict(id="2.1", mark="0.85 or more, the level docs/kept-test.md holds them to", data=["checks/data/rum_rates_building.csv"], licence="Coulson and others 2004, facts read off figures", kind="open", expected="0.65 to 0.80", levels=["full"], minutes=1)
 
 
 def run(level, data):

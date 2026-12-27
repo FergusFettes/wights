@@ -1,7 +1,8 @@
 """What hinds of 5 to 10 carry and burn through winter where deer are few, against those shot on Rum (Mitchell 1976; docs/predictions.md 116).
-uv run --with "weald @ git+file://weald@28d4b57" python scripts/hind_winter.py OUT BODY [field=value | field_x=value ...]  |  python scripts/hind_winter.py tell OUT"""
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6" python scripts/hind_winter.py OUT BODY [field=value | field_x=value ...]  |  python scripts/hind_winter.py tell OUT"""
 
 import csv
+import os
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -12,7 +13,7 @@ sys.path[:0] = ["scripts", "checks"]
 YEARS, FROM = 10, 2
 MONTHS = (9, 10, 11, 0, 1, 2, 3)
 DAYS = np.array([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
-F = Path("red-deer-hinds-by-month.csv").expanduser()
+F = Path(os.environ.get("REPORTS", "reports")) / "library/red-deer-hinds-by-month.csv"
 
 
 def run(out, body, more):

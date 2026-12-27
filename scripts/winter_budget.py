@@ -1,13 +1,14 @@
 """What Rum's hinds must have eaten in winter, from the weight they lost (Mitchell 1976, by month; docs/predictions.md 90): uv run python scripts/winter_budget.py"""
 
 import csv
+import os
 from pathlib import Path
 
 import numpy as np
 
 from wights import RED_DEER as S
 
-F = Path("red-deer-hinds-by-month.csv").expanduser()
+F = Path(os.environ.get("REPORTS", "reports")) / "library/red-deer-hinds-by-month.csv"
 v = {(r["class"], r["item"], r["period"]): float(r["mean"]) for r in csv.DictReader(open(F)) if r["mean"]}
 DAYS = 165  # mid November to the end of April
 for c in ("milk hind", "yeld hind"):

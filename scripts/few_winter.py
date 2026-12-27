@@ -1,5 +1,5 @@
 """60 deer on 25 km2 of weald's plants, ten years, the working body with the winter of docs/predictions.md 97 and what is named: OUT/<draw>.npy; then few_pick.py OUT.
-uv run --with "weald @ git+file://weald@28d4b57" python scripts/few_winter.py OUT DRAW [field=value | field_x=value ...]"""
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6" python scripts/few_winter.py OUT DRAW [field=value | field_x=value ...]"""
 
 import sys
 from dataclasses import replace

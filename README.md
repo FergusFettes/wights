@@ -14,10 +14,10 @@ for _ in range(120):
     month = herd.step(ground.food(herd.month, herd.standing))   # month.eaten, month.presence, month.deaths, month.births
 ```
 
-A grower of real plants takes the place of `Square`: it gives a `Food` each month, puts its own standing crop back with `herd.put_stock`, and reads `month.eaten`. `wights.wealdplants.WealdPlants` does this with the grass and heather of [weald](https://github.com/FergusFettes/weald), pinned at e6bec75:
+A grower of real plants takes the place of `Square`: it gives a `Food` each month, puts its own standing crop back with `herd.put_stock`, and reads `month.eaten`. `wights.wealdplants.WealdPlants` does this with the grass and heather of [weald](https://github.com/FergusFettes/weald), pinned at fdb8344:
 
 ```
-uv run --with "weald @ git+ssh://git@github.com/FergusFettes/weald@e6bec75" python scripts/rum_weald.py 0 1
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@fdb8344" python scripts/rum_weald.py 0 1
 ```
 
 Why a deer went where it did: `herd.step(food, tell=ident).diary` has each day the places it thought of, what each scored or why it was dropped, and its energy in and out; `diary.on(3)` gives the fourth day in words and numbers. To ask afterwards, keep a copy of `herd.state()` from the start of a month and that month's food, and call `herd.retell(state, food, ident, land, after)`: `land` as it was that month if its paths, water or ground change, and `after` the `herd.digest()` taken right after the month, by which a month that comes out otherwise is refused. The herd does the same whether asked or not.
@@ -28,7 +28,7 @@ Numbers of the animal are fields of `Species`, changed by name: `RED_DEER._repla
 
 ```
 uv run pytest
-uv run --with "weald @ git+ssh://git@github.com/FergusFettes/weald@e6bec75" pytest tests/test_wealdplants.py
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@fdb8344" pytest tests/test_wealdplants.py
 ```
 
 Without weald the second file is skipped.
@@ -46,7 +46,23 @@ Without weald the second file is skipped.
 - [What the loop with trees needs](docs/loop.md)
 - [Design](docs/design.md); [a field study that would settle the winter diet](docs/field-study.md)
 
-Scripts say at the top how they are run. Their output goes to `out/`, which is not in git, nor are fetched papers and data in `data/raw/` (`scripts/fetch.sh`).
+Scripts say at the top how they are run. Their output goes to `out/`, which is not in git but for a few tables, nor are fetched papers and data in `data/raw/` (`scripts/fetch.sh`).
+
+`scripts/` holds records of what was run, kept as they ran. Many need runs, maps or tables that are not in git, and name them by these variables:
+
+| Variable | What it names | If not set |
+|---|---|---|
+| `WIGHTS_CACHE` | standing places, grown and settled (`docs/arena.md`) | `~/.cache/wights` |
+| `WIGHTS_OUT` | where some scripts write | `out/` |
+| `WEALD_GIT`, `WEALD` | where `scripts/*.sh` take weald from, and for `arena.sh` at which commit | the public weald, its pin |
+| `WOLD_AT`, `PALIMPSEST_AT`, `WEALD_AT`, `SIM_AT` | checkouts of wold, palimpsest, weald, and a private forerunner | beside this one |
+| `PALIMPSEST` | a copy of palimpsest at 13d1808, for `bramble_box.sh` | must be set |
+| `REPORTS` | tables read off papers, not passed on | `reports/` |
+| `WEALD_RUN`, `RUN50` | a weald run of Britain; a water run of the forerunner | must be set; `run50.zarr` |
+| `SLOT` | a command put before each run that waits for its turn | none: runs start at once |
+| `BOX_LOGIN` | a folder with `host`, `port` and `known_hosts` of a rented machine | must be set |
+
+`scripts/box_*.sh` ran on that machine, under `/work`. weald's history was rewritten before it was opened: commits of weald named in old text are looked up in its [docs/old-commits.txt](https://github.com/FergusFettes/weald/blob/master/docs/old-commits.txt).
 
 ## Logging an experiment
 

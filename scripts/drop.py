@@ -9,8 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-H = Path.home()
-SIM, RUN50, OUT = H / "data", H / "tmp/landsim/water/run50.zarr", Path(__file__).resolve().parents[1] / "out/drop"
+SIM, RUN50, OUT = Path(os.environ.get("SIM_AT", "../sim")) / "data", Path(os.environ.get("RUN50", "run50.zarr")), Path(__file__).resolve().parents[1] / "out/drop"
 BOX = dict(lakes=(327, 517), humber=(480, 428), breckland=(582, 288), rannoch=(253, 759))  # km east of the west side, km north of the top
 YEARS, PERIOD, DEER, KM = 300, 10, 5.0, 10  # grown without deer, then the arm for YEARS; the mean of its last 100 is told
 START, GROW = 6000, 300

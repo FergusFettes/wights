@@ -1,6 +1,6 @@
 """The two rivers of scripts/river.py by month, on their riffles, from wold's network. Air temperature is kept from the table as it stands.
 
-uv run --with-editable wold python scripts/river_months.py NETWORK.npz OUT.csv"""
+uv run --with-editable $WOLD_AT python scripts/river_months.py NETWORK.npz OUT.csv"""
 
 import csv
 import sys

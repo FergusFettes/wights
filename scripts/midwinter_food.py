@@ -1,4 +1,4 @@
-"""What hinds and their herd eat by plant and month where few, and what stands (docs/predictions.md 117): uv run --with "weald @ git+file://weald@28d4b57" python scripts/midwinter_food.py BODY; writes out/jan116_BODY.npz"""
+"""What hinds and their herd eat by plant and month where few, and what stands (docs/predictions.md 117): uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6" python scripts/midwinter_food.py BODY; writes out/jan116_BODY.npz"""
 
 import sys
 

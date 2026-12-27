@@ -20,7 +20,7 @@ DEEP, PEAT, WET, WOOD, START, ARRIVE = 0.5, 0.2, 0.1, 0.10, 5.0, 5  # m of peat 
 
 def bogs():
     for name, folder in GROWN.items():
-        with np.load(Path(f"{folder}/arran-today.npz").expanduser()) as z:
+        with np.load(Path(os.environ.get("WOLD_AT", "../wold")) / f"out/{folder}/arran-today.npz") as z:
             fine = np.zeros((340, 220))
             j, i = ((BOX[3] - z["cell_y"]) // 100).astype(int), ((z["cell_x"] - BOX[0]) // 100).astype(int)
             ok = (j >= 0) & (j < 340) & (i >= 0) & (i < 220)

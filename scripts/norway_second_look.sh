@@ -10,7 +10,7 @@ grep -q "^## 38" docs/predictions.md || { echo "no forecast"; exit 1; }
 log=out/norway/second_look
 mkdir -p "$log"
 [ -z "$(ls out/norway/engine_100tripstest_*.npz 2>/dev/null)" ] || { echo "old test runs in the way"; exit 1; }
-part() { python3 slot.py uv run --with numba --with scipy python scripts/norway_engine.py 100 "$1" 8 trips > "$log/engine_$1.txt" 2>&1; }
+part() { ${SLOT:-} uv run --with numba --with scipy python scripts/norway_engine.py 100 "$1" 8 trips > "$log/engine_$1.txt" 2>&1; }
 (for p in 0 2 4 6; do part $p; done) & a=$!
 (for p in 1 3 5 7; do part $p; done) & b=$!
 wait $a; wait $b

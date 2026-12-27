@@ -1,6 +1,7 @@
 """Room for deer on the joined run's Britain, century by century: weald's trees on wold's ground, less food under a canopy (docs/predictions.md 63). One way: the trees do not feel the deer.
-scripts/nation_wood.py [DRAW=3] [wood=low|working|high]     out/nation/wooded_<draw>_<wood>.npz: bp, room (century, north to south, west to east), deer per km2. Reads weald-wn-full.npz"""
+scripts/nation_wood.py [DRAW=3] [wood=low|working|high]     out/nation/wooded_<draw>_<wood>.npz: bp, room (century, north to south, west to east), deer per km2. Reads WEALD_RUN, weald's run of Britain (weald-wn-full.npz)"""
 
+import os
 import sys
 from pathlib import Path
 
@@ -28,7 +29,7 @@ if __name__ == "__main__":
     rates = load(f"data/coarse/{i}.npz")
     g = np.load("out/nation/ground.npz")
     bare = g["cover"].astype(float) @ rates.room[:3]
-    z = np.load(Path("weald-wn-full.npz").expanduser())
+    z = np.load(Path(os.environ["WEALD_RUN"]))
     at, bp = z["cell"], z["years_bp"]
     names = [k[len("layer/crown_") :] for k in z.files if k.startswith("layer/crown_")]
     crown = {n: z[f"layer/crown_{n}"] for n in names}

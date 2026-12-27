@@ -1,5 +1,5 @@
 """Live weight by sex and age in October on Rum's ground, 1979 to 1984, against deer shot at Glen Feshie (Mitchell and others 1977, table 8), and hinds calving at three by number of hinds (docs/predictions.md 104).
-uv run --with "weald @ git+file://weald@28d4b57" python scripts/by_age.py run OUT DRAW [field_x=value ...] | python scripts/by_age.py tell OUT ..."""
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6" python scripts/by_age.py run OUT DRAW [field_x=value ...] | python scripts/by_age.py tell OUT ..."""
 
 import sys
 from dataclasses import replace

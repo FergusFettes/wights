@@ -1,4 +1,4 @@
-"""What weald's ground layer grows on open ground, before any deer. Run with: uv run --with weald-wights python scripts/weald_look.py"""
+"""What weald's ground layer grows on open ground, before any deer. Run with: uv run --with $WEALD_AT python scripts/weald_look.py"""
 import numpy as np
 from weald.bench.common import runner
 from weald.ground.synthetic import SyntheticGround

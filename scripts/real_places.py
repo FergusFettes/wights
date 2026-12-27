@@ -1,11 +1,12 @@
 """The places of the test against real woods (docs/predictions.md 140): squares of 10 km of the build half with two to four squares of 5 km counted for deer, their cover of today, and what the Native Woodland Survey of Scotland found there.
 uv run python scripts/real_places.py list                                              out/real/places.json: place, deer per km2 of land, seasons
-python scripts/real_places.py cover                 data/raw/cover-highland/PLACE.npz, wood, felled, water, and dry and mesic grass
+$WOLD_AT/.venv/bin/python scripts/real_places.py cover                 data/raw/cover-highland/PLACE.npz, wood, felled, water, and dry and mesic grass
 uv run python scripts/real_places.py survey                                            data/raw/nwss/build.json, the build half alone; a wood is where its middle is
 Credit: NatureScot; Scottish Forestry; Space Intelligence; all Open Government Licence v3.0"""
 
 import csv
 import json
+import os
 import sys
 import time
 import urllib.parse
@@ -20,7 +21,7 @@ ROOT = Path(__file__).parents[1]
 OUT, COVER, SURVEY = ROOT / "out/real", ROOT / "data/raw/cover-highland", ROOT / "data/raw/nwss"
 LEAST = 2  # squares of 5 km counted, of four
 NWSS = "https://services9.arcgis.com/RCPJF8Z8BrfjscvL/arcgis/rest/services"
-WOLD = Path("wold").expanduser()
+WOLD = Path(os.environ.get("WOLD_AT", "../wold"))
 
 
 def places():

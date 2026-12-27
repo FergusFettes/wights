@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Waits for the box's Arran runs (161), copies them to out/arran-wolves and tells them: out/arran-wolves/table.md, maps.png, fetch.log
 cd "$(dirname "$0")/.." || exit 1
-st=landsim-vast
+st=${BOX_LOGIN:?a folder with the files host, port and known_hosts of the rented machine}
 box() { ssh -p "$(cat "$st/port")" -o BatchMode=yes -o LogLevel=ERROR -o ConnectTimeout=20 -o ServerAliveInterval=30 -o UserKnownHostsFile="$st/known_hosts" "root@$(cat "$st/host")" "$@"; }
 mkdir -p out/arran-wolves
 for _ in $(seq 400); do

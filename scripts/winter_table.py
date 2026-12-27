@@ -1,5 +1,5 @@
 """Rum, January to March: what stands, where hinds are, what the herd eats and what that is worth, against Gordon 1989 (docs/predictions.md 86).
-uv run --with "weald @ git+file://weald@28d4b57" python scripts/winter_table.py DRAW YEARS [field=value ...]"""
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6" python scripts/winter_table.py DRAW YEARS [field=value ...]"""
 
 import sys
 

@@ -8,7 +8,7 @@ mkdir -p "$log"
 run() { uv run --with numba --with scipy python "$@"; }
 if [ "$DEER_PART" = test ]; then
   [ ! -e out/norway/looked ] || { echo "already looked at once"; exit 1; }
-  for p in 0 1 2 3 4 5 6 7; do [ -s out/norway/engine_100tripstest_$p.npz ] || python3 slot.py uv run --with numba --with scipy python scripts/norway_engine.py 100 $p 8 trips > "$log/engine_$p.txt" 2>&1; done
+  for p in 0 1 2 3 4 5 6 7; do [ -s out/norway/engine_100tripstest_$p.npz ] || ${SLOT:-} uv run --with numba --with scipy python scripts/norway_engine.py 100 $p 8 trips > "$log/engine_$p.txt" 2>&1; done
 fi
 run scripts/norway_daily.py > "$log/daily.txt"
 run scripts/norway_crossings.py > "$log/crossings.txt"

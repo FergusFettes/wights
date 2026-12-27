@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # docs/predictions.md 64: every arm of the sweep, nine draws, two jobs at a time. Output: out/cards
 cd "$(dirname "$0")/.."
-go() { python3 slot.py uv run --with "weald @ git+file://weald@e6bec75" python -c '
+go() { ${SLOT:-} uv run --with "weald @ git+${WEALD_GIT:-https://github.com/FergusFettes/weald}@fdb8344" python -c '
 import subprocess, sys
 for a in sys.argv[1:]:
     subprocess.run([sys.executable, "checks/rum.py", "working" + ("," + a if a != "-" else ""), *"0 5 8 12 18 22 27 32 39".split()], check=True)' "$@"; }

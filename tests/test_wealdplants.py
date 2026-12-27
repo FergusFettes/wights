@@ -1,4 +1,4 @@
-"""uv run --with "weald @ git+file://weald@e6bec75" pytest tests/test_wealdplants.py"""
+"""uv run --with "weald @ git+https://github.com/FergusFettes/weald@fdb8344" pytest tests/test_wealdplants.py"""
 
 import numpy as np
 import pytest

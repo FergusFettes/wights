@@ -3,7 +3,7 @@
 Read these before changing models, parameters, or tests:
 - Canonical protocol: `../wold/docs/protocol.md`
 - House style: `../wold/docs/house-style.md`
-- Cross-repo exposure ledger: `exposure-ledger.md`
+- Shared cross-repo exposure ledger (maintained outside the public repository)
 
 ## Checks & tests
 
@@ -16,7 +16,7 @@ uv run wights provenance    # regenerates docs/numbers.md from records.yaml
 - Keep `c0_1` / `c0_2` (exact energy/mass conservation, bit-identical save/resume, order invariance) intact at all times.
 - Hard physical invariants (such as the 24-hour daily bite budget `one_day`) are bugs to unit-test and fix independently — do not conflate fixing an invariant bug with calibrating or validating downstream parameters (`sward`, `thick`, `stand`, wolves).
 
-## Data tiers (check `exposure-ledger.md` before opening anything)
+## Data tiers (check the exposure ledger before opening anything)
 
 - **Tier 1 (`dev-panel`, open & reusable — label results `building`):** Rum ≤1985, Norway GPS test (131 deer), Białowieża 1980, Cairngorms 2011, Colquhoun 1970 Perthshire, Mar Lodge Rao 2017 & Welch & Scott 2019, NWSS build half.
 - **Tier 2 (`shut-confirmation` — DO NOT open until Tier 1 clears, upstream bugs are fixed, and candidate + analysis are frozen):**

@@ -1,5 +1,5 @@
 """Grow and file the ground and wood of a standing place (src/wights/arena.py). Run with palimpsest's own Python, which knows ground, weather and wood; it changes nothing there:
-python scripts/arena_ground.py lakes|humber|breckland|rannoch|arran|breckwide|e250n740 SEED [YEARS] [CELL]"""
+$PALIMPSEST_AT/.venv/bin/python scripts/arena_ground.py lakes|humber|breckland|rannoch|arran|breckwide|e250n740 SEED [YEARS] [CELL]"""
 
 import dataclasses
 import json

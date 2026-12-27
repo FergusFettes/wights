@@ -1,6 +1,6 @@
 """Deer beside a river, on four maps: does it hold them, and do paths gather at fords? River depths by month come from wold.
 
-uv run --with-editable wold scripts/river.py MAP RIVER LIMIT YEARS [SWIM]     seeds 0 to 2, out/river/<MAP>_<RIVER>_<LIMIT>[_<SWIM>]_<SEED>.npz
+uv run --with-editable $WOLD_AT scripts/river.py MAP RIVER LIMIT YEARS [SWIM]     seeds 0 to 2, out/river/<MAP>_<RIVER>_<LIMIT>[_<SWIM>]_<SEED>.npz
 MAP: open (no river), wall (cannot be crossed), river (depth by month), fords (depth by month, but only shallow in the north half)
 RIVER: spey (1011 km2 drained) or middle, riffle depths and speeds of wold in data/river_months.csv
 LIMIT: low or high wading limit, both assumed

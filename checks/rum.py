@@ -1,6 +1,6 @@
 """Rum's open years, 1974 to 1985, on weald's plants with Tiree's weather: what cards 2 and 3 score. The draws of checks/bodies.py.
 Bodies: `working` (breed=1, build=0.08) and `default`. Each run is kept under the mark of the code that made it, so a card never tells of older code.
-uv run --with "weald @ git+file://weald@28d4b57" python checks/rum.py BODY[,field=value] DRAW..."""
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6" python checks/rum.py BODY[,field=value] DRAW..."""
 
 import hashlib
 import json
@@ -13,7 +13,7 @@ import numpy as np
 from bodies import DRAWS
 
 ROOT = Path(__file__).parents[1]
-WEALD = "28d4b57"  # to go on it is to run every body again
+WEALD = "08528d6"  # 28d4b57 before weald's history was cleaned, the same code; to go on it is to run every body again
 BODY = {"default": {}, "working": {"breed": 1.0, "build": 0.08, "womb_size": 0.75}}  # another is told as working,field=value
 CODE = [ROOT / "src/wights" / f"{m}.py" for m in ("engine", "herd", "species", "start", "standin", "wealdplants")] + [ROOT / "scripts/joint.py", Path(__file__)]
 

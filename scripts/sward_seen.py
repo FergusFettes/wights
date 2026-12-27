@@ -1,5 +1,5 @@
 """What a herd on Rum's ground stands on and eats, by month: grass per ha of the whole cell, as the biting rule sees it, against grass per ha of the greens in it (docs/predictions.md 83).
-uv run --with "weald @ git+file://weald@28d4b57" python scripts/sward_seen.py DRAW [YEARS]"""
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6" python scripts/sward_seen.py DRAW [YEARS]"""
 
 import sys
 

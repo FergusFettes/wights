@@ -1,5 +1,5 @@
 """Births and deaths by age of a herd while it is few, 60 deer on 25 km2 of weald's plants, ten years, May to May (docs/predictions.md 115).
-uv run --with "weald @ git+file://weald@28d4b57" python scripts/few_rates.py OUT DRAW [field=value | field_x=value | seed=other ground, weather and luck ...]  |  python scripts/few_rates.py tell OUT"""
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6" python scripts/few_rates.py OUT DRAW [field=value | field_x=value | seed=other ground, weather and luck ...]  |  python scripts/few_rates.py tell OUT"""
 
 import csv
 import sys

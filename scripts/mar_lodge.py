@@ -1,5 +1,5 @@
 """Pine seedlings at Mar Lodge as the deer were shot down (docs/predictions.md 152). The set-up alone is known here; what the seedlings did is shut.
-python scripts/mar_lodge.py cover     data/raw/cover-highland/e301n785.npz: today's cover, this box alone
+$WOLD_AT/.venv/bin/python scripts/mar_lodge.py cover     data/raw/cover-highland/e301n785.npz: today's cover, this box alone
 scripts/arena.sh scripts/mar_lodge.py run SEED STAGE [WARM [YEARS]]       out/mar-lodge/SEED-STAGE[-bites-N][-pines-N].json; STAGE hill or lowland, weald's slow or quick end of seedlings
 scripts/arena.sh scripts/mar_lodge.py follow SEED STAGE NAME     out/mar-lodge/follow/NAME-SEED.json: FULL=m, bites by height; LIKED=0.3 beside FULL, pine seedlings taken less at every height; PINNED=1, each January at the height Rao tells; pines of 10 cm in 2002 followed to 2016 (FROM=2009 CM=5 KIND=birch: from another year, height or kind) under the deer counted each year (Rao 2017, opened 26 December: build, no judge now)
 uv run python scripts/mar_lodge.py tell | told NAME ...
@@ -84,7 +84,7 @@ def run(seed, stage, warm=10, years=6):
     (OUT / f"{seed}-{stage}{end}.json").write_text(json.dumps(dict(cells=int(where.sum()), versions=a.head["versions"], runs=out)))
 
 
-RAO = Path("mar-lodge-rao2017.csv").expanduser()  # one row a year from 2003, read off its figures by orch
+RAO = Path(os.environ.get("REPORTS", "reports")) / "mar-lodge-rao2017.csv"  # one row a year from 2003, read off its figures by orch
 TALL = (9.3, 9.85, 11.4, 12.1, 12.7, 14.75, 15.45, 18.95, 21.45, 23.65, 26.1, 30.6, 38.15, 44.65, 50.45)  # cm, 2002 to 2016, mean of the two glens' medians
 
 
@@ -106,7 +106,6 @@ def lay(place, seed, stage):
 def follow(seed, stage, name, warm=10):
     first, cm, kind = int(os.environ.get("FROM", 2003)), float(os.environ.get("CM", 10)), os.environ.get("KIND", "pine")
     import csv
-
 
     from wights import browse
     from wights.herd import Herd
@@ -263,7 +262,7 @@ def score(path):
 
 
 def cover():
-    sys.path[:0] = [str(Path(__file__).parent), str(Path("experiments").expanduser())]
+    sys.path[:0] = [str(Path(__file__).parent), str(Path(os.environ.get("WOLD_AT", "../wold")) / "experiments")]
     import cover_today as c
     from real_places import COVER
     from shut_squares import FAR, MIDDLES

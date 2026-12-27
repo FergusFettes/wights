@@ -1,5 +1,5 @@
 """The 17 draws that breed like red deer, with weald's heather as it is and as measured (docs/predictions.md 47): out/heather/<arm>_<draw>.npz
-uv run --with "weald @ git+file://weald@e6bec75" python scripts/heather_weald.py plain|measured DRAW..."""
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@fdb8344" python scripts/heather_weald.py plain|measured DRAW..."""
 
 import sys
 from functools import partial

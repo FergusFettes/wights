@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/.." || exit 1
 place=$1; shift; rc=0
 for seed in "$@"; do
-  [ -e "${WIGHTS_CACHE:-$HOME/.cache/wights}/arena/$place-$seed-ground.npz" ] || python -W ignore scripts/arena_ground.py "$place" "$seed" || rc=1
+  [ -e "${WIGHTS_CACHE:-$HOME/.cache/wights}/arena/$place-$seed-ground.npz" ] || "${PALIMPSEST_AT:-../palimpsest}"/.venv/bin/python -W ignore scripts/arena_ground.py "$place" "$seed" || rc=1
   scripts/arena.sh -m wights.arena "$place" "$seed" || rc=1
 done
 exit $rc

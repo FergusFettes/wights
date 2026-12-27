@@ -1,5 +1,5 @@
 """weald's own ground layer as the deer's food, a month at a time through runner.ground_month; what is eaten is gone from it.
-Needs weald at e6bec75 or later: uv run --with "weald @ git+file://weald@e6bec75" ...
+Needs weald at e6bec75 or later: uv run --with "weald @ git+https://github.com/FergusFettes/weald@fdb8344" ...
 Open hill only: no trees grow, and the stand-in's woods count as heath."""
 
 import jax

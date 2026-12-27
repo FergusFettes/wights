@@ -1,5 +1,5 @@
 """What hinds lose from November to spring on Rum's ground, against those shot there (Mitchell 1976), with what they eat, 1974 to 1978 (docs/predictions.md 93).
-uv run --with "weald @ git+file://weald@28d4b57" python scripts/winter_hinds.py DRAW [field=value ...]"""
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6" python scripts/winter_hinds.py DRAW [field=value ...]"""
 
 import json
 import sys

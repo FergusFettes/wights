@@ -1,5 +1,5 @@
 """60 deer on 25 km2 of weald's plants, ten years, for draws FROM to TO of scripts/joint.py (docs/predictions.md 46): out/few_weald_28d4b57/<draw>.npy
-uv run --with "weald @ git+file://weald@28d4b57" python scripts/few_weald.py FROM TO [HEATH_MIX [DIET [FRAIL_X ONE_DAY [NEWBORN]]]]"""
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6" python scripts/few_weald.py FROM TO [HEATH_MIX [DIET [FRAIL_X ONE_DAY [NEWBORN]]]]"""
 
 import sys
 from dataclasses import replace

@@ -1,6 +1,6 @@
 """Rock, drift, lochs, rain and winter cold above each gauge of build and test, no flow read. Writes data/basins_scotland.csv.
 
-WOLD_RAW_PATH=... uv run --with-editable wold python scripts/base_flow_basins.py     needs out/basins/basins.npz from wold's experiments/gauge_basins.py"""
+WOLD_RAW_PATH=... uv run --with-editable $WOLD_AT python scripts/base_flow_basins.py     needs out/basins/basins.npz from wold's experiments/gauge_basins.py"""
 
 import csv
 

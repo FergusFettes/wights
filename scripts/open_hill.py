@@ -22,8 +22,8 @@ MEASURED = 701.0  # kg dry per ha: the thinnest grass on which red deer hinds' e
 DEER = (0, 5, 10, 20)  # per km2 left each autumn
 SHEEP = {"none": (0, 0.0), "20": (20, 0.0), "20 twig": (20, 1.0), "50": (50, 0.0), "50 twig": (50, 1.0), "150": (150, 0.0), "150 twig": (150, 1.0)}  # ewes per km2 all year, each with a lamb from May to September; and whether they take twig as readily as live grass
 TODAY = OUT.name == "cover"
-MAP = Path("rannoch.npz").expanduser()
-PEAT_MAP = Path("peat-map-100m.npz").expanduser()  # wold bd7d38a
+MAP = Path(os.environ.get("WOLD_AT", "../wold")) / "out/cover-today/rannoch.npz"
+PEAT_MAP = Path(os.environ.get("WOLD_AT", "../wold")) / "out/rannoch/peat-map-100m.npz"  # wold bd7d38a
 HIGHLAND = Path(__file__).parents[1] / "data/raw/cover-highland"  # scripts/real_places.py cover
 if TODAY:
     DEER, SHEEP = (0, 5, 10), {"none": (0, 0.0)}

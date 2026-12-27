@@ -1,5 +1,5 @@
 """A herd held at 2, 5, 10 or 20 deer per km2, or left alone, for each of the bodies in use (docs/predictions.md 74, again in 84). uv run python scripts/held.py [loop | weald [NUMBER ...]]
-loop: the working body on the stand-in's own ground, as docs/loop.md has it, a seed for each body. weald: on weald's plants, where the bodies were picked; 25 years, with uv run --with "weald @ git+file://weald@28d4b57"."""
+loop: the working body on the stand-in's own ground, as docs/loop.md has it, a seed for each body. weald: on weald's plants, where the bodies were picked; 25 years, with uv run --with "weald @ git+https://github.com/FergusFettes/weald@08528d6"."""
 
 import sys
 from concurrent.futures import ProcessPoolExecutor

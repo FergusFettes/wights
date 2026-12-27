@@ -1,5 +1,5 @@
 """Deer on weald's plants: Rum's open years with Tiree's weather, and a hundred years (docs/predictions.md 45). The draws of scripts/joint.py; their plant numbers are not used, weald has its own.
-uv run --with "weald @ git+file://weald@e6bec75" python scripts/rum_weald.py FROM TO     out/rum_weald/<draw>.npz
+uv run --with "weald @ git+https://github.com/FergusFettes/weald@fdb8344" python scripts/rum_weald.py FROM TO     out/rum_weald/<draw>.npz
 uv run python scripts/rum_weald.py tell"""
 
 import sys

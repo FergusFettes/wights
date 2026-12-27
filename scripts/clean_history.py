@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 HOME = r"/(?:Users|home)/[A-Za-z][\w.-]*"
-FOLDER = r"(?:(?:~|\$HOME|\$\{HOME\})/(?:orchestrator|worldtree|wkt|tmp)|\bworldtree/personal)/(?:[\w.-]+/)*"  # goes, and the file's own name stays
+FOLDER = r"(?:(?:~|\$HOME|\$\{HOME\})/(?:orchestrator|worldtree|wkt|tmp|\.config)|\bworldtree/personal)/(?:[\w.-]+/)*"  # goes, and the file's own name stays
 SESSION = r"/private/tmp/claude-\d+/(?:[\w.-]+/)*"  # a scratch folder of one of the agents
 LAST_OPEN = 1985  # Rum from the next year on is sealed (docs/rum-split.md)
 TABLES = {  # every table ever held of a record that has a sealed or a shut part, and its columns

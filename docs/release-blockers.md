@@ -41,6 +41,8 @@ Today's scripts take weald from its public address at the new ids of the same co
 
 `test_ungrazed_months_match_wealds_own_run` fails with weald 146bcce, the pin of `scripts/arena.sh`, and passes with fdb8344, the pin in the README. It did so before today's changes.
 
+The suite also has two tests that can fail when pytest-xdist splits it by test, for another sets numba's thread count in the same process. In one process, or split by file, all pass: `pytest -n 4 --dist loadfile`.
+
 ### 6. Names only we understand
 
 - "The librarian" and "orch" in `docs/sources.tsv`, `docs/numbers.md`, `docs/predictions.md` and the records, with notes nobody else can open (`snow-and-grazing-1.md`, `winter-food-1.md` and others).
@@ -58,7 +60,7 @@ Today's scripts take weald from its public address at the new ids of the same co
 
 - `uv sync`, `uv run pytest` and the README's first example work from a fresh clone with nothing else. The tests that need weald are left out without it.
 - With the public weald, `tests/test_wealdplants.py` and `scripts/rum_weald.py` run. Tests of standing places are left out: a place has to be grown first, with palimpsest and raw maps.
-- `uv run wights cards` runs. Cards that need kept runs say which are missing.
+- `uv run wights cards` runs. Cards 2.1, 2.2, 2.3, 3.1, 3.2, 5.1 and 5.2 need runs that are not in git, and say which are missing. It adds a line to `checks/results/0.4.jsonl`, so the checkout is then no longer clean.
 - `.github/workflows/quick.yaml` lints and runs the fast tests each night after a day with commits.
 
 ## Done on 27 December 2026

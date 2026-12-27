@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 STATUSES = ("measured", "published", "adapted", "prior")
-READ = ("source", "secondhand", "unread", "none")
+READ = ("source", "secondhand", "unread", "none", "own", "standard", "data")
 PLAIN = {0, 1, 2, 3, 4, 5, 10, 0.5, 100, 1000, 12, 1e6, 1e4, 1e-3, 1e-6, 1e-9, 1e-12}  # units, indices, halves and guards against zero
 
 
@@ -97,7 +97,10 @@ class Book:
         names = {c["name"] for c in self.constants()}
         said = {k: s for t in self.sources().values() for k, (_, s) in t.items()}
         return {
-            "functions with no record": sorted(set(funcs) - set(ruled) - set(rec["plumbing"])),
+            "functions with no record": sorted(
+                f for f in set(funcs) - set(ruled) - set(rec["plumbing"])
+                if funcs[f] or not f.rsplit(".", 1)[-1].startswith("_")
+            ),
             "records of no function": sorted((set(ruled) | set(rec["plumbing"])) - set(funcs)),
             "numbers with no record": sorted(f"{f}: {n}" for f in ruled if f in funcs for n in funcs[f] - known[f]),
             "tables with no record": sorted(set(tables) - set(rec["tables"])),
@@ -130,10 +133,10 @@ class Book:
                  (("rules", rules), ("constants", consts), ("tables", lookups))]
         return {"count": count, "rules": rules, "constants": consts, "tables": lookups}
 
-    def write(self, out: Path) -> None:
+    def write(self, out: Path, *, tables: dict | None = None) -> None:
         out.mkdir(parents=True, exist_ok=True)
         cell = lambda v: str(v).replace("|", "\\|").replace("\n", " ")  # noqa: E731
-        for name, rows in self.tables().items():
+        for name, rows in (self.tables() if tables is None else tables).items():
             cols = list(rows[0])
             text = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)] + ["| " + " | ".join(cell(r[c]) for c in cols) + " |" for r in rows]
             (out / f"{name}.md").write_text("\n".join(text) + "\n")

@@ -4,6 +4,10 @@ version = "0.1.0"
 description = "Animals as individuals, living on a landscape someone else grows"
 readme = "README.md"
 license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Fergus Fettes" }
+]
 requires-python = ">=3.12"
 dependencies = [
     "numba>=0.61",
@@ -19,4 +23,15 @@ requires = ["uv_build>=0.9.28,<0.10.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
-dev = ["matplotlib>=3.10", "pillow>=11", "pytest>=9"]
+dev = ["matplotlib>=3.10", "pillow>=11", "pytest>=9", "ruff>=0.17.8"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "PIE", "RUF100"]
+ignore = ["E501", "B905"]  # B905: a zip here stops at the shorter on purpose or by construction
+
+[tool.ruff.lint.per-file-ignores]
+"src/*" = ["E731", "B008", "RUF100"]  # B008: the defaults are never changed; RUF100: files shared with wold carry its marks for E731
+# records of what was run, kept as they ran. F821: names set in one turn of a loop and read in the next
+"scripts/*" = ["E4", "E7", "F401", "F821", "F841", "W", "I", "B", "UP", "PIE", "RUF100"]
+"checks/*" = ["E4", "E7", "F401", "F841", "W", "I", "B", "UP", "PIE", "RUF100"]
+"tests/*" = ["E402", "E7", "F401", "F841", "I", "B", "PIE", "RUF100"]
